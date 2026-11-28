@@ -3284,6 +3284,36 @@ abstract class AppLocalizations {
   /// **'술래잡기'**
   String get gameModeHideAndSeek;
 
+  /// 게임 모드 이름 — 좀비
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비'**
+  String get gameModeZombie;
+
+  /// 좀비 모드의 경찰 팀 표시 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비팀'**
+  String get gameTeamZombie;
+
+  /// 좀비 모드의 도둑 팀 표시 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자팀'**
+  String get gameTeamSurvivor;
+
+  /// 좀비 모드의 경찰 역할 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비'**
+  String get gameRoleZombieLabel;
+
+  /// 좀비 모드의 도둑 역할 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자'**
+  String get gameRoleSurvivorLabel;
+
   /// 체포 실패 — 경찰 대기 시간 중
   ///
   /// In ko, this message translates to:
@@ -5959,6 +5989,120 @@ abstract class AppLocalizations {
   /// **'잡았다!'**
   String get tutorialCalloutArrestTag;
 
+  /// 좀비 모드 튜토리얼 좀비 뽑기 장면 제목 (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'게임을 시작할 때 좀비를 무작위로 뽑아요'**
+  String get tutorialDrawTitle;
+
+  /// 좀비 모드 튜토리얼 좀비 뽑기 장면 본문 (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'방장은 몇 명인지만 정해요'**
+  String get tutorialDrawBody;
+
+  /// 좀비 모드 튜토리얼 시야 변화 장면 제목 (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'감염이 늘수록 시야가 바뀌어요'**
+  String get tutorialSightTitle;
+
+  /// 좀비 모드 튜토리얼 시야 변화 장면 본문 (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'처음엔 좀비가 넓게 봐요\n감염이 늘면 생존자가 넓게 봐요'**
+  String get tutorialSightBody;
+
+  /// 좀비 모드 튜토리얼 승패 장면 제목 (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'한 명이라도 살아남으면\n생존자가 이겨요'**
+  String get tutorialWinTitle;
+
+  /// 좀비 모드 튜토리얼 승패 장면 본문 (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'모두 감염되면 좀비가 이겨요'**
+  String get tutorialWinBody;
+
+  /// 좀비 모드 튜토리얼 시야 장면 제목 (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'상대는 내 시야에 들어와야 보여요'**
+  String get tutorialVisionTitle;
+
+  /// 좀비 모드 튜토리얼 시야 장면 본문 (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'상대 위치는 정해진 시간마다 보여요\n같은 편은 항상 보여요'**
+  String get tutorialVisionBody;
+
+  /// 좀비 모드용 — tutorialChaseTitleClassic (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비는 잡고, 생존자는 도망쳐요'**
+  String get tutorialChaseTitleZombie;
+
+  /// 좀비 모드용 — tutorialChaseBodyClassic (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비가 쫓아가 QR을 스캔하면 감염돼요'**
+  String get tutorialChaseBodyZombie;
+
+  /// 좀비 모드용 — tutorialShowQrTitle (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비가 오면 QR을 보여줘요'**
+  String get tutorialShowQrTitleZombie;
+
+  /// 좀비 모드용 — tutorialShowQrBody (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자는 메뉴에서 내 QR을 눌러요'**
+  String get tutorialShowQrBodyZombie;
+
+  /// 좀비 모드용 — tutorialScanTitle (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'QR을 찍으면 감염돼요'**
+  String get tutorialScanTitleZombie;
+
+  /// 좀비 모드용 — tutorialScanBody (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비가 생존자의 QR을 스캔하면 감염돼요'**
+  String get tutorialScanBodyZombie;
+
+  /// 좀비 모드 튜토리얼 감염 장면 제목 (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'감염되면 바로 좀비가 돼요'**
+  String get tutorialInfectTitle;
+
+  /// 좀비 모드 튜토리얼 감염 장면 본문 (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'감옥에 가지 않고\n바로 남은 생존자를 쫓아요'**
+  String get tutorialInfectBody;
+
+  /// 좀비 모드용 — tutorialShrinkBodyClassic (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'방을 만들 때 방장이 고를 수 있어요\n구역 밖에 오래 있으면 경고를 받은 뒤 감염돼요'**
+  String get tutorialShrinkBodyZombie;
+
+  /// 좀비 모드용 — tutorialRadioTitle (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비만 무전기를 쓸 수 있어요'**
+  String get tutorialRadioTitleZombie;
+
+  /// 좀비 모드용 — tutorialCalloutArrest (#738, 초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'감염!'**
+  String get tutorialCalloutArrestZombie;
+
   /// No description provided for @onboardingRunTitle.
   ///
   /// In ko, this message translates to:
@@ -6054,6 +6198,477 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'무전이 연결됐어요'**
   String get radioConnected;
+
+  /// No description provided for @errorCodeInvalidStartChaserCount.
+  ///
+  /// In ko, this message translates to:
+  /// **'시작 좀비는 1명부터 참가자 수보다 적게 정할 수 있어요'**
+  String get errorCodeInvalidStartChaserCount;
+
+  /// No description provided for @errorCodeTooManyStartChasers.
+  ///
+  /// In ko, this message translates to:
+  /// **'참가자가 좀비 수보다 많아야 시작할 수 있어요'**
+  String get errorCodeTooManyStartChasers;
+
+  /// No description provided for @errorCodeTeamChangeNotAllowedInMode.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 모드는 게임을 시작할 때 팀을 무작위로 정해요'**
+  String get errorCodeTeamChangeNotAllowedInMode;
+
+  /// No description provided for @errorCodeChatNotAllowedInMode.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 모드는 채팅 없이 진행해요'**
+  String get errorCodeChatNotAllowedInMode;
+
+  /// No description provided for @errorCodeInvalidPoliceWaitTimeZombie.
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비 대기 시간은 라운드 시간보다 짧게 정할 수 있어요'**
+  String get errorCodeInvalidPoliceWaitTimeZombie;
+
+  /// No description provided for @errorCodeInvalidTeamCompositionZombie.
+  ///
+  /// In ko, this message translates to:
+  /// **'게임을 시작하려면 참가자가 2명 이상 필요해요'**
+  String get errorCodeInvalidTeamCompositionZombie;
+
+  /// No description provided for @errorCodeParticipantGameMismatchZombie.
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비와 생존자가 서로 다른 게임에 참여하고 있어요'**
+  String get errorCodeParticipantGameMismatchZombie;
+
+  /// No description provided for @errorCodeOnlyPoliceCanArrestZombie.
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비만 생존자를 감염시킬 수 있어요'**
+  String get errorCodeOnlyPoliceCanArrestZombie;
+
+  /// No description provided for @errorCodeOnlyRobberCanBeArrestedZombie.
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자의 QR만 스캔할 수 있어요'**
+  String get errorCodeOnlyRobberCanBeArrestedZombie;
+
+  /// No description provided for @errorCodePoliceWaitingTimeZombie.
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비가 출동한 뒤부터 생존자를 감염시킬 수 있어요'**
+  String get errorCodePoliceWaitingTimeZombie;
+
+  /// No description provided for @errorCodeOnlyPoliceCanUseRadioZombie.
+  ///
+  /// In ko, this message translates to:
+  /// **'무전은 좀비만 쓸 수 있어요'**
+  String get errorCodeOnlyPoliceCanUseRadioZombie;
+
+  /// No description provided for @errorCodeRadioPoliceWaitingTimeZombie.
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비가 움직이기 시작한 뒤에 쓸 수 있어요'**
+  String get errorCodeRadioPoliceWaitingTimeZombie;
+
+  /// 좀비 모드 — 모드 선택 카드 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'잡히면 좀비가 되어 함께 쫓아요'**
+  String get modeCardZombieDescription;
+
+  /// 좀비 모드 — 게임 설정 — 시작 좀비 수 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'시작 좀비 수'**
+  String get fieldStartZombieCount;
+
+  /// 좀비 모드 — 방 생성 — 시작 좀비 수 범위 경고 (max는 참여 인원 - 1)
+  ///
+  /// In ko, this message translates to:
+  /// **'시작 좀비 수는 1명부터 {max}명까지 설정할 수 있어요'**
+  String warnStartZombieRange(int max);
+
+  /// 좀비 모드용 — 게임 설정 — 위치 공유 간격 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'위치 공유 간격'**
+  String get fieldLocationShareIntervalZombie;
+
+  /// 좀비 모드용 — 게임 설정 — 경찰 출동 시간 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비 시작 시간'**
+  String get fieldPoliceDispatchTimeZombie;
+
+  /// 좀비 모드용 — 게임 설정 — 경찰 출동 시작 지연 시간 표기
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자 시작 후 {minutes}분 뒤'**
+  String gameSettingPoliceStartDelayZombie(int minutes);
+
+  /// 좀비 모드용 — 방 생성 — 경찰 시작 시간 값 앞 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자 시작 후'**
+  String get gameSettingPoliceStartPrefixZombie;
+
+  /// 좀비 모드용 — 위치 공유 0분 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'위치를 공유하지 않아요!'**
+  String get gameSettingNoLocationShareWarningZombie;
+
+  /// 좀비 모드용 — 방 생성 — 경찰 시작 시간 하한 경고
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비 시작 시간은 1분부터 설정할 수 있어요'**
+  String get warnPoliceWaitMinZombie;
+
+  /// 좀비 모드용 — 대기실 — 좀비 칸 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비'**
+  String get lobbyZombieTitle;
+
+  /// 좀비 모드용 — 대기실 — 좀비 칸 제목 옆 인원 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'시작할 때 무작위 {count}명'**
+  String lobbyZombieRandomCount(int count);
+
+  /// 좀비 모드용 — 대기실 — 좀비 캐릭터 이름 자리 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'누가 될까요?'**
+  String get lobbyZombieWhoLabel;
+
+  /// 좀비 모드용 — 대기실 — 참가자 칸 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'참가자'**
+  String get lobbyParticipantsTitle;
+
+  /// 좀비 모드용 — 대기실 — 시작 확인창 좀비 캐릭터 아래 인원
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비 {count}명'**
+  String dialogStartGamePoliceCountZombie(int count);
+
+  /// 좀비 모드용 — 대기실 — 시작 확인창 생존자 캐릭터 아래 인원
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자 {count}명'**
+  String dialogStartGameRobberCountZombie(int count);
+
+  /// 좀비 모드용 — 카톡 등 공유 시 본문 (URL 은 별도로 append)
+  ///
+  /// In ko, this message translates to:
+  /// **'친구가 좀비 모드 방에 초대했어요! 초대 코드 {inviteCode}'**
+  String shareInviteMessageZombie(String inviteCode);
+
+  /// 좀비 모드용 — 게임 규칙 — 좀비 목표 앞 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비는 모든 생존자를 찾아서'**
+  String get gameRulesCopGoalPrefixZombie;
+
+  /// 좀비 모드용 — 게임 규칙 — 좀비 목표 강조 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'감염시키면,'**
+  String get gameRulesCopGoalSuffixZombie;
+
+  /// 좀비 모드용 — 게임 규칙 — 생존자 목표 앞 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'\n생존자는'**
+  String get gameRulesRobberGoalPrefixZombie;
+
+  /// 좀비 모드용 — 게임 규칙 — 위치 공유 1줄
+  ///
+  /// In ko, this message translates to:
+  /// **'양 팀의 위치는'**
+  String get gameRulesLocationShareLine1Zombie;
+
+  /// 좀비 모드용 — 게임 규칙 — 위치 공유 2줄 (주기 강조)
+  ///
+  /// In ko, this message translates to:
+  /// **'{minutes}분마다'**
+  String gameRulesLocationShareLine2Zombie(int minutes);
+
+  /// 좀비 모드용 — 게임 규칙 — 위치 공유 3줄
+  ///
+  /// In ko, this message translates to:
+  /// **'공유되고, 상대는 내 시야에 들어와야 보여요'**
+  String get gameRulesLocationShareLine3Zombie;
+
+  /// 역할 배너 설명(좀비 모드). role은 팀 이름이며 강조색으로 보인다
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 판은 {role}예요'**
+  String startRoleSentenceZombie(String role);
+
+  /// 좀비 모드 — 좀비 역할 배너 제목. 줄바꿈 위치 그대로 두 줄로 보인다
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자를 찾아\n모두 감염시켜요!'**
+  String get startTitlePoliceZombie;
+
+  /// 좀비 모드 — 좀비 역할 배너 제목에서 강조색으로 보이는 부분
+  ///
+  /// In ko, this message translates to:
+  /// **'감염시켜요!'**
+  String get startTitlePoliceAccentZombie;
+
+  /// 좀비 모드 — 생존자 역할 배너 제목. 줄바꿈 위치 그대로 두 줄로 보인다
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비를 피해\n끝까지 생존해요!'**
+  String get startTitleRobberZombie;
+
+  /// 좀비 모드 — 생존자 역할 배너 제목에서 강조색으로 보이는 부분
+  ///
+  /// In ko, this message translates to:
+  /// **'생존해요!'**
+  String get startTitleRobberAccentZombie;
+
+  /// 좀비 모드 — 대기 장면 카운트다운 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비 출동까지'**
+  String get startWaitCountdownLabelZombie;
+
+  /// 좀비 모드 — 좀비 대기 장면 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자가 달아나는 중이에요!'**
+  String get startWaitPoliceTitleZombie;
+
+  /// 좀비 모드 — 생존자 대기 장면 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비에게서 멀리 도망가요!'**
+  String get startWaitRobberTitleZombie;
+
+  /// 좀비 모드 — 좀비 팀 미션 카드 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비 팀 미션'**
+  String get startMissionPoliceLabelZombie;
+
+  /// 좀비 모드 — 생존자 팀 미션 카드 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자 팀 미션'**
+  String get startMissionRobberLabelZombie;
+
+  /// 좀비 모드 — 좀비 팀 미션 본문
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자를 찾아 QR로 모두 감염시켜요'**
+  String get startMissionPoliceZombie;
+
+  /// 좀비 모드 — 생존자 팀 미션 본문
+  ///
+  /// In ko, this message translates to:
+  /// **'게임이 끝날 때까지 좀비를 피해 살아남아요'**
+  String get startMissionRobberZombie;
+
+  /// 좀비 모드 — 규칙 — 좀비 QR 감염
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자의 QR을 스캔하면 감염시켜요'**
+  String get startRuleQrArrestZombie;
+
+  /// 좀비 모드 — 규칙(좀비 시점) — 위치 공개 주기와 시야
+  ///
+  /// In ko, this message translates to:
+  /// **'위치는 {minutes}분마다 공개되고, 생존자는 내 시야에 들어와야 보여요'**
+  String startRuleRobberRevealZombie(int minutes);
+
+  /// 좀비 모드 — 규칙(생존자 시점) — QR 감염
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비가 내 QR을 스캔하면 감염돼요'**
+  String get startRuleQrCaughtZombie;
+
+  /// 좀비 모드 — 규칙(생존자 시점) — 위치 공개 주기와 시야
+  ///
+  /// In ko, this message translates to:
+  /// **'위치는 {minutes}분마다 공개되고, 좀비는 내 시야에 들어와야 보여요'**
+  String startRuleMyRevealZombie(int minutes);
+
+  /// 좀비 모드 — 규칙 — 승리 조건
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비는 모든 생존자를 감염시키면, 생존자는 한 명이라도 끝까지 살아남으면 승리해요'**
+  String get startRuleWinZombie;
+
+  /// 좀비 모드 — 규칙 다시 보기 — 위치 공개 주기와 시야
+  ///
+  /// In ko, this message translates to:
+  /// **'위치는 {minutes}분마다 공개되고, 상대는 내 시야에 들어와야 보여요'**
+  String startRuleTeamRevealZombie(int minutes);
+
+  /// 좀비 모드 — 좀비 시작까지 남은 시간 카운트다운 (mm:ss 포함)
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비 시작까지 {formatted}'**
+  String gamePoliceStartCountdownZombie(String formatted);
+
+  /// 좀비 모드 — 감염 공지 — @icon_police/@icon_robber 마커는 채팅 버블에서 SVG로 치환
+  ///
+  /// In ko, this message translates to:
+  /// **'@icon_police [{policeNickname}]님이 @icon_robber [{robberNickname}]님을 감염시켰어요!'**
+  String gameEventArrestNoticeZombie(
+    String policeNickname,
+    String robberNickname,
+  );
+
+  /// 좀비 모드 — 구역 밖에 오래 있어 감염된 공지 (#668)
+  ///
+  /// In ko, this message translates to:
+  /// **'[{robberNickname}]님이 구역 밖에 오래 있어서 감염됐어요!'**
+  String gameEventForcedArrestNoticeZombie(String robberNickname);
+
+  /// 좀비 모드 — 좀비 출동 확정
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비가 움직여요! 생존자는 어서 도망가요!'**
+  String get gameEventPoliceMoveZombie;
+
+  /// 좀비 모드 — 잠금 화면 게임 현황 — Android 알림 본문의 남은 생존자 수 (감염자가 명단에서 빠져 전체 수는 보여 주지 않는다)
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 생존자 {count}명'**
+  String lockScreenRemainingRobbersZombie(int count);
+
+  /// 좀비 모드 — 게임 종료 결과 — 남은 생존자 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 생존자'**
+  String get fieldRemainingRobbersZombie;
+
+  /// 좀비 모드 — 감염 실패 — 좀비 대기 시간 중
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비가 출동한 뒤부터 생존자를 감염시킬 수 있어요'**
+  String get errorCannotArrestDuringWaitZombie;
+
+  /// 좀비 모드 — QR 스캐너 제목: 생존자 QR 스캔
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자의 QR을 스캔해요'**
+  String get qrScannerWantedRobberTitleZombie;
+
+  /// 좀비 모드 — 감염 확인 모달 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이 플레이어를 감염시켰나요?'**
+  String get dialogArrestConfirmTitleZombie;
+
+  /// 좀비 모드 — 플로팅 메뉴 항목: 좀비의 QR 스캔
+  ///
+  /// In ko, this message translates to:
+  /// **'감염'**
+  String get gameMenuArrestZombie;
+
+  /// 좀비 모드 — 내 QR 안내 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비에게 QR을 보여줘요'**
+  String get gameQrDisplayMessageZombie;
+
+  /// 좀비 모드 — 위치 공개 안내 (양쪽 모두 공개)
+  ///
+  /// In ko, this message translates to:
+  /// **'모두의 위치가 보여요!'**
+  String get gameEventLocationRevealZombie;
+
+  /// 좀비 모드 — 다음 위치 공개까지 남은 시간 카운트다운 (mm:ss 포함)
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 위치 공개까지 {formatted}'**
+  String gameLocationRevealCountdownZombie(String formatted);
+
+  /// No description provided for @radioSpeakerFallbackZombie.
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비'**
+  String get radioSpeakerFallbackZombie;
+
+  /// 좀비 모드 — 게임 종료 사유 — 생존자 전원 감염
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자가 모두 감염됐어요!'**
+  String get gameOverReasonAllArrestedZombie;
+
+  /// 좀비 모드 — 게임 종료 사유 — 좀비 전원 퇴장
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비가 모두 나갔어요!'**
+  String get gameOverReasonPoliceForfeitedZombie;
+
+  /// 좀비 모드 — 게임 종료 사유 — 마지막 생존자 퇴장
+  ///
+  /// In ko, this message translates to:
+  /// **'마지막 생존자가 나갔어요!'**
+  String get gameOverReasonRobberForfeitedZombie;
+
+  /// 좀비 모드 — 게임 종료 결과 — 전체 탭 감염 횟수 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'감염 횟수'**
+  String get labelArrestCountZombie;
+
+  /// 좀비 모드 — 게임 종료 결과 — 개인 탭 내가 감염시킨 횟수 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'내가 감염시킨 횟수'**
+  String get labelMyArrestCountZombie;
+
+  /// 좀비 모드 — 게임 종료 결과 — 개인 탭 팀 감염 기여도 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'팀 감염 기여도'**
+  String get labelTeamArrestShareZombie;
+
+  /// 좀비 모드 — MVP 공개 화면 — 좀비 팀 MVP 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비 팀 MVP'**
+  String get labelPoliceTeamMvpZombie;
+
+  /// 좀비 모드 — MVP 공개 화면 — 생존자 팀 MVP 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자 팀 MVP'**
+  String get labelRobberTeamMvpZombie;
+
+  /// 좀비 모드 — MVP 공개 화면 — 좀비 MVP 닉네임 아래 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'좀비 팀 최고의 활약'**
+  String get mvpRevealPoliceSubtitleZombie;
+
+  /// 좀비 모드 — MVP 공개 화면 — 생존자 MVP 닉네임 아래 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'생존자 팀 최고의 활약'**
+  String get mvpRevealRobberSubtitleZombie;
+
+  /// 좀비 모드 — 좀비로 뽑힌 사람의 역할 공개 — 경보 장면 위쪽 경고 띠에 반복되는 문구 (초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'감염자가 생겼어요'**
+  String get startAlarmTapeTopZombie;
+
+  /// 좀비 모드 — 좀비로 뽑힌 사람의 역할 공개 — 경보 장면 아래쪽 경고 띠에 반복되는 문구 (초안)
+  ///
+  /// In ko, this message translates to:
+  /// **'모두 대피해요'**
+  String get startAlarmTapeBottomZombie;
 
   /// No description provided for @radioPttLabel.
   ///

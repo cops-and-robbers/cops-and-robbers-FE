@@ -1731,6 +1731,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gameModeHideAndSeek => '술래잡기';
 
   @override
+  String get gameModeZombie => '좀비';
+
+  @override
+  String get gameTeamZombie => '좀비팀';
+
+  @override
+  String get gameTeamSurvivor => '생존자팀';
+
+  @override
+  String get gameRoleZombieLabel => '좀비';
+
+  @override
+  String get gameRoleSurvivorLabel => '생존자';
+
+  @override
   String get errorCannotArrestDuringWait => '경찰 대기 시간 중에는 도둑을 체포할 수 없어요';
 
   @override
@@ -3185,6 +3200,64 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tutorialCalloutArrestTag => '잡았다!';
 
   @override
+  String get tutorialDrawTitle => '게임을 시작할 때 좀비를 무작위로 뽑아요';
+
+  @override
+  String get tutorialDrawBody => '방장은 몇 명인지만 정해요';
+
+  @override
+  String get tutorialSightTitle => '감염이 늘수록 시야가 바뀌어요';
+
+  @override
+  String get tutorialSightBody => '처음엔 좀비가 넓게 봐요\n감염이 늘면 생존자가 넓게 봐요';
+
+  @override
+  String get tutorialWinTitle => '한 명이라도 살아남으면\n생존자가 이겨요';
+
+  @override
+  String get tutorialWinBody => '모두 감염되면 좀비가 이겨요';
+
+  @override
+  String get tutorialVisionTitle => '상대는 내 시야에 들어와야 보여요';
+
+  @override
+  String get tutorialVisionBody => '상대 위치는 정해진 시간마다 보여요\n같은 편은 항상 보여요';
+
+  @override
+  String get tutorialChaseTitleZombie => '좀비는 잡고, 생존자는 도망쳐요';
+
+  @override
+  String get tutorialChaseBodyZombie => '좀비가 쫓아가 QR을 스캔하면 감염돼요';
+
+  @override
+  String get tutorialShowQrTitleZombie => '좀비가 오면 QR을 보여줘요';
+
+  @override
+  String get tutorialShowQrBodyZombie => '생존자는 메뉴에서 내 QR을 눌러요';
+
+  @override
+  String get tutorialScanTitleZombie => 'QR을 찍으면 감염돼요';
+
+  @override
+  String get tutorialScanBodyZombie => '좀비가 생존자의 QR을 스캔하면 감염돼요';
+
+  @override
+  String get tutorialInfectTitle => '감염되면 바로 좀비가 돼요';
+
+  @override
+  String get tutorialInfectBody => '감옥에 가지 않고\n바로 남은 생존자를 쫓아요';
+
+  @override
+  String get tutorialShrinkBodyZombie =>
+      '방을 만들 때 방장이 고를 수 있어요\n구역 밖에 오래 있으면 경고를 받은 뒤 감염돼요';
+
+  @override
+  String get tutorialRadioTitleZombie => '좀비만 무전기를 쓸 수 있어요';
+
+  @override
+  String get tutorialCalloutArrestZombie => '감염!';
+
+  @override
   String get onboardingRunTitle => '밖에서 진짜로 뛰는 게임이에요';
 
   @override
@@ -3234,6 +3307,281 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get radioConnected => '무전이 연결됐어요';
+
+  @override
+  String get errorCodeInvalidStartChaserCount =>
+      '시작 좀비는 1명부터 참가자 수보다 적게 정할 수 있어요';
+
+  @override
+  String get errorCodeTooManyStartChasers => '참가자가 좀비 수보다 많아야 시작할 수 있어요';
+
+  @override
+  String get errorCodeTeamChangeNotAllowedInMode =>
+      '이 모드는 게임을 시작할 때 팀을 무작위로 정해요';
+
+  @override
+  String get errorCodeChatNotAllowedInMode => '이 모드는 채팅 없이 진행해요';
+
+  @override
+  String get errorCodeInvalidPoliceWaitTimeZombie =>
+      '좀비 대기 시간은 라운드 시간보다 짧게 정할 수 있어요';
+
+  @override
+  String get errorCodeInvalidTeamCompositionZombie =>
+      '게임을 시작하려면 참가자가 2명 이상 필요해요';
+
+  @override
+  String get errorCodeParticipantGameMismatchZombie =>
+      '좀비와 생존자가 서로 다른 게임에 참여하고 있어요';
+
+  @override
+  String get errorCodeOnlyPoliceCanArrestZombie => '좀비만 생존자를 감염시킬 수 있어요';
+
+  @override
+  String get errorCodeOnlyRobberCanBeArrestedZombie => '생존자의 QR만 스캔할 수 있어요';
+
+  @override
+  String get errorCodePoliceWaitingTimeZombie => '좀비가 출동한 뒤부터 생존자를 감염시킬 수 있어요';
+
+  @override
+  String get errorCodeOnlyPoliceCanUseRadioZombie => '무전은 좀비만 쓸 수 있어요';
+
+  @override
+  String get errorCodeRadioPoliceWaitingTimeZombie => '좀비가 움직이기 시작한 뒤에 쓸 수 있어요';
+
+  @override
+  String get modeCardZombieDescription => '잡히면 좀비가 되어 함께 쫓아요';
+
+  @override
+  String get fieldStartZombieCount => '시작 좀비 수';
+
+  @override
+  String warnStartZombieRange(int max) {
+    return '시작 좀비 수는 1명부터 $max명까지 설정할 수 있어요';
+  }
+
+  @override
+  String get fieldLocationShareIntervalZombie => '위치 공유 간격';
+
+  @override
+  String get fieldPoliceDispatchTimeZombie => '좀비 시작 시간';
+
+  @override
+  String gameSettingPoliceStartDelayZombie(int minutes) {
+    return '생존자 시작 후 $minutes분 뒤';
+  }
+
+  @override
+  String get gameSettingPoliceStartPrefixZombie => '생존자 시작 후';
+
+  @override
+  String get gameSettingNoLocationShareWarningZombie => '위치를 공유하지 않아요!';
+
+  @override
+  String get warnPoliceWaitMinZombie => '좀비 시작 시간은 1분부터 설정할 수 있어요';
+
+  @override
+  String get lobbyZombieTitle => '좀비';
+
+  @override
+  String lobbyZombieRandomCount(int count) {
+    return '시작할 때 무작위 $count명';
+  }
+
+  @override
+  String get lobbyZombieWhoLabel => '누가 될까요?';
+
+  @override
+  String get lobbyParticipantsTitle => '참가자';
+
+  @override
+  String dialogStartGamePoliceCountZombie(int count) {
+    return '좀비 $count명';
+  }
+
+  @override
+  String dialogStartGameRobberCountZombie(int count) {
+    return '생존자 $count명';
+  }
+
+  @override
+  String shareInviteMessageZombie(String inviteCode) {
+    return '친구가 좀비 모드 방에 초대했어요! 초대 코드 $inviteCode';
+  }
+
+  @override
+  String get gameRulesCopGoalPrefixZombie => '좀비는 모든 생존자를 찾아서';
+
+  @override
+  String get gameRulesCopGoalSuffixZombie => '감염시키면,';
+
+  @override
+  String get gameRulesRobberGoalPrefixZombie => '\n생존자는';
+
+  @override
+  String get gameRulesLocationShareLine1Zombie => '양 팀의 위치는';
+
+  @override
+  String gameRulesLocationShareLine2Zombie(int minutes) {
+    return '$minutes분마다';
+  }
+
+  @override
+  String get gameRulesLocationShareLine3Zombie => '공유되고, 상대는 내 시야에 들어와야 보여요';
+
+  @override
+  String startRoleSentenceZombie(String role) {
+    return '이번 판은 $role예요';
+  }
+
+  @override
+  String get startTitlePoliceZombie => '생존자를 찾아\n모두 감염시켜요!';
+
+  @override
+  String get startTitlePoliceAccentZombie => '감염시켜요!';
+
+  @override
+  String get startTitleRobberZombie => '좀비를 피해\n끝까지 생존해요!';
+
+  @override
+  String get startTitleRobberAccentZombie => '생존해요!';
+
+  @override
+  String get startWaitCountdownLabelZombie => '좀비 출동까지';
+
+  @override
+  String get startWaitPoliceTitleZombie => '생존자가 달아나는 중이에요!';
+
+  @override
+  String get startWaitRobberTitleZombie => '좀비에게서 멀리 도망가요!';
+
+  @override
+  String get startMissionPoliceLabelZombie => '좀비 팀 미션';
+
+  @override
+  String get startMissionRobberLabelZombie => '생존자 팀 미션';
+
+  @override
+  String get startMissionPoliceZombie => '생존자를 찾아 QR로 모두 감염시켜요';
+
+  @override
+  String get startMissionRobberZombie => '게임이 끝날 때까지 좀비를 피해 살아남아요';
+
+  @override
+  String get startRuleQrArrestZombie => '생존자의 QR을 스캔하면 감염시켜요';
+
+  @override
+  String startRuleRobberRevealZombie(int minutes) {
+    return '위치는 $minutes분마다 공개되고, 생존자는 내 시야에 들어와야 보여요';
+  }
+
+  @override
+  String get startRuleQrCaughtZombie => '좀비가 내 QR을 스캔하면 감염돼요';
+
+  @override
+  String startRuleMyRevealZombie(int minutes) {
+    return '위치는 $minutes분마다 공개되고, 좀비는 내 시야에 들어와야 보여요';
+  }
+
+  @override
+  String get startRuleWinZombie =>
+      '좀비는 모든 생존자를 감염시키면, 생존자는 한 명이라도 끝까지 살아남으면 승리해요';
+
+  @override
+  String startRuleTeamRevealZombie(int minutes) {
+    return '위치는 $minutes분마다 공개되고, 상대는 내 시야에 들어와야 보여요';
+  }
+
+  @override
+  String gamePoliceStartCountdownZombie(String formatted) {
+    return '좀비 시작까지 $formatted';
+  }
+
+  @override
+  String gameEventArrestNoticeZombie(
+    String policeNickname,
+    String robberNickname,
+  ) {
+    return '@icon_police [$policeNickname]님이 @icon_robber [$robberNickname]님을 감염시켰어요!';
+  }
+
+  @override
+  String gameEventForcedArrestNoticeZombie(String robberNickname) {
+    return '[$robberNickname]님이 구역 밖에 오래 있어서 감염됐어요!';
+  }
+
+  @override
+  String get gameEventPoliceMoveZombie => '좀비가 움직여요! 생존자는 어서 도망가요!';
+
+  @override
+  String lockScreenRemainingRobbersZombie(int count) {
+    return '남은 생존자 $count명';
+  }
+
+  @override
+  String get fieldRemainingRobbersZombie => '남은 생존자';
+
+  @override
+  String get errorCannotArrestDuringWaitZombie => '좀비가 출동한 뒤부터 생존자를 감염시킬 수 있어요';
+
+  @override
+  String get qrScannerWantedRobberTitleZombie => '생존자의 QR을 스캔해요';
+
+  @override
+  String get dialogArrestConfirmTitleZombie => '이 플레이어를 감염시켰나요?';
+
+  @override
+  String get gameMenuArrestZombie => '감염';
+
+  @override
+  String get gameQrDisplayMessageZombie => '좀비에게 QR을 보여줘요';
+
+  @override
+  String get gameEventLocationRevealZombie => '모두의 위치가 보여요!';
+
+  @override
+  String gameLocationRevealCountdownZombie(String formatted) {
+    return '다음 위치 공개까지 $formatted';
+  }
+
+  @override
+  String get radioSpeakerFallbackZombie => '좀비';
+
+  @override
+  String get gameOverReasonAllArrestedZombie => '생존자가 모두 감염됐어요!';
+
+  @override
+  String get gameOverReasonPoliceForfeitedZombie => '좀비가 모두 나갔어요!';
+
+  @override
+  String get gameOverReasonRobberForfeitedZombie => '마지막 생존자가 나갔어요!';
+
+  @override
+  String get labelArrestCountZombie => '감염 횟수';
+
+  @override
+  String get labelMyArrestCountZombie => '내가 감염시킨 횟수';
+
+  @override
+  String get labelTeamArrestShareZombie => '팀 감염 기여도';
+
+  @override
+  String get labelPoliceTeamMvpZombie => '좀비 팀 MVP';
+
+  @override
+  String get labelRobberTeamMvpZombie => '생존자 팀 MVP';
+
+  @override
+  String get mvpRevealPoliceSubtitleZombie => '좀비 팀 최고의 활약';
+
+  @override
+  String get mvpRevealRobberSubtitleZombie => '생존자 팀 최고의 활약';
+
+  @override
+  String get startAlarmTapeTopZombie => '감염자가 생겼어요';
+
+  @override
+  String get startAlarmTapeBottomZombie => '모두 대피해요';
 
   @override
   String get radioPttLabel => '무전';

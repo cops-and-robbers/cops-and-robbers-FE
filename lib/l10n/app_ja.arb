@@ -616,6 +616,11 @@
   "gameRoleHiderLabel": "隠れる人",
   "gameModeCopsAndRobbers": "警察と泥棒",
   "gameModeHideAndSeek": "かくれんぼ",
+  "gameModeZombie": "ゾンビ",
+  "gameTeamZombie": "ゾンビチーム",
+  "gameTeamSurvivor": "生存者チーム",
+  "gameRoleZombieLabel": "ゾンビ",
+  "gameRoleSurvivorLabel": "生存者",
   "errorCannotArrestDuringWait": "警察の待機時間中は泥棒を逮捕できません",
   "errorCannotArrestDuringWaitTag": "鬼の待機時間中は隠れる人を捕まえられません",
   "qrScannerWantedRobberTitle": "泥棒の指名手配QRをスキャンしてください",
@@ -1066,6 +1071,25 @@
   "tutorialCalloutTouch": "タッチ!",
   "tutorialCalloutArrest": "逮捕!",
   "tutorialCalloutArrestTag": "捕まえた!",
+  "tutorialDrawTitle": "ゲーム開始時に\nゾンビをランダムで選びます",
+  "tutorialDrawBody": "ホストが決めるのは人数だけです",
+  "tutorialSightTitle": "感染が増えると視界が変わります",
+  "tutorialSightBody": "最初はゾンビが広く見えます\n感染が増えると生存者が広く見えます",
+  "tutorialWinTitle": "一人でも生き残れば\n生存者の勝ちです",
+  "tutorialWinBody": "全員感染するとゾンビの勝ちです",
+  "tutorialVisionTitle": "相手は視界に入ると見えます",
+  "tutorialVisionBody": "相手の位置は一定時間ごとに見えます\n味方はいつも見えます",
+  "tutorialChaseTitleZombie": "ゾンビは捕まえ、生存者は逃げます",
+  "tutorialChaseBodyZombie": "ゾンビが追いかけてQRをスキャンすると感染します",
+  "tutorialShowQrTitleZombie": "ゾンビが来たらQRを見せます",
+  "tutorialShowQrBodyZombie": "生存者はメニューから自分のQRをタップします",
+  "tutorialScanTitleZombie": "QRをスキャンすると感染します",
+  "tutorialScanBodyZombie": "ゾンビが生存者のQRをスキャンすると感染します",
+  "tutorialInfectTitle": "感染するとすぐゾンビになります",
+  "tutorialInfectBody": "牢屋には行かず\nすぐに残りの生存者を追いかけます",
+  "tutorialShrinkBodyZombie": "ルームを作るときにホストが選べます\n外に長くいると警告のあと感染します",
+  "tutorialRadioTitleZombie": "無線はゾンビだけが使えます",
+  "tutorialCalloutArrestZombie": "感染!",
   "onboardingRunTitle": "外で本当に走るゲームです",
   "onboardingRunBody": "この街がプレイグラウンドになります",
   "onboardingPickTitle": "走るエリアは自分で決めます",
@@ -1082,5 +1106,120 @@
   "dialogMicPermissionTitle": "マイクの権限が必要です",
   "dialogMicPermissionMessage": "無線で話すにはマイクの権限が必要です\n設定でマイクの権限を許可してください",
   "radioConnected": "無線に接続しました",
+  "errorCodeInvalidStartChaserCount": "最初のゾンビは1人から参加人数より少なく設定できます",
+  "errorCodeTooManyStartChasers": "参加者がゾンビ数より多いと開始できます",
+  "errorCodeTeamChangeNotAllowedInMode": "このモードではゲーム開始時にチームをランダムで決めます",
+  "errorCodeChatNotAllowedInMode": "このモードはチャットなしで進みます",
+  "errorCodeInvalidPoliceWaitTimeZombie": "ゾンビの待機時間はラウンド時間より短く設定できます",
+  "errorCodeInvalidTeamCompositionZombie": "ゲームを開始するには参加者が2人以上必要です",
+  "errorCodeParticipantGameMismatchZombie": "ゾンビと生存者が異なるゲームに参加しています",
+  "errorCodeOnlyPoliceCanArrestZombie": "ゾンビだけが生存者を感染させられます",
+  "errorCodeOnlyRobberCanBeArrestedZombie": "生存者のQRだけスキャンできます",
+  "errorCodePoliceWaitingTimeZombie": "ゾンビは出動してから生存者を感染させられます",
+  "errorCodeOnlyPoliceCanUseRadioZombie": "無線はゾンビだけが使えます",
+  "errorCodeRadioPoliceWaitingTimeZombie": "ゾンビが動き出した後に使えます",
+  "modeCardZombieDescription": "捕まるとゾンビになって一緒に追いかけます",
+  "@modeCardZombieDescription": {
+    "description": "좀비 모드 — 모드 선택 카드 설명"
+  },
+  "fieldStartZombieCount": "最初のゾンビ数",
+  "@fieldStartZombieCount": {
+    "description": "좀비 모드 — 게임 설정 — 시작 좀비 수 라벨"
+  },
+  "warnStartZombieRange": "最初のゾンビ数は1人から{max}人まで設定できます",
+  "@warnStartZombieRange": {
+    "description": "좀비 모드 — 방 생성 — 시작 좀비 수 범위 경고 (max는 참여 인원 - 1)",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldLocationShareIntervalZombie": "位置公開間隔",
+  "@fieldLocationShareIntervalZombie": {
+    "description": "좀비 모드용 — 게임 설정 — 위치 공유 간격 라벨"
+  },
+  "fieldPoliceDispatchTimeZombie": "ゾンビのスタート時間",
+  "@fieldPoliceDispatchTimeZombie": {
+    "description": "좀비 모드용 — 게임 설정 — 경찰 출동 시간 라벨"
+  },
+  "gameSettingPoliceStartDelayZombie": "生存者スタートの{minutes}分後",
+  "@gameSettingPoliceStartDelayZombie": {
+    "description": "좀비 모드용 — 게임 설정 — 경찰 출동 시작 지연 시간 표기",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSettingPoliceStartPrefixZombie": "生存者のスタートから",
+  "@gameSettingPoliceStartPrefixZombie": {
+    "description": "좀비 모드용 — 방 생성 — 경찰 시작 시간 값 앞 문구"
+  },
+  "gameSettingNoLocationShareWarningZombie": "位置が公開されません！",
+  "@gameSettingNoLocationShareWarningZombie": {
+    "description": "좀비 모드용 — 위치 공유 0분 안내"
+  },
+  "warnPoliceWaitMinZombie": "ゾンビのスタート時間は1分から設定できます",
+  "@warnPoliceWaitMinZombie": {
+    "description": "좀비 모드용 — 방 생성 — 경찰 시작 시간 하한 경고"
+  },
+  "lobbyZombieTitle": "ゾンビ",
+  "lobbyZombieRandomCount": "開始時にランダムで{count}人",
+  "lobbyZombieWhoLabel": "誰になる？",
+  "lobbyParticipantsTitle": "参加者",
+  "dialogStartGamePoliceCountZombie": "ゾンビ{count}人",
+  "dialogStartGameRobberCountZombie": "生存者{count}人",
+  "shareInviteMessageZombie": "ゾンビモードの部屋に招待されました！招待コード: {inviteCode}",
+  "gameRulesCopGoalPrefixZombie": "ゾンビはすべての生存者を見つけて",
+  "gameRulesCopGoalSuffixZombie": "感染させれば、",
+  "gameRulesRobberGoalPrefixZombie": "\n生存者は",
+  "gameRulesLocationShareLine1Zombie": "両チームの位置は",
+  "gameRulesLocationShareLine2Zombie": "{minutes}分ごとに",
+  "gameRulesLocationShareLine3Zombie": "共有され、相手は視界に入ると見えます",
+  "startRoleSentenceZombie": "このラウンドは{role}です",
+  "startTitlePoliceZombie": "生存者を見つけて\n全員感染させよう!",
+  "startTitlePoliceAccentZombie": "全員感染させよう!",
+  "startTitleRobberZombie": "ゾンビをかわして\n最後まで生き残ろう!",
+  "startTitleRobberAccentZombie": "最後まで生き残ろう!",
+  "startWaitCountdownLabelZombie": "ゾンビの出動まで",
+  "startWaitPoliceTitleZombie": "生存者が逃げています！",
+  "startWaitRobberTitleZombie": "ゾンビから離れましょう！",
+  "startMissionPoliceLabelZombie": "ゾンビチームのミッション",
+  "startMissionRobberLabelZombie": "生存者チームのミッション",
+  "startMissionPoliceZombie": "生存者を見つけてQRで全員感染させましょう",
+  "startMissionRobberZombie": "ゲームが終わるまでゾンビから逃げ切りましょう",
+  "startRuleQrArrestZombie": "生存者のQRをスキャンすると感染させられます",
+  "startRuleRobberRevealZombie": "位置は{minutes}分ごとに公開され、生存者は視界に入ると見えます",
+  "startRuleQrCaughtZombie": "ゾンビにQRをスキャンされると感染します",
+  "startRuleMyRevealZombie": "位置は{minutes}分ごとに公開され、ゾンビは視界に入ると見えます",
+  "startRuleWinZombie": "ゾンビは生存者を全員感染させれば、生存者は一人でも最後まで生き残れば勝ちです",
+  "startRuleTeamRevealZombie": "位置は{minutes}分ごとに公開され、相手は視界に入ると見えます",
+  "gamePoliceStartCountdownZombie": "ゾンビの開始まで {formatted}",
+  "gameEventArrestNoticeZombie": "@icon_police [{policeNickname}]が@icon_robber [{robberNickname}]を感染させました!",
+  "gameEventForcedArrestNoticeZombie": "[{robberNickname}]さんはエリアの外に長くいたため感染しました!",
+  "gameEventPoliceMoveZombie": "ゾンビが動き出しました！生存者は逃げて！",
+  "lockScreenRemainingRobbersZombie": "残りの生存者 {count}人",
+  "fieldRemainingRobbersZombie": "残りの生存者",
+  "errorCannotArrestDuringWaitZombie": "ゾンビは出動してから生存者を感染させられます",
+  "qrScannerWantedRobberTitleZombie": "生存者のQRをスキャンしてください",
+  "dialogArrestConfirmTitleZombie": "このプレイヤーを感染させましたか",
+  "gameMenuArrestZombie": "感染させる",
+  "gameQrDisplayMessageZombie": "ゾンビにQRコードを見せてください",
+  "gameEventLocationRevealZombie": "全員の位置が見えます！",
+  "gameLocationRevealCountdownZombie": "次の位置公開まで {formatted}",
+  "radioSpeakerFallbackZombie": "ゾンビ",
+  "gameOverReasonAllArrestedZombie": "生存者が全員感染しました！",
+  "gameOverReasonPoliceForfeitedZombie": "ゾンビが全員抜けました！",
+  "gameOverReasonRobberForfeitedZombie": "最後の生存者が抜けました！",
+  "labelArrestCountZombie": "感染させた回数",
+  "labelMyArrestCountZombie": "私が感染させた回数",
+  "labelTeamArrestShareZombie": "チーム感染貢献度",
+  "labelPoliceTeamMvpZombie": "ゾンビチームMVP",
+  "labelRobberTeamMvpZombie": "生存者チームMVP",
+  "mvpRevealPoliceSubtitleZombie": "ゾンビチームで一番の活躍",
+  "mvpRevealRobberSubtitleZombie": "生存者チームで一番の活躍",
+  "startAlarmTapeTopZombie": "感染者が出ました",
+  "startAlarmTapeBottomZombie": "すぐに避難して",
   "radioPttLabel": "無線"
 }
