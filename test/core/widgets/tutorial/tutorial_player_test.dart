@@ -1,5 +1,6 @@
 import 'package:cops_and_robbers/core/widgets/tutorial/tutorial_player.dart';
 import 'package:cops_and_robbers/core/widgets/tutorial/tutorial_script.dart';
+import 'package:cops_and_robbers/features/session/presentation/pages/game_tutorial_page.dart';
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -121,6 +122,47 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  // 실제 좀비 문구(GameTutorialPage)를 작은 폰에서 끝까지 넘긴다.
+  // 테스트 글꼴에는 가나·한자가 없어 상자로 그려지지만 폭은 전각 한 글자라 줄 수는 대략 맞는다.
+  for (final locale in const ['ja', 'en']) {
+    testWidgets(
+      'zombie_tutorial_does_not_overflow_when_small_phone_shows_$locale',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 568) * 3;
+        tester.view.devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: Locale(locale),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: ScreenUtilInit(
+              designSize: const Size(393, 852),
+              builder: (context, _) => GameTutorialPage(
+                mode: TutorialMode.zombie,
+                tiltStream: () => const Stream.empty(),
+              ),
+            ),
+          ),
+        );
+        final l10n = await AppLocalizations.delegate.load(Locale(locale));
+
+        final sceneCount = tutorialScenes(TutorialMode.zombie).length;
+        for (var i = 1; i < sceneCount; i++) {
+          await _advance(tester, 7000);
+          await tester.tap(find.text(l10n.buttonNext), warnIfMissed: false);
+          await _advance(tester, 600);
+          expect(tester.takeException(), isNull, reason: '${i + 1}번째 장면');
+        }
+        await _advance(tester, 7000);
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(GameTutorialPage), findsOneWidget);
+        expect(find.text(l10n.buttonNext), findsNothing, reason: '마지막 장면');
+      },
+    );
+  }
 
   testWidgets('scan_scene_moves_qr_by_drag_when_motion_sensor_reports_error', (
     tester,

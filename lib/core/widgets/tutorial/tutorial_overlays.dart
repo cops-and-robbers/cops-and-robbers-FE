@@ -18,7 +18,11 @@ const _robChase = 'assets/characters/robber/start/default/chase.svg';
 const _jailed = 'assets/characters/robber/default/jailed.svg';
 const _caught = 'assets/characters/robber/result/default/lose_body.svg';
 const _outed = 'assets/characters/robber/default/not_ready.svg';
+const _zombieArt = 'assets/characters/zombie/start/default/role.svg';
+const _survivorArt = 'assets/characters/survivor/start/default/role.svg';
 const _homepageQr = 'assets/onboarding/homepage_qr.png';
+const double _zombieWidth = 96;
+const double _survivorWidth = 86;
 
 /// 처음 뜰 때 그림이 한 박자 늦게 나오지 않도록 미리 읽어 둘 목록.
 const tutorialSvgAssets = [
@@ -27,6 +31,8 @@ const tutorialSvgAssets = [
   _jailed,
   _caught,
   _outed,
+  _zombieArt,
+  _survivorArt,
   AppIcons.shoeprint,
   AppIcons.qrCode,
   AppIcons.qrScan,
@@ -52,16 +58,23 @@ class TutorialOverlays extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        _actor(stage.cop, SvgPicture.asset(_copChase, width: 92)),
-        _actor(
-          stage.rob,
-          SvgPicture.asset(_robChase, width: 92),
-          isRobber: true,
-        ),
+        _actor(stage.cop, _chaser()),
+        _actor(stage.rob, _runner(), isRobber: true),
         _actor(stage.jailed, SvgPicture.asset(_jailed, width: 130)),
-        _actor(stage.ally, SvgPicture.asset(_robChase, width: 92)),
-        _actor(stage.caught, SvgPicture.asset(_caught, width: 104)),
-        _actor(stage.outed, SvgPicture.asset(_outed, width: 110)),
+        _actor(stage.ally, _runner()),
+        // 좀비 모드에는 잡힌 자세가 없다. 잡힌 생존자는 그 자리에서 좀비로 바뀐다
+        _actor(
+          stage.caught,
+          stage.zombie ? _runner() : SvgPicture.asset(_caught, width: 104),
+        ),
+        _actor(
+          stage.outed,
+          stage.zombie ? _chaser() : SvgPicture.asset(_outed, width: 110),
+        ),
+        if (stage.zombie) ...[
+          for (final survivor in stage.survivors) _actor(survivor, _runner()),
+          for (final zombie in stage.zombies) _actor(zombie, _chaser()),
+        ],
         _actor(stage.dot, const _LocationDot()),
         _actor(
           stage.paw,
@@ -137,6 +150,15 @@ class TutorialOverlays extends StatelessWidget {
       ],
     );
   }
+
+  // 좀비·생존자 그림은 달리는 자세가 없어 정면 그림을 쓴다. 폭은 기존 그림과 키가 맞게 잡았다
+  Widget _chaser() => stage.zombie
+      ? SvgPicture.asset(_zombieArt, width: _zombieWidth)
+      : SvgPicture.asset(_copChase, width: 92);
+
+  Widget _runner() => stage.zombie
+      ? SvgPicture.asset(_survivorArt, width: _survivorWidth)
+      : SvgPicture.asset(_robChase, width: 92);
 
   /// 투명할 때는 그리지 않는다. 표시가 많아 매 프레임 비용이 쌓인다.
   Widget _fade(double opacity, Positioned positioned) {
@@ -359,10 +381,12 @@ class TutorialOverlays extends StatelessWidget {
         Positioned(
           left: -14,
           top: 92,
-          child: SvgPicture.asset(
-            stage.targetCaught ? _caught : _robChase,
-            width: 92,
-          ),
+          child: stage.zombie
+              ? _runner()
+              : SvgPicture.asset(
+                  stage.targetCaught ? _caught : _robChase,
+                  width: 92,
+                ),
         ),
       ],
     ),
@@ -407,7 +431,9 @@ class TutorialOverlays extends StatelessWidget {
       scale: .8 + .2 * stage.q['fb'],
       child: Text(
         stage.callout == TutorialCallout.arrest
-            ? (stage.tag
+            ? (stage.zombie
+                  ? l10n.tutorialCalloutArrestZombie
+                  : stage.tag
                   ? l10n.tutorialCalloutArrestTag
                   : l10n.tutorialCalloutArrest)
             : l10n.tutorialCalloutTouch,

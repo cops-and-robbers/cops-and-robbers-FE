@@ -56,6 +56,10 @@ class _GameTutorialPageState extends State<GameTutorialPage> {
   }
 
   TutorialCopy _copy(AppLocalizations l10n, TutorialScene scene) {
+    if (widget.mode == TutorialMode.zombie) {
+      final zombie = _zombieCopy(l10n, scene);
+      if (zombie != null) return zombie;
+    }
     final isTag = widget.mode == TutorialMode.tag;
     return switch (scene) {
       TutorialScene.zoneIn => TutorialCopy(
@@ -122,4 +126,50 @@ class _GameTutorialPageState extends State<GameTutorialPage> {
       _ => TutorialCopy(l10n.tutorialZoneTitle, l10n.tutorialZoneBody),
     };
   }
+
+  /// 좀비 모드에서 문구가 달라지는 장면. null이면 기본 문구를 쓴다.
+  TutorialCopy? _zombieCopy(AppLocalizations l10n, TutorialScene scene) =>
+      switch (scene) {
+        TutorialScene.draw => TutorialCopy(
+          l10n.tutorialDrawTitle,
+          l10n.tutorialDrawBody,
+        ),
+        TutorialScene.sight => TutorialCopy(
+          l10n.tutorialSightTitle,
+          l10n.tutorialSightBody,
+        ),
+        TutorialScene.win => TutorialCopy(
+          l10n.tutorialWinTitle,
+          l10n.tutorialWinBody,
+        ),
+        TutorialScene.vision => TutorialCopy(
+          l10n.tutorialVisionTitle,
+          l10n.tutorialVisionBody,
+        ),
+        TutorialScene.chase => TutorialCopy(
+          l10n.tutorialChaseTitleZombie,
+          l10n.tutorialChaseBodyZombie,
+        ),
+        TutorialScene.showQr => TutorialCopy(
+          l10n.tutorialShowQrTitleZombie,
+          l10n.tutorialShowQrBodyZombie,
+        ),
+        TutorialScene.scan => TutorialCopy(
+          l10n.tutorialScanTitleZombie,
+          l10n.tutorialScanBodyZombie,
+        ),
+        TutorialScene.infect => TutorialCopy(
+          l10n.tutorialInfectTitle,
+          l10n.tutorialInfectBody,
+        ),
+        TutorialScene.shrink => TutorialCopy(
+          l10n.tutorialShrinkTitle,
+          l10n.tutorialShrinkBodyZombie,
+        ),
+        TutorialScene.radio => TutorialCopy(
+          l10n.tutorialRadioTitleZombie,
+          l10n.tutorialRadioBody,
+        ),
+        _ => null,
+      };
 }
