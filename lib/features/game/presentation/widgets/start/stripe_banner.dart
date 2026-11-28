@@ -72,7 +72,9 @@ class StripeBanner extends StatefulWidget {
   /// 내용 0.2초, 줄은 0.12초 뒤부터 0.04초 시차로 0.34초씩
   static const exitDuration = Duration(milliseconds: 700);
   static const revealNextAfter = Duration(milliseconds: 120);
-  static const _reducedEnter = Duration(milliseconds: 220);
+
+  /// 애니메이션 줄이기를 켠 폰의 들어오기 길이. 역할 배너의 내용 교체 시각 계산([RoleBanner])도 이 값을 쓴다.
+  static const reducedEnter = Duration(milliseconds: 220);
   static const _reducedExit = Duration(milliseconds: 200);
 
   @override
@@ -99,7 +101,7 @@ class _StripeBannerState extends State<StripeBanner>
     _started = true;
     _reduce = MediaQuery.disableAnimationsOf(context);
     _enter.duration = _reduce
-        ? StripeBanner._reducedEnter
+        ? StripeBanner.reducedEnter
         : StripeBanner.enterDuration;
     _exit.duration = _reduce
         ? StripeBanner._reducedExit

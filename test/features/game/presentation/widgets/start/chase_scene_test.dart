@@ -28,6 +28,7 @@ Future<void> pumpScene(
   Locale locale = const Locale('ko'),
   String? notice,
   bool disableAnimations = false,
+  GameMode gameMode = GameMode.copsAndRobbers,
 }) async {
   tester.view.physicalSize = size * 3;
   tester.view.devicePixelRatio = 3;
@@ -46,7 +47,7 @@ Future<void> pumpScene(
             ).copyWith(disableAnimations: disableAnimations),
             child: Scaffold(
               body: ChaseScene(
-                gameMode: GameMode.copsAndRobbers,
+                gameMode: gameMode,
                 mode: mode,
                 isPolice: isPolice,
                 gameStartTime: clock.now().subtract(elapsed),
@@ -490,6 +491,30 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     expect(carLeft(tester), parked);
     expect(parked, closeTo(PoliceCarDrive.restLeft, 1e-6));
+    await unmount(tester);
+  });
+
+  // 좀비는 차를 타고 출동하지 않는다 — 좀비 방 대기 장면에는 경찰차가 없고, 경찰과 도둑 방에는 있다
+  testWidgets('wait_scene_hides_police_car_when_room_is_zombie_mode', (
+    tester,
+  ) async {
+    await pumpScene(
+      tester,
+      mode: ChaseSceneMode.policeWait,
+      isPolice: true,
+      elapsed: const Duration(minutes: 1),
+      gameMode: GameMode.zombie,
+    );
+    expect(find.byType(PoliceCarDrive), findsNothing);
+    await unmount(tester);
+
+    await pumpScene(
+      tester,
+      mode: ChaseSceneMode.policeWait,
+      isPolice: true,
+      elapsed: const Duration(minutes: 1),
+    );
+    expect(find.byType(PoliceCarDrive), findsOneWidget);
     await unmount(tester);
   });
 

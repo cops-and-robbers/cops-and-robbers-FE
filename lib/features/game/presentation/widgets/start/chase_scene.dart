@@ -119,12 +119,19 @@ class _ChaseSceneState extends State<ChaseScene> {
     }
   });
 
+  /// 문구 판단은 [_isPolice], 색·배경 판단은 [_dark] — 좀비 모드는 쫓는 쪽(좀비)이 어둡다
   bool get _isPolice => widget.isPolice;
-  Color get _team => _isPolice ? AppColors.blue : AppColors.green;
+  bool get _dark => widget.gameMode.isDarkFor(isPolice: _isPolice);
+  bool get _zombieMode => widget.gameMode == GameMode.zombie;
+
+  Color get _team => !_dark
+      ? AppColors.blue
+      : (_zombieMode ? AppColors.zombie : AppColors.green);
 
   /// 팀 이름 줄은 숫자보다 옅은 팀 색
-  Color get _teamName =>
-      _isPolice ? AppColors.blueVer2Rich : AppColors.green800;
+  Color get _teamName => !_dark
+      ? AppColors.blueVer2Rich
+      : (_zombieMode ? AppColors.zombie : AppColors.green800);
 
   int get _remainingSeconds {
     final release = policeReleaseAt(
@@ -215,23 +222,25 @@ class _ChaseSceneState extends State<ChaseScene> {
           // ColoredBox가 아니라 Material — ⓘ는 Scaffold 없는 다이얼로그 라우트라
           // Material 바탕이 없으면 글자에 노란 밑줄(디버그 경고 스타일)이 그어진다
           child: Material(
-            color: _isPolice ? AppColors.blueVer2_50 : AppColors.black900,
+            color: _dark ? AppColors.black900 : AppColors.blueVer2_50,
             child: Stack(
               children: [
                 // 땅이 아래에 붙도록 아래 기준으로 채운다. 긴 화면은 하늘 위쪽이 잘린다.
                 Positioned.fill(
                   child: Image.asset(
-                    startWaitBackgroundAssetPath(isNight: !_isPolice),
+                    startWaitBackgroundAssetPath(isNight: _dark),
                     fit: BoxFit.cover,
                     alignment: Alignment.bottomCenter,
                   ),
                 ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 42 * s,
-                  child: PoliceCarDrive(scale: s),
-                ),
+                // 좀비는 차를 타고 출동하지 않으니 경찰차를 그리지 않는다
+                if (!_zombieMode)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 42 * s,
+                    child: PoliceCarDrive(scale: s),
+                  ),
                 Positioned(
                   top: 118 * s,
                   left: 0,
@@ -282,9 +291,7 @@ class _ChaseSceneState extends State<ChaseScene> {
                       textAlign: TextAlign.center,
                       // 위 "경찰 출동까지" 라벨과 같은 색 — 경찰은 밝은 바탕이다
                       style: AppTextStyles.paragraph_14.copyWith(
-                        color: _isPolice
-                            ? AppColors.black500
-                            : AppColors.black200,
+                        color: _dark ? AppColors.black200 : AppColors.black500,
                       ),
                     ),
                   ),
@@ -314,7 +321,11 @@ class _ChaseSceneState extends State<ChaseScene> {
             children: [
               // 시안은 아이콘도 팀 이름과 같은 색이다
               SvgPicture.asset(
-                AppIcons.role(isPolice: _isPolice, isDark: !_isPolice),
+                AppIcons.role(
+                  isPolice: _isPolice,
+                  isDark: _dark,
+                  mode: widget.gameMode,
+                ),
                 width: 24 * s,
                 height: 24 * s,
                 colorFilter: ColorFilter.mode(_teamName, BlendMode.srcIn),
@@ -338,9 +349,10 @@ class _ChaseSceneState extends State<ChaseScene> {
                       widget.gameMode,
                       classic: l10n.startWaitCountdownLabel,
                       tag: l10n.startWaitCountdownLabelTag,
+                      zombie: l10n.startWaitCountdownLabelZombie,
                     ),
               style: AppTextStyles.label_16.copyWith(
-                color: _isPolice ? AppColors.black500 : AppColors.black200,
+                color: _dark ? AppColors.black200 : AppColors.black500,
               ),
             ),
           ),
@@ -373,9 +385,12 @@ class _ChaseSceneState extends State<ChaseScene> {
             tag: _isPolice
                 ? l10n.startWaitPoliceTitleTag
                 : l10n.startWaitRobberTitleTag,
+            zombie: _isPolice
+                ? l10n.startWaitPoliceTitleZombie
+                : l10n.startWaitRobberTitleZombie,
           ),
           style: AppTextStyles.subHeading_18.copyWith(
-            color: _isPolice ? AppColors.black700 : AppColors.white,
+            color: _dark ? AppColors.white : AppColors.black700,
           ),
         ),
       ],
@@ -414,8 +429,14 @@ class _ChaseSceneState extends State<ChaseScene> {
             widget.gameMode,
             classic: l10n.startMissionPolice,
             tag: l10n.startMissionPoliceTag,
+            zombie: l10n.startMissionPoliceZombie,
           )
-        : l10n.startMissionRobber;
+        : byMode(
+            widget.gameMode,
+            classic: l10n.startMissionRobber,
+            tag: l10n.startMissionRobber,
+            zombie: l10n.startMissionRobberZombie,
+          );
     final rule = guide[ruleIndex];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -436,6 +457,9 @@ class _ChaseSceneState extends State<ChaseScene> {
               tag: _isPolice
                   ? l10n.startMissionPoliceLabelTag
                   : l10n.startMissionRobberLabelTag,
+              zombie: _isPolice
+                  ? l10n.startMissionPoliceLabelZombie
+                  : l10n.startMissionRobberLabelZombie,
             ),
             mission,
             expanded: _missionExpanded,
@@ -495,7 +519,7 @@ class _ChaseSceneState extends State<ChaseScene> {
       ),
       decoration: BoxDecoration(
         // 피그마 9164:20378: 도둑 카드는 black900
-        color: _isPolice ? AppColors.blueVer2_50 : AppColors.black900,
+        color: _dark ? AppColors.black900 : AppColors.blueVer2_50,
         borderRadius: AppRadius.large,
         boxShadow: AppShadows.vague,
       ),
@@ -562,15 +586,15 @@ class _ChaseSceneState extends State<ChaseScene> {
   }
 
   TextStyle get _labelStyle => AppTextStyles.paragraph_14.copyWith(
-    color: _isPolice ? AppColors.black600 : AppColors.black200,
+    color: _dark ? AppColors.black200 : AppColors.black600,
   );
 
   TextStyle get _bodyStyle => AppTextStyles.paragraph14Semibold116.copyWith(
-    color: _isPolice ? AppColors.black : AppColors.white,
+    color: _dark ? AppColors.white : AppColors.black,
   );
 
   /// 미션 깃발은 경찰 파랑 그림 하나라 도둑은 같은 그림의 색만 초록으로 바꾼다
-  Widget _missionFlag(double s) => _isPolice
+  Widget _missionFlag(double s) => !_dark
       ? SvgPicture.asset(AppIcons.flag, width: 20 * s, height: 20 * s)
       : SvgPicture(
           SvgAssetLoader(AppIcons.flag, colorMapper: const _RobberFlagColors()),
