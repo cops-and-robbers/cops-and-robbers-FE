@@ -1,3 +1,5 @@
+import 'game_mode.dart';
+
 /// 아이콘 SVG 에셋 경로 상수
 ///
 /// `assets/icons/` 아래 SVG 경로를 한곳에 모은다. 호출부는 경로 리터럴 대신 이
@@ -126,8 +128,15 @@ abstract final class AppIcons {
       'assets/icons/icon_ping_pin_${_theme(isDark)}.svg';
 
   /// 참가자 역할(경찰/도둑) 아이콘 — `icon_{police|robber}_{theme}.svg`
-  static String role({required bool isPolice, required bool isDark}) =>
-      'assets/icons/icon_${isPolice ? 'police' : 'robber'}_${_theme(isDark)}.svg';
+  ///
+  /// 좀비 모드는 `icon_{zombie|survivor}_lightmode.svg` — 어두운 판 그림이 없어 [isDark]와 무관하다.
+  static String role({
+    required bool isPolice,
+    required bool isDark,
+    GameMode mode = GameMode.copsAndRobbers,
+  }) => mode == GameMode.zombie
+      ? 'assets/icons/icon_${isPolice ? 'zombie' : 'survivor'}_lightmode.svg'
+      : 'assets/icons/icon_${isPolice ? 'police' : 'robber'}_${_theme(isDark)}.svg';
 
   /// 파일명에 들어가는 테마 조각 (색상 테마가 아니라 에셋 명명 규칙)
   static String _theme(bool isDark) => isDark ? 'darkmode' : 'lightmode';

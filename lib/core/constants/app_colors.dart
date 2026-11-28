@@ -166,6 +166,10 @@ class AppColors {
   /// Blue 100
   static const Color blue100 = Color(0xFFECF0FC);
 
+  /// 좀비 모드 좀비팀 색
+  /// Zombie team color (zombie mode)
+  static const Color zombie = Color(0xFF73C9A6);
+
   // ============================================
   // 빨강 계열 (Red Scale)
   // ============================================
