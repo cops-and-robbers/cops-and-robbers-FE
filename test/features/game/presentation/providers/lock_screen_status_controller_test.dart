@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:cops_and_robbers/core/constants/game_mode.dart';
+import 'package:cops_and_robbers/core/i18n/locale_provider.dart';
 import 'package:cops_and_robbers/core/services/background/background_service_provider.dart';
 import 'package:cops_and_robbers/core/services/background/method_channel_background_service.dart';
 import 'package:cops_and_robbers/features/auth/presentation/providers/token_provider.dart';
@@ -9,6 +11,7 @@ import 'package:cops_and_robbers/features/game/data/models/game_event_model.dart
 import 'package:cops_and_robbers/features/game/presentation/providers/game_event_provider.dart';
 import 'package:cops_and_robbers/features/game/presentation/providers/lock_screen_status_controller.dart';
 import 'package:cops_and_robbers/features/session/presentation/providers/game_participant_provider.dart';
+import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -58,6 +61,18 @@ class _EventInjectableDatasource extends GameEventStompDatasource {
           'participantId': participantId,
           'nickname': 'r$participantId',
           'team': 'ROBBER',
+        },
+      ),
+    );
+  }
+
+  void emitArrest({required int chaserId, required int runnerId}) {
+    _events.add(
+      GameEventModel(
+        type: GameEventType.arrest,
+        data: {
+          'police': {'participantId': chaserId, 'nickname': 'z$chaserId'},
+          'robber': {'participantId': runnerId, 'nickname': 'r$runnerId'},
         },
       ),
     );
@@ -120,6 +135,7 @@ void _fillGameInfo(
   ProviderContainer c, {
   bool isEventGame = false,
   String team = 'police',
+  GameMode gameMode = GameMode.copsAndRobbers,
 }) {
   c.read(gameParticipantNotifierProvider.notifier)
     ..setGameInfo(
@@ -128,6 +144,7 @@ void _fillGameInfo(
       team: team,
       participantId: 100,
       isEventGame: isEventGame,
+      gameMode: gameMode,
     )
     ..updateSettings(
       roundTimeMinutes: 30,
@@ -143,6 +160,7 @@ _Harness _harness({
   GameEventStompDatasource? datasource,
   bool isEventGame = false,
   bool fillGameInfo = true,
+  GameMode gameMode = GameMode.copsAndRobbers,
 }) {
   final calls = <MethodCall>[];
   const channel = MethodChannel(MethodChannelBackgroundService.channelName);
@@ -169,7 +187,9 @@ _Harness _harness({
   );
   addTearDown(c.dispose);
   c.listen(gameEventNotifierProvider, (_, _) {}, fireImmediately: true);
-  if (fillGameInfo) _fillGameInfo(c, isEventGame: isEventGame);
+  if (fillGameInfo) {
+    _fillGameInfo(c, isEventGame: isEventGame, gameMode: gameMode);
+  }
   return _Harness(c, calls, service);
 }
 
@@ -291,6 +311,36 @@ void main() {
       );
     }, initialTime: twoMinutesIn);
   });
+
+  // 10명 방(시작 좀비 2명), 생존자 8명으로 시작해 좀비(100)가 생존자 3을 감염시켰다
+  test(
+    'lock_screen_shows_seven_survivors_left_when_one_of_eight_is_infected',
+    () {
+      fakeAsync((async) {
+        final ds = _EventInjectableDatasource();
+        final h = _harness(datasource: ds, gameMode: GameMode.zombie);
+        h.service.start(gameId: _gameId);
+        _listenController(h);
+        h.container
+            .read(gameEventNotifierProvider.notifier)
+            .connectAndSubscribe(_gameId, team: 'police');
+        h.sync(arrested: {}, robbers: {1, 2, 3, 4, 5, 6, 7, 8});
+        async.flushMicrotasks();
+
+        ds.emitArrest(chaserId: 100, runnerId: 3);
+        async.flushMicrotasks();
+
+        final l10n = lookupAppLocalizations(
+          h.container.read(appLocaleProvider).locale,
+        );
+        final last = h.updates.last;
+        expect(
+          (last['aliveRobbers'], last['totalRobbers'], last['robbersText']),
+          (7, null, l10n.lockScreenRemainingRobbersZombie(7)),
+        );
+      }, initialTime: twoMinutesIn);
+    },
+  );
 
   test('marks_robber_theme_when_my_team_is_robber', () {
     fakeAsync((async) {

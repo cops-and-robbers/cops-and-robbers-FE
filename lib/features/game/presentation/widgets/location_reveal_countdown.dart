@@ -64,6 +64,7 @@ class LocationRevealCountdown extends StatelessWidget {
               gameMode,
               classic: l10n.gameLocationRevealCountdown(_formatted),
               tag: l10n.gameLocationRevealCountdownTag(_formatted),
+              zombie: l10n.gameLocationRevealCountdownZombie(_formatted),
             )
           : l10n.gameRevealShrinkCountdown(_formatted, _mmss(shrink)),
       maxLines: 1,

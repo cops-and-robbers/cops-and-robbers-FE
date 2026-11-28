@@ -137,6 +137,13 @@ class GoogleMapViewState extends State<GoogleMapView>
   Map<int, LatLng> _robberLocations = {};
   bool _robberIsPolice = false;
 
+  /// 좀비 모드: 같은 편 id(초록). null이면 [_robberIsPolice]로 전부 한 색
+  Set<int>? _robberAllyIds;
+
+  /// 좀비 모드 시야 원(중심·반경) — 구역 원과 따로 들고 build에서 합친다.
+  /// 색은 build에서 정한다: 감염으로 테마가 바뀌면 다음 위치 틱 전에도 바로 따라간다.
+  ({LatLng center, double radius})? _vision;
+
   // 도둑별 발자국 회전 각도
   final _random = Random();
 
@@ -152,7 +159,8 @@ class GoogleMapViewState extends State<GoogleMapView>
   static const _fadeStepInterval = Duration(milliseconds: 140);
 
   // 아이콘 로드 전 수신된 업데이트 캐시
-  ({Map<int, LatLng> locations, bool isPolice})? _pendingRobbers;
+  ({Map<int, LatLng> locations, bool isPolice, Set<int>? allyIds})?
+  _pendingRobbers;
 
   @override
   void initState() {
@@ -258,7 +266,11 @@ class GoogleMapViewState extends State<GoogleMapView>
   void _applyPendingUpdates() {
     if (_pendingRobbers case final p?) {
       _pendingRobbers = null;
-      updateRobberMarkers(p.locations, isPolice: p.isPolice);
+      updateRobberMarkers(
+        p.locations,
+        isPolice: p.isPolice,
+        allyIds: p.allyIds,
+      );
     }
   }
 
@@ -429,12 +441,18 @@ class GoogleMapViewState extends State<GoogleMapView>
   ///
   /// 새 위치를 받으면 페이드 깜빡임 [_blinkCycles]회 후 영구 표시.
   /// [isPolice] true → 빨간 발자국, false → 초록 발자국.
+  /// [allyIds]를 주면(좀비 모드 — 양쪽이 섞여 공개된다) 그 id는 초록, 나머지는 빨강.
   void updateRobberMarkers(
     Map<int, LatLng> locations, {
     required bool isPolice,
+    Set<int>? allyIds,
   }) {
     if (_redRobberMarker == null || !mounted) {
-      _pendingRobbers = (locations: locations, isPolice: isPolice);
+      _pendingRobbers = (
+        locations: locations,
+        isPolice: isPolice,
+        allyIds: allyIds,
+      );
       return;
     }
 
@@ -445,6 +463,7 @@ class GoogleMapViewState extends State<GoogleMapView>
     _blinkTimer = null;
     _robberLocations = locations;
     _robberIsPolice = isPolice;
+    _robberAllyIds = allyIds;
 
     // 새 랜덤 회전값을 pending으로 준비
     _pendingRotations = {
@@ -456,6 +475,31 @@ class GoogleMapViewState extends State<GoogleMapView>
 
     debugPrint('🗺️ GoogleMap: 도둑 위치 마커 ${locations.length}개 업데이트');
     _startFadeAnimation(rotationApplied: isFirstAppearance);
+  }
+
+  /// 좀비 모드 시야 원. [center]나 [radiusMeters]가 null이면(위치 모름·구역 전체) 지운다.
+  /// 색은 화면 테마를 따른다 — 좀비 모드에서는 좀비 화면만 어둡다.
+  void updateVisionCircle({LatLng? center, double? radiusMeters}) {
+    if (!mounted) return;
+    setState(() {
+      _vision = center == null || radiusMeters == null
+          ? null
+          : (center: center, radius: radiusMeters);
+    });
+  }
+
+  Circle? _buildVisionCircle() {
+    final vision = _vision;
+    if (vision == null) return null;
+    final color = widget.isDarkMode ? AppColors.zombie : AppColors.blue;
+    return Circle(
+      circleId: const CircleId('vision'),
+      center: vision.center,
+      radius: vision.radius,
+      strokeWidth: 2,
+      strokeColor: color,
+      fillColor: color.withValues(alpha: 0.08),
+    );
   }
 
   /// LatLng → Flutter logical-pixel Offset 변환
@@ -581,15 +625,20 @@ class GoogleMapViewState extends State<GoogleMapView>
 
   /// [alpha]를 적용한 도둑 마커 세트를 빌드하여 setState로 반영
   void _setRobberAlpha(double alpha) {
-    final icon = _robberIsPolice ? _redRobberMarker : _greenRobberMarker;
-    if (icon == null || !mounted) return;
+    final red = _redRobberMarker;
+    final green = _greenRobberMarker;
+    if (red == null || green == null || !mounted) return;
+    final allies = _robberAllyIds;
+    BitmapDescriptor iconFor(int id) => allies == null
+        ? (_robberIsPolice ? red : green)
+        : (allies.contains(id) ? green : red);
     setState(() {
       _robberMarkers = _robberLocations.entries
           .map(
             (e) => Marker(
               markerId: MarkerId('robber_${e.key}'),
               position: e.value,
-              icon: icon,
+              icon: iconFor(e.key),
               alpha: alpha,
               rotation: _robberRotations[e.key] ?? 0,
               anchor: const Offset(0.5, 0.5),
@@ -664,6 +713,7 @@ class GoogleMapViewState extends State<GoogleMapView>
               )
             else
               circle,
+          ?_buildVisionCircle(),
         },
         polygons: {
           for (final polygon in _areaPolygons)

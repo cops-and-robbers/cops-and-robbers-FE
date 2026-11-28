@@ -11,7 +11,7 @@ import '../../../../core/constants/text_styles.dart';
 import '../../../../core/i18n/role_names.dart';
 import '../../../../l10n/app_localizations.dart';
 
-/// "상희 무전 중" — 참가자 목록에 없으면 이름 대신 "경찰"(술래잡기는 "술래")
+/// "상희 무전 중" — 참가자 목록에 없으면 이름 대신 "경찰"(술래잡기는 "술래", 좀비는 "좀비")
 String radioSpeakerLabel(
   AppLocalizations l10n,
   String identity,
@@ -23,6 +23,7 @@ String radioSpeakerLabel(
         mode,
         classic: l10n.radioSpeakerFallback,
         tag: l10n.radioSpeakerFallbackTag,
+        zombie: l10n.radioSpeakerFallbackZombie,
       ),
 );
 

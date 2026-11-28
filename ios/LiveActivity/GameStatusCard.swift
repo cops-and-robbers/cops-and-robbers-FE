@@ -170,9 +170,9 @@ struct GameStatusCard: View {
   }
 
   @ViewBuilder private var robbersAndReveal: some View {
-    if let alive = model.aliveRobbers, let total = model.totalRobbers {
+    if let alive = model.aliveRobbers {
       labeled(model.remainingRobbersLabel) {
-        Text("\(alive)/\(total)")
+        Text(robbersCount(alive: alive, total: model.totalRobbers))
       }
     }
     if let reveal = model.nextRevealAt {
@@ -201,4 +201,10 @@ struct GameStatusCard: View {
     .font(.cardFont(13))
     .lineLimit(1)
   }
+}
+
+/// 남은 도둑 수. 좀비 모드는 감염자가 명단에서 빠져 전체 수를 넘기지 않으므로(Dart `buildLockScreenStatus`)
+/// 남은 수만 보인다. 카드와 다이내믹 아일랜드가 같이 쓴다.
+func robbersCount(alive: Int, total: Int?) -> String {
+  total.map { "\(alive)/\($0)" } ?? "\(alive)"
 }

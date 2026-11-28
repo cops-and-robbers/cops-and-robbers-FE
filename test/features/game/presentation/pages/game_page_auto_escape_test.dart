@@ -12,6 +12,8 @@ import 'package:cops_and_robbers/core/constants/app_colors.dart';
 import 'package:cops_and_robbers/core/constants/app_icons.dart';
 import 'package:cops_and_robbers/core/constants/map_styles.dart';
 import 'package:cops_and_robbers/core/constants/game_mode.dart';
+import 'package:cops_and_robbers/core/constants/game_team.dart';
+import 'package:cops_and_robbers/core/theme/role_theme_provider.dart';
 import 'package:cops_and_robbers/core/widgets/navigation/app_top_bar.dart';
 import 'package:cops_and_robbers/core/widgets/buttons/previous_button.dart';
 import 'package:cops_and_robbers/features/chat/presentation/providers/chat_notification_provider.dart';
@@ -24,6 +26,7 @@ import 'package:cops_and_robbers/features/game/presentation/widgets/game_fab_men
 import 'package:cops_and_robbers/features/game/presentation/widgets/google_map_view.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/jail_bars_overlay.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/police_start_countdown.dart';
+import 'package:cops_and_robbers/features/game/presentation/widgets/qr_display_dialog.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/marquee_alert_banner.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/start/chase_scene.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/start/chase_scene_rules.dart';
@@ -35,6 +38,7 @@ import 'package:cops_and_robbers/core/services/lifecycle/app_lifecycle_service.d
 import 'package:cops_and_robbers/core/widgets/dialogs/reconnect_modal.dart';
 import 'package:cops_and_robbers/features/chat/data/datasources/chat_stomp_datasource.dart';
 import 'package:cops_and_robbers/features/chat/data/models/chat_message_dto.dart';
+import 'package:cops_and_robbers/features/chat/presentation/widgets/chat_overlay.dart';
 import 'package:cops_and_robbers/features/chat/presentation/widgets/chat_preview_card.dart';
 import 'package:cops_and_robbers/features/chat/presentation/providers/chat_provider.dart';
 import 'package:cops_and_robbers/features/game/data/datasources/game_event_stomp_datasource.dart';
@@ -151,6 +155,14 @@ class _Chat extends ChatStompDatasource {
   Stream<ChatMessageDto> get onMessage => messages.stream;
   @override
   void connect(String wsUrl, String accessToken) {}
+
+  /// 채팅 구독을 예약한 횟수 — 좀비 방은 채팅에 아예 붙지 않는다
+  int subscribes = 0;
+  @override
+  void subscribeChat(int gameId, String team) {
+    subscribes++;
+    super.subscribeChat(gameId, team);
+  }
 }
 
 class _GameApi implements GameSystemApi {
@@ -242,8 +254,12 @@ class _RadioApi implements RadioApi {
   /// 본문 없는 400 — 다른 경찰 테스트의 무전은 그대로 "연결 중"에 머문다.
   DioException? rejectWith = _radioRejected(400);
 
+  /// 무전 입장을 시도한 횟수
+  int tokenRequests = 0;
+
   @override
   Future<RadioTokenModel> issueToken(int gameId) async {
+    tokenRequests++;
     if (rejectWith != null) throw rejectWith!;
     String part(Object json) =>
         base64Url.encode(utf8.encode(jsonEncode(json))).replaceAll('=', '');
@@ -2670,6 +2686,468 @@ void main() {
         // 연결 안내가 내려갈 때까지 흘려 종료 시 남는 스낵바 타이머를 없앤다
         await advance(tester, const Duration(seconds: 4));
       });
+    },
+  );
+
+  /// 대기방에서 막 넘어온 참가 정보 — [team]은 참가 정보에 남은 팀(로비 팀)이다.
+  /// 내 참가자(5번)는 서버 명단에서 [rosterTeam](기본 [team]) 쪽 ALIVE로 둔다(잡힌 상태면 메뉴가 바뀐다).
+  /// 좀비 방은 재연결 명단의 팀을 따르므로, 로비 팀과 서버 팀이 다르면 [rosterTeam]에 서버 팀을 준다.
+  void seedParticipant({
+    required String team,
+    required GameMode mode,
+    String? rosterTeam,
+    Duration startedAgo = const Duration(minutes: 1),
+    int? policeWaitMinutes,
+    bool radioEnabled = false,
+  }) {
+    container.read(gameParticipantNotifierProvider.notifier)
+      ..setGameInfo(
+        gameId: 1,
+        participantId: 5,
+        nickname: '참가자',
+        team: team,
+        gameMode: mode,
+      )
+      ..initFromLobby(
+        participantId: 5,
+        roundTimeMinutes: 30,
+        policeWaitMinutes: policeWaitMinutes,
+        radioEnabled: radioEnabled,
+      )
+      ..setGameStartTime(
+        DateTime.now().subtract(startedAgo).toUtc().toIso8601String(),
+      );
+    const me = InGameParticipant(
+      participantId: 5,
+      nickname: '참가자',
+      status: 'ALIVE',
+    );
+    session.participants = (rosterTeam ?? team) == 'POLICE'
+        ? const InGameParticipantsResponse(police: [me], robbers: [])
+        : const InGameParticipantsResponse(police: [], robbers: [me]);
+  }
+
+  // 좀비 방. 참가 정보에는 로비 팀 POLICE가 남아 있지만 서버는 나를 생존자로 뽑았다(라우트 team=ROBBER).
+  testWidgets(
+    'game_page_treats_me_as_survivor_when_participant_info_still_holds_lobby_team',
+    (tester) async {
+      seedParticipant(
+        team: 'POLICE',
+        mode: GameMode.zombie,
+        rosterTeam: 'ROBBER',
+      );
+      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await tester.pump();
+      final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
+      expect(
+        container.read(gameParticipantNotifierProvider)!.team,
+        GameTeam.robber,
+      );
+      await openFloatingMenu(tester);
+      expect(find.text(l10n.gameMenuMyQr), findsOneWidget); // 생존자는 내 QR
+      expect(find.text(l10n.gameMenuParticipants), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'game_page_keeps_robber_dark_and_my_qr_when_classic_room_enters_from_waiting_room',
+    (tester) async {
+      seedParticipant(team: 'ROBBER', mode: GameMode.copsAndRobbers);
+      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await tester.pump();
+      final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
+      expect(container.read(roleThemeProvider), isTrue);
+      await openFloatingMenu(tester);
+      expect(find.text(l10n.gameMenuMyQr), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'game_page_gives_seeker_the_catch_menu_when_hide_and_seek_room_starts',
+    (tester) async {
+      seedParticipant(team: 'POLICE', mode: GameMode.hideAndSeek);
+      await mount(tester, team: 'POLICE', size: const Size(393, 852));
+      await tester.pump();
+      final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
+      expect(container.read(roleThemeProvider), isFalse);
+      await openFloatingMenu(tester);
+      expect(find.text(l10n.gameMenuArrestTag), findsOneWidget);
+    },
+  );
+
+  InGameParticipant member(int id, String status) =>
+      InGameParticipant(participantId: id, nickname: '참가자$id', status: status);
+
+  // 10명 좀비 방. 생존자로 시작했는데 소켓이 끊긴 사이 감염됐다 —
+  // 재연결 때 /participants의 좀비 칸(police)에 내가 있다.
+  testWidgets(
+    'game_page_offers_infect_menu_when_reconnect_roster_lists_me_under_chasers',
+    (tester) async {
+      seedParticipant(team: 'ROBBER', mode: GameMode.zombie);
+      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await tester.pump();
+      final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
+      session.participants = InGameParticipantsResponse(
+        police: [member(11, 'ALIVE'), member(5, 'ALIVE')],
+        robbers: [member(33, 'ALIVE')],
+      );
+      socket.emit(StompConnectionState.disconnected);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      socket.emit(StompConnectionState.connected);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(
+        container.read(gameParticipantNotifierProvider)!.team,
+        GameTeam.police,
+      );
+      // 재연결 안내가 아직 화면을 덮고 있을 수 있어 메뉴 항목만 확인한다
+      final labels = tester
+          .widget<GameFabMenu>(find.byType(GameFabMenu))
+          .items
+          .map((item) => item.label);
+      expect(labels, contains(l10n.gameMenuArrestZombie));
+      expect(labels, isNot(contains(l10n.gameMenuMyQr)));
+    },
+  );
+
+  // 좀비 출발 3분 대기 중 1분째. 생존자인 내가 구역 밖에 오래 있어 강제로 감염됐다(잡은 좀비 없음).
+  // 다른 좀비처럼 출발 대기 장면이 떠야 하고, 역할 공개는 다시 나오지 않는다.
+  testWidgets(
+    'wait_scene_appears_when_i_am_infected_outside_the_zone_while_zombies_still_wait',
+    (tester) async {
+      seedParticipant(
+        team: 'ROBBER',
+        mode: GameMode.zombie,
+        startedAgo: const Duration(minutes: 1),
+        policeWaitMinutes: 3,
+      );
+      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await tester.pump();
+      expect(find.byType(ChaseScene), findsNothing); // 생존자는 지도를 보고 있다
+
+      socket.events.add(
+        const GameEventModel(
+          type: GameEventType.arrest,
+          data: {
+            'police': null,
+            'robber': {'participantId': 5, 'nickname': '지우', 'status': 'ALIVE'},
+            'remainingThieves': 7,
+          },
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 700)); // 0.6초 지직거림이 끝난다
+
+      expect(find.text('생존자가 달아나는 중이에요!'), findsOneWidget);
+      expect(find.textContaining('이번 판은', findRichText: true), findsNothing);
+      // 체포 알림 배너 타이머를 끝내 종료 시 남는 타이머를 없앤다
+      await tester.pump(const Duration(seconds: 9));
+    },
+  );
+
+  // 방금 시작한 좀비 방. 로비에서 생존자 칸에 있던 내가 시작 좀비로 뽑혔다(라우트 team=POLICE).
+  // 들어올 때 참가 정보를 좀비로 맞추는 것은 감염이 아니다 — 역할 공개가 그대로 나와야 한다.
+  testWidgets(
+    'role_reveal_still_plays_when_drawn_zombie_enters_with_survivor_lobby_team',
+    (tester) async {
+      seedParticipant(
+        team: 'ROBBER',
+        mode: GameMode.zombie,
+        startedAgo: Duration.zero,
+        rosterTeam: 'POLICE',
+      );
+      await mount(tester, team: 'POLICE', size: const Size(393, 852));
+      await tester.pump();
+
+      expect(
+        container.read(gameParticipantNotifierProvider)!.team,
+        GameTeam.police,
+      );
+      expect(find.byType(RoleBanner), findsOneWidget);
+      // 역할 배너·시작 시스템 메시지(10초 간격)·공지 배너 타이머를 끝내 종료 시 남는 타이머를 없앤다
+      await advance(tester, const Duration(seconds: 6));
+      await tester.pump(const Duration(seconds: 60));
+    },
+  );
+
+  // 감염된 내가 결과 화면에서 홈으로 나간다 — 참가 정보가 비워진 뒤 화면이 내려가는 동안
+  // 라우트 팀(생존자)의 밝은 지도로 뒤집히지 않는다.
+  testWidgets(
+    'infected_player_keeps_zombie_dark_map_when_participant_info_is_cleared_on_leave',
+    (tester) async {
+      seedParticipant(team: 'ROBBER', mode: GameMode.zombie);
+      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await tester.pump();
+      socket.events.add(
+        const GameEventModel(
+          type: GameEventType.arrest,
+          data: {
+            'police': {
+              'participantId': 11,
+              'nickname': '좀비',
+              'status': 'ALIVE',
+            },
+            'robber': {'participantId': 5, 'nickname': '지우', 'status': 'ALIVE'},
+            'remainingThieves': 7,
+          },
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 700));
+      expect(
+        tester.widget<GoogleMapView>(find.byType(GoogleMapView)).isDarkMode,
+        isTrue,
+      );
+
+      container.read(gameParticipantNotifierProvider.notifier).clear();
+      await tester.pump();
+
+      expect(
+        tester.widget<GoogleMapView>(find.byType(GoogleMapView)).isDarkMode,
+        isTrue,
+      );
+      // 체포 알림 배너 타이머를 끝내 종료 시 남는 타이머를 없앤다
+      await tester.pump(const Duration(seconds: 9));
+    },
+  );
+
+  // 좀비 방: 서버가 채팅을 막으므로 채팅 연결·버튼·오버레이가 모두 없다. 공지 배너만 남는다.
+  testWidgets(
+    'survivor_has_no_chat_connection_button_or_overlay_in_zombie_room',
+    (tester) async {
+      seedParticipant(
+        team: 'ROBBER',
+        mode: GameMode.zombie,
+        radioEnabled: true,
+      );
+      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await tester.pump();
+      final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
+
+      expect(chat.subscribes, 0);
+      expect(find.byType(ChatOverlay), findsNothing);
+      expect(chatButtonFinder, findsNothing);
+      expect(find.byType(RadioPttButton), findsNothing); // 생존자는 무전도 없다
+      await openFloatingMenu(tester);
+      expect(find.text(l10n.gameChatTitle), findsNothing);
+      await advance(tester, const Duration(seconds: 60));
+    },
+  );
+
+  // 좀비가 된 사람은 무전 버튼을 쓰고, 채팅은 메뉴에도 없다
+  testWidgets('zombie_has_radio_button_but_no_chat_in_menu_in_zombie_room', (
+    tester,
+  ) async {
+    seedParticipant(team: 'POLICE', mode: GameMode.zombie, radioEnabled: true);
+    await mount(tester, team: 'POLICE', size: const Size(393, 852));
+    await tester.pump();
+    final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
+
+    expect(find.byType(RadioPttButton), findsOneWidget);
+    expect(chat.subscribes, 0);
+    expect(chatButtonFinder, findsNothing);
+    await openFloatingMenu(tester);
+    expect(find.text(l10n.gameChatTitle), findsNothing);
+    await advance(tester, const Duration(seconds: 60));
+  });
+
+  // 무전 켠 좀비 방에서 생존자였던 내가 감염 — 그 순간 무전 버튼이 생기고 무전 입장은 한 번만 시도한다
+  testWidgets('infected_survivor_gets_radio_button_and_joins_radio_once', (
+    tester,
+  ) async {
+    radio.rejectWith = null;
+    seedParticipant(team: 'ROBBER', mode: GameMode.zombie, radioEnabled: true);
+    await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+    await tester.pump();
+    expect(find.byType(RadioPttButton), findsNothing);
+    expect(radio.tokenRequests, 0);
+
+    socket.events.add(
+      const GameEventModel(
+        type: GameEventType.arrest,
+        data: {
+          'police': {'participantId': 11, 'nickname': '좀비', 'status': 'ALIVE'},
+          'robber': {'participantId': 5, 'nickname': '지우', 'status': 'ALIVE'},
+          'remainingThieves': 7,
+        },
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700)); // 지직거림이 끝난다
+
+    expect(find.byType(RadioPttButton), findsOneWidget);
+    expect(radio.tokenRequests, 1);
+    expect(chat.subscribes, 0); // 감염돼도 채팅에는 붙지 않는다
+    expect(chatButtonFinder, findsNothing);
+    await advance(tester, const Duration(seconds: 60));
+  });
+
+  // 기존 모드 회귀 — 경찰과 도둑: 채팅은 연결되고 버튼·오버레이가 있으며 경찰은 무전에 한 번 들어간다
+  testWidgets(
+    'police_keeps_chat_connection_overlay_and_radio_in_classic_room',
+    (tester) async {
+      radio.rejectWith = null;
+      seedParticipant(
+        team: 'POLICE',
+        mode: GameMode.copsAndRobbers,
+        radioEnabled: true,
+      );
+      await mount(tester, team: 'POLICE', size: const Size(393, 852));
+      await tester.pump();
+      final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
+
+      expect(chat.subscribes, 1);
+      expect(find.byType(ChatOverlay), findsOneWidget);
+      expect(find.byType(RadioPttButton), findsOneWidget);
+      expect(radio.tokenRequests, 1);
+      await openFloatingMenu(tester);
+      expect(
+        find.text(l10n.gameChatTitle),
+        findsOneWidget,
+      ); // 무전이 채팅 자리를 쓰니 메뉴 끝에 있다
+      await advance(tester, const Duration(seconds: 60));
+    },
+  );
+
+  testWidgets(
+    'robber_keeps_chat_connection_button_and_overlay_in_classic_room',
+    (tester) async {
+      seedParticipant(
+        team: 'ROBBER',
+        mode: GameMode.copsAndRobbers,
+        radioEnabled: true,
+      );
+      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await tester.pump();
+
+      expect(chat.subscribes, 1);
+      expect(find.byType(ChatOverlay), findsOneWidget);
+      expect(chatButtonFinder, findsOneWidget);
+      expect(find.byType(RadioPttButton), findsNothing);
+      await advance(tester, const Duration(seconds: 60));
+    },
+  );
+
+  // 좀비 방 생존자가 좀비에게 보여 주려고 내 QR을 열어 둔 채 감염됐다 — 이제 스캔하는 쪽이라 QR 창이 닫힌다
+  testWidgets(
+    'my_qr_dialog_closes_when_survivor_is_infected_while_showing_it',
+    (tester) async {
+      seedParticipant(team: 'ROBBER', mode: GameMode.zombie);
+      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await tester.pump();
+      final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
+      await tapFloatingMenuItem(tester, l10n.gameMenuMyQr);
+      expect(find.byType(QrDisplayDialog), findsOneWidget);
+
+      socket.events.add(
+        const GameEventModel(
+          type: GameEventType.arrest,
+          data: {
+            'police': {
+              'participantId': 11,
+              'nickname': '좀비',
+              'status': 'ALIVE',
+            },
+            'robber': {'participantId': 5, 'nickname': '지우', 'status': 'ALIVE'},
+            'remainingThieves': 7,
+          },
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 700)); // 지직거림이 끝난다
+
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(QrDisplayDialog), findsNothing);
+      // 체포 알림 배너 타이머를 끝내 종료 시 남는 타이머를 없앤다
+      await tester.pump(const Duration(seconds: 9));
+    },
+  );
+
+  // 좀비 방 생존자(시야 100m). 위치 공개로 구역 가운데의 좀비 11번 위치를 받았다.
+  // 330m 떨어져 있으면 안 보이고, 30m까지 다가가면 보인다 — 소켓이 끊겨 위치를 못 올리는 중에도.
+  // 같은 자리 GPS 틱이 또 와도 마커를 다시 깜빡이지 않는다.
+  testWidgets(
+    'zombie_marker_appears_without_reblinking_when_survivor_walks_into_sight_while_socket_is_down',
+    (tester) async {
+      // 앞선 테스트의 가짜 시계 안에서 시작돼 끝나지 못한 발자국 SVG 읽기가 번들 캐시에 남아 있으면
+      // 아이콘이 영영 준비되지 않는다 — 이 테스트에서 새로 읽게 한다
+      rootBundle.evict(AppIcons.shoeprint);
+      seedParticipant(team: 'ROBBER', mode: GameMode.zombie);
+      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await tester.pump();
+      GoogleMap map() => tester.widget<GoogleMap>(find.byType(GoogleMap));
+      Marker? zombieMarker() => map().markers
+          .where((m) => m.markerId.value == 'robber_11')
+          .firstOrNull;
+      Future<void> walkTo(double latitude) async {
+        location.positions.add(
+          Position(
+            latitude: latitude,
+            longitude: 126.9780,
+            timestamp: clock.now(),
+            accuracy: 3,
+            altitude: 0,
+            altitudeAccuracy: 0,
+            heading: 0,
+            headingAccuracy: 0,
+            speed: 0,
+            speedAccuracy: 0,
+          ),
+        );
+        await tester.pump();
+      }
+
+      // 발자국 아이콘은 실제 이미지 인코딩이라 가짜 시계 밖에서 [tries]번까지 기다린다
+      Future<void> waitForMarker({int tries = 500}) =>
+          tester.runAsync(() async {
+            for (var i = 0; i < tries && zombieMarker() == null; i++) {
+              await Future<void>.delayed(const Duration(milliseconds: 20));
+              await tester.pump();
+            }
+          });
+
+      socket.events.add(
+        const GameEventModel(
+          type: GameEventType.locationReveal,
+          data: {
+            'locations': [
+              {
+                'participantId': 11,
+                'latitude': 37.5665,
+                'longitude': 126.9780,
+                'team': 'POLICE',
+              },
+            ],
+            'chaserVisionRadiusInMeters': 100,
+            'runnerVisionRadiusInMeters': 100,
+          },
+        ),
+      );
+      await tester.pump();
+      await walkTo(37.5695); // 약 330m — 시야 밖
+      await waitForMarker(tries: 10);
+      expect(zombieMarker(), isNull);
+
+      socket.acceptConnect = false;
+      socket.emit(StompConnectionState.disconnected);
+      await tester.pump();
+      await walkTo(37.5668); // 약 33m — 시야 안
+      await waitForMarker();
+      expect(zombieMarker(), isNotNull);
+
+      // 첫 등장 깜빡임(3회 × 1.4초)이 끝나 완전히 보인다
+      await tester.pump(const Duration(seconds: 5));
+      expect(zombieMarker()!.alpha, 1.0);
+      await walkTo(37.5668); // 같은 자리 틱
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(zombieMarker()!.alpha, 1.0); // 다시 그렸다면 페이드 아웃(0.6 → 0.2) 중이다
+
+      // 아이콘이 준비된 뒤 다시 멀어지면(여전히 끊긴 상태) 마커가 빠진다
+      await walkTo(37.5695);
+      expect(zombieMarker(), isNull);
+      await tester.pump(const Duration(seconds: 60));
     },
   );
 }

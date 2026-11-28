@@ -159,6 +159,9 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
           mode,
           classic: AppLocalizations.of(context).errorCannotArrestDuringWait,
           tag: AppLocalizations.of(context).errorCannotArrestDuringWaitTag,
+          zombie: AppLocalizations.of(
+            context,
+          ).errorCannotArrestDuringWaitZombie,
         ),
       );
       return;
@@ -183,6 +186,7 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
         mode,
         classic: l10n.dialogArrestConfirmTitle,
         tag: l10n.dialogArrestConfirmTitleTag,
+        zombie: l10n.dialogArrestConfirmTitleZombie,
       ),
       message: '',
       confirmLabel: l10n.buttonYes,
@@ -248,9 +252,11 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
     final escapedIds = gameEventState.escapedParticipantIds;
 
     // 체포 이벤트 수신 시 참가자 목록 갱신
+    // 좀비 모드 감염은 수감 집합을 바꾸지 않으므로(생존자 칸 → 좀비 칸) 체포 횟수로도 본다
     ref.listen(gameEventNotifierProvider, (prev, next) {
       if (next.isGameOver) return;
-      if (prev?.arrestedParticipantIds != next.arrestedParticipantIds ||
+      if (prev?.arrestEventCount != next.arrestEventCount ||
+          prev?.arrestedParticipantIds != next.arrestedParticipantIds ||
           prev?.escapedParticipantIds != next.escapedParticipantIds ||
           prev?.leftParticipantIds != next.leftParticipantIds) {
         _loadParticipants();

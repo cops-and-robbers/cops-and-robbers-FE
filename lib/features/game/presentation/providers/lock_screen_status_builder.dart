@@ -30,13 +30,16 @@ LockScreenStatus buildLockScreenStatus({
   // 이벤트 모드는 체포해도 수감되지 않아 도주 중 수가 줄지 않는다 — 보여 주면 오해를 부른다.
   final showRobbers =
       !isEventGame && aliveRobbers != null && totalRobbers != null;
+  // 감염 모드는 잡힌 생존자가 명단에서 빠져 전체 수가 늘 남은 수와 같다 — 분모를 보내지 않는다.
+  // iOS 카드는 전체 수가 없으면 이 줄을 숨긴다.
+  final showTotal = showRobbers && !gameMode.infectsOnCatch;
 
   return LockScreenStatus(
     startAt: start,
     endAt: start.add(Duration(minutes: roundMinutes)),
     nextRevealAt: nextReveal,
     aliveRobbers: showRobbers ? aliveRobbers : null,
-    totalRobbers: showRobbers ? totalRobbers : null,
+    totalRobbers: showTotal ? totalRobbers : null,
     title: l10n.appTitle,
     robbersText: showRobbers
         ? byMode(
@@ -46,6 +49,7 @@ LockScreenStatus buildLockScreenStatus({
               totalRobbers,
             ),
             tag: l10n.lockScreenRemainingRobbersTag(aliveRobbers, totalRobbers),
+            zombie: l10n.lockScreenRemainingRobbersZombie(aliveRobbers),
           )
         : null,
     revealText: nextReveal == null
@@ -58,6 +62,7 @@ LockScreenStatus buildLockScreenStatus({
       gameMode,
       classic: l10n.fieldRemainingRobbers,
       tag: l10n.fieldRemainingRobbersTag,
+      zombie: l10n.fieldRemainingRobbersZombie,
     ),
     locationRevealLabel: l10n.lockScreenLocationReveal,
     gameOverLabel: l10n.lockScreenGameOver,
