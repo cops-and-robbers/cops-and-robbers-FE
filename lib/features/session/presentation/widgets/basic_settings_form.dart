@@ -22,6 +22,7 @@ class BasicSettingsForm extends StatefulWidget {
     required this.initialRoundDuration,
     required this.initialLocationShare,
     required this.initialPoliceWait,
+    this.initialStartZombies = GameSettingValues.recommendedStartZombies,
     required this.editTarget,
     required this.onSubmit,
     required this.gameMode,
@@ -31,6 +32,9 @@ class BasicSettingsForm extends StatefulWidget {
   final int initialRoundDuration;
   final int initialLocationShare;
   final int initialPoliceWait;
+
+  /// 좀비 모드에서만 쓴다
+  final int initialStartZombies;
 
   /// 최종 확인 화면에서 고치러 들어온 항목
   final GameSettingField editTarget;
@@ -54,6 +58,8 @@ class _BasicSettingsFormState extends State<BasicSettingsForm> {
       roundDuration: widget.initialRoundDuration,
       locationShare: widget.initialLocationShare,
       policeWait: widget.initialPoliceWait,
+      startZombies: widget.initialStartZombies,
+      usesStartZombies: widget.gameMode.assignsTeamsAtStart,
       // 고치러 들어온 값은 제안값이 아니라 이미 정한 값이다
       touched: true,
     )..activate(widget.editTarget);
@@ -90,7 +96,7 @@ class _BasicSettingsFormState extends State<BasicSettingsForm> {
             child: Column(
               children: [
                 // 입력 순서의 역순 (마지막 항목이 맨 위)
-                for (final field in GameSettingField.values.reversed) ...[
+                for (final field in _values.createFormOrder) ...[
                   _buildCard(l10n, field),
                   SizedBox(height: AppSpacing.vertical8),
                 ],
@@ -131,6 +137,7 @@ class _BasicSettingsFormState extends State<BasicSettingsForm> {
               widget.gameMode,
               classic: l10n.gameSettingPoliceStartPrefix,
               tag: l10n.gameSettingPoliceStartPrefixTag,
+              zombie: l10n.gameSettingPoliceStartPrefixZombie,
             )
           : null,
       valueSuffix: isPolice ? l10n.gameSettingPoliceStartSuffix : null,

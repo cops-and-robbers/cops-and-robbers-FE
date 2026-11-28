@@ -1,4 +1,6 @@
+import 'package:cops_and_robbers/core/constants/game_mode.dart';
 import 'package:cops_and_robbers/features/session/presentation/widgets/game_setting_values_editor.dart';
+import 'package:cops_and_robbers/l10n/app_localizations_ko.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 GameSettingValues _defaults({bool touched = false}) => GameSettingValues(
@@ -9,7 +11,191 @@ GameSettingValues _defaults({bool touched = false}) => GameSettingValues(
   touched: touched,
 );
 
+GameSettingValues _zombieRoom({
+  required int participants,
+  required int startZombies,
+}) => GameSettingValues(
+  participants: participants,
+  roundDuration: 30,
+  locationShare: 5,
+  policeWait: 5,
+  startZombies: startZombies,
+  usesStartZombies: true,
+  touched: true,
+);
+
 void main() {
+  final ko = AppLocalizationsKo();
+
+  group('start zombies', () {
+    test(
+      'start_zombies_allow_nine_but_not_ten_when_room_holds_ten_players',
+      () {
+        expect(_zombieRoom(participants: 10, startZombies: 9).allValid, isTrue);
+        expect(
+          _zombieRoom(
+            participants: 10,
+            startZombies: 10,
+          ).isValid(GameSettingField.startZombies),
+          isFalse,
+        );
+        expect(
+          _zombieRoom(
+            participants: 10,
+            startZombies: 0,
+          ).isValid(GameSettingField.startZombies),
+          isFalse,
+        );
+      },
+    );
+
+    test(
+      'settings_cannot_be_saved_when_host_lowers_players_to_three_with_five_start_zombies',
+      () {
+        final v = _zombieRoom(participants: 10, startZombies: 5)
+          ..activate(GameSettingField.participants);
+        v.inputDigit(3); // 참여 인원 10 → 3
+        expect(v.allValid, isFalse);
+        final hint = settingFieldHint(
+          ko,
+          v,
+          GameSettingField.startZombies,
+          gameMode: GameMode.zombie,
+        );
+        expect(hint, ('시작 좀비 수는 1명부터 2명까지 설정할 수 있어요', true));
+        // 게임 시간과 무관한 항목이다 — "게임 시간보다 짧아야" 안내가 나오면 안 된다
+        expect(v.violatesRoundDuration(GameSettingField.startZombies), isFalse);
+      },
+    );
+
+    test(
+      'start_zombie_hint_is_hidden_when_host_erases_player_count_to_zero',
+      () {
+        // 10명 방에서 참여 인원을 지우는 중 — "1명부터 -1명까지" 같은 안내가 나오면 안 된다
+        final v = _zombieRoom(participants: 10, startZombies: 2)
+          ..activate(GameSettingField.participants);
+        v.backspace(); // 10 → 1
+        v.backspace(); // 1 → 0
+        expect(v[GameSettingField.participants], 0);
+        expect(
+          settingFieldHint(
+            ko,
+            v,
+            GameSettingField.startZombies,
+            gameMode: GameMode.zombie,
+          ),
+          isNull,
+        );
+      },
+    );
+
+    test(
+      'start_zombies_drop_to_two_when_host_returns_to_zombie_mode_after_shrinking_room_to_three',
+      () {
+        // 10명 방에서 좀비 5명으로 잡은 뒤, 경찰과 도둑으로 바꿔 참여 인원을 3명으로 줄였다
+        final classic = _defaults(touched: true)
+          ..activate(GameSettingField.participants);
+        classic.inputDigit(3);
+        expect(classic.allValid, isTrue);
+        // 다시 좀비 모드를 고르면 남아 있던 5명이 참여 인원 − 1(2명)로 줄어든다
+        expect(
+          GameSettingValues.fitStartZombies(
+            5,
+            participants: classic[GameSettingField.participants],
+          ),
+          2,
+        );
+        // 범위 안의 값은 그대로 둔다
+        expect(GameSettingValues.fitStartZombies(2, participants: 10), 2);
+      },
+    );
+
+    test('classic_room_ignores_start_zombie_value_when_checking_settings', () {
+      final v = _defaults();
+      expect(v.fields, isNot(contains(GameSettingField.startZombies)));
+      expect(v.createFormOrder, isNot(contains(GameSettingField.startZombies)));
+      expect(v.allValid, isTrue);
+    });
+
+    test(
+      'start_zombies_sit_right_below_player_count_on_both_screens_when_room_is_zombie_mode',
+      () {
+        final v = _zombieRoom(participants: 10, startZombies: 2);
+        // 설정 수정: 위에서 아래로
+        expect(v.fields.take(2), [
+          GameSettingField.participants,
+          GameSettingField.startZombies,
+        ]);
+        // 방 생성: 참여 인원이 맨 아래에서 두 번째, 시작 좀비 수가 그 아래
+        expect(v.createFormOrder.reversed.take(2).toList().reversed, [
+          GameSettingField.participants,
+          GameSettingField.startZombies,
+        ]);
+      },
+    );
+
+    test(
+      'wait_field_is_labeled_zombie_start_time_when_room_is_zombie_mode',
+      () {
+        expect(
+          settingFieldLabel(
+            ko,
+            GameSettingField.policeWait,
+            gameMode: GameMode.zombie,
+          ),
+          '좀비 시작 시간',
+        );
+        expect(
+          settingFieldLabel(
+            ko,
+            GameSettingField.locationShare,
+            gameMode: GameMode.zombie,
+          ),
+          '위치 공유 간격',
+        );
+        expect(
+          settingFieldLabel(
+            ko,
+            GameSettingField.startZombies,
+            gameMode: GameMode.zombie,
+          ),
+          '시작 좀비 수',
+        );
+      },
+    );
+
+    test('hint_says_max_reached_when_typing_past_forty_nine_start_zombies', () {
+      // 50명 방에서 시작 좀비를 49명 넘게 치려는 상황
+      final v = _zombieRoom(participants: 50, startZombies: 4)
+        ..activate(GameSettingField.startZombies);
+      v.inputDigit(5);
+      v.inputDigit(0); // 50 > 49 → 무시
+      expect(v[GameSettingField.startZombies], 5);
+      expect(
+        settingFieldHint(
+          ko,
+          v,
+          GameSettingField.startZombies,
+          gameMode: GameMode.zombie,
+        ),
+        ('최대 49명까지 설정할 수 있어요', true),
+      );
+    });
+
+    test('classic_edit_still_rejects_police_wait_equal_to_round_duration', () {
+      // violatesRoundDuration 변경이 기존 두 항목을 깨지 않는지
+      // 게임 10분 방에서 경찰 시작을 10분으로 올리려는 상황
+      final v = _defaults()..activate(GameSettingField.roundDuration);
+      v.inputDigit(1);
+      v.inputDigit(0);
+      v.activate(GameSettingField.policeWait);
+      v.inputDigit(1);
+      v.inputDigit(0);
+      expect(v.violatesRoundDuration(GameSettingField.policeWait), isTrue);
+      expect(v.violatesRoundDuration(GameSettingField.participants), isFalse);
+    });
+  });
+
   group('inputDigit', () {
     test('first_digit_after_activation_replaces_the_value', () {
       final v = _defaults();

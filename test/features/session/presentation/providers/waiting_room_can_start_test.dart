@@ -1,3 +1,4 @@
+import 'package:cops_and_robbers/core/constants/game_mode.dart';
 import 'package:cops_and_robbers/core/constants/game_team.dart';
 import 'package:cops_and_robbers/features/lobby/data/models/lobby_event_dto.dart';
 import 'package:cops_and_robbers/features/session/presentation/providers/waiting_room_participants_provider.dart';
@@ -68,5 +69,92 @@ void main() {
       // 이벤트 게임은 운영진만 먼저 들어오고 경찰은 시작 뒤 합류한다
       expect(_room(police: 0, robber: 1).canStart(isEventGame: true), isTrue);
     });
+  });
+
+  // 좀비 모드는 시작할 때 서버가 팀을 뽑으므로 로비 팀 값은 보지 않는다.
+  group('WaitingRoomParticipantsState.canStart (zombie)', () {
+    WaitingRoomParticipantsState room(int n) => WaitingRoomParticipantsState(
+      participants: [
+        for (var i = 1; i <= n; i++)
+          LobbyParticipantInfo(
+            participantId: i,
+            nickname: 'p$i',
+            team: i.isOdd ? 'POLICE' : 'ROBBER',
+          ),
+      ],
+    );
+
+    test(
+      'zombie_room_can_start_when_ten_players_wait_with_two_start_zombies',
+      () {
+        expect(
+          room(10).canStart(
+            isEventGame: false,
+            gameMode: GameMode.zombie,
+            startChaserCount: 2,
+          ),
+          isTrue,
+        );
+      },
+    );
+
+    test('zombie_room_cannot_start_when_host_is_alone', () {
+      expect(
+        room(1).canStart(
+          isEventGame: false,
+          gameMode: GameMode.zombie,
+          startChaserCount: 1,
+        ),
+        isFalse,
+      );
+    });
+
+    test(
+      'zombie_room_cannot_start_when_players_leave_and_three_remain_with_three_start_zombies',
+      () {
+        expect(
+          room(3).canStart(
+            isEventGame: false,
+            gameMode: GameMode.zombie,
+            startChaserCount: 3,
+          ),
+          isFalse,
+        );
+        expect(
+          room(3).canStart(
+            isEventGame: false,
+            gameMode: GameMode.zombie,
+            startChaserCount: 2,
+          ),
+          isTrue,
+        );
+      },
+    );
+
+    test(
+      'zombie_room_ignores_lobby_teams_when_everyone_happens_to_be_on_one_side',
+      () {
+        final allPolice = WaitingRoomParticipantsState(
+          participants: [
+            for (var i = 1; i <= 4; i++)
+              LobbyParticipantInfo(
+                participantId: i,
+                nickname: 'p$i',
+                team: 'POLICE',
+              ),
+          ],
+        );
+        expect(
+          allPolice.canStart(
+            isEventGame: false,
+            gameMode: GameMode.zombie,
+            startChaserCount: 1,
+          ),
+          isTrue,
+        );
+        // 경찰과 도둑은 기존 그대로
+        expect(allPolice.canStart(isEventGame: false), isFalse);
+      },
+    );
   });
 }

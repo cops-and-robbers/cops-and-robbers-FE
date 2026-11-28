@@ -458,6 +458,9 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
       roundTimeMinutes: settings.roundDurationMinutes,
       locationShareMinutes: settings.locationRevealIntervalMinutes,
       policeStartDelayMinutes: settings.policeWaitMinutes,
+      startZombieCount: settings.gameMode.assignsTeamsAtStart
+          ? settings.startChaserCount
+          : null,
     );
 
     return SettingListCard(
