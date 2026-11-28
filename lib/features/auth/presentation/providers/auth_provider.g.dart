@@ -178,7 +178,7 @@ final currentUserIdProvider = AutoDisposeProvider<int?>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef CurrentUserIdRef = AutoDisposeProviderRef<int?>;
-String _$authNotifierHash() => r'8605d979da40b7d98249166a4f7b91e4c9a79227';
+String _$authNotifierHash() => r'43f70ca0450b70d4a3fdfa80926d2695653ddb48';
 
 /// 인증 상태를 관리하는 Notifier
 ///

@@ -26,7 +26,7 @@ final gameRecordDirProvider = FutureProvider<Directory>.internal(
 // ignore: unused_element
 typedef GameRecordDirRef = FutureProviderRef<Directory>;
 String _$playerGameRecordNotifierHash() =>
-    r'7cb0478039baaee75632de8d686e04c76edd2ae2';
+    r'3fd909676f1808a2d71c25709e429074c32fe098';
 
 /// 게임 중 내 활동(경로·거리)을 누적하는 Notifier.
 ///
