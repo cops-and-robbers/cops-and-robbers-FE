@@ -6,7 +6,7 @@ part of 'role_theme_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$roleThemeHash() => r'ce31848406fc8ad374e6db3d07cdd9dc7cc04564';
+String _$roleThemeHash() => r'e38c56d0fd85777bc8801d07ba4fe9db896b0fa0';
 
 /// 역할 기반 다크/라이트 모드
 ///

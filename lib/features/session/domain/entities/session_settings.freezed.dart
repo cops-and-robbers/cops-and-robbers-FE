@@ -22,6 +22,9 @@ mixin _$SessionSettings {
   int get locationShareMinutes => throw _privateConstructorUsedError;
   int get policeStartDelayMinutes => throw _privateConstructorUsedError;
 
+  /// 시작 좀비 수. 좀비 모드가 아니면 null이라 설정 카드에 줄이 없다.
+  int? get startZombieCount => throw _privateConstructorUsedError;
+
   /// Create a copy of SessionSettings
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -41,6 +44,7 @@ abstract class $SessionSettingsCopyWith<$Res> {
     int roundTimeMinutes,
     int locationShareMinutes,
     int policeStartDelayMinutes,
+    int? startZombieCount,
   });
 }
 
@@ -63,6 +67,7 @@ class _$SessionSettingsCopyWithImpl<$Res, $Val extends SessionSettings>
     Object? roundTimeMinutes = null,
     Object? locationShareMinutes = null,
     Object? policeStartDelayMinutes = null,
+    Object? startZombieCount = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -82,6 +87,10 @@ class _$SessionSettingsCopyWithImpl<$Res, $Val extends SessionSettings>
                 ? _value.policeStartDelayMinutes
                 : policeStartDelayMinutes // ignore: cast_nullable_to_non_nullable
                       as int,
+            startZombieCount: freezed == startZombieCount
+                ? _value.startZombieCount
+                : startZombieCount // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -102,6 +111,7 @@ abstract class _$$SessionSettingsImplCopyWith<$Res>
     int roundTimeMinutes,
     int locationShareMinutes,
     int policeStartDelayMinutes,
+    int? startZombieCount,
   });
 }
 
@@ -123,6 +133,7 @@ class __$$SessionSettingsImplCopyWithImpl<$Res>
     Object? roundTimeMinutes = null,
     Object? locationShareMinutes = null,
     Object? policeStartDelayMinutes = null,
+    Object? startZombieCount = freezed,
   }) {
     return _then(
       _$SessionSettingsImpl(
@@ -142,6 +153,10 @@ class __$$SessionSettingsImplCopyWithImpl<$Res>
             ? _value.policeStartDelayMinutes
             : policeStartDelayMinutes // ignore: cast_nullable_to_non_nullable
                   as int,
+        startZombieCount: freezed == startZombieCount
+            ? _value.startZombieCount
+            : startZombieCount // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -155,6 +170,7 @@ class _$SessionSettingsImpl extends _SessionSettings {
     required this.roundTimeMinutes,
     required this.locationShareMinutes,
     required this.policeStartDelayMinutes,
+    this.startZombieCount,
   }) : super._();
 
   @override
@@ -166,9 +182,13 @@ class _$SessionSettingsImpl extends _SessionSettings {
   @override
   final int policeStartDelayMinutes;
 
+  /// 시작 좀비 수. 좀비 모드가 아니면 null이라 설정 카드에 줄이 없다.
+  @override
+  final int? startZombieCount;
+
   @override
   String toString() {
-    return 'SessionSettings(maxPlayers: $maxPlayers, roundTimeMinutes: $roundTimeMinutes, locationShareMinutes: $locationShareMinutes, policeStartDelayMinutes: $policeStartDelayMinutes)';
+    return 'SessionSettings(maxPlayers: $maxPlayers, roundTimeMinutes: $roundTimeMinutes, locationShareMinutes: $locationShareMinutes, policeStartDelayMinutes: $policeStartDelayMinutes, startZombieCount: $startZombieCount)';
   }
 
   @override
@@ -186,7 +206,9 @@ class _$SessionSettingsImpl extends _SessionSettings {
                   other.policeStartDelayMinutes,
                   policeStartDelayMinutes,
                 ) ||
-                other.policeStartDelayMinutes == policeStartDelayMinutes));
+                other.policeStartDelayMinutes == policeStartDelayMinutes) &&
+            (identical(other.startZombieCount, startZombieCount) ||
+                other.startZombieCount == startZombieCount));
   }
 
   @override
@@ -196,6 +218,7 @@ class _$SessionSettingsImpl extends _SessionSettings {
     roundTimeMinutes,
     locationShareMinutes,
     policeStartDelayMinutes,
+    startZombieCount,
   );
 
   /// Create a copy of SessionSettings
@@ -216,6 +239,7 @@ abstract class _SessionSettings extends SessionSettings {
     required final int roundTimeMinutes,
     required final int locationShareMinutes,
     required final int policeStartDelayMinutes,
+    final int? startZombieCount,
   }) = _$SessionSettingsImpl;
   const _SessionSettings._() : super._();
 
@@ -227,6 +251,10 @@ abstract class _SessionSettings extends SessionSettings {
   int get locationShareMinutes;
   @override
   int get policeStartDelayMinutes;
+
+  /// 시작 좀비 수. 좀비 모드가 아니면 null이라 설정 카드에 줄이 없다.
+  @override
+  int? get startZombieCount;
 
   /// Create a copy of SessionSettings
   /// with the given fields replaced by the non-null parameter values.

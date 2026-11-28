@@ -2,8 +2,8 @@
   "openapi": "3.0.1",
   "info": {
     "title": "👮 경찰과 도둑 API 🥷",
-    "description": "## v4.5.0 업데이트 내역\n\n### 🔁 변경 — 경찰·도둑 용어를 모드 공통 용어로 변경\n- 쫓는 쪽은 CHASER, 쫓기는 쪽은 RUNNER 로 부른다. 화면 문구(경찰/술래/좀비)는 앱이 gameMode 를 보고 정한다\n- 응답 필드에 새 이름을 추가한다. 옛 이름도 같은 값으로 그대로 내려간다 (deprecated)\n  - policeWaitMinutes → chaserWaitMinutes (게임 생성·조회·설정 변경, 로비 SETTINGS_UPDATED)\n  - policeMvp / robberMvp / remainingRobberCount → chaserMvp / runnerMvp / remainingRunnerCount (게임 결과)\n  - police / robbers → chasers / runners (참가자 목록)\n  - robberLocations → runnerLocations (게임 상태)\n  - robberNickname / remainingThieves → runnerNickname / remainingRunners (체포 응답)\n  - police / robber / remainingThieves → chaser / runner / remainingRunners (시스템 ARREST)\n  - escapedThief / remainingThieves → escapedRunner / remainingRunners (시스템 ESCAPE)\n- 요청은 옛 이름과 새 이름을 모두 받는다\n  - policeWaitMinutes → chaserWaitMinutes (게임 생성·설정 변경)\n  - robberParticipantId → runnerParticipantId (체포)\n  - 팀 변경 targetTeam 은 POLICE / ROBBER 와 CHASER / RUNNER 를 모두 받는다\n- 구독 경로를 추가한다. 옛 경로에도 같은 메시지가 같이 발행된다\n  - /subscribe/game/{gameId}/chat/chaser, /chat/runner\n  - /subscribe/game/{gameId}/ping/chaser, /ping/runner\n- 응답 enum 값, 시스템 이벤트 type, FCM type, 에러 코드는 아직 옛 이름 그대로다\n  - 이후 버전에서 CHASER / RUNNER, CHASER_WAITING, CHASER_FORFEITED, CHASER_MOVE_START, RUNNER_LOCATION_REVEAL, ONLY_CHASER_CAN_ARREST 등으로 바뀐다\n- **앱 영향** — 새 앱은 새 필드와 새 구독 경로를 쓰고, enum 값과 에러 코드는 옛 이름과 새 이름을 둘 다 처리한다. 이전 앱은 그대로 동작한다\n\n## v4.4.0 업데이트 내역\n\n### ✨ 추가 — 방 설정 무전 켜기 (기본 꺼짐)\n- 방 설정에 radioEnabled(boolean) 추가\n  - 요청 — 방 생성 POST /api/games, 설정 변경 PUT /api/games/{gameId}/settings. 보내지 않으면 false\n  - 응답 — 방 생성, 방 정보 GET /api/games/{gameId}, 설정 변경, 대기방 설정 변경 알림\n- 무전이 꺼진 방의 무전 토큰 발급은 400 RADIO_DISABLED_IN_GAME 으로 거절한다\n- 이벤트 게임은 값과 상관없이 지금처럼 무전을 쓸 수 없다\n- **앱 영향** — radioEnabled 를 모르는 이전 앱이 만든 방은 무전이 꺼진다\n\n### ✨ 추가 — 무전 서버 혼잡 시 신규 입장 거절\n- 무전 토큰 발급 POST /api/games/{gameId}/radio/token 에 503 RADIO_SERVER_BUSY 추가\n  - 무전 서버 CPU가 높을 때 아직 무전이 시작되지 않은 판만 거절한다\n  - 이미 무전이 돌고 있는 판은 늦게 합류한 경찰까지 그대로 성공한다\n- 혼잡이 풀리면 같은 요청이 다시 성공한다. 별도로 상태를 조회할 필요는 없다\n- **앱 영향** — RADIO_SERVER_BUSY 를 받으면 혼잡 문구를 띄우고 무전 버튼을 잠시 막는다. 처리하지 않은 이전 앱에서는 일반 에러로 보인다\n",
-    "version": "4.5.0"
+    "description": "## v4.6.0 업데이트 내역\n\n### ✨ 추가 — 좀비 모드\n- ⚠️ 게임 모드 gameMode 에 ZOMBIE 추가\n  - 잡히면 수감 대신 감염돼 쫓는 쪽(POLICE)으로 팀이 바뀐다. 감옥·탈옥·채팅이 없다\n  - 이벤트 게임은 좀비 모드로 바꿀 수 없다 (EVENT_GAME_NOT_SUPPORTED_IN_MODE)\n- 시작 좀비 수 startChaserCount 추가 (선택, 없으면 1)\n  - 요청: POST /api/games, PUT /api/games/{gameId}/settings 의 settings\n  - 응답: POST /api/games, GET /api/games/{gameId}, PUT /api/games/{gameId}/settings, 로비 SETTINGS_UPDATED\n  - ⚠️ 에러코드 추가 — INVALID_START_CHASER_COUNT(400). 1 미만이거나 최대 참가 인원 이상일 때\n- 좀비 모드 대기실\n  - ⚠️ 팀 변경 PATCH /api/games/{gameId}/lobby/team 거절 — TEAM_CHANGE_NOT_ALLOWED_IN_MODE(400)\n  - 게임 시작 POST /api/games/{gameId}/lobby/start 때 서버가 랜덤으로 좀비를 뽑는다. 내 팀은 시작 후 GET /api/games/{gameId}/state 의 participants 로 확인한다\n  - ⚠️ 에러코드 추가 — TOO_MANY_START_CHASERS(400). 시작 좀비 수가 참가자 수 이상일 때 (참가자 1명이면 INVALID_TEAM_COMPOSITION)\n- 감염 — 체포 POST /api/games/{gameId}/system/arrest, 강제 체포 POST /api/games/{gameId}/system/force-arrest\n  - ⚠️ 좀비 모드에서는 잡힌 사람의 status 가 JAILED 가 아니라 ALIVE 로 남고 team 이 POLICE 로 바뀐다 (좀비 출발 대기 중이면 POLICE_WAITING)\n  - 시스템 이벤트는 기존 ARREST 를 그대로 쓴다\n- 게임 상태 조회 GET /api/games/{gameId}/state\n  - runnerLocations[].team 추가. 좀비 모드는 좀비 위치도 들어간다\n  - chaserVisionRadiusInMeters, runnerVisionRadiusInMeters 추가. null 이면 구역 전체, 좀비 모드가 아니면 항상 null\n- ⚠️ 좀비 모드 채팅 거절 — CHAT_NOT_ALLOWED_IN_MODE. 서버가 메시지를 버린다\n- FCM 시스템 알림 문구에 좀비·인간·감염 문구 추가\n- 어드민 GraphQL — AdminGameHistoryParticipant 에 isMvp, infectedAt 추가, GameMode 에 ZOMBIE 추가\n- **앱 영향** — 좀비 모드를 모르는 이전 앱은 좀비 방에서 정상 동작하지 않는다. 출시할 때 강제 업데이트를 같이 한다\n\n## v4.5.0 업데이트 내역\n\n### 🔁 변경 — 경찰·도둑 용어를 모드 공통 용어로 변경\n- 쫓는 쪽은 CHASER, 쫓기는 쪽은 RUNNER 로 부른다. 화면 문구(경찰/술래/좀비)는 앱이 gameMode 를 보고 정한다\n- 응답 필드에 새 이름을 추가한다. 옛 이름도 같은 값으로 그대로 내려간다 (deprecated)\n  - policeWaitMinutes → chaserWaitMinutes (게임 생성·조회·설정 변경, 로비 SETTINGS_UPDATED)\n  - policeMvp / robberMvp / remainingRobberCount → chaserMvp / runnerMvp / remainingRunnerCount (게임 결과)\n  - police / robbers → chasers / runners (참가자 목록)\n  - robberLocations → runnerLocations (게임 상태)\n  - robberNickname / remainingThieves → runnerNickname / remainingRunners (체포 응답)\n  - police / robber / remainingThieves → chaser / runner / remainingRunners (시스템 ARREST)\n  - escapedThief / remainingThieves → escapedRunner / remainingRunners (시스템 ESCAPE)\n- 요청은 옛 이름과 새 이름을 모두 받는다\n  - policeWaitMinutes → chaserWaitMinutes (게임 생성·설정 변경)\n  - robberParticipantId → runnerParticipantId (체포)\n  - 팀 변경 targetTeam 은 POLICE / ROBBER 와 CHASER / RUNNER 를 모두 받는다\n- 구독 경로를 추가한다. 옛 경로에도 같은 메시지가 같이 발행된다\n  - /subscribe/game/{gameId}/chat/chaser, /chat/runner\n  - /subscribe/game/{gameId}/ping/chaser, /ping/runner\n- 응답 enum 값, 시스템 이벤트 type, FCM type, 에러 코드는 아직 옛 이름 그대로다\n  - 이후 버전에서 CHASER / RUNNER, CHASER_WAITING, CHASER_FORFEITED, CHASER_MOVE_START, RUNNER_LOCATION_REVEAL, ONLY_CHASER_CAN_ARREST 등으로 바뀐다\n- **앱 영향** — 새 앱은 새 필드와 새 구독 경로를 쓰고, enum 값과 에러 코드는 옛 이름과 새 이름을 둘 다 처리한다. 이전 앱은 그대로 동작한다\n\n## v4.4.0 업데이트 내역\n\n### ✨ 추가 — 방 설정 무전 켜기 (기본 꺼짐)\n- 방 설정에 radioEnabled(boolean) 추가\n  - 요청 — 방 생성 POST /api/games, 설정 변경 PUT /api/games/{gameId}/settings. 보내지 않으면 false\n  - 응답 — 방 생성, 방 정보 GET /api/games/{gameId}, 설정 변경, 대기방 설정 변경 알림\n- 무전이 꺼진 방의 무전 토큰 발급은 400 RADIO_DISABLED_IN_GAME 으로 거절한다\n- 이벤트 게임은 값과 상관없이 지금처럼 무전을 쓸 수 없다\n- **앱 영향** — radioEnabled 를 모르는 이전 앱이 만든 방은 무전이 꺼진다\n\n### ✨ 추가 — 무전 서버 혼잡 시 신규 입장 거절\n- 무전 토큰 발급 POST /api/games/{gameId}/radio/token 에 503 RADIO_SERVER_BUSY 추가\n  - 무전 서버 CPU가 높을 때 아직 무전이 시작되지 않은 판만 거절한다\n  - 이미 무전이 돌고 있는 판은 늦게 합류한 경찰까지 그대로 성공한다\n- 혼잡이 풀리면 같은 요청이 다시 성공한다. 별도로 상태를 조회할 필요는 없다\n- **앱 영향** — RADIO_SERVER_BUSY 를 받으면 혼잡 문구를 띄우고 무전 버튼을 잠시 막는다. 처리하지 않은 이전 앱에서는 일반 에러로 보인다\n",
+    "version": "4.6.0"
   },
   "servers": [
     {
@@ -923,7 +923,7 @@
           "Game"
         ],
         "summary": "게임 설정 수정 (방장 전용)",
-        "description": "대기실에서 게임 규칙을 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 모든 설정 필드를 세트로 전송 (부분 수정 불가)\n- 위치 공개 주기 < 라운드 시간\n- 경찰 대기 시간 < 라운드 시간\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `SETTINGS_UPDATED` 이벤트가 브로드캐스트됩니다.\n",
+        "description": "대기실에서 게임 규칙을 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 모든 설정 필드를 세트로 전송 (부분 수정 불가)\n- 위치 공개 주기 < 라운드 시간\n- 경찰 대기 시간 < 라운드 시간\n- 1 ≤ 시작 좀비 수 < 최대 참가 인원 (보내지 않으면 1)\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `SETTINGS_UPDATED` 이벤트가 브로드캐스트됩니다.\n",
         "operationId": "updateGameSettings",
         "parameters": [
           {
@@ -1016,6 +1016,16 @@
                       "title": "유효하지 않은 경찰 대기 시간",
                       "status": 400,
                       "detail": "경찰 대기 시간은 라운드 시간보다 짧아야 합니다.",
+                      "instance": "/api/games/{gameId}/settings"
+                    }
+                  },
+                  "유효하지 않은 시작 좀비 수": {
+                    "summary": "유효하지 않은 시작 좀비 수",
+                    "value": {
+                      "errorCode": "INVALID_START_CHASER_COUNT",
+                      "title": "유효하지 않은 시작 좀비 수",
+                      "status": 400,
+                      "detail": "시작 좀비 수는 1명 이상, 최대 참가 인원보다 적어야 합니다.",
                       "instance": "/api/games/{gameId}/settings"
                     }
                   },
@@ -1128,7 +1138,7 @@
           "Game"
         ],
         "summary": "게임 모드 변경 (방장 전용)",
-        "description": "대기실에서 게임 모드를 바꾸고, 새 모드에 맞는 영역으로 함께 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 영역은 `PUT /area` 와 같은 형식으로 전체를 전송 (모드와 무관한 플레이그라운드도 다시 전송)\n- 경찰과도둑은 감옥 필수, 술래잡기는 감옥을 보내지 않음\n- 저장된 축소 최종 반경은 새 감옥 반경 기준으로 다시 검증\n- 이벤트 게임은 술래잡기로 바꿀 수 없음\n- 게임 설정은 바꾸지 않음\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `MODE_UPDATED` 이벤트가 브로드캐스트됩니다. (gameMode + 영역)\n",
+        "description": "대기실에서 게임 모드를 바꾸고, 새 모드에 맞는 영역으로 함께 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 영역은 `PUT /area` 와 같은 형식으로 전체를 전송 (모드와 무관한 플레이그라운드도 다시 전송)\n- 경찰과도둑은 감옥 필수, 술래잡기·좀비는 감옥을 보내지 않음\n- 저장된 축소 최종 반경은 새 감옥 반경 기준으로 다시 검증\n- 이벤트 게임은 술래잡기·좀비로 바꿀 수 없음\n- 게임 설정은 바꾸지 않음\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `MODE_UPDATED` 이벤트가 브로드캐스트됩니다. (gameMode + 영역)\n",
         "operationId": "updateGameMode",
         "parameters": [
           {
@@ -1482,7 +1492,7 @@
           "Game"
         ],
         "summary": "게임 영역 수정 (방장 전용)",
-        "description": "대기실에서 플레이그라운드·감옥 영역을 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 영역 전체를 전송 (부분 수정 불가)\n- 경찰과도둑은 감옥 필수, 술래잡기는 감옥을 보내지 않음\n- 감옥은 플레이그라운드 내부에 완전히 포함되어야 함\n- 감옥 반경 < 플레이그라운드 반경\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `AREA_UPDATED` 이벤트가 브로드캐스트됩니다.\n",
+        "description": "대기실에서 플레이그라운드·감옥 영역을 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 영역 전체를 전송 (부분 수정 불가)\n- 경찰과도둑은 감옥 필수, 술래잡기·좀비는 감옥을 보내지 않음\n- 감옥은 플레이그라운드 내부에 완전히 포함되어야 함\n- 감옥 반경 < 플레이그라운드 반경\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `AREA_UPDATED` 이벤트가 브로드캐스트됩니다.\n",
         "operationId": "updateGameArea",
         "parameters": [
           {
@@ -3699,6 +3709,16 @@
                       "instance": "/api/games"
                     }
                   },
+                  "유효하지 않은 시작 좀비 수": {
+                    "summary": "유효하지 않은 시작 좀비 수",
+                    "value": {
+                      "errorCode": "INVALID_START_CHASER_COUNT",
+                      "title": "유효하지 않은 시작 좀비 수",
+                      "status": 400,
+                      "detail": "시작 좀비 수는 1명 이상, 최대 참가 인원보다 적어야 합니다.",
+                      "instance": "/api/games"
+                    }
+                  },
                   "유효하지 않은 입력값": {
                     "summary": "유효하지 않은 입력값",
                     "value": {
@@ -3788,7 +3808,7 @@
           "System"
         ],
         "summary": "도둑 강제 체포",
-        "description": "구역 밖에 오래 머문 도둑이 스스로 체포됩니다.\n\n- 구역 이탈 판정과 경고 횟수는 앱이 처리하고, 서버는 위치를 검증하지 않음\n- 로그인한 도둑 본인이 체포 대상이므로 요청 본문 없음\n- 이미 수감된 도둑은 체포 불가\n- 이벤트 게임에서는 체포 불가\n- 경찰 대기 시간 중에도 요청 가능\n- 경찰의 체포 수는 올라가지 않고, ARREST 이벤트의 chaser 가 null 로 전송됨\n",
+        "description": "구역 밖에 오래 머문 도둑이 스스로 체포됩니다.\n\n- 구역 이탈 판정과 경고 횟수는 앱이 처리하고, 서버는 위치를 검증하지 않음\n- 로그인한 도둑 본인이 체포 대상이므로 요청 본문 없음\n- 이미 수감된 도둑은 체포 불가\n- 이벤트 게임에서는 체포 불가\n- 경찰 대기 시간 중에도 요청 가능\n- 경찰의 체포 수는 올라가지 않고, ARREST 이벤트의 chaser 가 null 로 전송됨\n- 좀비 모드는 감염으로 처리. 좀비 출발 대기 중이면 감염자도 POLICE_WAITING 으로 같이 기다림\n",
         "operationId": "forceArrestRunner",
         "parameters": [
           {
@@ -4117,7 +4137,7 @@
           "System"
         ],
         "summary": "도둑 체포",
-        "description": "경찰이 도둑을 체포합니다.\n\n- 경찰만 요청 가능\n- 도둑만 체포 대상이 될 수 있음\n- 이미 체포된 도둑은 체포 불가\n- 같은 게임 내 참가자끼리만 상호작용 가능\n",
+        "description": "경찰이 도둑을 체포합니다.\n\n- 경찰만 요청 가능\n- 도둑만 체포 대상이 될 수 있음\n- 이미 체포된 도둑은 체포 불가\n- 같은 게임 내 참가자끼리만 상호작용 가능\n- 좀비 모드는 수감 대신 감염: team 이 POLICE 로 바뀌고 status 는 ALIVE 로 남음\n",
         "operationId": "arrestRunner",
         "parameters": [
           {
@@ -4537,7 +4557,7 @@
           "Lobby"
         ],
         "summary": "게임 시작",
-        "description": "대기 중인 게임을 시작합니다.\n\n- 방장(Host)만 시작 가능\n- 경찰/도둑 팀 각각 1명 이상 필요\n",
+        "description": "대기 중인 게임을 시작합니다.\n\n- 방장(Host)만 시작 가능\n- 경찰/도둑 팀 각각 1명 이상 필요\n- 좀비 모드는 참가자 2명 이상, 시작 좀비 수 < 참가자 수. 시작할 때 서버가 시작 좀비 수만큼 랜덤으로 좀비(POLICE)를 뽑고 나머지는 인간(ROBBER)으로 정한다\n",
         "operationId": "startGame",
         "parameters": [
           {
@@ -4593,6 +4613,16 @@
                       "title": "팀 구성 오류",
                       "status": 400,
                       "detail": "게임을 시작하려면 경찰과 도둑 팀에 각각 최소 1명 이상의 참가자가 필요합니다.",
+                      "instance": "/api/games/{gameId}/lobby/start"
+                    }
+                  },
+                  "시작 좀비 수 초과": {
+                    "summary": "시작 좀비 수 초과",
+                    "value": {
+                      "errorCode": "TOO_MANY_START_CHASERS",
+                      "title": "시작 좀비 수 초과",
+                      "status": 400,
+                      "detail": "시작 좀비 수가 참가자 수보다 적어야 게임을 시작할 수 있습니다.",
                       "instance": "/api/games/{gameId}/lobby/start"
                     }
                   },
@@ -7201,7 +7231,7 @@
           "Lobby"
         ],
         "summary": "로비 팀 변경",
-        "description": "대기 상태(WAITING)에서만 팀을 변경할 수 있습니다.",
+        "description": "대기 상태(WAITING)에서만 팀을 변경할 수 있습니다. 좀비 모드는 시작할 때 서버가 팀을 정하므로 팀을 바꿀 수 없습니다.",
         "operationId": "changeTeam",
         "parameters": [
           {
@@ -7255,6 +7285,16 @@
                       "title": "로비 조작 불가",
                       "status": 400,
                       "detail": "게임이 시작된 이후에는 로비 상태를 변경할 수 없습니다.",
+                      "instance": "/api/games/{gameId}/lobby/team"
+                    }
+                  },
+                  "팀 변경 불가 모드": {
+                    "summary": "팀 변경 불가 모드",
+                    "value": {
+                      "errorCode": "TEAM_CHANGE_NOT_ALLOWED_IN_MODE",
+                      "title": "팀 변경 불가 모드",
+                      "status": 400,
+                      "detail": "이 게임 모드에서는 팀을 바꿀 수 없습니다.",
                       "instance": "/api/games/{gameId}/lobby/team"
                     }
                   },
@@ -8067,7 +8107,7 @@
           "Location"
         ],
         "summary": "게임 현재 상태 조회",
-        "description": "현재 게임 상태를 조회합니다. 소켓 재연결 시 게임 화면(상태) 복원에 활용됩니다.\n\n- 가장 최근 도둑 위치 공개 시점의 위치를 기준으로 목록을 응답합니다.\n\n**응답 내용**\n- `runnerLocations`: 마지막 위치 공개 주기에 찍힌 생존 도둑들의 위치\n- `participants`: 전체 참가자의 팀·상태 현황\n\n**runnerLocations 반환 조건**\n\n| 게임 단계 | runnerLocations |\n|---|---|\n| 경찰 대기 시간 중 (POLICE_WAITING) | 빈 배열 |\n| 경찰 출동 후 첫 위치 공개 전 | 빈 배열 |\n| 첫 위치 공개 이후 | 생존 도둑 위치 목록 (JAILED 제외) |\n\n> 경찰 대기 시간 중에는 경찰·도둑 구분 없이 모두 빈 배열이 반환됩니다.\n",
+        "description": "현재 게임 상태를 조회합니다. 소켓 재연결 시 게임 화면(상태) 복원에 활용됩니다.\n\n- 가장 최근 도둑 위치 공개 시점의 위치를 기준으로 목록을 응답합니다.\n\n**응답 내용**\n- `runnerLocations`: 마지막 위치 공개 주기에 찍힌 생존 도둑들의 위치\n- `participants`: 전체 참가자의 팀·상태 현황\n- `chaserVisionRadiusInMeters`, `runnerVisionRadiusInMeters`: 좀비 모드의 현재 시야 반경(m). null 이면 구역 전체, 좀비 모드가 아니면 항상 null\n\n**좀비 모드**\n- `runnerLocations`에 좀비 위치도 들어가고, 각 위치의 `team`으로 구분한다\n- 시작할 때 서버가 팀을 정하므로, 게임 시작 후 `participants`에서 내 팀을 확인한다\n\n**runnerLocations 반환 조건**\n\n| 게임 단계 | runnerLocations |\n|---|---|\n| 경찰 대기 시간 중 (POLICE_WAITING) | 빈 배열 |\n| 경찰 출동 후 첫 위치 공개 전 | 빈 배열 |\n| 첫 위치 공개 이후 | 생존 도둑 위치 목록 (JAILED 제외) |\n\n> 경찰 대기 시간 중에는 경찰·도둑 구분 없이 모두 빈 배열이 반환됩니다.\n",
         "operationId": "getGameState",
         "parameters": [
           {
@@ -10464,6 +10504,14 @@
             "description": "무전 사용 여부. 보내지 않으면 false",
             "nullable": true,
             "example": false
+          },
+          "startChaserCount": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "좀비 모드의 시작 좀비 수. 1 이상, 최대 참가 인원 미만. null 이면 1",
+            "format": "int32",
+            "nullable": true,
+            "example": 1
           }
         }
       },
@@ -10476,7 +10524,8 @@
             "example": "COPS_AND_ROBBERS",
             "enum": [
               "COPS_AND_ROBBERS",
-              "TAG"
+              "TAG",
+              "ZOMBIE"
             ]
           },
           "roundDurationMinutes": {
@@ -10514,6 +10563,12 @@
             "type": "boolean",
             "description": "무전 사용 여부",
             "example": false
+          },
+          "startChaserCount": {
+            "type": "integer",
+            "description": "좀비 모드의 시작 좀비 수",
+            "format": "int32",
+            "example": 1
           },
           "policeWaitMinutes": {
             "type": "integer",
@@ -10628,7 +10683,8 @@
             "example": "TAG",
             "enum": [
               "COPS_AND_ROBBERS",
-              "TAG"
+              "TAG",
+              "ZOMBIE"
             ]
           },
           "area": {
@@ -10737,7 +10793,8 @@
             "example": "TAG",
             "enum": [
               "COPS_AND_ROBBERS",
-              "TAG"
+              "TAG",
+              "ZOMBIE"
             ]
           },
           "settings": {
@@ -11287,7 +11344,8 @@
             "example": "COPS_AND_ROBBERS",
             "enum": [
               "COPS_AND_ROBBERS",
-              "TAG"
+              "TAG",
+              "ZOMBIE"
             ]
           }
         }
@@ -11317,7 +11375,8 @@
             "example": "COPS_AND_ROBBERS",
             "enum": [
               "COPS_AND_ROBBERS",
-              "TAG"
+              "TAG",
+              "ZOMBIE"
             ]
           },
           "roundDurationMinutes": {
@@ -11355,6 +11414,12 @@
             "type": "boolean",
             "description": "무전 사용 여부",
             "example": false
+          },
+          "startChaserCount": {
+            "type": "integer",
+            "description": "좀비 모드의 시작 좀비 수",
+            "format": "int32",
+            "example": 1
           },
           "createdAt": {
             "type": "string",
@@ -11482,7 +11547,8 @@
             "example": "COPS_AND_ROBBERS",
             "enum": [
               "COPS_AND_ROBBERS",
-              "TAG"
+              "TAG",
+              "ZOMBIE"
             ]
           }
         }
@@ -12244,6 +12310,12 @@
             "description": "무전 사용 여부",
             "example": false
           },
+          "startChaserCount": {
+            "type": "integer",
+            "description": "좀비 모드의 시작 좀비 수",
+            "format": "int32",
+            "example": 1
+          },
           "isStarted": {
             "type": "boolean",
             "description": "게임 시작 여부",
@@ -12265,7 +12337,8 @@
             "example": "COPS_AND_ROBBERS",
             "enum": [
               "COPS_AND_ROBBERS",
-              "TAG"
+              "TAG",
+              "ZOMBIE"
             ]
           },
           "policeWaitMinutes": {
@@ -12286,12 +12359,13 @@
             "example": "COPS_AND_ROBBERS",
             "enum": [
               "COPS_AND_ROBBERS",
-              "TAG"
+              "TAG",
+              "ZOMBIE"
             ]
           },
           "runnerLocations": {
             "type": "array",
-            "description": "마지막 공개된 생존 도둑 위치 목록",
+            "description": "마지막 공개된 위치 목록. 좀비 모드는 양 팀 위치가 모두 들어감",
             "items": {
               "$ref": "#/components/schemas/RunnerLocationInfo"
             }
@@ -12302,6 +12376,20 @@
             "items": {
               "$ref": "#/components/schemas/ParticipantInfo"
             }
+          },
+          "chaserVisionRadiusInMeters": {
+            "type": "integer",
+            "description": "쫓는 쪽 시야 반경(m). null 이면 구역 전체 (좀비 모드에서만 값이 있음)",
+            "format": "int32",
+            "nullable": true,
+            "example": 136
+          },
+          "runnerVisionRadiusInMeters": {
+            "type": "integer",
+            "description": "쫓기는 쪽 시야 반경(m). null 이면 구역 전체 (좀비 모드에서만 값이 있음)",
+            "format": "int32",
+            "nullable": true,
+            "example": 104
           },
           "robberLocations": {
             "type": "array",
@@ -12358,6 +12446,14 @@
           "nickname": {
             "type": "string",
             "description": "닉네임"
+          },
+          "team": {
+            "type": "string",
+            "description": "팀",
+            "enum": [
+              "POLICE",
+              "ROBBER"
+            ]
           },
           "latitude": {
             "type": "number",
@@ -12516,7 +12612,8 @@
             "example": "COPS_AND_ROBBERS",
             "enum": [
               "COPS_AND_ROBBERS",
-              "TAG"
+              "TAG",
+              "ZOMBIE"
             ]
           },
           "winnerTeam": {

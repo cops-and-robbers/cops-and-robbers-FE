@@ -1,6 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:ui';
 
 import 'package:dio/dio.dart';
+import 'package:stomp_dart_client/stomp_dart_client.dart';
+import 'package:cops_and_robbers/core/constants/game_team.dart';
+import 'package:cops_and_robbers/core/theme/role_theme_provider.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +22,7 @@ import 'package:cops_and_robbers/features/auth/presentation/providers/token_prov
 import 'package:cops_and_robbers/features/session/presentation/providers/game_participant_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cops_and_robbers/core/constants/game_mode.dart';
 import 'package:cops_and_robbers/core/i18n/locale_provider.dart';
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
 
@@ -77,8 +83,15 @@ class _FakeGameSystemApi implements GameSystemApi {
   @override
   Future<GameAreaModel> getArea(int gameId) => throw UnimplementedError();
 
+  /// 복구 조회(`GET /state`)가 돌려줄 응답. null이면 호출 자체가 테스트 실수다.
+  GameStateModel? gameState;
+  int gameStateCalls = 0;
+
   @override
-  Future<GameStateModel> getGameState(int gameId) => throw UnimplementedError();
+  Future<GameStateModel> getGameState(int gameId) async {
+    gameStateCalls++;
+    return gameState ?? (throw UnimplementedError());
+  }
 }
 
 ProviderContainer _container({required _FakeGameSystemApi api}) {
@@ -164,6 +177,26 @@ class _EventInjectableDatasource extends GameEventStompDatasource {
       ),
     );
   }
+
+  void emitReveal({
+    required List<Map<String, dynamic>> locations,
+    int? chaser,
+    int? runner,
+  }) {
+    _events.add(
+      GameEventModel(
+        type: GameEventType.locationReveal,
+        timestamp: DateTime.now().toUtc().toIso8601String(),
+        data: {
+          'locations': locations,
+          'chaserVisionRadiusInMeters': chaser,
+          'runnerVisionRadiusInMeters': runner,
+        },
+      ),
+    );
+  }
+
+  void emitConnected() => connections.add(StompConnectionState.connected);
 
   void emitStart() {
     _events.add(
@@ -910,6 +943,555 @@ void main() {
       );
     });
   });
+
+  group('좀비 모드 위치 공개와 시야', () {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
+    Future<(ProviderContainer, _EventInjectableDatasource)> connected() async {
+      final ds = _EventInjectableDatasource();
+      final c = _eventContainer(
+        datasource: ds,
+        myParticipantId: 100,
+        isEventGame: false,
+      );
+      await c
+          .read(gameEventNotifierProvider.notifier)
+          .connectAndSubscribe(1, team: 'police');
+      return (c, ds);
+    }
+
+    Map<String, dynamic> at(int id, String? team, double lat) => {
+      'participantId': id,
+      'team': ?team,
+      'latitude': lat,
+      'longitude': 127.07,
+    };
+
+    Future<void> tick() => Future<void>.delayed(Duration.zero);
+
+    // 구역 반경 500m, 생존자 8명 중 2명 감염 → 서버가 양쪽 300m를 보낸다
+    test(
+      'reveal_stores_each_side_and_both_radii_when_zombie_room_reveals_locations',
+      () async {
+        final (c, ds) = await connected();
+        ds.emitReveal(
+          locations: [at(11, 'POLICE', 37.55), at(22, 'ROBBER', 37.551)],
+          chaser: 300,
+          runner: 300,
+        );
+        await tick();
+        final s = c.read(gameEventNotifierProvider);
+        expect(s.revealedTeams, {11: 'POLICE', 22: 'ROBBER'});
+        expect(
+          (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
+          (300, 300),
+        );
+      },
+    );
+
+    // 절반(4명)이 감염되면 생존자 시야가 구역 전체(null)로 풀린다
+    test(
+      'survivor_radius_becomes_unlimited_when_next_reveal_sends_null_after_300',
+      () async {
+        final (c, ds) = await connected();
+        final locs = [at(11, 'POLICE', 37.55), at(22, 'ROBBER', 37.551)];
+        ds.emitReveal(locations: locs, chaser: 300, runner: 300);
+        await tick();
+        ds.emitReveal(locations: locs, chaser: 100, runner: null);
+        await tick();
+        final s = c.read(gameEventNotifierProvider);
+        expect(
+          (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
+          (100, null),
+        );
+      },
+    );
+
+    test(
+      'reveal_has_no_radii_and_all_runner_sides_when_room_is_cops_and_robbers',
+      () async {
+        final (c, ds) = await connected();
+        ds.emitReveal(locations: [at(22, null, 37.55)]);
+        await tick();
+        final s = c.read(gameEventNotifierProvider);
+        expect(s.revealedTeams, {22: 'ROBBER'});
+        expect(
+          (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
+          (null, null),
+        );
+      },
+    );
+
+    late _FakeGameSystemApi lastApi;
+
+    Future<ProviderContainer> connectAs({
+      GameMode mode = GameMode.zombie,
+      GameStateModel state = const GameStateModel(
+        runnerVisionRadiusInMeters: 100,
+      ),
+      Future<void> Function(_EventInjectableDatasource ds)? beforeConnected,
+      required Duration startedAgo,
+      required int policeWaitMinutes,
+      int locationRevealIntervalMinutes = 5,
+    }) async {
+      final ds = _EventInjectableDatasource();
+      final api = _FakeGameSystemApi()..gameState = state;
+      lastApi = api;
+      final c = ProviderContainer(
+        overrides: [
+          gameEventStompDatasourceProvider.overrideWithValue(ds),
+          gameSystemApiProvider.overrideWithValue(api),
+          tokenProviderProvider.overrideWithValue(_FakeTokenProvider()),
+        ],
+      );
+      c.listen(gameEventNotifierProvider, (_, _) {}, fireImmediately: true);
+      addTearDown(c.dispose);
+      final info = c.read(gameParticipantNotifierProvider.notifier);
+      info.setGameInfo(
+        gameId: 1,
+        nickname: '민수',
+        participantId: 100,
+        gameMode: mode,
+      );
+      info.initFromLobby(
+        participantId: 100,
+        policeWaitMinutes: policeWaitMinutes,
+        locationRevealIntervalMinutes: locationRevealIntervalMinutes,
+      );
+      info.setGameStartTime(
+        DateTime.now().subtract(startedAgo).toUtc().toIso8601String(),
+      );
+      await c
+          .read(gameEventNotifierProvider.notifier)
+          .connectAndSubscribe(1, team: 'police');
+      await beforeConnected?.call(ds);
+      ds.emitConnected();
+      await tick();
+      await tick();
+      return c;
+    }
+
+    // 좀비 방이 막 시작됐다. 좀비는 3분 대기 중이고 아직 공개가 한 번도 없다.
+    // 서버 /state: 위치 목록은 비어 있고 생존자 시야는 구역 반경의 20%인 100m.
+    test(
+      'survivor_sight_is_100m_when_zombie_game_connects_before_the_first_reveal',
+      () async {
+        final c = await connectAs(
+          startedAgo: const Duration(seconds: 10),
+          policeWaitMinutes: 3,
+        );
+        final s = c.read(gameEventNotifierProvider);
+        expect(
+          (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
+          (null, 100),
+        );
+        expect(s.robberLocations, isEmpty);
+      },
+    );
+
+    // 방장이 위치 공유 간격을 0(공유 안 함)으로 둔 방 — 공개 이벤트가 오지 않아도 시야는 있어야 한다
+    test(
+      'survivor_sight_is_known_when_zombie_room_never_shares_locations',
+      () async {
+        final c = await connectAs(
+          startedAgo: const Duration(minutes: 10),
+          policeWaitMinutes: 3,
+          locationRevealIntervalMinutes: 0,
+        );
+        expect(c.read(gameEventNotifierProvider).runnerVisionRadiusMeters, 100);
+      },
+    );
+
+    // 경찰과 도둑 방: 내 경찰 출발 대기(3분) 중에 소켓이 붙는다 — 기존대로 조회 자체를 안 한다
+    test(
+      'recovery_does_not_ask_server_when_cops_and_robbers_police_is_still_waiting',
+      () async {
+        final c = await connectAs(
+          mode: GameMode.copsAndRobbers,
+          startedAgo: const Duration(seconds: 10),
+          policeWaitMinutes: 3,
+        );
+        final s = c.read(gameEventNotifierProvider);
+        expect(lastApi.gameStateCalls, 0);
+        expect(s.runnerVisionRadiusMeters, isNull);
+        expect(s.robberLocations, isEmpty);
+      },
+    );
+
+    // 경찰과 도둑 방: 이미 지도에 찍힌 도둑이 재연결 때 빈 목록 응답으로 지워지면 안 된다
+    test(
+      'shown_robber_stays_when_cops_and_robbers_server_returns_empty_list_on_reconnect',
+      () async {
+        final c = await connectAs(
+          mode: GameMode.copsAndRobbers,
+          state: const GameStateModel(),
+          startedAgo: const Duration(minutes: 10),
+          policeWaitMinutes: 3,
+          beforeConnected: (ds) async {
+            ds.emitReveal(locations: [at(22, null, 37.55)]);
+            await tick();
+          },
+        );
+        expect(lastApi.gameStateCalls, 1);
+        expect(c.read(gameEventNotifierProvider).robberLocations.keys, [22]);
+      },
+    );
+
+    // 술래잡기 방: 서버가 반경을 줘도(원래는 항상 null) 이 모드는 시야 반경을 상태에 넣지 않는다
+    test(
+      'sight_radius_stays_null_when_hide_and_seek_room_reconnects',
+      () async {
+        final c = await connectAs(
+          mode: GameMode.hideAndSeek,
+          startedAgo: const Duration(minutes: 10),
+          policeWaitMinutes: 3,
+        );
+        final s = c.read(gameEventNotifierProvider);
+        expect(lastApi.gameStateCalls, 1);
+        expect(
+          (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
+          (null, null),
+        );
+      },
+    );
+  });
+
+  group('좀비 모드 감염', () {
+    // GAME_OVER 처리가 백그라운드 인프라를 끄며 WidgetsBinding을 쓴다.
+    TestWidgetsFlutterBinding.ensureInitialized();
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
+    late _StompBoundaryDatasource datasource;
+    late ProviderContainer container;
+    late GameEventNotifier notifier;
+
+    /// 10명 방(시작 좀비 2명)에 [team]으로 들어와 STOMP 연결까지 마친다.
+    Future<void> enter({
+      required int myParticipantId,
+      required String team,
+      GameMode mode = GameMode.zombie,
+      bool connected = true,
+    }) async {
+      datasource = _StompBoundaryDatasource();
+      container = ProviderContainer(
+        overrides: [
+          gameEventStompDatasourceProvider.overrideWithValue(datasource),
+          gameSystemApiProvider.overrideWithValue(_FakeGameSystemApi()),
+          tokenProviderProvider.overrideWithValue(_FakeTokenProvider()),
+        ],
+      );
+      container.listen(
+        gameEventNotifierProvider,
+        (_, _) {},
+        fireImmediately: true,
+      );
+      addTearDown(container.dispose);
+      // 배너 문구를 한국어로 고정한다(기본값은 기기 언어를 따른다)
+      await container
+          .read(appLocaleProvider.notifier)
+          .setLocale(const Locale('ko'));
+      container.read(gameParticipantNotifierProvider.notifier)
+        ..setGameInfo(
+          gameId: 1,
+          nickname: '지우',
+          team: team,
+          participantId: myParticipantId,
+          gameMode: mode,
+        )
+        ..setGameStartTime(DateTime.now().toUtc().toIso8601String());
+      notifier = container.read(gameEventNotifierProvider.notifier)
+        ..setLocalParticipantId(myParticipantId);
+      await notifier.connectAndSubscribe(1, team: team.toLowerCase());
+      if (connected) datasource.simulateConnected();
+    }
+
+    Future<void> startAsSurvivor({required int myParticipantId}) =>
+        enter(myParticipantId: myParticipantId, team: GameTeam.robber);
+
+    Future<void> emit(Map<String, dynamic> event) async {
+      datasource.deliverSystem(event);
+      await Future<void>.delayed(Duration.zero); // broadcast 전달 대기
+    }
+
+    Map<String, dynamic> arrestEvent(Map<String, dynamic> data) => {
+      'type': 'ARREST',
+      'data': data,
+    };
+
+    Map<String, dynamic> gameOverEvent({
+      required String winnerTeam,
+      required String reason,
+    }) => {
+      'type': 'GAME_OVER',
+      'data': {'winnerTeam': winnerTeam, 'reason': reason},
+    };
+
+    Map<String, dynamic> revealEvent({
+      required List<Map<String, dynamic>> locations,
+    }) => {
+      'type': 'LOCATION_REVEAL',
+      'timestamp': DateTime.now().toUtc().toIso8601String(),
+      'data': {'locations': locations},
+    };
+
+    // 10명 방, 좀비 민수(11)가 생존자 지우(22)를 잡았다. 남은 생존자 7명.
+    Map<String, dynamic> infection({int? chaserId = 11, int runnerId = 22}) => {
+      if (chaserId != null)
+        'police': {
+          'participantId': chaserId,
+          'nickname': '민수',
+          'status': 'ALIVE',
+        },
+      'robber': {
+        'participantId': runnerId,
+        'nickname': '지우',
+        'status': 'ALIVE',
+      },
+      'remainingThieves': 7,
+    };
+
+    test(
+      'arrest_announces_infection_without_jailing_when_room_is_zombie_mode',
+      () async {
+        await enter(myParticipantId: 33, team: GameTeam.robber);
+        await emit(arrestEvent(infection()));
+        final s = container.read(gameEventNotifierProvider);
+        expect(s.arrestedParticipantIds, isEmpty);
+        expect(s.remainingThieves, 7);
+        expect(s.arrestEventCount, 1);
+        expect(s.bannerMessage, '[민수]님이 [지우]님을 감염시켰어요!');
+      },
+    );
+
+    test(
+      'i_become_zombie_and_listen_on_zombie_ping_channel_when_i_am_infected',
+      () async {
+        await startAsSurvivor(myParticipantId: 22);
+        await emit(arrestEvent(infection(runnerId: 22)));
+        expect(
+          container.read(gameParticipantNotifierProvider)!.team,
+          GameTeam.police,
+        );
+        expect(container.read(roleThemeProvider), isTrue);
+        expect(datasource.pingTeam, 'police');
+      },
+    );
+
+    // 마지막 생존자인 내가 감염되면 바로 뒤에 GAME_OVER가 온다. 시스템 채널을 끊었다 다시 걸면 그것을 놓친다.
+    test(
+      'system_channel_stays_subscribed_and_game_over_arrives_when_i_am_the_last_one_infected',
+      () async {
+        await startAsSurvivor(myParticipantId: 22);
+        final before = datasource.systemSubscribeCount; // 처음 연결 때의 1번
+        await emit(arrestEvent(infection(runnerId: 22)));
+        await emit(gameOverEvent(winnerTeam: 'POLICE', reason: 'ALL_ARRESTED'));
+        expect(datasource.systemSubscribeCount, before); // 다시 구독하지 않았다
+        expect(datasource.pingTeam, 'police'); // 핑만 좀비 쪽으로 바뀌었다
+        expect(container.read(gameEventNotifierProvider).isGameOver, isTrue);
+      },
+    );
+
+    test('my_team_stays_survivor_when_someone_else_is_infected', () async {
+      await startAsSurvivor(myParticipantId: 33);
+      await emit(arrestEvent(infection(runnerId: 22)));
+      expect(
+        container.read(gameParticipantNotifierProvider)!.team,
+        GameTeam.robber,
+      );
+      expect(datasource.pingTeam, 'robber');
+    });
+
+    test(
+      'infected_player_moves_to_zombie_side_on_map_when_last_reveal_showed_them_as_survivor',
+      () async {
+        await enter(myParticipantId: 11, team: GameTeam.police);
+        await emit(
+          revealEvent(
+            locations: [
+              {
+                'participantId': 22,
+                'team': 'ROBBER',
+                'latitude': 37.55,
+                'longitude': 127.07,
+              },
+            ],
+          ),
+        );
+        await emit(arrestEvent(infection()));
+        expect(
+          container.read(gameEventNotifierProvider).revealedTeams[22],
+          'POLICE',
+        );
+      },
+    );
+
+    test(
+      'banner_names_only_the_infected_when_survivor_stayed_outside_the_zone',
+      () async {
+        await enter(myParticipantId: 33, team: GameTeam.robber);
+        await emit(
+          arrestEvent(infection(chaserId: null)),
+        ); // 강제 체포는 chaser가 null
+        expect(
+          container.read(gameEventNotifierProvider).bannerMessage,
+          '[지우]님이 구역 밖에 오래 있어서 감염됐어요!',
+        );
+      },
+    );
+
+    test(
+      'scanned_survivor_is_not_jailed_optimistically_when_room_is_zombie_mode',
+      () async {
+        await enter(myParticipantId: 11, team: GameTeam.police);
+        await notifier.arrestRobber(1, 22);
+        expect(
+          container.read(gameEventNotifierProvider).arrestedParticipantIds,
+          isEmpty,
+        );
+      },
+    );
+
+    test(
+      'i_become_zombie_when_reconnect_roster_lists_me_among_chasers',
+      () async {
+        await startAsSurvivor(myParticipantId: 22);
+        notifier.adoptTeam(GameTeam.police);
+        expect(
+          container.read(gameParticipantNotifierProvider)!.team,
+          GameTeam.police,
+        );
+        expect(datasource.pingTeam, 'police');
+      },
+    );
+
+    // 방금 감염됐는데, 감염 전에 떠난 /participants 응답이 늦게 도착해 나를 생존자로 적어 왔다
+    test(
+      'my_team_stays_zombie_when_stale_roster_lists_me_as_survivor',
+      () async {
+        await startAsSurvivor(myParticipantId: 22);
+        await emit(arrestEvent(infection(runnerId: 22)));
+        notifier.adoptTeam(GameTeam.robber);
+        expect(
+          container.read(gameParticipantNotifierProvider)!.team,
+          GameTeam.police,
+        );
+        expect(datasource.pingTeam, 'police');
+      },
+    );
+
+    // 연결이 서기 전에 재연결 명단이 나를 좀비로 적어 왔다 — 연결되면 처음부터 좀비 핑을 듣는다
+    test(
+      'first_connection_listens_on_zombie_ping_when_team_was_adopted_before_connecting',
+      () async {
+        await enter(
+          myParticipantId: 22,
+          team: GameTeam.robber,
+          connected: false,
+        );
+        notifier.adoptTeam(GameTeam.police);
+        expect(datasource.systemSubscribeCount, 0); // 연결 전에는 아무것도 구독하지 않는다
+        datasource.simulateConnected();
+        expect(datasource.pingTeam, 'police');
+        expect(datasource.systemSubscribeCount, 1);
+      },
+    );
+
+    // 회귀: 기존 두 모드에서 내가 잡히면 수감되고, 팀·핑 채널은 그대로다
+    for (final mode in [GameMode.copsAndRobbers, GameMode.hideAndSeek]) {
+      test(
+        'caught_robber_is_jailed_and_keeps_team_when_room_is_${mode.name}',
+        () async {
+          await enter(myParticipantId: 22, team: GameTeam.robber, mode: mode);
+          await emit(arrestEvent(infection(runnerId: 22)));
+          final s = container.read(gameEventNotifierProvider);
+          expect(s.arrestedParticipantIds, {22});
+          expect(s.arrestEventCount, 1);
+          expect(
+            container.read(gameParticipantNotifierProvider)!.team,
+            GameTeam.robber,
+          );
+          expect(datasource.pingTeam, 'robber');
+        },
+      );
+    }
+  });
+}
+
+/// STOMP 클라이언트 경계 fake — 목적지별 구독·해제를 기록하고,
+/// 지금 살아 있는 구독에만 프레임을 전달한다(해제된 채널의 메시지는 사라진다).
+class _RecordingStompClient implements StompClient {
+  final _active = <String, (Object, StompFrameCallback)>{};
+  final subscribed = <String>[];
+
+  Iterable<String> get activeDestinations => _active.keys;
+
+  @override
+  StompUnsubscribe subscribe({
+    required String destination,
+    required StompFrameCallback callback,
+    Map<String, String>? headers,
+  }) {
+    final token = Object();
+    subscribed.add(destination);
+    _active[destination] = (token, callback);
+    return ({Map<String, String>? unsubscribeHeaders}) {
+      if (identical(_active[destination]?.$1, token)) {
+        _active.remove(destination);
+      }
+    };
+  }
+
+  void deliver(String destination, Map<String, dynamic> body) =>
+      _active[destination]?.$2(
+        StompFrame(command: 'MESSAGE', body: jsonEncode(body)),
+      );
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+/// 실제 [GameEventStompDatasource]의 구독 로직을 그대로 쓰고 STOMP 클라이언트만 바꾼 fake.
+class _StompBoundaryDatasource extends GameEventStompDatasource {
+  final _client = _RecordingStompClient();
+  bool _connected = false;
+
+  @override
+  StompClient? get stompClient => _client;
+
+  @override
+  StompConnectionState get currentState => _connected
+      ? StompConnectionState.connected
+      : StompConnectionState.disconnected;
+
+  @override
+  void connect(String wsUrl, String accessToken) {
+    // no-op (실제 WS 연결 차단) — 연결 성공은 [simulateConnected]로 재현한다
+  }
+
+  void simulateConnected() {
+    _connected = true;
+    onConnected();
+  }
+
+  /// 지금 핑을 듣는 편(앱 키). 핑 구독이 하나가 아니면 그 목록을 그대로 돌려 단언이 깨지게 한다.
+  String get pingTeam {
+    final pings = _client.activeDestinations
+        .where((d) => d.contains('/ping/'))
+        .toList();
+    if (pings.length != 1) return pings.toString();
+    return switch (pings.single.split('/').last) {
+      'chaser' => 'police',
+      'runner' => 'robber',
+      final other => other,
+    };
+  }
+
+  int get systemSubscribeCount =>
+      _client.subscribed.where((d) => d.endsWith('/system')).length;
+
+  void deliverSystem(Map<String, dynamic> event) =>
+      _client.deliver('/subscribe/game/1/system', event);
 }
 
 /// load/save 모두 throw — 영속화 실패가 체포 성공을 무효화하지 않는지 검증용.

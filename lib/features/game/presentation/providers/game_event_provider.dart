@@ -137,6 +137,16 @@ class GameEventState {
   /// LOCATION_REVEAL 수신 시 갱신되는 도둑 위치 목록 (participantId → 위치)
   final Map<int, LatLngModel> robberLocations;
 
+  /// 공개된 위치 주인의 팀 (participantId → 'POLICE' | 'ROBBER').
+  /// 서버가 팀을 안 보내는 방(경찰과 도둑·술래잡기)은 모두 'ROBBER'.
+  final Map<int, String> revealedTeams;
+
+  /// 좀비 모드 쫓는 쪽(좀비) 시야 반경(m). null이면 구역 전체 또는 좀비 모드가 아님
+  final int? chaserVisionRadiusMeters;
+
+  /// 좀비 모드 쫓기는 쪽(생존자) 시야 반경(m). null이면 구역 전체 또는 좀비 모드가 아님
+  final int? runnerVisionRadiusMeters;
+
   /// 경찰이 검거한 운영진(도둑) ID 집합 (이벤트 모드 전용, 로컬 영속).
   /// 전역 arrestedParticipantIds와 분리 — 재동기화/도둑 ALIVE에 영향 없음.
   final Set<int> myArrestedRobberIds;
@@ -195,6 +205,9 @@ class GameEventState {
     this.isEscapeInFlight = false,
     this.localArrestRevision = 0,
     this.robberLocations = const {},
+    this.revealedTeams = const {},
+    this.chaserVisionRadiusMeters,
+    this.runnerVisionRadiusMeters,
     this.myArrestedRobberIds = const {},
     this.myArrestSeq = 0,
     this.lastMyArrestNickname,
@@ -227,6 +240,9 @@ class GameEventState {
     bool? isEscapeInFlight,
     int? localArrestRevision,
     Map<int, LatLngModel>? robberLocations,
+    Map<int, String>? revealedTeams,
+    Object? chaserVisionRadiusMeters = _sentinel,
+    Object? runnerVisionRadiusMeters = _sentinel,
     Set<int>? myArrestedRobberIds,
     int? myArrestSeq,
     Object? lastMyArrestNickname = _sentinel,
@@ -284,6 +300,13 @@ class GameEventState {
       isEscapeInFlight: isEscapeInFlight ?? this.isEscapeInFlight,
       localArrestRevision: localArrestRevision ?? this.localArrestRevision,
       robberLocations: robberLocations ?? this.robberLocations,
+      revealedTeams: revealedTeams ?? this.revealedTeams,
+      chaserVisionRadiusMeters: chaserVisionRadiusMeters == _sentinel
+          ? this.chaserVisionRadiusMeters
+          : chaserVisionRadiusMeters as int?,
+      runnerVisionRadiusMeters: runnerVisionRadiusMeters == _sentinel
+          ? this.runnerVisionRadiusMeters
+          : runnerVisionRadiusMeters as int?,
       myArrestedRobberIds: myArrestedRobberIds ?? this.myArrestedRobberIds,
       myArrestSeq: myArrestSeq ?? this.myArrestSeq,
       lastMyArrestNickname: lastMyArrestNickname == _sentinel
@@ -337,6 +360,23 @@ class GameEventNotifier extends _$GameEventNotifier {
   /// game_page가 연결 시 1회 주입(잡은/잡힌 위치 기록·로컬 이벤트 판정용).
   void setLocalParticipantId(int participantId) {
     _myParticipantId = participantId;
+  }
+
+  /// 내 팀을 [team](`POLICE`/`ROBBER`)으로 바꾸고 핑 채널만 새 편으로 옮긴다.
+  ///
+  /// 시스템 채널은 다시 구독하지 않는다(그 사이 이벤트 유실 방지). 감염 모드에서는
+  /// 달아나는 쪽 → 쫓는 쪽만 받는다 — 감염 전에 떠난 늦은 명단이 나를 생존자로
+  /// 적어 와도 좀비가 생존자로 돌아가지 않는다.
+  void adoptTeam(String team) {
+    final participant = ref.read(gameParticipantNotifierProvider.notifier);
+    final current = ref.read(gameParticipantNotifierProvider)?.team;
+    if (GameTeam.isPolice(current) == GameTeam.isPolice(team)) return;
+    if (_gameMode.infectsOnCatch && !GameTeam.isPolice(team)) return;
+
+    participant.setTeam(team);
+    final key = GameTeam.toLowerKey(team);
+    _team = key; // 이후 재연결도 새 팀으로 구독한다
+    ref.read(gameEventStompDatasourceProvider).resubscribePing(key);
   }
 
   @override
@@ -510,12 +550,14 @@ class GameEventNotifier extends _$GameEventNotifier {
     // race condition 방어: API 호출 중인 체포 대상 추적
     _pendingArrestId = robberParticipantId;
 
+    // 좀비 모드는 잡혀도 수감되지 않으므로(감염) 수감 집합에 미리 넣지 않는다.
+    final jails = !_gameMode.infectsOnCatch;
+
     // 낙관적 업데이트: STOMP 이벤트 도착 전 즉시 UI 반영
     state = state.copyWith(
-      arrestedParticipantIds: {
-        ...state.arrestedParticipantIds,
-        robberParticipantId,
-      },
+      arrestedParticipantIds: jails
+          ? {...state.arrestedParticipantIds, robberParticipantId}
+          : null,
       isApiLoading: true,
     );
     try {
@@ -538,9 +580,9 @@ class GameEventNotifier extends _$GameEventNotifier {
         // STOMP 확인 없음 → 낙관적 업데이트 rollback
         _pendingArrestId = null;
         state = state.copyWith(
-          arrestedParticipantIds: state.arrestedParticipantIds.difference({
-            robberParticipantId,
-          }),
+          arrestedParticipantIds: jails
+              ? state.arrestedParticipantIds.difference({robberParticipantId})
+              : null,
           isApiLoading: false,
           errorMessage: '체포 요청 실패',
         );
@@ -881,18 +923,22 @@ class GameEventNotifier extends _$GameEventNotifier {
   void _handleLocationReveal(Map<String, dynamic> data, String timestamp) {
     final locationsList = (data['locations'] as List<dynamic>?) ?? [];
     Map<int, LatLngModel>? newLocations;
+    Map<int, String>? newTeams;
     if (locationsList.isNotEmpty) {
       final entries = <int, LatLngModel>{};
+      final teams = <int, String>{};
       for (final loc in locationsList) {
         final pid = (loc['participantId'] as num?)?.toInt();
         final lat = (loc['latitude'] as num?)?.toDouble();
         final lng = (loc['longitude'] as num?)?.toDouble();
         if (pid != null && lat != null && lng != null) {
           entries[pid] = LatLngModel(latitude: lat, longitude: lng);
+          teams[pid] = loc['team'] as String? ?? GameTeam.robber;
         }
       }
       if (entries.isNotEmpty) {
         newLocations = entries;
+        newTeams = teams;
       }
     }
 
@@ -901,6 +947,12 @@ class GameEventNotifier extends _$GameEventNotifier {
       lastLocationRevealTime: revealTime,
       bannerMessage: _localizeGameEvent(GameEventMessageKey.locationReveal),
       robberLocations: newLocations ?? state.robberLocations,
+      revealedTeams: newTeams ?? state.revealedTeams,
+      // 반경은 null(구역 전체)도 값이다 — 이전 값을 남기지 않고 그대로 덮어쓴다
+      chaserVisionRadiusMeters: (data['chaserVisionRadiusInMeters'] as num?)
+          ?.toInt(),
+      runnerVisionRadiusMeters: (data['runnerVisionRadiusInMeters'] as num?)
+          ?.toInt(),
     );
     _startBannerTimer();
     VibrationService.instance().locationRevealed();
@@ -965,14 +1017,30 @@ class GameEventNotifier extends _$GameEventNotifier {
 
     // 구역 밖에 오래 있던 도둑이 스스로 잡힌 경우 서버가 police를 null로 보낸다 (#668)
     final forced = police == null;
-    final isLocalArrestEvent = robberPid == _myParticipantId;
+
+    // 좀비 모드: 잡힌 생존자는 수감되지 않고 좀비가 된다. payload에 팀이 없으므로 방 모드로 판정한다.
+    // 수감 집합은 건드리지 않는다 — 수감 오버레이·구역 이탈 감지 중단·위치 전송 차단이 이 집합을 본다.
+    final infects = _gameMode.infectsOnCatch;
+    final revealed = state.revealedTeams;
+
+    // 수감 주기(탈옥 요청 세대·revision)는 실제로 수감될 때만 바뀐다.
+    final isLocalArrestEvent = !infects && robberPid == _myParticipantId;
     if (isLocalArrestEvent) _invalidateEscapeRequest();
 
     state = state.copyWith(
-      arrestedParticipantIds: {...state.arrestedParticipantIds, robberPid},
-      escapedParticipantIds: state.escapedParticipantIds.difference({
-        robberPid,
-      }),
+      arrestedParticipantIds: infects
+          ? null
+          : {...state.arrestedParticipantIds, robberPid},
+      escapedParticipantIds: infects
+          ? null
+          : state.escapedParticipantIds.difference({robberPid}),
+      robberParticipantIds: infects
+          ? state.robberParticipantIds?.difference({robberPid})
+          : null,
+      // 마지막 공개에서 생존자로 보인 사람은 지도에서 좀비 쪽으로 옮긴다
+      revealedTeams: infects && revealed.containsKey(robberPid)
+          ? {...revealed, robberPid: GameTeam.police}
+          : null,
       remainingThieves: remaining,
       lastArrestNickname: robberNickname,
       lastArrestPoliceNickname: policeNickname,
@@ -1006,6 +1074,7 @@ class GameEventNotifier extends _$GameEventNotifier {
     // 내가 잡힌 경우(도둑) 잡힌 위치 기록.
     if (robberPid == _myParticipantId) {
       ref.read(playerGameRecordNotifierProvider.notifier).recordCaught();
+      if (infects) adoptTeam(GameTeam.police);
     }
     debugPrint(
       '[GameEventNotifier] ✅ ARREST 이벤트 → robberPid: $robberPid, 남은: $remaining',
@@ -1167,7 +1236,9 @@ class GameEventNotifier extends _$GameEventNotifier {
       return;
     }
     final policeMoveTime = startTime.add(Duration(minutes: policeWaitMinutes));
-    if (DateTime.now().isBefore(policeMoveTime)) {
+    // 좀비 모드는 대기 중에도 시야 반경이 필요해 조회한다
+    final revealsBoth = _gameMode.revealsBothTeams;
+    if (!revealsBoth && DateTime.now().isBefore(policeMoveTime)) {
       debugPrint('[GameEventNotifier] ⏭️ 발자국 복구 skip (경찰 대기 중)');
       return;
     }
@@ -1184,7 +1255,7 @@ class GameEventNotifier extends _$GameEventNotifier {
 
       // dispose 후 state 접근 방지
       if (_isDisposed) return;
-      if (locations.isEmpty) return;
+      if (locations.isEmpty && !revealsBoth) return;
 
       // await 중 새 LOCATION_REVEAL 이벤트가 도착했으면 fetch 결과를 무시
       if (state.lastLocationRevealTime != preRevealTime) {
@@ -1194,6 +1265,15 @@ class GameEventNotifier extends _$GameEventNotifier {
         return;
       }
 
+      // 위치가 비어 있어도 시야 반경은 넣는다 (첫 공개 전·위치 공유 안 하는 방)
+      if (revealsBoth) {
+        state = state.copyWith(
+          chaserVisionRadiusMeters: gameState.chaserVisionRadiusInMeters,
+          runnerVisionRadiusMeters: gameState.runnerVisionRadiusInMeters,
+        );
+        if (locations.isEmpty) return;
+      }
+
       final entries = {
         for (final loc in locations)
           loc.participantId: LatLngModel(
@@ -1201,7 +1281,12 @@ class GameEventNotifier extends _$GameEventNotifier {
             longitude: loc.longitude,
           ),
       };
-      state = state.copyWith(robberLocations: entries);
+      state = state.copyWith(
+        robberLocations: entries,
+        revealedTeams: {
+          for (final loc in locations) loc.participantId: loc.team,
+        },
+      );
       debugPrint('[GameEventNotifier] 📍 재연결 후 도둑 위치 복구: ${entries.length}명');
     } catch (e) {
       // 위치 복구 실패는 치명적이지 않으므로 조용히 처리

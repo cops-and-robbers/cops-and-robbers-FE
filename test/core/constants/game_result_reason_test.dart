@@ -8,6 +8,18 @@ void main() {
   final l10n = lookupAppLocalizations(const Locale('ko'));
 
   group('gameOverReasonMessage', () {
+    test(
+      'game_over_reason_says_infected_and_left_when_room_is_zombie_mode',
+      () {
+        String msg(String reason) =>
+            gameOverReasonMessage(l10n, reason, mode: GameMode.zombie);
+        expect(msg('ALL_ARRESTED'), '생존자가 모두 감염됐어요!');
+        expect(msg('ROBBER_FORFEITED'), '마지막 생존자가 나갔어요!'); // 마지막 생존자가 나감
+        expect(msg('POLICE_FORFEITED'), '좀비가 모두 나갔어요!');
+        expect(msg('TIME_OVER'), l10n.gameOverReasonTimeUp);
+      },
+    );
+
     test('returns_all_arrested_text_when_all_arrested', () {
       expect(
         gameOverReasonMessage(

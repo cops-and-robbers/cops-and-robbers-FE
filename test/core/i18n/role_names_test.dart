@@ -62,4 +62,26 @@ void main() {
     expect(modeName(_l10n('en'), GameMode.hideAndSeek), 'Hide and Seek');
     expect(modeName(_l10n('ja'), GameMode.copsAndRobbers), '警察と泥棒');
   });
+
+  test('role_names_say_zombie_and_survivor_when_room_is_zombie_mode', () {
+    final ko = _l10n('ko');
+    expect(teamName(ko, GameMode.zombie, isPolice: true), '좀비팀');
+    expect(teamName(ko, GameMode.zombie, isPolice: false), '생존자팀');
+    expect(roleLabel(ko, GameMode.zombie, isPolice: true), '좀비');
+    expect(roleLabel(ko, GameMode.zombie, isPolice: false), '생존자');
+    expect(modeName(ko, GameMode.zombie), '좀비');
+  });
+
+  test('by_mode_returns_zombie_text_when_room_is_zombie_mode', () {
+    expect(byMode(GameMode.zombie, classic: 'c', tag: 't', zombie: 'z'), 'z');
+    expect(
+      byMode(GameMode.hideAndSeek, classic: 'c', tag: 't', zombie: 'z'),
+      't',
+    );
+    expect(
+      byMode(GameMode.copsAndRobbers, classic: 'c', tag: 't', zombie: 'z'),
+      'c',
+    );
+    expect(byMode(GameMode.unknown, classic: 'c', tag: 't', zombie: 'z'), 'c');
+  });
 }

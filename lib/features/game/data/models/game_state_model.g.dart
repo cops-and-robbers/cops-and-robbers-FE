@@ -31,6 +31,7 @@ _$RobberLocationInfoModelImpl _$$RobberLocationInfoModelImplFromJson(
   nickname: json['nickname'] as String,
   latitude: (json['latitude'] as num).toDouble(),
   longitude: (json['longitude'] as num).toDouble(),
+  team: json['team'] as String? ?? 'ROBBER',
 );
 
 Map<String, dynamic> _$$RobberLocationInfoModelImplToJson(
@@ -40,6 +41,7 @@ Map<String, dynamic> _$$RobberLocationInfoModelImplToJson(
   'nickname': instance.nickname,
   'latitude': instance.latitude,
   'longitude': instance.longitude,
+  'team': instance.team,
 };
 
 _$GameStateModelImpl _$$GameStateModelImplFromJson(Map<String, dynamic> json) =>
@@ -59,6 +61,10 @@ _$GameStateModelImpl _$$GameStateModelImplFromJson(Map<String, dynamic> json) =>
               )
               .toList() ??
           const [],
+      chaserVisionRadiusInMeters: (json['chaserVisionRadiusInMeters'] as num?)
+          ?.toInt(),
+      runnerVisionRadiusInMeters: (json['runnerVisionRadiusInMeters'] as num?)
+          ?.toInt(),
     );
 
 Map<String, dynamic> _$$GameStateModelImplToJson(
@@ -66,4 +72,6 @@ Map<String, dynamic> _$$GameStateModelImplToJson(
 ) => <String, dynamic>{
   'robberLocations': instance.robberLocations.map((e) => e.toJson()).toList(),
   'participants': instance.participants.map((e) => e.toJson()).toList(),
+  'chaserVisionRadiusInMeters': instance.chaserVisionRadiusInMeters,
+  'runnerVisionRadiusInMeters': instance.runnerVisionRadiusInMeters,
 };

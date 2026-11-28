@@ -30,6 +30,9 @@ abstract class SessionRepository {
 
     /// 방장이 무전을 켰는지. 기본 꺼짐 (#723)
     bool radioEnabled = false,
+
+    /// 시작 좀비 수. 좀비 모드에서만 요청에 싣는다.
+    int? startChaserCount,
   });
 
   /// 대기실 게임 모드 변경 (방장 전용)

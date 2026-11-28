@@ -154,6 +154,9 @@ class GameSettingsRequestModel with _$GameSettingsRequestModel {
     /// 무전 켬 여부 (#723). `PUT /settings`가 통째로 덮어써 항상 싣는다 —
     /// 빠지면 서버가 꺼짐으로 되돌린다.
     @Default(false) bool radioEnabled,
+
+    /// 시작 좀비 수. 좀비 모드 방만 싣는다 — null이면 키를 보내지 않는다
+    @JsonKey(includeIfNull: false) int? startChaserCount,
   }) = _GameSettingsRequestModel;
 
   factory GameSettingsRequestModel.fromJson(Map<String, dynamic> json) =>
@@ -229,6 +232,7 @@ extension GameSettingsResponseRequest on GameSettingsResponse {
     maxParticipants: maxParticipants,
     shrinkFinalRadiusInMeters: shrinkFinalRadiusInMeters,
     radioEnabled: radioEnabled ?? this.radioEnabled,
+    startChaserCount: gameMode.assignsTeamsAtStart ? startChaserCount : null,
   );
 
   /// 대기방 설정 수정 — 네 항목만 바꾸고 켜 둔 구역 축소·무전은 그대로 싣는다.
@@ -237,6 +241,7 @@ extension GameSettingsResponseRequest on GameSettingsResponse {
     required int roundDurationMinutes,
     required int locationRevealIntervalMinutes,
     required int policeWaitMinutes,
+    int? startChaserCount,
   }) => GameSettingsRequestModel(
     roundDurationMinutes: roundDurationMinutes,
     locationRevealIntervalMinutes: locationRevealIntervalMinutes,
@@ -244,5 +249,8 @@ extension GameSettingsResponseRequest on GameSettingsResponse {
     maxParticipants: maxParticipants,
     shrinkFinalRadiusInMeters: shrinkFinalRadiusInMeters,
     radioEnabled: radioEnabled,
+    startChaserCount: gameMode.assignsTeamsAtStart
+        ? startChaserCount ?? this.startChaserCount
+        : null,
   );
 }

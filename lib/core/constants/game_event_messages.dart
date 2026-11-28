@@ -64,15 +64,20 @@ String resolveGameEventMessage(
         mode,
         classic: l10n.gameEventPoliceMove,
         tag: l10n.gameEventPoliceMoveTag,
+        zombie: l10n.gameEventPoliceMoveZombie,
       );
     case GameEventMessageKey.locationReveal:
       return byMode(
         mode,
         classic: l10n.gameEventLocationReveal,
         tag: l10n.gameEventLocationRevealTag,
+        zombie: l10n.gameEventLocationRevealZombie,
       );
     case GameEventMessageKey.forcedArrestNotice:
-      return l10n.gameEventForcedArrestNotice(args![0] as String);
+      final robberNickname = args![0] as String;
+      return mode == GameMode.zombie
+          ? l10n.gameEventForcedArrestNoticeZombie(robberNickname)
+          : l10n.gameEventForcedArrestNotice(robberNickname);
     case GameEventMessageKey.arrestNotice:
       // 호출부에서 [String, String] 보장 (game_event_provider._handleArrest)
       // 서버 FCM(술래잡기 "잡힘")과 같은 말로 맞춘다
@@ -82,6 +87,7 @@ String resolveGameEventMessage(
         mode,
         classic: l10n.gameEventArrestNotice(police, robber),
         tag: l10n.gameEventArrestNoticeTag(police, robber),
+        zombie: l10n.gameEventArrestNoticeZombie(police, robber),
       );
     case GameEventMessageKey.escapeNotice:
       return l10n.gameEventEscapeNotice;

@@ -12,6 +12,9 @@ class SessionSettings with _$SessionSettings {
     required int roundTimeMinutes,
     required int locationShareMinutes,
     required int policeStartDelayMinutes,
+
+    /// 시작 좀비 수. 좀비 모드가 아니면 null이라 설정 카드에 줄이 없다.
+    int? startZombieCount,
   }) = _SessionSettings;
 
   const SessionSettings._();
