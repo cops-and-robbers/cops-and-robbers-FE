@@ -5992,7 +5992,7 @@ abstract class AppLocalizations {
   /// 좀비 모드 튜토리얼 좀비 뽑기 장면 제목 (#738, 초안)
   ///
   /// In ko, this message translates to:
-  /// **'게임을 시작할 때 좀비를 무작위로 뽑아요'**
+  /// **'게임을 시작할 때\n좀비를 무작위로 뽑아요'**
   String get tutorialDrawTitle;
 
   /// 좀비 모드 튜토리얼 좀비 뽑기 장면 본문 (#738, 초안)

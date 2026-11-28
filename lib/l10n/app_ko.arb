@@ -3337,7 +3337,7 @@
   "@tutorialCalloutArrestTag": {
     "description": "술래잡기용 — tutorialCalloutArrest"
   },
-  "tutorialDrawTitle": "게임을 시작할 때 좀비를 무작위로 뽑아요",
+  "tutorialDrawTitle": "게임을 시작할 때\n좀비를 무작위로 뽑아요",
   "@tutorialDrawTitle": {"description": "좀비 모드 튜토리얼 좀비 뽑기 장면 제목 (#738, 초안)"},
   "tutorialDrawBody": "방장은 몇 명인지만 정해요",
   "@tutorialDrawBody": {"description": "좀비 모드 튜토리얼 좀비 뽑기 장면 본문 (#738, 초안)"},

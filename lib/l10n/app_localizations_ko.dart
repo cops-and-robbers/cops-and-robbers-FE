@@ -3200,7 +3200,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tutorialCalloutArrestTag => '잡았다!';
 
   @override
-  String get tutorialDrawTitle => '게임을 시작할 때 좀비를 무작위로 뽑아요';
+  String get tutorialDrawTitle => '게임을 시작할 때\n좀비를 무작위로 뽑아요';
 
   @override
   String get tutorialDrawBody => '방장은 몇 명인지만 정해요';
