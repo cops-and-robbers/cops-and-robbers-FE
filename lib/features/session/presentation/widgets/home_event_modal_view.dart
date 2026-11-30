@@ -57,9 +57,7 @@ class HomeEventModalView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final title = modal.title.resolve(languageCode);
-    final showsText =
-        modal.style == HomeEventStyle.card &&
-        (title.isNotEmpty || modal.body.resolve(languageCode).isNotEmpty);
+    final showsText = modal.showsTexts(languageCode);
 
     final content = Column(
       mainAxisSize: MainAxisSize.min,
@@ -295,11 +293,16 @@ Future<HomeEventModalAction> showHomeEventModal(
           isScrollControlled: true,
           backgroundColor: AppColors.transparent,
           modalBarrierColor: DialogAnimation.barrierColor,
-          builder: (sheetContext) => view(sheetContext, inSheet: true),
+          // 세로 그림에 글까지 넣으면 작은 화면에서 넘칠 수 있어 가운데 모달처럼 스크롤을 둔다
+          useSafeArea: true,
+          builder: (sheetContext) =>
+              SingleChildScrollView(child: view(sheetContext, inSheet: true)),
         )
       : RawDialogRoute<HomeEventModalAction>(
           barrierDismissible: true,
-          barrierLabel: 'Dialog',
+          barrierLabel: MaterialLocalizations.of(
+            context,
+          ).modalBarrierDismissLabel,
           barrierColor: DialogAnimation.barrierColor,
           transitionDuration: DialogAnimation.duration,
           transitionBuilder: DialogAnimation.buildTransition,
@@ -316,10 +319,15 @@ Future<HomeEventModalAction> showHomeEventModal(
     if (route.isActive && !route.isCurrent) navigator.removeRoute(route);
   }
 
-  routeChanges?.addListener(closeIfCovered);
+  // 라우터가 알리는 시점에는 내비게이터가 아직 새 화면을 쌓기 전이다.
+  // 화면이 다시 그려진 뒤에 덮였는지 본다
+  void closeAfterFrame() =>
+      WidgetsBinding.instance.addPostFrameCallback((_) => closeIfCovered());
+
+  routeChanges?.addListener(closeAfterFrame);
   try {
     return await navigator.push(route) ?? HomeEventModalAction.close;
   } finally {
-    routeChanges?.removeListener(closeIfCovered);
+    routeChanges?.removeListener(closeAfterFrame);
   }
 }

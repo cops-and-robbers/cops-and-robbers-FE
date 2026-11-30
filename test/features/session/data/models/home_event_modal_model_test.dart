@@ -143,4 +143,19 @@ void main() {
       HomeEventStyle.card,
     );
   });
+
+  // 콘솔에서 링크 칸에 숫자를 넣어도 모달 전체가 아니라 버튼만 빠진다
+  test('button_is_dropped_when_link_is_not_a_string', () {
+    final modal = _parse({
+      'id': 'notice',
+      'title': {'ko': '공지'},
+      'button': {
+        'label': {'ko': '보러 가기'},
+        'link': 42,
+      },
+    });
+
+    expect(modal, isNotNull);
+    expect(modal!.button, isNull);
+  });
 }

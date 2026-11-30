@@ -165,19 +165,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('행사'), findsOneWidget);
 
+    // 라우터는 내비게이터가 새 화면을 쌓기 전에 알린다
+    // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+    routeChanges.notifyListeners();
     navigatorKey.currentState!.push(
       MaterialPageRoute<void>(
         builder: (_) => const Scaffold(body: Text('대기방')),
       ),
     );
     await tester.pumpAndSettle();
-    // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
-    routeChanges.notifyListeners();
-    await tester.pumpAndSettle();
 
     navigatorKey.currentState!.pop();
     await tester.pumpAndSettle();
     expect(find.text('행사'), findsNothing);
     expect(result, HomeEventModalAction.close);
+  });
+
+  // 제목과 설명이 비어도 버튼은 글 칸에 그려야 갈 곳으로 갈 수 있다
+  testWidgets('card_shows_button_when_title_and_body_are_empty', (
+    tester,
+  ) async {
+    final actions = await _pump(
+      tester,
+      const HomeEventModal(id: 'a', button: _button),
+    );
+
+    await tester.tap(find.text('보러 가기'));
+    expect(actions, [HomeEventModalAction.open]);
   });
 }

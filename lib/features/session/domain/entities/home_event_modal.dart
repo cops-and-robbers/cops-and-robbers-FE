@@ -128,4 +128,17 @@ class HomeEventModal with _$HomeEventModal {
       button != null &&
       style != HomeEventStyle.poster &&
       button!.label.resolve(languageCode).isNotEmpty;
+
+  /// 카드형 글 칸(칩, 제목, 설명, 버튼)을 그릴지. 칩만 있으면 그리지 않는다.
+  /// 버튼은 글 칸 안에 있어서, 제목과 설명이 비어도 버튼이 있으면 그린다
+  bool showsTexts(String languageCode) =>
+      style == HomeEventStyle.card &&
+      (title.resolve(languageCode).isNotEmpty ||
+          body.resolve(languageCode).isNotEmpty ||
+          showsButton(languageCode));
+
+  /// 이 언어로 보여 줄 게 있는지. 다른 언어 문구만 있으면 아래 띠만 남은
+  /// 빈 카드가 뜨므로 띄우지 않는다
+  bool hasContentFor(String languageCode) =>
+      hasImage || showsTexts(languageCode);
 }

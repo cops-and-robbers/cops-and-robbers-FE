@@ -225,8 +225,13 @@ class _HomePageState extends ConsumerState<HomePage> {
       image = candidate;
     }
 
-    // 그림을 받는 사이 다른 탭이나 화면으로 갔으면 띄우지 않는다
+    // 그림을 받는 사이 다른 탭이나 화면으로 갔거나, 기간이 끝났으면 띄우지 않는다
     if (!mounted || !_isHomeOnTop()) return;
+    if (!modal.isActiveAt(DateTime.now())) return;
+    // 다른 언어 문구만 있으면 빈 카드가 뜬다
+    if (!modal.hasContentFor(Localizations.localeOf(context).languageCode)) {
+      return;
+    }
 
     final action = await showHomeEventModal(
       context,
@@ -245,9 +250,12 @@ class _HomePageState extends ConsumerState<HomePage> {
     }
   }
 
-  /// 홈 탭이 보이고 위에 다른 화면(대기방, 게임 등)이 없는지
+  /// 홈 탭이 보이고 위에 다른 화면(대기방, 게임 등)이 없는지.
+  /// 방 참여 다이얼로그처럼 루트 내비게이터에 뜬 창은 홈 탭 라우트의
+  /// isCurrent 로는 보이지 않아 루트도 따로 본다
   bool _isHomeOnTop() =>
       ModalRoute.of(context)?.isCurrent != false &&
+      !Navigator.of(context, rootNavigator: true).canPop() &&
       ref.read(currentBranchIndexProvider) == RoutePaths.homeBranchIndex;
 
   void _openHomeEventLink(HomeEventLink link) {

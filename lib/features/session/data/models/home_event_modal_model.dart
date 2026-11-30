@@ -51,9 +51,11 @@ class HomeEventModalModel {
         ? image
         : const <String, Object?>{};
     final buttonJson = decoded['button'];
-    final link = buttonJson is Map<String, Object?>
-        ? HomeEventLink.tryParse(buttonJson['link'] as String?)
+    // 콘솔에서 고친 값에 숫자 등이 들어와도 모달 전체를 버리지 않고 버튼만 뺀다
+    final rawLink = buttonJson is Map<String, Object?>
+        ? buttonJson['link']
         : null;
+    final link = rawLink is String ? HomeEventLink.tryParse(rawLink) : null;
 
     final modal = HomeEventModal(
       id: id.trim(),

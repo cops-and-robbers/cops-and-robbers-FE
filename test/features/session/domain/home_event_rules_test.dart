@@ -137,4 +137,31 @@ void main() {
       expect(const HomeEventLink.inApp('/home/notices').isTabRoot, isFalse);
     });
   });
+
+  group('이 언어로 보여 줄 것', () {
+    // 일본어 문구만 있으면 한국어·영어 사용자에게는 아래 띠만 남은 빈 카드가 뜬다
+    test('modal_has_no_content_when_only_another_language_is_filled', () {
+      const modal = HomeEventModal(
+        id: 'a',
+        title: LocalizedText({'ja': 'タイトル'}),
+      );
+
+      expect(modal.hasContentFor('ko'), isFalse);
+      expect(modal.hasContentFor('en'), isFalse);
+      expect(modal.hasContentFor('ja'), isTrue);
+    });
+
+    test('card_draws_texts_when_only_button_is_filled', () {
+      const modal = HomeEventModal(
+        id: 'a',
+        imageUrl: 'https://cdn.example.com/a.png',
+        button: HomeEventButton(
+          label: LocalizedText({'ko': '보러 가기'}),
+          link: HomeEventLink.inApp('/community'),
+        ),
+      );
+
+      expect(modal.showsTexts('ko'), isTrue);
+    });
+  });
 }
