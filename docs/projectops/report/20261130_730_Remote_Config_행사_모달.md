@@ -86,7 +86,7 @@ flowchart TD
 - `test/features/session/data/models/home_event_modal_model_test.dart` (9개): 전체 칸, 기본값, 빈 값·JSON 아님, id 없음, 그림형인데 그림 없음, 그림도 제목도 없음, http 그림, 허용하지 않는 링크, 모르는 모양
 - `test/features/session/domain/home_event_rules_test.dart` (15개): 다시 보지 않기·오늘·닫기만, 다른 행사로 바뀜, 기간, 언어 대체 순서, 링크 허용 목록, 탭 첫 화면
 - `test/features/session/data/datasources/home_event_local_datasource_test.dart` (4개): 다시 켜도 기록 유지, 다음 행사는 뜸, 날짜가 바뀌면 오늘 기록 풀림, 기록 개수 제한
-- `test/features/session/presentation/widgets/home_event_modal_view_test.dart` (6개): 칸 채움과 숨김, 아래 띠 세 가지, 언어
+- `test/features/session/presentation/widgets/home_event_modal_view_test.dart` (7개): 칸 채움과 숨김, 아래 띠 세 가지, 언어, 다른 화면이 올라오면 닫힘
 
 ## 주요 구현 내용
 
@@ -94,6 +94,7 @@ flowchart TD
 - **칸이 비면 줄이 사라진다.** 웹 행사 설정(dongsim-web `lib/event/settings.ts`)과 같은 규칙이다. 그래서 모양 다섯 가지를 따로 만들지 않고 카드 하나와 그림형 두 가지로 덮는다.
 - **그림은 다 받은 뒤 띄운다.** 그림을 못 받으면 띄우지 않는다(이슈 요구). 빈 카드가 뜨거나 그림이 늦게 채워지며 카드가 커지는 것도 막는다.
 - **창이 겹치지 않게 순서를 정했다.** 안전 안내가 뜨는 날에는 그것을 닫은 뒤에, 진행 중 게임으로 보내는 경우에는 띄우지 않는다. 그림을 받는 사이 다른 탭으로 갔어도 띄우지 않는다.
+- **다른 화면이 모달 위로 올라오면 모달을 닫는다.** 초대 링크로 대기방에 가거나, 알림으로 모집글을 열거나, 점검 화면으로 바뀌면 그 화면이 모달 위에 쌓인다. 그대로 두면 돌아왔을 때 지난 모달이 다시 보여서, 라우터가 바뀔 때마다 모달이 맨 위가 아니면 지운다(닫기로 본다).
 - **이번 실행에 한 번만 본다.** 홈 탭을 오갈 때마다 다시 뜨지 않게, 안전 안내와 같은 방식(정적 표시)을 썼다.
 - **이동할 곳은 허용 목록만.** 어드민에 잘못 적은 경로로 빈 화면이 뜨거나, 게임·대기방처럼 참가 상태가 필요한 화면에 들어가는 것을 막는다.
 - **디자인 토큰.** 카드 틀은 `DialogCard`와 같은 값(좌우 36, 모서리 24, 안쪽 24, 흰 배경), 가운데는 공용 다이얼로그 애니메이션과 배리어(`DialogAnimation`), 버튼은 `AppButton`, 글자는 `AppTextStyles`, 색은 `AppColors`만 쓴다. `DialogCard`는 안쪽 여백이 고정이라 그림을 카드 끝까지 채울 수 없어 같은 토큰으로 직접 그렸다.
