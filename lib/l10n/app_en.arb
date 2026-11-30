@@ -379,6 +379,8 @@
   "dialogSafetyWarningMessage": "Looking only at the screen can be dangerous\nWatch the road and your surroundings",
   "buttonAcknowledgedSurroundings": "I understand!",
   "homePageDontShowToday": "Do not show again today",
+  "homeEventDontShowAgain": "Do not show again",
+  "homeEventSemanticsLabel": "Event notice",
   "errorAlreadyInGame": "You are already participating in a game",
   "errorUnknownGameState": "Unknown game status",
   "buttonGoToSettings": "Go to settings",

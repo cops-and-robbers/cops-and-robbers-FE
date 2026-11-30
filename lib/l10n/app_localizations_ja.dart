@@ -1025,6 +1025,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homePageDontShowToday => '今日はもう表示しない';
 
   @override
+  String get homeEventDontShowAgain => '今後表示しない';
+
+  @override
+  String get homeEventSemanticsLabel => 'イベントのお知らせ';
+
+  @override
   String get errorAlreadyInGame => 'すでに参加中のゲームがあります';
 
   @override

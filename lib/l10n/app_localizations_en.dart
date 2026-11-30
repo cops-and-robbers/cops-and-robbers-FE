@@ -1092,6 +1092,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homePageDontShowToday => 'Do not show again today';
 
   @override
+  String get homeEventDontShowAgain => 'Do not show again';
+
+  @override
+  String get homeEventSemanticsLabel => 'Event notice';
+
+  @override
   String get errorAlreadyInGame => 'You are already participating in a game';
 
   @override

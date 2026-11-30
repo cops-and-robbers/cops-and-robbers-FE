@@ -828,6 +828,14 @@
   "@homePageDontShowToday": {
     "description": "홈 페이지 — 안내 다이얼로그 오늘 숨김 옵션"
   },
+  "homeEventDontShowAgain": "다시 보지 않기",
+  "@homeEventDontShowAgain": {
+    "description": "홈 행사 모달 — 이 행사를 다시 띄우지 않는 버튼 (#730)"
+  },
+  "homeEventSemanticsLabel": "행사 안내",
+  "@homeEventSemanticsLabel": {
+    "description": "홈 행사 모달 — 화면 낭독기가 읽는 모달 이름 (#730)"
+  },
   "errorAlreadyInGame": "이미 참가 중인 게임이 있어요",
   "@errorAlreadyInGame": {
     "description": "이미 다른 게임에 참가 중일 때 안내"

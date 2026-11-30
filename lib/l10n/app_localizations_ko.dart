@@ -1024,6 +1024,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homePageDontShowToday => '오늘은 다시 보지 않기';
 
   @override
+  String get homeEventDontShowAgain => '다시 보지 않기';
+
+  @override
+  String get homeEventSemanticsLabel => '행사 안내';
+
+  @override
   String get errorAlreadyInGame => '이미 참가 중인 게임이 있어요';
 
   @override

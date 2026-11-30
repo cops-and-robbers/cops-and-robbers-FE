@@ -1958,6 +1958,18 @@ abstract class AppLocalizations {
   /// **'오늘은 다시 보지 않기'**
   String get homePageDontShowToday;
 
+  /// 홈 행사 모달 — 이 행사를 다시 띄우지 않는 버튼 (#730)
+  ///
+  /// In ko, this message translates to:
+  /// **'다시 보지 않기'**
+  String get homeEventDontShowAgain;
+
+  /// 홈 행사 모달 — 화면 낭독기가 읽는 모달 이름 (#730)
+  ///
+  /// In ko, this message translates to:
+  /// **'행사 안내'**
+  String get homeEventSemanticsLabel;
+
   /// 이미 다른 게임에 참가 중일 때 안내
   ///
   /// In ko, this message translates to:
