@@ -28,4 +28,9 @@ abstract class BackgroundService {
   Future<void> startRadio();
 
   Future<void> stopRadio();
+
+  /// 폰의 전화 통화 시작(true, 벨 울림 포함)·종료(false).
+  ///
+  /// 통화는 무전 방 연결을 끊지 않고 마이크·스피커만 가져가서, 무전은 이 신호로 통화가 끝난 걸 안다 (#741)
+  Stream<bool> get phoneCalls;
 }

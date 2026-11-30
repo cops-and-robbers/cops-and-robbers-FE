@@ -202,5 +202,27 @@ void main() {
 
       await expectLater(failing.update(_status(1)), completes);
     });
+
+    // 네이티브가 통화 시작·종료를 같은 채널로 올려 보낸다 (#741)
+    test('reports_phone_call_start_and_end_sent_by_native', () async {
+      final seen = <bool>[];
+      service.phoneCalls.listen(seen.add);
+      Future<void> fromNative(bool inCall) => TestDefaultBinaryMessengerBinding
+          .instance
+          .defaultBinaryMessenger
+          .handlePlatformMessage(
+            MethodChannelBackgroundService.channelName,
+            const StandardMethodCodec().encodeMethodCall(
+              MethodCall('phoneCall', inCall),
+            ),
+            (_) {},
+          );
+
+      await fromNative(true);
+      await fromNative(false);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(seen, [true, false]);
+    });
   });
 }

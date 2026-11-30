@@ -22,4 +22,7 @@ class NoopBackgroundService implements BackgroundService {
 
   @override
   Future<void> stopRadio() async {}
+
+  @override
+  Stream<bool> get phoneCalls => const Stream.empty();
 }
