@@ -1,6 +1,6 @@
 /// Firebase Remote Config 파라미터 키 및 fail-safe 기본값.
 ///
-/// Firebase 콘솔에 아래 14개 파라미터를 동일한 키로 생성해야 한다.
+/// Firebase 콘솔에 아래 15개 파라미터를 동일한 키로 생성해야 한다.
 class RemoteConfigKeys {
   RemoteConfigKeys._();
 
@@ -45,6 +45,9 @@ class RemoteConfigKeys {
 
   /// 이벤트 증거 3번 사진 주소 (String). 비면 사진은 2장까지다
   static const String eventEvidenceImage3Url = 'event_evidence_image_3_url';
+
+  /// 홈 행사 모달 설정 (String, JSON). 비면 띄우지 않는다 (#730)
+  static const String homeEventModal = 'home_event_modal';
 }
 
 /// Remote Config fetch 실패 시 사용하는 fail-safe 기본값.
@@ -68,5 +71,6 @@ class RemoteConfigDefaults {
     RemoteConfigKeys.eventEvidenceImage1Url: '',
     RemoteConfigKeys.eventEvidenceImage2Url: '',
     RemoteConfigKeys.eventEvidenceImage3Url: '',
+    RemoteConfigKeys.homeEventModal: '',
   };
 }
