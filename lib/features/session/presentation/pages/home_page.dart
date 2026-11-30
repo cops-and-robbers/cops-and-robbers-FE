@@ -232,6 +232,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       context,
       modal: modal,
       image: image,
+      routeChanges: GoRouter.of(context).routerDelegate,
     );
     switch (action) {
       case HomeEventModalAction.open:

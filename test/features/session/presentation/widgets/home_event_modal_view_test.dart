@@ -134,4 +134,50 @@ void main() {
     expect(find.text('Title'), findsOneWidget);
     expect(find.text('Take a look'), findsOneWidget);
   });
+
+  // 초대 링크·알림처럼 사용자가 고르지 않은 이동이 모달 위에 화면을 쌓으면,
+  // 돌아왔을 때 지난 모달이 다시 보이지 않아야 한다
+  testWidgets('modal_closes_itself_when_another_screen_is_pushed_over_it', (
+    tester,
+  ) async {
+    final routeChanges = ChangeNotifier();
+    addTearDown(routeChanges.dispose);
+    final navigatorKey = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(393, 852),
+        builder: (_, _) => MaterialApp(
+          navigatorKey: navigatorKey,
+          locale: const Locale('ko'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(body: SizedBox()),
+        ),
+      ),
+    );
+
+    HomeEventModalAction? result;
+    showHomeEventModal(
+      navigatorKey.currentContext!,
+      modal: const HomeEventModal(id: 'a', title: LocalizedText({'ko': '행사'})),
+      routeChanges: routeChanges,
+    ).then((action) => result = action);
+    await tester.pumpAndSettle();
+    expect(find.text('행사'), findsOneWidget);
+
+    navigatorKey.currentState!.push(
+      MaterialPageRoute<void>(
+        builder: (_) => const Scaffold(body: Text('대기방')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+    routeChanges.notifyListeners();
+    await tester.pumpAndSettle();
+
+    navigatorKey.currentState!.pop();
+    await tester.pumpAndSettle();
+    expect(find.text('행사'), findsNothing);
+    expect(result, HomeEventModalAction.close);
+  });
 }

@@ -264,12 +264,18 @@ class HomeEventModalView extends StatelessWidget {
 /// 가운데는 앱 공용 다이얼로그와 같은 배리어·애니메이션([DialogAnimation])을,
 /// 아래 시트는 앱 시트와 같은 방식(루트 내비게이터, 바텀 네비까지 덮음)을 쓴다.
 /// 바깥을 누르거나 뒤로가기로 닫으면 [HomeEventModalAction.close]다.
+///
+/// [routeChanges]가 알릴 때 모달 위에 다른 화면이 올라와 있으면 모달을 닫는다.
+/// 초대 링크, 알림, 점검 화면처럼 사용자가 고르지 않은 이동이 모달 위로 화면을
+/// 쌓으면, 그 화면에서 돌아왔을 때 지난 모달이 다시 보이기 때문이다.
 Future<HomeEventModalAction> showHomeEventModal(
   BuildContext context, {
   required HomeEventModal modal,
   ImageProvider? image,
+  Listenable? routeChanges,
 }) async {
   final languageCode = Localizations.localeOf(context).languageCode;
+  final navigator = Navigator.of(context, rootNavigator: true);
 
   Widget view(BuildContext dialogContext, {required bool inSheet}) =>
       HomeEventModalView(
@@ -280,32 +286,40 @@ Future<HomeEventModalAction> showHomeEventModal(
         onAction: (action) => Navigator.of(dialogContext).pop(action),
       );
 
-  final HomeEventModalAction? action;
-  if (modal.position == HomeEventPosition.bottom) {
-    action = await showModalBottomSheet<HomeEventModalAction>(
-      context: context,
-      useRootNavigator: true,
-      isScrollControlled: true,
-      backgroundColor: AppColors.transparent,
-      barrierColor: DialogAnimation.barrierColor,
-      builder: (sheetContext) => view(sheetContext, inSheet: true),
-    );
-  } else {
-    action = await showGeneralDialog<HomeEventModalAction>(
-      context: context,
-      barrierDismissible: true,
-      barrierLabel: 'Dialog',
-      barrierColor: DialogAnimation.barrierColor,
-      transitionDuration: DialogAnimation.duration,
-      transitionBuilder: DialogAnimation.buildTransition,
-      // 세로 그림(4:5)에 글까지 넣으면 작은 화면에서 넘칠 수 있어 스크롤을 둔다
-      pageBuilder: (dialogContext, _, _) => Center(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(vertical: AppSpacing.vertical24),
-          child: view(dialogContext, inSheet: false),
-        ),
-      ),
-    );
+  // showGeneralDialog / showModalBottomSheet 와 같은 설정이다. 위에 화면이
+  // 올라왔을 때 이 모달만 골라 지우려고 라우트를 직접 만든다
+  // (pop 하면 위에 올라온 화면이 닫힌다).
+  final ModalRoute<HomeEventModalAction> route =
+      modal.position == HomeEventPosition.bottom
+      ? ModalBottomSheetRoute<HomeEventModalAction>(
+          isScrollControlled: true,
+          backgroundColor: AppColors.transparent,
+          modalBarrierColor: DialogAnimation.barrierColor,
+          builder: (sheetContext) => view(sheetContext, inSheet: true),
+        )
+      : RawDialogRoute<HomeEventModalAction>(
+          barrierDismissible: true,
+          barrierLabel: 'Dialog',
+          barrierColor: DialogAnimation.barrierColor,
+          transitionDuration: DialogAnimation.duration,
+          transitionBuilder: DialogAnimation.buildTransition,
+          // 세로 그림(4:5)에 글까지 넣으면 작은 화면에서 넘칠 수 있어 스크롤을 둔다
+          pageBuilder: (dialogContext, _, _) => Center(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(vertical: AppSpacing.vertical24),
+              child: view(dialogContext, inSheet: false),
+            ),
+          ),
+        );
+
+  void closeIfCovered() {
+    if (route.isActive && !route.isCurrent) navigator.removeRoute(route);
   }
-  return action ?? HomeEventModalAction.close;
+
+  routeChanges?.addListener(closeIfCovered);
+  try {
+    return await navigator.push(route) ?? HomeEventModalAction.close;
+  } finally {
+    routeChanges?.removeListener(closeIfCovered);
+  }
 }
