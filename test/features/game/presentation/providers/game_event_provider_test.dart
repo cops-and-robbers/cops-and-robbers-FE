@@ -1352,6 +1352,58 @@ void main() {
       },
     );
 
+    // 쫓는 쪽 인원 — 혼자면 무전을 쓸 상대가 없다 (#741)
+    test('chaser_count_is_unknown_before_the_first_roster_arrives', () async {
+      await enter(myParticipantId: 11, team: GameTeam.police);
+      expect(container.read(gameEventNotifierProvider).policeCount, isNull);
+    });
+
+    // 4명 방, 시작 좀비는 민수(11) 혼자다. 첫 생존자 지우(22)를 잡으면 좀비가 둘이 된다.
+    test(
+      'chaser_count_becomes_two_when_lone_zombie_infects_the_first_survivor',
+      () async {
+        await enter(myParticipantId: 11, team: GameTeam.police);
+        notifier.syncFromParticipants(
+          arrestedIds: {},
+          remainingThieves: 3,
+          robberIds: {22, 33, 44},
+          policeIds: {11},
+        );
+        expect(container.read(gameEventNotifierProvider).policeCount, 1);
+
+        await emit(arrestEvent(infection()));
+
+        expect(container.read(gameEventNotifierProvider).policeCount, 2);
+      },
+    );
+
+    // 경찰 둘이던 판에서 동료 경찰(12)이 게임을 나갔다 — 남은 경찰은 혼자다.
+    // 나간 사람이 다음 명단에 그대로 실려 와도 다시 세지 않는다.
+    test('police_count_drops_to_one_when_the_other_officer_leaves', () async {
+      await enter(
+        myParticipantId: 11,
+        team: GameTeam.police,
+        mode: GameMode.copsAndRobbers,
+      );
+      void roster() => notifier.syncFromParticipants(
+        arrestedIds: {},
+        remainingThieves: 3,
+        robberIds: {22, 33, 44},
+        policeIds: {11, 12},
+      );
+      roster();
+      expect(container.read(gameEventNotifierProvider).policeCount, 2);
+
+      await emit({
+        'type': 'PLAYER_LEFT',
+        'data': {'participantId': 12, 'nickname': '서연', 'team': 'POLICE'},
+      });
+      expect(container.read(gameEventNotifierProvider).policeCount, 1);
+
+      roster();
+      expect(container.read(gameEventNotifierProvider).policeCount, 1);
+    });
+
     test(
       'i_become_zombie_when_reconnect_roster_lists_me_among_chasers',
       () async {

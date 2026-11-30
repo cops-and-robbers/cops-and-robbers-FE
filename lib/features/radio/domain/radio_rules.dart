@@ -1,11 +1,18 @@
 import 'dart:math';
 
 /// 무전은 경찰만(DEC-0114), 이벤트 게임은 서버가 막고, 방장이 끈 방도 쓰지 않는다.
+/// 경찰이 혼자면 들을 동료가 없어 쓰지 않는다 (#741).
+/// [policeCount]가 null이면 아직 명단을 받기 전이다 — 명단을 못 받는 판에서 무전이 사라지지 않게 있는 것으로 본다.
 bool radioAvailable({
   required bool isPolice,
   required bool isEventGame,
   required bool isRadioEnabled,
-}) => isPolice && !isEventGame && isRadioEnabled;
+  int? policeCount,
+}) =>
+    isPolice &&
+    !isEventGame &&
+    isRadioEnabled &&
+    (policeCount == null || policeCount >= 2);
 
 /// 토큰 재발급까지 기다릴 시간 — 수명의 70~90% 사이에서 고른다.
 ///

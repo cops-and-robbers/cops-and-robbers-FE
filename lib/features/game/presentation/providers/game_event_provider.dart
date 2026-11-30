@@ -83,6 +83,15 @@ class GameEventState {
   /// 잠금 화면이 추가 REST 없이 도주 중 수를 세는 기준 — 수감 여부는 위 집합들이 담는다.
   final Set<int>? robberParticipantIds;
 
+  /// 마지막 참가자 동기화 기준 쫓는 쪽(경찰·좀비) participantId 명단 (동기화 전 null).
+  /// 좀비 모드에서는 감염될 때마다 늘어난다.
+  final Set<int>? policeParticipantIds;
+
+  /// 지금 게임에 남아 있는 쫓는 쪽 인원 (명단을 받기 전 null) — 혼자면 무전이 필요 없다 (#741).
+  /// 나간 사람이 명단에 남아 와도 세지 않도록 퇴장 집합을 뺀다.
+  int? get policeCount =>
+      policeParticipantIds?.difference(leftParticipantIds).length;
+
   /// 가장 최근 체포된 도둑 닉네임 (ARREST 이벤트 다이얼로그용)
   final String? lastArrestNickname;
 
@@ -187,6 +196,7 @@ class GameEventState {
     this.isPoliceMoving = false,
     this.remainingThieves,
     this.robberParticipantIds,
+    this.policeParticipantIds,
     this.lastArrestNickname,
     this.lastArrestPoliceNickname,
     this.lastArrestForced = false,
@@ -222,6 +232,7 @@ class GameEventState {
     bool? isPoliceMoving,
     Object? remainingThieves = _sentinel,
     Set<int>? robberParticipantIds,
+    Set<int>? policeParticipantIds,
     Object? lastArrestNickname = _sentinel,
     Object? lastArrestPoliceNickname = _sentinel,
     bool? lastArrestForced,
@@ -262,6 +273,7 @@ class GameEventState {
           ? this.remainingThieves
           : remainingThieves as int?,
       robberParticipantIds: robberParticipantIds ?? this.robberParticipantIds,
+      policeParticipantIds: policeParticipantIds ?? this.policeParticipantIds,
       lastArrestNickname: lastArrestNickname == _sentinel
           ? this.lastArrestNickname
           : lastArrestNickname as String?,
@@ -756,10 +768,12 @@ class GameEventNotifier extends _$GameEventNotifier {
   /// [arrestedIds] - 서버 응답 기준 현재 수감 중인 도둑 participantId 집합
   /// [remainingThieves] - 서버 응답 기준 현재 생존(ALIVE) 도둑 수
   /// [robberIds] - 서버 응답의 도둑 participantId 명단 (잠금 화면 도주 중 수 계산용)
+  /// [policeIds] - 서버 응답의 쫓는 쪽 participantId 명단 (혼자인 경찰의 무전 판정용)
   void syncFromParticipants({
     required Set<int> arrestedIds,
     required int remainingThieves,
     Set<int>? robberIds,
+    Set<int>? policeIds,
   }) {
     if (_isDisposed) return;
 
@@ -784,6 +798,7 @@ class GameEventNotifier extends _$GameEventNotifier {
       ),
       remainingThieves: remainingThieves,
       robberParticipantIds: robberIds,
+      policeParticipantIds: policeIds,
       isApiLoading: localStateChanged ? false : state.isApiLoading,
       isEscapeInFlight: localStateChanged ? false : state.isEscapeInFlight,
       localArrestRevision: localStateChanged
@@ -1036,6 +1051,9 @@ class GameEventNotifier extends _$GameEventNotifier {
           : state.escapedParticipantIds.difference({robberPid}),
       robberParticipantIds: infects
           ? state.robberParticipantIds?.difference({robberPid})
+          : null,
+      policeParticipantIds: infects && state.policeParticipantIds != null
+          ? {...state.policeParticipantIds!, robberPid}
           : null,
       // 마지막 공개에서 생존자로 보인 사람은 지도에서 좀비 쪽으로 옮긴다
       revealedTeams: infects && revealed.containsKey(robberPid)

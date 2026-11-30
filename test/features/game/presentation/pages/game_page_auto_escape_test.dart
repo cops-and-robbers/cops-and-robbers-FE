@@ -202,7 +202,10 @@ class _SessionApi implements SessionRemoteDataSource {
   int failures = 0;
   late GameSettingsResponse settings;
   InGameParticipantsResponse participants = const InGameParticipantsResponse(
-    police: [],
+    police: [
+      InGameParticipant(participantId: 101, nickname: '경찰1', status: 'ALIVE'),
+      InGameParticipant(participantId: 102, nickname: '경찰2', status: 'ALIVE'),
+    ],
     robbers: [
       InGameParticipant(participantId: 5, nickname: '도둑', status: 'JAILED'),
     ],
@@ -2722,9 +2725,15 @@ void main() {
       nickname: '참가자',
       status: 'ALIVE',
     );
+    // 쫓는 쪽에는 늘 민수(11)가 있다 — 혼자인 경찰은 무전이 없어(#741) 따로 명단을 짠다
+    const chaser = InGameParticipant(
+      participantId: 11,
+      nickname: '민수',
+      status: 'ALIVE',
+    );
     session.participants = (rosterTeam ?? team) == 'POLICE'
-        ? const InGameParticipantsResponse(police: [me], robbers: [])
-        : const InGameParticipantsResponse(police: [], robbers: [me]);
+        ? const InGameParticipantsResponse(police: [chaser, me], robbers: [])
+        : const InGameParticipantsResponse(police: [chaser], robbers: [me]);
   }
 
   // 좀비 방. 참가 정보에는 로비 팀 POLICE가 남아 있지만 서버는 나를 생존자로 뽑았다(라우트 team=ROBBER).
@@ -2981,6 +2990,87 @@ void main() {
     expect(radio.tokenRequests, 1);
     expect(chat.subscribes, 0); // 감염돼도 채팅에는 붙지 않는다
     expect(chatButtonFinder, findsNothing);
+    await advance(tester, const Duration(seconds: 60));
+  });
+
+  // 4명 방, 무전 켠 판인데 경찰은 나 혼자다 — 들을 동료가 없어 채팅 버튼이 그 자리에 있다 (#741)
+  testWidgets('lone_police_gets_chat_button_instead_of_radio', (tester) async {
+    seedParticipant(
+      team: 'POLICE',
+      mode: GameMode.copsAndRobbers,
+      radioEnabled: true,
+    );
+    session.participants = InGameParticipantsResponse(
+      police: [member(5, 'ALIVE')],
+      robbers: [member(22, 'ALIVE'), member(33, 'ALIVE'), member(44, 'ALIVE')],
+    );
+    await mount(tester, team: 'POLICE', size: const Size(393, 852));
+    await tester.pump();
+
+    expect(find.byType(RadioPttButton), findsNothing);
+    expect(chatButtonFinder, findsOneWidget);
+    await advance(tester, const Duration(seconds: 60));
+  });
+
+  // 경찰 둘이 무전을 쓰던 판에서 동료 민수(11)가 게임을 나갔다 — 혼자 남아 무전이 채팅 버튼으로 바뀐다
+  testWidgets('radio_turns_into_chat_button_when_the_other_officer_leaves', (
+    tester,
+  ) async {
+    radio.rejectWith = null;
+    seedParticipant(
+      team: 'POLICE',
+      mode: GameMode.copsAndRobbers,
+      radioEnabled: true,
+    );
+    await mount(tester, team: 'POLICE', size: const Size(393, 852));
+    await tester.pump();
+    expect(find.byType(RadioPttButton), findsOneWidget);
+
+    socket.events.add(
+      const GameEventModel(
+        type: GameEventType.playerLeft,
+        data: {'participantId': 11, 'nickname': '민수', 'team': 'POLICE'},
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+
+    expect(find.byType(RadioPttButton), findsNothing);
+    expect(chatButtonFinder, findsOneWidget);
+    await advance(tester, const Duration(seconds: 60));
+  });
+
+  // 4명 좀비 방, 시작 좀비는 나 혼자라 무전이 없다. 첫 생존자 지우(22)를 잡아 좀비가 둘이 되면 무전이 열린다
+  testWidgets('lone_zombie_gets_radio_when_the_first_survivor_is_infected', (
+    tester,
+  ) async {
+    radio.rejectWith = null;
+    seedParticipant(team: 'POLICE', mode: GameMode.zombie, radioEnabled: true);
+    session.participants = InGameParticipantsResponse(
+      police: [member(5, 'ALIVE')],
+      robbers: [member(22, 'ALIVE'), member(33, 'ALIVE'), member(44, 'ALIVE')],
+    );
+    await mount(tester, team: 'POLICE', size: const Size(393, 852));
+    await tester.pump();
+    expect(find.byType(RadioPttButton), findsNothing);
+    final requestsWhileAlone = radio.tokenRequests;
+
+    socket.events.add(
+      const GameEventModel(
+        type: GameEventType.arrest,
+        data: {
+          'police': {'participantId': 5, 'nickname': '참가자', 'status': 'ALIVE'},
+          'robber': {'participantId': 22, 'nickname': '지우', 'status': 'ALIVE'},
+          'remainingThieves': 2,
+        },
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+
+    expect(find.byType(RadioPttButton), findsOneWidget);
+    // 버튼만 뜨고 방에 안 들어가면 말이 안 나간다 — 둘이 된 뒤 무전 방에 들어갔다
+    expect(radio.tokenRequests, requestsWhileAlone + 1);
     await advance(tester, const Duration(seconds: 60));
   });
 
