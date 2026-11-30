@@ -73,6 +73,9 @@ mixin _$SessionCreationDraftModel {
   /// 최대 참가자 수
   int? get maxParticipants => throw _privateConstructorUsedError;
 
+  /// 시작 좀비 수 (좀비 모드). 구버전 초안에는 없어 null이다.
+  int? get startChaserCount => throw _privateConstructorUsedError;
+
   /// Serializes this SessionCreationDraftModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -105,6 +108,7 @@ abstract class $SessionCreationDraftModelCopyWith<$Res> {
     bool shrinkEnabled,
     bool radioEnabled,
     int? maxParticipants,
+    int? startChaserCount,
   });
 }
 
@@ -140,6 +144,7 @@ class _$SessionCreationDraftModelCopyWithImpl<
     Object? shrinkEnabled = null,
     Object? radioEnabled = null,
     Object? maxParticipants = freezed,
+    Object? startChaserCount = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -199,6 +204,10 @@ class _$SessionCreationDraftModelCopyWithImpl<
                 ? _value.maxParticipants
                 : maxParticipants // ignore: cast_nullable_to_non_nullable
                       as int?,
+            startChaserCount: freezed == startChaserCount
+                ? _value.startChaserCount
+                : startChaserCount // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -229,6 +238,7 @@ abstract class _$$SessionCreationDraftModelImplCopyWith<$Res>
     bool shrinkEnabled,
     bool radioEnabled,
     int? maxParticipants,
+    int? startChaserCount,
   });
 }
 
@@ -264,6 +274,7 @@ class __$$SessionCreationDraftModelImplCopyWithImpl<$Res>
     Object? shrinkEnabled = null,
     Object? radioEnabled = null,
     Object? maxParticipants = freezed,
+    Object? startChaserCount = freezed,
   }) {
     return _then(
       _$SessionCreationDraftModelImpl(
@@ -323,6 +334,10 @@ class __$$SessionCreationDraftModelImplCopyWithImpl<$Res>
             ? _value.maxParticipants
             : maxParticipants // ignore: cast_nullable_to_non_nullable
                   as int?,
+        startChaserCount: freezed == startChaserCount
+            ? _value.startChaserCount
+            : startChaserCount // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -346,6 +361,7 @@ class _$SessionCreationDraftModelImpl implements _SessionCreationDraftModel {
     this.shrinkEnabled = false,
     this.radioEnabled = false,
     this.maxParticipants,
+    this.startChaserCount,
   }) : _playgroundPinPoints = playgroundPinPoints,
        _jailPinPoints = jailPinPoints;
 
@@ -440,9 +456,13 @@ class _$SessionCreationDraftModelImpl implements _SessionCreationDraftModel {
   @override
   final int? maxParticipants;
 
+  /// 시작 좀비 수 (좀비 모드). 구버전 초안에는 없어 null이다.
+  @override
+  final int? startChaserCount;
+
   @override
   String toString() {
-    return 'SessionCreationDraftModel(gameMode: $gameMode, playgroundCenter: $playgroundCenter, playgroundRadiusInMeters: $playgroundRadiusInMeters, jailCenter: $jailCenter, jailRadiusInMeters: $jailRadiusInMeters, areaType: $areaType, playgroundPinPoints: $playgroundPinPoints, jailPinPoints: $jailPinPoints, roundDurationMinutes: $roundDurationMinutes, locationShareMinutes: $locationShareMinutes, policeWaitMinutes: $policeWaitMinutes, shrinkEnabled: $shrinkEnabled, radioEnabled: $radioEnabled, maxParticipants: $maxParticipants)';
+    return 'SessionCreationDraftModel(gameMode: $gameMode, playgroundCenter: $playgroundCenter, playgroundRadiusInMeters: $playgroundRadiusInMeters, jailCenter: $jailCenter, jailRadiusInMeters: $jailRadiusInMeters, areaType: $areaType, playgroundPinPoints: $playgroundPinPoints, jailPinPoints: $jailPinPoints, roundDurationMinutes: $roundDurationMinutes, locationShareMinutes: $locationShareMinutes, policeWaitMinutes: $policeWaitMinutes, shrinkEnabled: $shrinkEnabled, radioEnabled: $radioEnabled, maxParticipants: $maxParticipants, startChaserCount: $startChaserCount)';
   }
 
   @override
@@ -484,7 +504,9 @@ class _$SessionCreationDraftModelImpl implements _SessionCreationDraftModel {
             (identical(other.radioEnabled, radioEnabled) ||
                 other.radioEnabled == radioEnabled) &&
             (identical(other.maxParticipants, maxParticipants) ||
-                other.maxParticipants == maxParticipants));
+                other.maxParticipants == maxParticipants) &&
+            (identical(other.startChaserCount, startChaserCount) ||
+                other.startChaserCount == startChaserCount));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -505,6 +527,7 @@ class _$SessionCreationDraftModelImpl implements _SessionCreationDraftModel {
     shrinkEnabled,
     radioEnabled,
     maxParticipants,
+    startChaserCount,
   );
 
   /// Create a copy of SessionCreationDraftModel
@@ -540,6 +563,7 @@ abstract class _SessionCreationDraftModel implements SessionCreationDraftModel {
     final bool shrinkEnabled,
     final bool radioEnabled,
     final int? maxParticipants,
+    final int? startChaserCount,
   }) = _$SessionCreationDraftModelImpl;
 
   factory _SessionCreationDraftModel.fromJson(Map<String, dynamic> json) =
@@ -607,6 +631,10 @@ abstract class _SessionCreationDraftModel implements SessionCreationDraftModel {
   /// 최대 참가자 수
   @override
   int? get maxParticipants;
+
+  /// 시작 좀비 수 (좀비 모드). 구버전 초안에는 없어 null이다.
+  @override
+  int? get startChaserCount;
 
   /// Create a copy of SessionCreationDraftModel
   /// with the given fields replaced by the non-null parameter values.

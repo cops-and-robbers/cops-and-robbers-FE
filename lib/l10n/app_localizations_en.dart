@@ -1852,6 +1852,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameModeHideAndSeek => 'Hide and Seek';
 
   @override
+  String get gameModeZombie => 'Zombie';
+
+  @override
+  String get gameTeamZombie => 'Zombie team';
+
+  @override
+  String get gameTeamSurvivor => 'Survivor team';
+
+  @override
+  String get gameRoleZombieLabel => 'Zombie';
+
+  @override
+  String get gameRoleSurvivorLabel => 'Survivor';
+
+  @override
   String get errorCannotArrestDuringWait =>
       'Cannot arrest Robbers during the Cops waiting time';
 
@@ -3432,6 +3447,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tutorialCalloutArrestTag => 'Caught!';
 
   @override
+  String get tutorialDrawTitle =>
+      'We pick Zombies at random when the game starts';
+
+  @override
+  String get tutorialDrawBody => 'The Host only sets how many';
+
+  @override
+  String get tutorialSightTitle => 'Vision changes as\ninfection spreads';
+
+  @override
+  String get tutorialSightBody =>
+      'At first, Zombies see far\nAs infection spreads, Survivors see far';
+
+  @override
+  String get tutorialWinTitle => 'Survivors win if\neven one survives';
+
+  @override
+  String get tutorialWinBody => 'Zombies win if everyone is infected';
+
+  @override
+  String get tutorialVisionTitle =>
+      'Opponents appear once they\'re in your vision';
+
+  @override
+  String get tutorialVisionBody =>
+      'Opponents show up on a timer\nTeammates are always visible';
+
+  @override
+  String get tutorialChaseTitleZombie => 'Zombies catch, Survivors run';
+
+  @override
+  String get tutorialChaseBodyZombie =>
+      'Survivors are infected when a Zombie scans their QR';
+
+  @override
+  String get tutorialShowQrTitleZombie => 'Show your QR when a Zombie comes';
+
+  @override
+  String get tutorialShowQrBodyZombie => 'Survivors tap My QR in the menu';
+
+  @override
+  String get tutorialScanTitleZombie => 'Scan the QR to infect';
+
+  @override
+  String get tutorialScanBodyZombie =>
+      'A Survivor is infected when a Zombie scans their QR';
+
+  @override
+  String get tutorialInfectTitle => 'Infected? You\'re a Zombie now';
+
+  @override
+  String get tutorialInfectBody =>
+      'You skip Jail\nand chase the remaining Survivors right away';
+
+  @override
+  String get tutorialShrinkBodyZombie =>
+      'The Host can turn this on when creating a room\nStay outside too long and you get a warning, then get infected';
+
+  @override
+  String get tutorialRadioTitleZombie => 'Only Zombies can use the radio';
+
+  @override
+  String get tutorialCalloutArrestZombie => 'Infected!';
+
+  @override
   String get onboardingRunTitle => 'A game you really run';
 
   @override
@@ -3485,6 +3565,303 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get radioConnected => 'Radio connected';
+
+  @override
+  String get errorCodeInvalidStartChaserCount =>
+      'Set starting Zombies from 1 up to fewer than the player count';
+
+  @override
+  String get errorCodeTooManyStartChasers =>
+      'You need more players than starting zombies to start';
+
+  @override
+  String get errorCodeTeamChangeNotAllowedInMode =>
+      'Teams are picked at random when this mode starts';
+
+  @override
+  String get errorCodeChatNotAllowedInMode =>
+      'This mode is played without chat';
+
+  @override
+  String get errorCodeInvalidPoliceWaitTimeZombie =>
+      'Set the Zombie wait time shorter than the round time';
+
+  @override
+  String get errorCodeInvalidTeamCompositionZombie =>
+      'You need at least 2 players to start the game';
+
+  @override
+  String get errorCodeParticipantGameMismatchZombie =>
+      'The Zombie and Survivor are in different games';
+
+  @override
+  String get errorCodeOnlyPoliceCanArrestZombie =>
+      'Only Zombies can infect Survivors';
+
+  @override
+  String get errorCodeOnlyRobberCanBeArrestedZombie =>
+      'You can scan only Survivors\' QR codes';
+
+  @override
+  String get errorCodePoliceWaitingTimeZombie =>
+      'Zombies can infect Survivors once they head out';
+
+  @override
+  String get errorCodeOnlyPoliceCanUseRadioZombie =>
+      'Only Zombies can use the radio';
+
+  @override
+  String get errorCodeRadioPoliceWaitingTimeZombie =>
+      'Available after the Zombies start moving';
+
+  @override
+  String get modeCardZombieDescription => 'Get caught and you join the Zombies';
+
+  @override
+  String get fieldStartZombieCount => 'Starting zombies';
+
+  @override
+  String warnStartZombieRange(int max) {
+    return 'Starting zombies can be set from 1 to $max';
+  }
+
+  @override
+  String get fieldLocationShareIntervalZombie => 'Location share interval';
+
+  @override
+  String get fieldPoliceDispatchTimeZombie => 'Zombie start time';
+
+  @override
+  String gameSettingPoliceStartDelayZombie(int minutes) {
+    return '$minutes min after survivors';
+  }
+
+  @override
+  String get gameSettingPoliceStartPrefixZombie => 'After Survivors start,';
+
+  @override
+  String get gameSettingNoLocationShareWarningZombie =>
+      'Locations will not be shared!';
+
+  @override
+  String get warnPoliceWaitMinZombie =>
+      'Zombie start time must be at least 1 minute';
+
+  @override
+  String get lobbyZombieTitle => 'Zombies';
+
+  @override
+  String lobbyZombieRandomCount(int count) {
+    return '$count picked at random at start';
+  }
+
+  @override
+  String get lobbyZombieWhoLabel => 'Who will it be?';
+
+  @override
+  String get lobbyParticipantsTitle => 'Players';
+
+  @override
+  String dialogStartGamePoliceCountZombie(int count) {
+    return 'Zombies: $count';
+  }
+
+  @override
+  String dialogStartGameRobberCountZombie(int count) {
+    return 'Survivors: $count';
+  }
+
+  @override
+  String shareInviteMessageZombie(String inviteCode) {
+    return 'You\'ve been invited to a Zombie room! Code: $inviteCode';
+  }
+
+  @override
+  String get gameRulesCopGoalPrefixZombie =>
+      'The Zombies win by finding all Survivors and';
+
+  @override
+  String get gameRulesCopGoalSuffixZombie => 'infecting them,';
+
+  @override
+  String get gameRulesRobberGoalPrefixZombie => '\nand the Survivors win by';
+
+  @override
+  String get gameRulesLocationShareLine1Zombie =>
+      'Both teams\' locations are shared';
+
+  @override
+  String gameRulesLocationShareLine2Zombie(int minutes) {
+    return 'every $minutes min';
+  }
+
+  @override
+  String get gameRulesLocationShareLine3Zombie =>
+      ', and opponents appear once they\'re in your vision';
+
+  @override
+  String startRoleSentenceZombie(String role) {
+    return 'You\'re a $role this round';
+  }
+
+  @override
+  String get startTitlePoliceZombie => 'Find the Survivors,\ninfect them all!';
+
+  @override
+  String get startTitlePoliceAccentZombie => 'infect them all!';
+
+  @override
+  String get startTitleRobberZombie =>
+      'Dodge the Zombies,\nsurvive until the end!';
+
+  @override
+  String get startTitleRobberAccentZombie => 'survive until the end!';
+
+  @override
+  String get startWaitCountdownLabelZombie => 'Zombies move out in';
+
+  @override
+  String get startWaitPoliceTitleZombie => 'The Survivors are getting away!';
+
+  @override
+  String get startWaitRobberTitleZombie => 'Get away from the Zombies!';
+
+  @override
+  String get startMissionPoliceLabelZombie => 'Zombie team mission';
+
+  @override
+  String get startMissionRobberLabelZombie => 'Survivor team mission';
+
+  @override
+  String get startMissionPoliceZombie =>
+      'Find the Survivors and infect them all with QR';
+
+  @override
+  String get startMissionRobberZombie =>
+      'Dodge the Zombies and survive until the game ends';
+
+  @override
+  String get startRuleQrArrestZombie => 'Scan a Survivor\'s QR to infect them';
+
+  @override
+  String startRuleRobberRevealZombie(int minutes) {
+    return 'Locations are revealed every $minutes min, and Survivors appear once they\'re in your vision';
+  }
+
+  @override
+  String get startRuleQrCaughtZombie =>
+      'You\'re infected when a Zombie scans your QR';
+
+  @override
+  String startRuleMyRevealZombie(int minutes) {
+    return 'Locations are revealed every $minutes min, and Zombies appear once they\'re in your vision';
+  }
+
+  @override
+  String get startRuleWinZombie =>
+      'Zombies win by infecting every Survivor, Survivors win if even one lasts until time runs out';
+
+  @override
+  String startRuleTeamRevealZombie(int minutes) {
+    return 'Locations are revealed every $minutes min, and opponents appear once they\'re in your vision';
+  }
+
+  @override
+  String gamePoliceStartCountdownZombie(String formatted) {
+    return 'Until Zombies start: $formatted';
+  }
+
+  @override
+  String gameEventArrestNoticeZombie(
+    String policeNickname,
+    String robberNickname,
+  ) {
+    return '@icon_police [$policeNickname] infected @icon_robber [$robberNickname]!';
+  }
+
+  @override
+  String gameEventForcedArrestNoticeZombie(String robberNickname) {
+    return '[$robberNickname] was infected for staying outside the game area too long!';
+  }
+
+  @override
+  String get gameEventPoliceMoveZombie =>
+      'Zombies are on the move! Survivors, run!';
+
+  @override
+  String lockScreenRemainingRobbersZombie(int count) {
+    return 'Survivors left $count';
+  }
+
+  @override
+  String get fieldRemainingRobbersZombie => 'Remaining Survivors';
+
+  @override
+  String get errorCannotArrestDuringWaitZombie =>
+      'Zombies can infect Survivors once they head out';
+
+  @override
+  String get qrScannerWantedRobberTitleZombie => 'Scan the Survivor\'s QR code';
+
+  @override
+  String get dialogArrestConfirmTitleZombie => 'Have you infected this player?';
+
+  @override
+  String get gameMenuArrestZombie => 'Infect';
+
+  @override
+  String get gameQrDisplayMessageZombie => 'Show your QR code to the Zombie';
+
+  @override
+  String get gameEventLocationRevealZombie =>
+      'Everyone\'s location is showing!';
+
+  @override
+  String gameLocationRevealCountdownZombie(String formatted) {
+    return 'Until next location reveal: $formatted';
+  }
+
+  @override
+  String get radioSpeakerFallbackZombie => 'A Zombie';
+
+  @override
+  String get gameOverReasonAllArrestedZombie =>
+      'All Survivors have been infected!';
+
+  @override
+  String get gameOverReasonPoliceForfeitedZombie =>
+      'All Zombies have left the game!';
+
+  @override
+  String get gameOverReasonRobberForfeitedZombie =>
+      'The last Survivor has left the game!';
+
+  @override
+  String get labelArrestCountZombie => 'Infection count';
+
+  @override
+  String get labelMyArrestCountZombie => 'My infections';
+
+  @override
+  String get labelTeamArrestShareZombie => 'Team infection contribution';
+
+  @override
+  String get labelPoliceTeamMvpZombie => 'Zombie team MVP';
+
+  @override
+  String get labelRobberTeamMvpZombie => 'Survivor team MVP';
+
+  @override
+  String get mvpRevealPoliceSubtitleZombie => 'Top player on the Zombie team';
+
+  @override
+  String get mvpRevealRobberSubtitleZombie => 'Top player on the Survivor team';
+
+  @override
+  String get startAlarmTapeTopZombie => 'Someone\'s infected';
+
+  @override
+  String get startAlarmTapeBottomZombie => 'Everyone, take cover';
 
   @override
   String get radioPttLabel => 'Radio';

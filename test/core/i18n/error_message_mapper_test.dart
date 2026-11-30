@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cops_and_robbers/core/constants/game_mode.dart';
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:cops_and_robbers/core/errors/app_exception.dart';
 import 'package:cops_and_robbers/core/i18n/error_message_mapper.dart';
@@ -262,6 +263,48 @@ void main() {
       expect(
         l10n.errorByCode('FORCE_ARREST_NOT_ALLOWED_IN_EVENT_GAME'),
         l10n.errorCodeForceArrestNotAllowedInEventGame,
+      );
+    });
+
+    test(
+      'start_error_tells_host_to_wait_for_more_players_when_zombies_outnumber_the_room',
+      () {
+        expect(
+          l10n.errorByCode('TOO_MANY_START_CHASERS', mode: GameMode.zombie),
+          '참가자가 좀비 수보다 많아야 시작할 수 있어요',
+        );
+      },
+    );
+
+    test(
+      'zombie_room_errors_have_their_own_message_when_server_rejects_the_request',
+      () {
+        for (final code in [
+          'INVALID_START_CHASER_COUNT',
+          'TEAM_CHANGE_NOT_ALLOWED_IN_MODE',
+          'CHAT_NOT_ALLOWED_IN_MODE',
+        ]) {
+          expect(
+            l10n.errorByCode(code, mode: GameMode.zombie),
+            isNot(l10n.errorTemporaryRetry),
+          );
+        }
+      },
+    );
+
+    test('scan_errors_say_infect_when_room_is_zombie_mode', () {
+      expect(
+        l10n.errorByCode('ONLY_POLICE_CAN_ARREST', mode: GameMode.zombie),
+        '좀비만 생존자를 감염시킬 수 있어요',
+      );
+      expect(
+        l10n.errorByCode('ONLY_ROBBER_CAN_BE_ARRESTED', mode: GameMode.zombie),
+        '생존자의 QR만 스캔할 수 있어요',
+      );
+      // 기존 두 모드는 그대로
+      expect(
+        l10n.errorByCode('ONLY_POLICE_CAN_ARREST', mode: GameMode.hideAndSeek),
+        l10n.errorCodeOnlyPoliceCanArrestTag,
       );
     });
   });

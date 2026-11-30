@@ -4,6 +4,8 @@
 /// 위젯이 아니라 순수 상태라 화면은 mutate 후 setState 만 하면 된다.
 library;
 
+import 'dart:math' as math;
+
 import '../../../../core/constants/game_mode.dart';
 import '../../../../core/i18n/role_names.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -12,6 +14,9 @@ import '../../../../l10n/app_localizations.dart';
 enum GameSettingField {
   /// 참여 인원 (2~50명) — 서버 상한을 50으로 내렸다 (cops-and-robbers-BE#235)
   participants(min: 2, max: 50, quickAmounts: [5, 10, 20]),
+
+  /// 시작 좀비 수 (좀비 모드 전용, 1~49명 — 상한은 참여 인원 − 1)
+  startZombies(min: 1, max: 49, quickAmounts: [1, 2, 3]),
 
   /// 게임 시간 (10~180분)
   roundDuration(min: 10, max: 180, quickAmounts: [5, 10, 30]),
@@ -35,13 +40,15 @@ enum GameSettingField {
   final List<int> quickAmounts;
 }
 
-/// 설정 값 4개와 입력 상태
+/// 설정 값 5개와 입력 상태
 ///
 /// 입력 규칙:
 /// - 항목이 활성화된 직후의 첫 숫자는 기존 값을 지우고 새로 시작한다
 /// - 이어치기로 상한을 넘는 입력은 무시한다
 /// - 빠른 추가는 현재 값에 더하되 상한에서 멈춘다
 /// - 지우기는 한 자리씩 줄인다 (5 → 0, 50 → 5)
+///
+/// 시작 좀비 수는 좀비 모드([usesStartZombies])에서만 화면과 검사에 들어간다.
 ///
 /// 위치 공유 간격과 경찰 시작 시간은 게임 시간보다 짧아야 한다. 서버도 같은
 /// 조합을 거절하지만(INVALID_LOCATION_INTERVAL 등) 여기서 먼저 잡는다.
@@ -51,8 +58,16 @@ class GameSettingValues {
     required int roundDuration,
     required int locationShare,
     required int policeWait,
+    int startZombies = 1,
+    this.usesStartZombies = false,
     bool touched = false,
-  }) : _values = [participants, roundDuration, locationShare, policeWait],
+  }) : _values = [
+         participants,
+         startZombies,
+         roundDuration,
+         locationShare,
+         policeWait,
+       ],
        _touched = List.filled(GameSettingField.values.length, touched);
 
   /// 방 생성 확인 화면에 처음 채워 두는 추천값
@@ -60,6 +75,34 @@ class GameSettingValues {
   static const int recommendedRoundDuration = 30;
   static const int recommendedLocationShare = 5;
   static const int recommendedPoliceWait = 5;
+  static const int recommendedStartZombies = 1;
+
+  /// 다른 모드에서 참여 인원을 줄인 뒤 좀비 모드로 돌아와도 시작 좀비 수가
+  /// 1명 ~ (참여 인원 − 1)명 안에 있게 맞춘다.
+  static int fitStartZombies(int startZombies, {required int participants}) =>
+      startZombies.clamp(1, math.max(1, participants - 1));
+
+  /// 시작 좀비 수 항목을 쓰는 방인지 (좀비 모드)
+  final bool usesStartZombies;
+
+  /// 설정 수정 화면에서 위에서 아래로 그리는 항목
+  List<GameSettingField> get fields => [
+    GameSettingField.participants,
+    if (usesStartZombies) GameSettingField.startZombies,
+    GameSettingField.roundDuration,
+    GameSettingField.locationShare,
+    GameSettingField.policeWait,
+  ];
+
+  /// 방 생성 화면에서 위에서 아래로 그리는 항목. 입력 순서의 역순이라 참여 인원이
+  /// 아래에 오고, 시작 좀비 수는 그 바로 아래다.
+  List<GameSettingField> get createFormOrder => [
+    GameSettingField.policeWait,
+    GameSettingField.locationShare,
+    GameSettingField.roundDuration,
+    GameSettingField.participants,
+    if (usesStartZombies) GameSettingField.startZombies,
+  ];
 
   final List<int> _values;
 
@@ -122,6 +165,10 @@ class GameSettingValues {
   int effectiveMax(GameSettingField field) {
     final round = this[GameSettingField.roundDuration];
     return switch (field) {
+      GameSettingField.startZombies => math.min(
+        field.max,
+        this[GameSettingField.participants] - 1,
+      ),
       GameSettingField.locationShare ||
       GameSettingField.policeWait => field.max < round ? field.max : round - 1,
       _ => field.max,
@@ -135,10 +182,14 @@ class GameSettingValues {
 
   /// 게임 시간보다 짧아야 하는 제약에 걸렸는지 (하한 미달과 구분해 문구를 가른다)
   bool violatesRoundDuration(GameSettingField field) {
+    if (field != GameSettingField.locationShare &&
+        field != GameSettingField.policeWait) {
+      return false;
+    }
     return this[field] >= field.min && this[field] > effectiveMax(field);
   }
 
-  bool get allValid => GameSettingField.values.every(isValid);
+  bool get allValid => fields.every(isValid);
 }
 
 /// 항목 이름 (카드 라벨)
@@ -154,18 +205,22 @@ String settingFieldLabel(
       gameMode,
       classic: l10n.fieldLocationShareInterval,
       tag: l10n.fieldLocationShareIntervalTag,
+      zombie: l10n.fieldLocationShareIntervalZombie,
     ),
     GameSettingField.policeWait => byMode(
       gameMode,
       classic: l10n.fieldPoliceDispatchTime,
       tag: l10n.fieldPoliceDispatchTimeTag,
+      zombie: l10n.fieldPoliceDispatchTimeZombie,
     ),
+    GameSettingField.startZombies => l10n.fieldStartZombieCount,
   };
 }
 
 /// 값 뒤에 붙는 단위
 String settingFieldUnit(AppLocalizations l10n, GameSettingField field) {
-  return field == GameSettingField.participants
+  return field == GameSettingField.participants ||
+          field == GameSettingField.startZombies
       ? l10n.unitPerson
       : l10n.unitMinutes;
 }
@@ -191,6 +246,12 @@ String settingFieldUnit(AppLocalizations l10n, GameSettingField field) {
   switch (field) {
     case GameSettingField.participants:
       return (l10n.sessionCreationStepParticipantsHint, invalid);
+    case GameSettingField.startZombies:
+      // 참여 인원부터 틀렸으면 상한이 0명·-1명이 되니 시작 좀비 수 안내는 내지 않는다
+      if (!values.isValid(GameSettingField.participants)) return null;
+      return invalid
+          ? (l10n.warnStartZombieRange(values.effectiveMax(field)), true)
+          : null;
     case GameSettingField.roundDuration:
       return invalid ? (l10n.warnRoundDurationRange, true) : null;
     case GameSettingField.locationShare:
@@ -203,6 +264,7 @@ String settingFieldUnit(AppLocalizations l10n, GameSettingField field) {
             gameMode,
             classic: l10n.gameSettingNoLocationShareWarning,
             tag: l10n.gameSettingNoLocationShareWarningTag,
+            zombie: l10n.gameSettingNoLocationShareWarningZombie,
           ),
           false,
         );
@@ -218,6 +280,7 @@ String settingFieldUnit(AppLocalizations l10n, GameSettingField field) {
                 gameMode,
                 classic: l10n.warnPoliceWaitMin,
                 tag: l10n.warnPoliceWaitMinTag,
+                zombie: l10n.warnPoliceWaitMinZombie,
               ),
               true,
             )

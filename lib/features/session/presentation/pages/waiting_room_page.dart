@@ -43,6 +43,9 @@ import '../../../lobby/data/datasources/lobby_stomp_datasource.dart'
     show StompConnectionState;
 import '../../../lobby/data/models/lobby_event_dto.dart';
 import '../../../lobby/presentation/providers/lobby_provider.dart';
+import '../../../game/presentation/providers/game_event_provider.dart'
+    show gameSystemApiProvider;
+import '../../../game/data/models/game_state_model.dart';
 import '../../data/models/game_settings_response.dart';
 import '../../data/models/lobby_info_response.dart';
 import '../providers/game_participant_provider.dart';
@@ -51,6 +54,7 @@ import '../providers/waiting_room_participants_provider.dart';
 import '../widgets/game_rules_content.dart';
 import '../widgets/start_game_team_preview.dart';
 import '../widgets/team_section.dart';
+import '../widgets/zombie_lobby_sections.dart';
 
 /// 대기실 화면
 ///
@@ -286,6 +290,8 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
         final participantId = info.participantId;
         // 앱을 내려 둔 사이 시작돼 소켓 신호를 못 받은 경우도 게임 시작으로 센다 (#627)
         _logGameStart(gameId: info.gameId, team: team);
+        // 좀비 방은 시작 때 서버가 팀을 다시 정한다 — 로비 팀이 남은 채 떠나면 테마가 어긋난다
+        ref.read(gameParticipantNotifierProvider.notifier).setTeam(team);
         context.go(
           '${RoutePaths.gameWithId(info.gameId.toString())}?team=$team&pid=$participantId',
         );
@@ -874,12 +880,17 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final team = participantInfo.team;
     final participantId = participantInfo.participantId!;
 
+    // startTime을 직접 추출 (GameStartData.fromJson은 message 필드 누락 시 예외 발생 가능)
+    final startTimeStr = event.data['startTime'] as String?;
+    if (participantInfo.gameMode.assignsTeamsAtStart) {
+      // 좀비 방은 로비 팀이 의미가 없어 실제 팀을 읽은 뒤 거기서 한 번만 기록한다
+      _enterZombieGame(startTimeStr, participantId);
+      return;
+    }
+
     // 게임 시작 퍼널 이벤트
     final gameId = int.tryParse(widget.sessionId);
     if (gameId != null) _logGameStart(gameId: gameId, team: team);
-
-    // startTime을 직접 추출 (GameStartData.fromJson은 message 필드 누락 시 예외 발생 가능)
-    final startTimeStr = event.data['startTime'] as String?;
     if (startTimeStr != null) {
       ref
           .read(gameParticipantNotifierProvider.notifier)
@@ -892,6 +903,47 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     if (mounted) {
       context.go(route);
     }
+  }
+
+  /// 시작할 때 뽑는 좀비 수. 로비 `SETTINGS_UPDATED`가 설정 provider를 무효화해 따라온다.
+  /// 좀비 방이 아니거나 아직 못 읽었으면 1.
+  int _watchStartChaserCount(WidgetRef ref) {
+    final gameId = int.tryParse(widget.sessionId);
+    if (gameId == null || !_roomMode.assignsTeamsAtStart) return 1;
+    return ref
+            .watch(fetchGameSettingsProvider(gameId))
+            .valueOrNull
+            ?.startChaserCount ??
+        1;
+  }
+
+  /// 좀비 모드 게임 시작: 서버가 시작 때 정한 내 팀을 읽은 뒤 들어간다.
+  ///
+  /// 순서가 중요하다. 로비의 팀 값은 의미가 없는데 `gameStartTime`을 먼저 넣으면 역할 테마가
+  /// "게임 중 + 로비 팀"으로 계산돼, 조회를 기다리는 동안 대기방이 어두워질 수 있다.
+  /// 조회 실패나 명단에 내가 없는 경우는 앱 복귀 때와 같은 확인 경로로 넘긴다.
+  Future<void> _enterZombieGame(String? startTime, int participantId) async {
+    final gameId = int.tryParse(widget.sessionId);
+    if (gameId == null) return;
+    String? team;
+    try {
+      final state = await ref.read(gameSystemApiProvider).getGameState(gameId);
+      team = state.teamOf(participantId);
+    } catch (e) {
+      debugPrint('[WaitingRoom] 좀비 모드 내 팀 조회 실패: $e');
+    }
+    if (_isDisposed || !mounted) return;
+    if (team == null) {
+      await _checkStatusOnResume();
+      return;
+    }
+    final notifier = ref.read(gameParticipantNotifierProvider.notifier);
+    notifier.setTeam(team);
+    if (startTime != null) notifier.setGameStartTime(startTime);
+    _logGameStart(gameId: gameId, team: team);
+    context.go(
+      '${RoutePaths.gameWithId(widget.sessionId)}?team=$team&pid=$participantId',
+    );
   }
 
   /// 팀 변경
@@ -951,13 +1003,25 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       customContent: Consumer(
         builder: (context, ref, _) {
           final participantsState = ref.watch(waitingRoomParticipantsProvider);
+          final mode =
+              ref.read(gameParticipantNotifierProvider)?.gameMode ??
+              GameMode.copsAndRobbers;
+          if (mode.assignsTeamsAtStart) {
+            // 팀은 시작할 때 뽑는다. 로비 팀 값 대신 시작 좀비 수로 나눈다.
+            final total = participantsState.participants.length;
+            final zombies = _watchStartChaserCount(ref).clamp(0, total);
+            return StartGameTeamPreview(
+              policeCount: zombies,
+              robberCount: total - zombies,
+              isDarkMode: isDark,
+              gameMode: mode,
+            );
+          }
           return StartGameTeamPreview(
             policeCount: participantsState.byTeam(GameTeam.police).length,
             robberCount: participantsState.byTeam(GameTeam.robber).length,
             isDarkMode: isDark,
-            gameMode:
-                ref.read(gameParticipantNotifierProvider)?.gameMode ??
-                GameMode.copsAndRobbers,
+            gameMode: mode,
           );
         },
       ),
@@ -1188,6 +1252,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
             _roomMode,
             classic: l10n.shareInviteMessage(code),
             tag: l10n.shareInviteMessageTag(code),
+            zombie: l10n.shareInviteMessageZombie(code),
           ),
         );
       },
@@ -1207,6 +1272,8 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final participantInfo = ref.watch(gameParticipantNotifierProvider);
     final isHost = participantInfo?.isHost ?? false;
     final isDark = ref.watch(roleThemeProvider);
+    final isZombieRoom = participantInfo?.gameMode.assignsTeamsAtStart ?? false;
+    final startChaserCount = _watchStartChaserCount(ref);
 
     final policeMembers = participantsState.byTeam(GameTeam.police);
     final robberMembers = participantsState.byTeam(GameTeam.robber);
@@ -1241,6 +1308,25 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
             Expanded(
               child: participantsState.participants.isEmpty
                   ? ShimmerParticipantSkeleton(isDarkMode: isDark)
+                  : isZombieRoom
+                  ? SingleChildScrollView(
+                      child: ZombieLobbySections(
+                        members: participantsState.participants,
+                        startChaserCount: startChaserCount,
+                        hostParticipantId: participantsState.hostParticipantId,
+                        myParticipantId: participantInfo?.participantId,
+                        // 방장만 다른 참가자 탭 시 강퇴 다이얼로그 표시
+                        onMemberTap: isHost
+                            ? (member) {
+                                if (member.participantId ==
+                                    participantInfo?.participantId) {
+                                  return;
+                                }
+                                _showKickDialog(member);
+                              }
+                            : null,
+                      ),
+                    )
                   : SingleChildScrollView(
                       child: Column(
                         children: [
@@ -1401,7 +1487,11 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       // 모두 한 팀일 때가 여기에 걸린다. 실제 시작 가부는 서버가 다시 판단한다.
       final canStart = ref
           .watch(waitingRoomParticipantsProvider)
-          .canStart(isEventGame: isEvent);
+          .canStart(
+            isEventGame: isEvent,
+            gameMode: _roomMode,
+            startChaserCount: _watchStartChaserCount(ref),
+          );
 
       return AppButton(
         text: l10n.buttonStartGame,

@@ -278,6 +278,64 @@ class TutorialMapPainter extends CustomPainter {
       _paintWalkedPath(canvas, frame, stroke, view);
     }
     _paintHaste(canvas, frame, stroke, fill);
+    if (view['hl'] > 0) {
+      final spot = _ring(frame, view['hx'], view['hy'], 30);
+      canvas.drawPath(
+        spot,
+        fill..color = AppColors.yellow.withValues(alpha: .35 * view['hl']),
+      );
+      canvas.drawPath(
+        spot,
+        stroke
+          ..color = AppColors.yellow.withValues(alpha: view['hl'])
+          ..strokeWidth = 3,
+      );
+    }
+    if (view['sa'] > 0) {
+      // 좀비 쪽 시야는 초록, 생존자 쪽 시야는 파랑
+      for (final (x, y, radius, color) in [
+        (view['zx'], view['zy'], view['zr'], AppColors.deepGreen),
+        (view['sx'], view['sy'], view['sr'], AppColors.blue),
+      ]) {
+        final sight = _ring(frame, x, y, radius);
+        canvas.drawPath(
+          sight,
+          fill..color = color.withValues(alpha: .12 * view['sa']),
+        );
+        canvas.drawPath(
+          sight,
+          stroke
+            ..color = color.withValues(alpha: view['sa'])
+            ..strokeWidth = 3,
+        );
+      }
+    }
+    // 좀비 모드 시야: 내 점 둘레의 원 밖은 건물까지 통째로 덮어야 해서 맨 마지막에 그린다
+    if (view['veil'] > 0) {
+      final lit = _ring(frame, stage.dot['x'], stage.dot['y'], view['vr']);
+      canvas.drawPath(
+        Path()
+          ..fillType = PathFillType.evenOdd
+          ..addRect(_paintBounds)
+          ..addPath(lit, Offset.zero),
+        fill..color = AppColors.black.withValues(alpha: .55 * view['veil']),
+      );
+      canvas.drawPath(
+        lit,
+        stroke
+          ..color = AppColors.white.withValues(alpha: view['veil'])
+          ..strokeWidth = 2,
+      );
+    }
+    // 위치가 찍히는 순간 내 점에서 물결이 한 번 퍼진다
+    if (view['pg'] > 0 && view['pg'] < 1) {
+      canvas.drawPath(
+        _ring(frame, stage.dot['x'], stage.dot['y'], 260 * view['pg']),
+        stroke
+          ..color = AppColors.white.withValues(alpha: 1 - view['pg'])
+          ..strokeWidth = 3,
+      );
+    }
   }
 
   Color _dimmed(Color color, double amount) =>

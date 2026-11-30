@@ -60,6 +60,8 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
       roundDuration: widget.initialSettings.roundDurationMinutes,
       locationShare: widget.initialSettings.locationRevealIntervalMinutes,
       policeWait: widget.initialSettings.policeWaitMinutes,
+      startZombies: widget.initialSettings.startChaserCount,
+      usesStartZombies: widget.initialSettings.gameMode.assignsTeamsAtStart,
       // 이미 정해진 값을 고치는 화면이라 제안값 표시가 없다
       touched: true,
     );
@@ -83,7 +85,9 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
         _values[GameSettingField.roundDuration] != s.roundDurationMinutes ||
         _values[GameSettingField.locationShare] !=
             s.locationRevealIntervalMinutes ||
-        _values[GameSettingField.policeWait] != s.policeWaitMinutes;
+        _values[GameSettingField.policeWait] != s.policeWaitMinutes ||
+        (_values.usesStartZombies &&
+            _values[GameSettingField.startZombies] != s.startChaserCount);
   }
 
   /// 설정 저장
@@ -113,6 +117,9 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
                 _values[GameSettingField.locationShare],
             policeWaitMinutes: _values[GameSettingField.policeWait],
             maxParticipants: _values[GameSettingField.participants],
+            startChaserCount: _values.usesStartZombies
+                ? _values[GameSettingField.startZombies]
+                : null,
           ),
         ).future,
       );
@@ -172,7 +179,7 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
                 ),
                 child: Column(
                   children: [
-                    for (final field in GameSettingField.values) ...[
+                    for (final field in _values.fields) ...[
                       _buildCard(l10n, field, isDark),
                       SizedBox(height: AppSpacing.vertical8),
                     ],
@@ -220,6 +227,7 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
               mode,
               classic: l10n.gameSettingPoliceStartPrefix,
               tag: l10n.gameSettingPoliceStartPrefixTag,
+              zombie: l10n.gameSettingPoliceStartPrefixZombie,
             )
           : null,
       valueSuffix: isPolice ? l10n.gameSettingPoliceStartSuffix : null,

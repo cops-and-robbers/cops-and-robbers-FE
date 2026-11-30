@@ -81,6 +81,9 @@ class SessionCreationDraftModel with _$SessionCreationDraftModel {
 
     /// 최대 참가자 수
     int? maxParticipants,
+
+    /// 시작 좀비 수 (좀비 모드). 구버전 초안에는 없어 null이다.
+    int? startChaserCount,
   }) = _SessionCreationDraftModel;
 
   factory SessionCreationDraftModel.fromJson(Map<String, dynamic> json) =>

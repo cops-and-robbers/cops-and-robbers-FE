@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:cops_and_robbers/core/widgets/tutorial/tutorial_map_painter.dart';
 import 'package:cops_and_robbers/core/widgets/tutorial/tutorial_script.dart';
 import 'package:cops_and_robbers/core/widgets/tutorial/tutorial_stage.dart';
@@ -367,5 +369,155 @@ void main() {
 
     expect(tutorialObjectDim(stage.view, 0, 0), 0);
     expect(tutorialObjectDim(stage.view, 2000, 2000), greaterThan(0));
+  });
+
+  group('zombie', () {
+    final zombie = tutorialScenes(TutorialMode.zombie);
+    // 처음부터 좀비 스테이지로 앞 장면을 돌려야 좀비 분기를 탄다
+    TutorialStage playZombie(TutorialScene last) {
+      final stage = TutorialStage()..zombie = true;
+      for (final scene in zombie) {
+        stage.beginScene();
+        playScene(scene, stage);
+        if (scene == last) return stage;
+        _runUntilIdle(stage);
+      }
+      throw StateError('$last 장면이 목록에 없다');
+    }
+
+    test(
+      'tutorial_runs_twelve_scenes_from_zone_to_wrap_up_when_mode_is_zombie',
+      () {
+        expect(zombie, const [
+          TutorialScene.zoneIn,
+          TutorialScene.draw,
+          TutorialScene.vision,
+          TutorialScene.sight,
+          TutorialScene.chase,
+          TutorialScene.showQr,
+          TutorialScene.scan,
+          TutorialScene.infect,
+          TutorialScene.win,
+          TutorialScene.shrink,
+          TutorialScene.radio,
+          TutorialScene.community,
+        ]);
+        expect(zombie, isNot(contains(TutorialScene.grid)));
+      },
+    );
+
+    test(
+      'infect_scene_ends_with_a_zombie_in_the_survivors_place_when_scan_succeeds',
+      () {
+        final stage = playZombie(TutorialScene.infect);
+        _runUntilIdle(stage);
+
+        expect(stage.caught['op'], 0);
+        expect(stage.outed['op'], 1);
+        expect(stage.outed['x'], stage.caught['x']);
+        expect(stage.outed['y'], stage.caught['y']);
+      },
+    );
+
+    test('sight_narrows_to_a_fifth_of_the_zone_when_vision_scene_finishes', () {
+      final stage = playZombie(TutorialScene.vision);
+      _runUntilIdle(stage);
+
+      expect(stage.view['vr'], TutorialStage.playRadius * .2);
+    });
+
+    // 위치는 한 번 찍힌다: 같은 편은 원 밖에서도, 좀비는 원 안에 있는 쪽만 보인다
+    test(
+      'vision_shows_teammate_and_only_the_zombie_inside_circle_when_positions_are_revealed',
+      () {
+        final stage = playZombie(TutorialScene.vision);
+        _run(stage, 3300);
+
+        expect(stage.survivors[0]['op'], 1);
+        expect(stage.zombies[1]['op'], 1);
+        expect(stage.zombies[2]['op'], 0);
+      },
+    );
+
+    // 시야 장면이 남긴 동료·좀비·어둠막은 다음 장면(chase)에서 치워진다
+    test('chase_clears_vision_props_when_mode_is_zombie', () {
+      final stage = playZombie(TutorialScene.chase);
+      _runUntilIdle(stage);
+
+      expect(stage.survivors[0]['op'], 0);
+      expect(stage.zombies[2]['op'], 0);
+      expect(stage.view['veil'], 0);
+    });
+
+    // 사라지는 순간 그 좀비는 시야 원 밖이어야 한다(원 안의 좀비만 보인다)
+    test('vision_hides_near_zombie_only_after_it_leaves_sight_circle', () {
+      final stage = playZombie(TutorialScene.vision);
+      final near = stage.zombies[1];
+      var seen = false;
+      double? distance;
+      for (var i = 0; i < 2000 && stage.timeline.isPlaying; i++) {
+        stage.update(16);
+        seen |= near['op'] == 1;
+        if (seen && distance == null && near['op'] < 1) {
+          distance = math.sqrt(
+            math.pow(stage.dot['x'] - near['x'], 2) +
+                math.pow(stage.dot['y'] - near['y'], 2),
+          );
+        }
+      }
+
+      expect(distance, isNotNull);
+      expect(distance, greaterThan(stage.view['vr']));
+    });
+
+    // 좀비는 제자리다. 내 점이 움직여 원이 닿으면 나타나고 벗어난 쪽은 사라진다
+    test(
+      'vision_reveals_far_zombie_and_hides_passed_one_when_my_dot_moves',
+      () {
+        final stage = playZombie(TutorialScene.vision);
+        _run(stage, 3300);
+        final nearBefore = (stage.zombies[1]['x'], stage.zombies[1]['y']);
+        _runUntilIdle(stage);
+
+        expect(stage.zombies[2]['op'], 1);
+        expect(stage.zombies[1]['op'], 0);
+        expect((stage.zombies[1]['x'], stage.zombies[1]['y']), nearBefore);
+      },
+    );
+
+    test(
+      'sight_zombie_circle_shrinks_and_survivor_circle_grows_when_infections_rise',
+      () {
+        final stage = playZombie(TutorialScene.sight);
+        _run(stage, 1000);
+        expect(stage.view['zr'], TutorialStage.playRadius);
+        expect(stage.view['sr'], TutorialStage.playRadius * .2);
+
+        _runUntilIdle(stage);
+        expect(stage.view['zr'], closeTo(TutorialStage.playRadius * .2, .01));
+        expect(stage.view['sr'], closeTo(TutorialStage.playRadius, .01));
+      },
+    );
+
+    // 좀비 모드는 쫓는 쪽(좀비)이 어두운 화면이다. 생존자가 QR을 보여 주는 장면과 마지막 장면만 밝다
+    test('theme_is_dark_only_on_zombie_turns_when_mode_is_zombie', () {
+      final stage = TutorialStage()..zombie = true;
+      final darkScenes = <TutorialScene>[];
+      for (final scene in zombie) {
+        stage.beginScene();
+        playScene(scene, stage);
+        _runUntilIdle(stage);
+        if (stage.dark) darkScenes.add(scene);
+      }
+
+      expect(darkScenes, [
+        TutorialScene.chase,
+        TutorialScene.scan,
+        TutorialScene.infect,
+        TutorialScene.win,
+        TutorialScene.shrink,
+        TutorialScene.radio,
+      ]);
+    });
   });
 }

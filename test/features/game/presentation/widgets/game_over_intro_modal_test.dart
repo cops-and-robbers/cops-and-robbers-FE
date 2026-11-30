@@ -5,6 +5,7 @@ import 'package:cops_and_robbers/features/game/domain/entities/game_result_entit
 import 'package:cops_and_robbers/features/game/presentation/widgets/game_over_intro_modal.dart';
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -22,6 +23,7 @@ Future<void> openModal(
   WidgetTester tester, {
   required Future<GameResultEntity>? result,
   bool isDarkMode = false,
+  GameMode gameMode = GameMode.copsAndRobbers,
 }) async {
   tester.view.physicalSize = const Size(375 * 3, 812 * 3);
   tester.view.devicePixelRatio = 3.0;
@@ -37,7 +39,7 @@ Future<void> openModal(
           builder: (context) => Scaffold(
             body: TextButton(
               onPressed: () => GameOverIntroModal.show(
-                gameMode: GameMode.copsAndRobbers,
+                gameMode: gameMode,
                 context: context,
                 isDarkMode: isDarkMode,
                 reason: 'TIME_OVER',
@@ -105,6 +107,47 @@ void main() {
     expect(find.text('그림자'), findsOneWidget);
     expect(find.text('번개경찰'), findsNothing);
   });
+
+  // 좀비 승. 생존자 MVP '지우'는 끝날 때 감염돼 좀비 팀이어도 서버는 robberMvp 칸으로 준다.
+  testWidgets(
+    'mvp_stage_names_survivor_team_mvp_when_zombie_room_reveals_runner_slot',
+    (tester) async {
+      await openModal(
+        tester,
+        gameMode: GameMode.zombie,
+        result: Future.value(
+          const GameResultEntity(
+            winnerTeam: 'POLICE',
+            durationSeconds: 1800,
+            totalArrestCount: 4,
+            remainingRobberCount: 0,
+            policeMvpNickname: '민수',
+            robberMvpNickname: '지우',
+          ),
+        ),
+      );
+      await advance(tester, const Duration(milliseconds: 3600));
+
+      expect(find.text('생존자 팀 MVP'), findsOneWidget);
+      expect(find.text('좀비 팀 MVP'), findsNothing);
+      expect(find.text('지우'), findsOneWidget);
+      expect(find.text('생존자 팀 최고의 활약'), findsOneWidget);
+      expect(
+        _svgPaths(tester),
+        contains('assets/characters/survivor/mvp/default/mvp.svg'),
+      );
+
+      await advance(tester, const Duration(milliseconds: 2800));
+      await tapScreen(tester);
+      await advance(tester, const Duration(milliseconds: 3600));
+      expect(find.text('좀비 팀 MVP'), findsOneWidget);
+      expect(find.text('민수'), findsOneWidget);
+      expect(
+        _svgPaths(tester),
+        contains('assets/characters/zombie/mvp/default/mvp.svg'),
+      );
+    },
+  );
 
   testWidgets('ignores_taps_until_entrance_finishes_then_advances', (
     tester,
@@ -253,3 +296,10 @@ void main() {
     expect(find.text('게임 종료!'), findsNothing);
   });
 }
+
+List<String> _svgPaths(WidgetTester tester) => tester
+    .widgetList<SvgPicture>(find.byType(SvgPicture))
+    .map((w) => w.bytesLoader)
+    .whereType<SvgAssetLoader>()
+    .map((l) => l.assetName)
+    .toList();

@@ -26,12 +26,13 @@ final eventEvidenceImageLoaderProvider =
 // ignore: unused_element
 typedef EventEvidenceImageLoaderRef = ProviderRef<EventEvidenceImageLoader>;
 String _$eventEvidenceNotifierHash() =>
-    r'e30d5702ef3033d8b7324e4bb9bd2ec939cd1b2b';
+    r'c59460cb429c2b66f6bc5ad96bb160677e5e4d79';
 
 /// 지금 판의 증거 사진.
 ///
 /// 게임 중에 Remote Config가 바뀌어도 팝업과 보드의 사진이 어긋나지 않도록
-/// 게임 화면에 들어갈 때 한 번만 주소를 고정한다 (#657).
+/// 게임마다 한 번만 주소를 고정한다 (#657). 위치 권한을 다시 허용하면 게임 연결이
+/// 한 번 더 도는데, 그때 다시 읽으면 같은 판에서 사진이 바뀐다.
 ///
 /// Copied from [EventEvidenceNotifier].
 @ProviderFor(EventEvidenceNotifier)

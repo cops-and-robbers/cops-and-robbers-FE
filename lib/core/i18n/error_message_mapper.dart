@@ -174,12 +174,14 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           mode,
           classic: errorCodeOnlyPoliceCanUseRadio,
           tag: errorCodeOnlyPoliceCanUseRadioTag,
+          zombie: errorCodeOnlyPoliceCanUseRadioZombie,
         );
       case 'RADIO_POLICE_WAITING_TIME':
         return byMode(
           mode,
           classic: errorCodeRadioPoliceWaitingTime,
           tag: errorCodeRadioPoliceWaitingTimeTag,
+          zombie: errorCodeRadioPoliceWaitingTimeZombie,
         );
       case 'RADIO_SERVER_BUSY':
         return errorCodeRadioServerBusy;
@@ -194,6 +196,7 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           mode,
           classic: errorCodeInvalidPoliceWaitTime,
           tag: errorCodeInvalidPoliceWaitTimeTag,
+          zombie: errorCodeInvalidPoliceWaitTimeZombie,
         );
       case 'INVITE_CODE_GENERATION_FAILED':
         return errorCodeInviteCodeGenerationFailed;
@@ -228,12 +231,14 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           mode,
           classic: errorCodeInvalidTeamComposition,
           tag: errorCodeInvalidTeamCompositionTag,
+          zombie: errorCodeInvalidTeamCompositionZombie,
         );
       case 'NOT_ROBBER_TEAM':
         return byMode(
           mode,
           classic: errorCodeNotRobberTeam,
           tag: errorCodeNotRobberTeamTag,
+          zombie: errorCodeNotRobberTeamTag, // 좀비 모드에서는 이 화면이 없다
         );
       // ── 게임 플레이 에러 ─────────────────────────────────────────────
       case 'PARTICIPANT_GAME_MISMATCH':
@@ -241,18 +246,21 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           mode,
           classic: errorCodeParticipantGameMismatch,
           tag: errorCodeParticipantGameMismatchTag,
+          zombie: errorCodeParticipantGameMismatchZombie,
         );
       case 'ONLY_POLICE_CAN_ARREST':
         return byMode(
           mode,
           classic: errorCodeOnlyPoliceCanArrest,
           tag: errorCodeOnlyPoliceCanArrestTag,
+          zombie: errorCodeOnlyPoliceCanArrestZombie,
         );
       case 'ONLY_ROBBER_CAN_BE_ARRESTED':
         return byMode(
           mode,
           classic: errorCodeOnlyRobberCanBeArrested,
           tag: errorCodeOnlyRobberCanBeArrestedTag,
+          zombie: errorCodeOnlyRobberCanBeArrestedZombie,
         );
       case 'ONLY_ROBBER_CAN_ESCAPE':
         return errorCodeOnlyRobberCanEscape;
@@ -261,6 +269,7 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           mode,
           classic: errorCodeAlreadyArrested,
           tag: errorCodeAlreadyArrestedTag,
+          zombie: errorCodeAlreadyArrestedTag, // 좀비 모드에서는 이 화면이 없다
         );
       case 'SHRINK_REQUIRES_CIRCLE_AREA':
         return errorCodeShrinkRequiresCircleArea;
@@ -272,6 +281,15 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
         return errorCodeEscapeNotAllowedInMode;
       case 'EVENT_GAME_NOT_SUPPORTED_IN_MODE':
         return errorCodeEventGameNotSupportedInMode;
+      // 좀비 모드 (BE v4.6.0)
+      case 'INVALID_START_CHASER_COUNT':
+        return errorCodeInvalidStartChaserCount;
+      case 'TOO_MANY_START_CHASERS':
+        return errorCodeTooManyStartChasers;
+      case 'TEAM_CHANGE_NOT_ALLOWED_IN_MODE':
+        return errorCodeTeamChangeNotAllowedInMode;
+      case 'CHAT_NOT_ALLOWED_IN_MODE':
+        return errorCodeChatNotAllowedInMode;
       case 'JAIL_AREA_REQUIRED':
         return errorCodeJailAreaRequired;
       case 'JAIL_AREA_NOT_ALLOWED':
@@ -285,6 +303,7 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           mode,
           classic: errorCodePoliceWaitingTime,
           tag: errorCodePoliceWaitingTimeTag,
+          zombie: errorCodePoliceWaitingTimeZombie,
         );
       case 'CANNOT_KICK_YOURSELF':
         return errorCodeCannotKickYourself;

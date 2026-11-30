@@ -22,7 +22,7 @@ void main() {
   });
 
   test('settings_response_is_unknown_when_server_sends_future_mode', () {
-    final res = GameSettingsResponse.fromJson(_json(mode: 'ZOMBIE'));
+    final res = GameSettingsResponse.fromJson(_json(mode: 'BATTLE_ROYALE'));
     expect(res.gameMode, GameMode.unknown);
   });
 }

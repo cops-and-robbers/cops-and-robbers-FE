@@ -72,5 +72,15 @@ void main() {
 
       expect(picked, GameMode.hideAndSeek);
     });
+
+    testWidgets('reports_zombie_when_its_card_is_tapped', (tester) async {
+      GameMode? picked;
+      await _pump(tester, onSelected: (mode) => picked = mode);
+
+      await tester.tap(find.text('좀비'));
+
+      expect(picked, GameMode.zombie);
+      expect(tester.takeException(), isNull);
+    });
   });
 }

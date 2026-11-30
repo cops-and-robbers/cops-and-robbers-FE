@@ -41,29 +41,41 @@ class ModeSelectStep extends StatelessWidget {
         Expanded(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: AppSpacing.horizontal20),
-            child: Column(
-              children: [
-                _ModeCard(
-                  // 잡히면 갇히는 모드라 철창 속 도둑을 보여 준다
-                  assetPath: characterAssetPath(
-                    team: 'robber',
-                    state: 'jailed',
+            // 카드 세 장이 작은 폰에서 넘치지 않게 한다
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  _ModeCard(
+                    // 잡히면 갇히는 모드라 철창 속 도둑을 보여 준다
+                    assetPath: characterAssetPath(
+                      team: 'robber',
+                      state: 'jailed',
+                    ),
+                    title: modeName(l10n, GameMode.copsAndRobbers),
+                    description: l10n.modeCardCopsAndRobbersDescription,
+                    selected: selected == GameMode.copsAndRobbers,
+                    onTap: () => onSelected(GameMode.copsAndRobbers),
                   ),
-                  title: modeName(l10n, GameMode.copsAndRobbers),
-                  description: l10n.modeCardCopsAndRobbersDescription,
-                  selected: selected == GameMode.copsAndRobbers,
-                  onTap: () => onSelected(GameMode.copsAndRobbers),
-                ),
-                SizedBox(height: AppSpacing.vertical12),
-                _ModeCard(
-                  // 감옥 없이 쫓고 쫓기는 모드라 달아나는 도둑을 보여 준다
-                  assetPath: startChaseCharacterAssetPath(team: 'robber'),
-                  title: modeName(l10n, GameMode.hideAndSeek),
-                  description: l10n.modeCardHideAndSeekDescription,
-                  selected: selected == GameMode.hideAndSeek,
-                  onTap: () => onSelected(GameMode.hideAndSeek),
-                ),
-              ],
+                  SizedBox(height: AppSpacing.vertical12),
+                  _ModeCard(
+                    // 감옥 없이 쫓고 쫓기는 모드라 달아나는 도둑을 보여 준다
+                    assetPath: startChaseCharacterAssetPath(team: 'robber'),
+                    title: modeName(l10n, GameMode.hideAndSeek),
+                    description: l10n.modeCardHideAndSeekDescription,
+                    selected: selected == GameMode.hideAndSeek,
+                    onTap: () => onSelected(GameMode.hideAndSeek),
+                  ),
+                  SizedBox(height: AppSpacing.vertical12),
+                  _ModeCard(
+                    // 좀비가 된 첫 장면을 보여 준다
+                    assetPath: startRoleCharacterAssetPath(team: 'zombie'),
+                    title: modeName(l10n, GameMode.zombie),
+                    description: l10n.modeCardZombieDescription,
+                    selected: selected == GameMode.zombie,
+                    onTap: () => onSelected(GameMode.zombie),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

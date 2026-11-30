@@ -98,6 +98,7 @@ class _TutorialPlayerState extends State<TutorialPlayer>
     super.initState();
     _ticker = createTicker(_onTick);
     _stage.tag = widget.mode == TutorialMode.tag;
+    _stage.zombie = widget.mode == TutorialMode.zombie;
     _stage.addListener(_onStageChanged);
     _load();
   }

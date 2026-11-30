@@ -37,6 +37,9 @@ class SessionRepositoryImpl implements SessionRepository {
 
     /// 방장이 무전을 켰는지. 기본 꺼짐 (#723)
     bool radioEnabled = false,
+
+    /// 시작 좀비 수. 좀비 모드에서만 요청에 싣는다.
+    int? startChaserCount,
   }) async {
     // unknown은 서버가 모르는 값이다. toJson의 assert는 release에서 빠지므로 여기서 막는다.
     if (gameMode == GameMode.unknown) {
@@ -55,6 +58,9 @@ class SessionRepositoryImpl implements SessionRepository {
           maxParticipants: maxParticipants,
           shrinkFinalRadiusInMeters: shrinkFinalRadiusInMeters,
           radioEnabled: radioEnabled,
+          startChaserCount: gameMode.assignsTeamsAtStart
+              ? startChaserCount
+              : null,
         ),
       );
 

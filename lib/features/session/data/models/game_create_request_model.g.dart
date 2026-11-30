@@ -122,6 +122,7 @@ _$GameSettingsRequestModelImpl _$$GameSettingsRequestModelImplFromJson(
   shrinkFinalRadiusInMeters: (json['shrinkFinalRadiusInMeters'] as num?)
       ?.toInt(),
   radioEnabled: json['radioEnabled'] as bool? ?? false,
+  startChaserCount: (json['startChaserCount'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$$GameSettingsRequestModelImplToJson(
@@ -133,4 +134,5 @@ Map<String, dynamic> _$$GameSettingsRequestModelImplToJson(
   'maxParticipants': instance.maxParticipants,
   'shrinkFinalRadiusInMeters': instance.shrinkFinalRadiusInMeters,
   'radioEnabled': instance.radioEnabled,
+  if (instance.startChaserCount case final value?) 'startChaserCount': value,
 };

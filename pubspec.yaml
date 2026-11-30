@@ -145,6 +145,12 @@ flutter:
     - assets/characters/robber/start/default/
     - assets/characters/police/mvp/default/
     - assets/characters/robber/mvp/default/
+    - assets/characters/zombie/result/default/
+    - assets/characters/zombie/mvp/default/
+    - assets/characters/survivor/result/default/
+    - assets/characters/survivor/mvp/default/
+    - assets/characters/zombie/start/default/
+    - assets/characters/survivor/start/default/
     - .env
   fonts:
     - family: Pretendard-Regular

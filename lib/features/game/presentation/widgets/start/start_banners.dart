@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -11,13 +12,19 @@ import '../../../../../core/constants/spacing_and_radius.dart';
 import '../../../../../core/constants/text_styles.dart';
 import '../../../../../core/i18n/role_names.dart';
 import '../../../../../l10n/app_localizations.dart';
+import '../infection_alarm.dart';
 import 'stripe_banner.dart';
 
 /// ① 역할 배너 — 미션 제목, 내 역할, 크게 잘린 내 팀 캐릭터. 탭해도 넘어가지 않는다.
 ///
 /// 들어오기 0.9초 + 머묾 2.35초 + 나가기 0.7초. 속도선은 머무는 도중에 먼저 빠진다. 다음 장면은 첫 줄이 빠지기 시작하는
 /// 3.37초에 [onRevealNext]로 띠 자리에 비친다. 좌표는 앱 기준 크기(393×852)와 같은 시안 값이다.
-class RoleBanner extends StatelessWidget {
+///
+/// 좀비 모드에서 좀비로 뽑힌 사람은 생존자 공개(밝음)를 [survivorFirstHold]만큼 본 뒤
+/// [InfectionAlarm.duration] 동안 감염 경보가 울리며 좀비 공개(어두움)가 잡음처럼 스며든다([InfectionAlarm]).
+/// 두 공개는 같은 순간에 시작한 띠 두 장이라 들어오기가 두 번 돌지 않고, 머묾만 [_zombieHold]로 늘어
+/// 전체 7.25초가 된다.
+class RoleBanner extends StatefulWidget {
   const RoleBanner({
     super.key,
     required this.isPolice,
@@ -36,20 +43,106 @@ class RoleBanner extends StatelessWidget {
   static const bandAngleDegrees = -9.5;
   static const bandOffsetY = -48.1;
 
+  /// 좀비로 뽑힌 사람이 처음 보는 생존자 공개가 머무는 시간
+  static const survivorFirstHold = Duration(milliseconds: 1000);
+
+  /// 게임 도중 감염되는 순간 게임 화면이 지직거리는 시간(`GamePage`)
+  static const infectionGlitchDuration = Duration(milliseconds: 600);
+
+  /// 생존자 공개 1.0초 + 감염 경보 2.3초 + 좀비 공개 2.35초(다른 사람의 머묾과 같다)
+  static const _zombieHold = Duration(milliseconds: 5650);
+
+  @override
+  State<RoleBanner> createState() => _RoleBannerState();
+}
+
+class _RoleBannerState extends State<RoleBanner>
+    with SingleTickerProviderStateMixin {
+  // initState에서 만든다. 늦게 만들면 경보를 안 쓰는 배너는 dispose에서 처음 만들게 되어, 떼어 낸 뒤 조상을 찾다 단언이 난다
+  late final AnimationController _alarm;
+  Timer? _timer;
+  bool _started = false;
+
+  /// 좀비 공개 띠는 처음부터 있다가 경보 속에서 스며든다. 키가 없으면 겹 구조가 달라질 때
+  /// 띠의 State가 새로 만들어져 들어오기가 처음부터 다시 돈다
+  final _bannerKey = GlobalKey();
+
+  bool get _drawnZombie =>
+      widget.gameMode.assignsTeamsAtStart && widget.isPolice;
+
+  GameMode get gameMode => widget.gameMode;
+
+  @override
+  void initState() {
+    super.initState();
+    _alarm = AnimationController(
+      vsync: this,
+      duration: InfectionAlarm.duration,
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started || !_drawnZombie) return;
+    _started = true;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      // 번쩍임·흔들림 없이 경보 한가운데에 한 번에 바꾼다
+      _timer = Timer(
+        StripeBanner.reducedEnter +
+            RoleBanner.survivorFirstHold +
+            InfectionAlarm.duration ~/ 2,
+        () => _alarm.value = 1,
+      );
+    } else {
+      _timer = Timer(
+        StripeBanner.enterDuration + RoleBanner.survivorFirstHold,
+        _alarm.forward,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _alarm.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final band = isPolice ? AppColors.white : AppColors.pureBlack;
+    if (!_drawnZombie) {
+      return _banner(isPolice: widget.isPolice, key: _bannerKey);
+    }
+    final l10n = AppLocalizations.of(context);
+    return InfectionAlarm(
+      progress: _alarm,
+      tapeTop: l10n.startAlarmTapeTopZombie,
+      tapeBottom: l10n.startAlarmTapeBottomZombie,
+      // 모두와 같은 생존자 공개. 시간과 다음 장면은 좀비 공개가 알린다
+      survivor: _banner(isPolice: false, passive: true),
+      zombie: _banner(isPolice: true, key: _bannerKey),
+    );
+  }
+
+  /// [isPolice] 편의 공개 한 장. [passive]면 끝남·다음 장면을 알리지 않는다(같이 도는 다른 장이 알린다).
+  Widget _banner({required bool isPolice, Key? key, bool passive = false}) {
+    final light = !gameMode.isDarkFor(isPolice: isPolice);
+    final band = light ? AppColors.white : AppColors.pureBlack;
     return StripeBanner(
+      key: key,
       color: band,
-      bandHeight: bandHeight,
-      angleDegrees: bandAngleDegrees,
-      bandOffsetY: bandOffsetY,
+      bandHeight: RoleBanner.bandHeight,
+      angleDegrees: RoleBanner.bandAngleDegrees,
+      bandOffsetY: RoleBanner.bandOffsetY,
       backdropColor: AppColors.black700,
       // 경찰 시안은 #EAEAEA인데 토큰에 없어 가장 가까운 black100을 쓴다
-      edgeColor: isPolice ? AppColors.black100 : AppColors.black800,
-      hold: const Duration(milliseconds: 2350),
-      onDone: onDone,
-      onRevealNext: onRevealNext,
+      edgeColor: light ? AppColors.black100 : AppColors.black800,
+      hold: _drawnZombie
+          ? RoleBanner._zombieHold
+          : const Duration(milliseconds: 2350),
+      onDone: passive ? () {} : widget.onDone,
+      onRevealNext: passive ? null : widget.onRevealNext,
       // 글과 달리 페이드 없이 그어져야 해서 내용 층과 따로 둔다
       decor: (context, _, enter, exit) => LayoutBuilder(
         builder: (context, constraints) => Stack(
@@ -63,7 +156,7 @@ class RoleBanner extends StatelessWidget {
                 exit: exit,
               ),
             // 페이드 없이 튀어 올라야 해서 글이 아니라 이 층에 둔다
-            _character(constraints.maxHeight, enter, exit),
+            _character(isPolice, constraints.maxHeight, enter, exit),
           ],
         ),
       ),
@@ -76,7 +169,11 @@ class RoleBanner extends StatelessWidget {
                 left: 30.w,
                 right: AppSpacing.horizontal20,
                 top: centerY + (273 - 426).w,
-                child: _RoleBannerText(isPolice: isPolice, gameMode: gameMode),
+                child: _RoleBannerText(
+                  isPolice: isPolice,
+                  gameMode: gameMode,
+                  isDark: !light,
+                ),
               ),
             ],
           );
@@ -128,13 +225,16 @@ class RoleBanner extends StatelessWidget {
 
   /// 아래에서 올라와 오른쪽 아래가 잘린다. 키 큰 폰에서도 같은 만큼 보이게 바닥 기준으로 둔다.
   Widget _character(
+    bool isPolice,
     double height,
     Animation<double> enter,
     Animation<double> exit,
   ) {
-    final visibleHeight = isPolice ? 317.0 : 305.0;
+    // 좀비 그림은 시안(피그마 9372:21360) 크기·자리에 맞춰 따로 둔다
+    final isZombie = gameMode == GameMode.zombie && isPolice;
+    final visibleHeight = isZombie ? 278.0 : (isPolice ? 317.0 : 305.0);
     return Positioned(
-      left: (isPolice ? 29 : 23).w,
+      left: (isZombie ? 2 : (isPolice ? 29 : 23)).w,
       // 짧은 폰에서 모자가 글에 닿지 않게 시안 위치보다 위로는 올리지 않는다
       top: math.max(
         height - visibleHeight.w,
@@ -158,8 +258,10 @@ class RoleBanner extends StatelessWidget {
           );
         },
         child: SvgPicture.asset(
-          startRoleCharacterAssetPath(team: isPolice ? 'police' : 'robber'),
-          width: (isPolice ? 427 : 493).w,
+          startRoleCharacterAssetPath(
+            team: characterTeamKey(gameMode, isPolice: isPolice),
+          ),
+          width: (isZombie ? 510 : (isPolice ? 427 : 493)).w,
         ),
       ),
     );
@@ -351,36 +453,54 @@ class _SpeedLineState extends State<_SpeedLine>
 }
 
 class _RoleBannerText extends StatelessWidget {
-  const _RoleBannerText({required this.isPolice, required this.gameMode});
+  const _RoleBannerText({
+    required this.isPolice,
+    required this.gameMode,
+    required this.isDark,
+  });
 
   final bool isPolice;
   final GameMode gameMode;
 
+  /// 색 판단. 문구 판단은 [isPolice]
+  final bool isDark;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final accent = isPolice ? AppColors.blue : AppColors.green;
+    final accent = !isDark
+        ? AppColors.blue
+        : (gameMode == GameMode.zombie ? AppColors.zombie : AppColors.green);
     final role = roleLabel(l10n, gameMode, isPolice: isPolice);
-    final onBand = isPolice ? AppColors.black800 : AppColors.white;
+    final onBand = isDark ? AppColors.white : AppColors.black800;
     final title = byMode(
       gameMode,
       classic: isPolice ? l10n.startTitlePolice : l10n.startTitleRobber,
       tag: isPolice ? l10n.startTitlePoliceTag : l10n.startTitleRobberTag,
+      zombie: isPolice
+          ? l10n.startTitlePoliceZombie
+          : l10n.startTitleRobberZombie,
     ).split('\n');
     final titleAccent = isPolice
         ? byMode(
             gameMode,
             classic: l10n.startTitlePoliceAccent,
             tag: l10n.startTitlePoliceAccentTag,
+            zombie: l10n.startTitlePoliceAccentZombie,
           )
-        : l10n.startTitleRobberAccent;
+        : byMode(
+            gameMode,
+            classic: l10n.startTitleRobberAccent,
+            tag: l10n.startTitleRobberAccent,
+            zombie: l10n.startTitleRobberAccentZombie,
+          );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           l10n.startRoleLabel,
           style: AppTextStyles.label16Medium.copyWith(
-            color: isPolice ? AppColors.black600 : AppColors.black200,
+            color: isDark ? AppColors.black200 : AppColors.black600,
           ),
         ),
         SizedBox(height: 22.h),
@@ -409,7 +529,13 @@ class _RoleBannerText extends StatelessWidget {
         ),
         SizedBox(height: AppSpacing.vertical24),
         Text.rich(
-          _accented(l10n.startRoleSentence(role), role, accent),
+          _accented(
+            gameMode == GameMode.zombie
+                ? l10n.startRoleSentenceZombie(role)
+                : l10n.startRoleSentence(role),
+            role,
+            accent,
+          ),
           style: AppTextStyles.heading_24.copyWith(color: onBand),
         ),
       ],

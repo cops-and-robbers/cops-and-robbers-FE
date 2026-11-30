@@ -616,6 +616,11 @@
   "gameRoleHiderLabel": "Hider",
   "gameModeCopsAndRobbers": "Cops and Robbers",
   "gameModeHideAndSeek": "Hide and Seek",
+  "gameModeZombie": "Zombie",
+  "gameTeamZombie": "Zombie team",
+  "gameTeamSurvivor": "Survivor team",
+  "gameRoleZombieLabel": "Zombie",
+  "gameRoleSurvivorLabel": "Survivor",
   "errorCannotArrestDuringWait": "Cannot arrest Robbers during the Cops waiting time",
   "errorCannotArrestDuringWaitTag": "Cannot catch Hiders during the Seekers' waiting time",
   "qrScannerWantedRobberTitle": "Scan the Robber's wanted QR code",
@@ -1066,6 +1071,25 @@
   "tutorialCalloutTouch": "Tag!",
   "tutorialCalloutArrest": "Arrested!",
   "tutorialCalloutArrestTag": "Caught!",
+  "tutorialDrawTitle": "We pick Zombies at random when the game starts",
+  "tutorialDrawBody": "The Host only sets how many",
+  "tutorialSightTitle": "Vision changes as\ninfection spreads",
+  "tutorialSightBody": "At first, Zombies see far\nAs infection spreads, Survivors see far",
+  "tutorialWinTitle": "Survivors win if\neven one survives",
+  "tutorialWinBody": "Zombies win if everyone is infected",
+  "tutorialVisionTitle": "Opponents appear once they're in your vision",
+  "tutorialVisionBody": "Opponents show up on a timer\nTeammates are always visible",
+  "tutorialChaseTitleZombie": "Zombies catch, Survivors run",
+  "tutorialChaseBodyZombie": "Survivors are infected when a Zombie scans their QR",
+  "tutorialShowQrTitleZombie": "Show your QR when a Zombie comes",
+  "tutorialShowQrBodyZombie": "Survivors tap My QR in the menu",
+  "tutorialScanTitleZombie": "Scan the QR to infect",
+  "tutorialScanBodyZombie": "A Survivor is infected when a Zombie scans their QR",
+  "tutorialInfectTitle": "Infected? You're a Zombie now",
+  "tutorialInfectBody": "You skip Jail\nand chase the remaining Survivors right away",
+  "tutorialShrinkBodyZombie": "The Host can turn this on when creating a room\nStay outside too long and you get a warning, then get infected",
+  "tutorialRadioTitleZombie": "Only Zombies can use the radio",
+  "tutorialCalloutArrestZombie": "Infected!",
   "onboardingRunTitle": "A game you really run",
   "onboardingRunBody": "Your town becomes the Playground",
   "onboardingPickTitle": "Pick your own area",
@@ -1082,5 +1106,120 @@
   "dialogMicPermissionTitle": "Microphone permission required",
   "dialogMicPermissionMessage": "Microphone permission is required to talk on the radio\nPlease allow microphone permission in settings",
   "radioConnected": "Radio connected",
+  "errorCodeInvalidStartChaserCount": "Set starting Zombies from 1 up to fewer than the player count",
+  "errorCodeTooManyStartChasers": "You need more players than starting zombies to start",
+  "errorCodeTeamChangeNotAllowedInMode": "Teams are picked at random when this mode starts",
+  "errorCodeChatNotAllowedInMode": "This mode is played without chat",
+  "errorCodeInvalidPoliceWaitTimeZombie": "Set the Zombie wait time shorter than the round time",
+  "errorCodeInvalidTeamCompositionZombie": "You need at least 2 players to start the game",
+  "errorCodeParticipantGameMismatchZombie": "The Zombie and Survivor are in different games",
+  "errorCodeOnlyPoliceCanArrestZombie": "Only Zombies can infect Survivors",
+  "errorCodeOnlyRobberCanBeArrestedZombie": "You can scan only Survivors' QR codes",
+  "errorCodePoliceWaitingTimeZombie": "Zombies can infect Survivors once they head out",
+  "errorCodeOnlyPoliceCanUseRadioZombie": "Only Zombies can use the radio",
+  "errorCodeRadioPoliceWaitingTimeZombie": "Available after the Zombies start moving",
+  "modeCardZombieDescription": "Get caught and you join the Zombies",
+  "@modeCardZombieDescription": {
+    "description": "좀비 모드 — 모드 선택 카드 설명"
+  },
+  "fieldStartZombieCount": "Starting zombies",
+  "@fieldStartZombieCount": {
+    "description": "좀비 모드 — 게임 설정 — 시작 좀비 수 라벨"
+  },
+  "warnStartZombieRange": "Starting zombies can be set from 1 to {max}",
+  "@warnStartZombieRange": {
+    "description": "좀비 모드 — 방 생성 — 시작 좀비 수 범위 경고 (max는 참여 인원 - 1)",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldLocationShareIntervalZombie": "Location share interval",
+  "@fieldLocationShareIntervalZombie": {
+    "description": "좀비 모드용 — 게임 설정 — 위치 공유 간격 라벨"
+  },
+  "fieldPoliceDispatchTimeZombie": "Zombie start time",
+  "@fieldPoliceDispatchTimeZombie": {
+    "description": "좀비 모드용 — 게임 설정 — 경찰 출동 시간 라벨"
+  },
+  "gameSettingPoliceStartDelayZombie": "{minutes} min after survivors",
+  "@gameSettingPoliceStartDelayZombie": {
+    "description": "좀비 모드용 — 게임 설정 — 경찰 출동 시작 지연 시간 표기",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSettingPoliceStartPrefixZombie": "After Survivors start,",
+  "@gameSettingPoliceStartPrefixZombie": {
+    "description": "좀비 모드용 — 방 생성 — 경찰 시작 시간 값 앞 문구"
+  },
+  "gameSettingNoLocationShareWarningZombie": "Locations will not be shared!",
+  "@gameSettingNoLocationShareWarningZombie": {
+    "description": "좀비 모드용 — 위치 공유 0분 안내"
+  },
+  "warnPoliceWaitMinZombie": "Zombie start time must be at least 1 minute",
+  "@warnPoliceWaitMinZombie": {
+    "description": "좀비 모드용 — 방 생성 — 경찰 시작 시간 하한 경고"
+  },
+  "lobbyZombieTitle": "Zombies",
+  "lobbyZombieRandomCount": "{count} picked at random at start",
+  "lobbyZombieWhoLabel": "Who will it be?",
+  "lobbyParticipantsTitle": "Players",
+  "dialogStartGamePoliceCountZombie": "Zombies: {count}",
+  "dialogStartGameRobberCountZombie": "Survivors: {count}",
+  "shareInviteMessageZombie": "You've been invited to a Zombie room! Code: {inviteCode}",
+  "gameRulesCopGoalPrefixZombie": "The Zombies win by finding all Survivors and",
+  "gameRulesCopGoalSuffixZombie": "infecting them,",
+  "gameRulesRobberGoalPrefixZombie": "\nand the Survivors win by",
+  "gameRulesLocationShareLine1Zombie": "Both teams' locations are shared",
+  "gameRulesLocationShareLine2Zombie": "every {minutes} min",
+  "gameRulesLocationShareLine3Zombie": ", and opponents appear once they're in your vision",
+  "startRoleSentenceZombie": "You're a {role} this round",
+  "startTitlePoliceZombie": "Find the Survivors,\ninfect them all!",
+  "startTitlePoliceAccentZombie": "infect them all!",
+  "startTitleRobberZombie": "Dodge the Zombies,\nsurvive until the end!",
+  "startTitleRobberAccentZombie": "survive until the end!",
+  "startWaitCountdownLabelZombie": "Zombies move out in",
+  "startWaitPoliceTitleZombie": "The Survivors are getting away!",
+  "startWaitRobberTitleZombie": "Get away from the Zombies!",
+  "startMissionPoliceLabelZombie": "Zombie team mission",
+  "startMissionRobberLabelZombie": "Survivor team mission",
+  "startMissionPoliceZombie": "Find the Survivors and infect them all with QR",
+  "startMissionRobberZombie": "Dodge the Zombies and survive until the game ends",
+  "startRuleQrArrestZombie": "Scan a Survivor's QR to infect them",
+  "startRuleRobberRevealZombie": "Locations are revealed every {minutes} min, and Survivors appear once they're in your vision",
+  "startRuleQrCaughtZombie": "You're infected when a Zombie scans your QR",
+  "startRuleMyRevealZombie": "Locations are revealed every {minutes} min, and Zombies appear once they're in your vision",
+  "startRuleWinZombie": "Zombies win by infecting every Survivor, Survivors win if even one lasts until time runs out",
+  "startRuleTeamRevealZombie": "Locations are revealed every {minutes} min, and opponents appear once they're in your vision",
+  "gamePoliceStartCountdownZombie": "Until Zombies start: {formatted}",
+  "gameEventArrestNoticeZombie": "@icon_police [{policeNickname}] infected @icon_robber [{robberNickname}]!",
+  "gameEventForcedArrestNoticeZombie": "[{robberNickname}] was infected for staying outside the game area too long!",
+  "gameEventPoliceMoveZombie": "Zombies are on the move! Survivors, run!",
+  "lockScreenRemainingRobbersZombie": "Survivors left {count}",
+  "fieldRemainingRobbersZombie": "Remaining Survivors",
+  "errorCannotArrestDuringWaitZombie": "Zombies can infect Survivors once they head out",
+  "qrScannerWantedRobberTitleZombie": "Scan the Survivor's QR code",
+  "dialogArrestConfirmTitleZombie": "Have you infected this player?",
+  "gameMenuArrestZombie": "Infect",
+  "gameQrDisplayMessageZombie": "Show your QR code to the Zombie",
+  "gameEventLocationRevealZombie": "Everyone's location is showing!",
+  "gameLocationRevealCountdownZombie": "Until next location reveal: {formatted}",
+  "radioSpeakerFallbackZombie": "A Zombie",
+  "gameOverReasonAllArrestedZombie": "All Survivors have been infected!",
+  "gameOverReasonPoliceForfeitedZombie": "All Zombies have left the game!",
+  "gameOverReasonRobberForfeitedZombie": "The last Survivor has left the game!",
+  "labelArrestCountZombie": "Infection count",
+  "labelMyArrestCountZombie": "My infections",
+  "labelTeamArrestShareZombie": "Team infection contribution",
+  "labelPoliceTeamMvpZombie": "Zombie team MVP",
+  "labelRobberTeamMvpZombie": "Survivor team MVP",
+  "mvpRevealPoliceSubtitleZombie": "Top player on the Zombie team",
+  "mvpRevealRobberSubtitleZombie": "Top player on the Survivor team",
+  "startAlarmTapeTopZombie": "Someone's infected",
+  "startAlarmTapeBottomZombie": "Everyone, take cover",
   "radioPttLabel": "Radio"
 }

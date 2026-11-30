@@ -21,8 +21,7 @@ import 'participant_card.dart';
 /// 뒤섞일 수 있다. 팀 변경 시 해당 유저가 "새 팀 맨 뒤"로 밀리는 기존 동작을
 /// 유지하려면 원본 순서 보존이 필수.
 ///
-/// `@visibleForTesting`: UI 렌더링 없이 순수 정렬 로직만 단위 테스트.
-@visibleForTesting
+/// 좀비 모드 대기실도 같은 순서를 쓰므로 공개한다. UI 없이 단위 테스트도 가능.
 List<LobbyParticipantInfo> sortParticipantsForDisplay(
   List<LobbyParticipantInfo> members, {
   required int? hostParticipantId,
@@ -122,7 +121,7 @@ class TeamSection extends StatelessWidget {
       teamName(l10n, gameMode, isPolice: _isPolice);
 
   String get _iconPath =>
-      AppIcons.role(isPolice: _isPolice, isDark: isDarkMode);
+      AppIcons.role(isPolice: _isPolice, isDark: isDarkMode, mode: gameMode);
 
   @override
   Widget build(BuildContext context) {
@@ -234,6 +233,7 @@ class TeamSection extends StatelessWidget {
               isMe: member.participantId == myParticipantId,
               isDarkMode: isDarkMode,
               gameStatus: gameStatusByParticipantId?[member.participantId],
+              gameMode: gameMode,
               onTap: onMemberTap != null ? () => onMemberTap!(member) : null,
             ),
           ),

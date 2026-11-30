@@ -36,8 +36,17 @@ import 'record_route_map.dart';
 /// 본인 팀과 승리 팀을 비교하여 승/패에 맞는 캐릭터 **몸통** SVG 경로 반환.
 ///
 /// 몸통은 다이얼로그 **뒤**에 배치되어 상단 튀어나온 부분만 보임.
-String resolveBodyAsset({required String myTeam, required String winnerTeam}) {
-  final teamSlug = myTeam.toLowerCase();
+///
+/// 좀비 모드의 결과 그림은 `assets/characters/{zombie,survivor}/result/`에 있다 (팔 두 곳도 같다).
+String resolveBodyAsset({
+  required String myTeam,
+  required String winnerTeam,
+  GameMode gameMode = GameMode.copsAndRobbers,
+}) {
+  final teamSlug = characterTeamKey(
+    gameMode,
+    isPolice: GameTeam.isPolice(myTeam),
+  );
   final resultSlug = myTeam == winnerTeam ? 'win' : 'lose';
   return resultCharacterAssetPath(
     team: teamSlug,
@@ -52,8 +61,12 @@ String resolveBodyAsset({required String myTeam, required String winnerTeam}) {
 String resolveLeftArmAsset({
   required String myTeam,
   required String winnerTeam,
+  GameMode gameMode = GameMode.copsAndRobbers,
 }) {
-  final teamSlug = myTeam.toLowerCase();
+  final teamSlug = characterTeamKey(
+    gameMode,
+    isPolice: GameTeam.isPolice(myTeam),
+  );
   final resultSlug = myTeam == winnerTeam ? 'win' : 'lose';
   return resultCharacterAssetPath(
     team: teamSlug,
@@ -66,8 +79,12 @@ String resolveLeftArmAsset({
 String resolveRightArmAsset({
   required String myTeam,
   required String winnerTeam,
+  GameMode gameMode = GameMode.copsAndRobbers,
 }) {
-  final teamSlug = myTeam.toLowerCase();
+  final teamSlug = characterTeamKey(
+    gameMode,
+    isPolice: GameTeam.isPolice(myTeam),
+  );
   final resultSlug = myTeam == winnerTeam ? 'win' : 'lose';
   return resultCharacterAssetPath(
     team: teamSlug,
@@ -93,6 +110,7 @@ String finalStatusLabel(
         gameMode,
         classic: l10n.statusJailed,
         tag: l10n.statusJailedTag,
+        zombie: l10n.statusJailedTag, // 좀비 모드에서는 이 화면이 없다
       );
     default:
       return '-';
@@ -245,14 +263,20 @@ class GameOverResultDialog extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isRobber = GameTeam.isRobber(myTeam);
-    final bodyAsset = resolveBodyAsset(myTeam: myTeam, winnerTeam: winnerTeam);
+    final bodyAsset = resolveBodyAsset(
+      myTeam: myTeam,
+      winnerTeam: winnerTeam,
+      gameMode: gameMode,
+    );
     final leftArmAsset = resolveLeftArmAsset(
       myTeam: myTeam,
       winnerTeam: winnerTeam,
+      gameMode: gameMode,
     );
     final rightArmAsset = resolveRightArmAsset(
       myTeam: myTeam,
       winnerTeam: winnerTeam,
+      gameMode: gameMode,
     );
 
     // 팀별 몸통 크기 / 겹침 깊이 / 가로 오프셋 선택
@@ -889,11 +913,13 @@ class _StatsSection extends StatelessWidget {
         gameMode,
         classic: l10n.labelArrestCount,
         tag: l10n.labelArrestCountTag,
+        zombie: l10n.labelArrestCountZombie,
       ),
       byMode(
         gameMode,
         classic: l10n.fieldRemainingRobbers,
         tag: l10n.fieldRemainingRobbersTag,
+        zombie: l10n.fieldRemainingRobbersZombie,
       ),
     ];
     return resultAsync.when(
@@ -919,11 +945,13 @@ class _StatsSection extends StatelessWidget {
               gameMode,
               classic: l10n.labelMyArrestCount,
               tag: l10n.labelMyArrestCountTag,
+              zombie: l10n.labelMyArrestCountZombie,
             ),
             byMode(
               gameMode,
               classic: l10n.labelTeamArrestShare,
               tag: l10n.labelTeamArrestShareTag,
+              zombie: l10n.labelTeamArrestShareZombie,
             ),
           ];
 

@@ -72,6 +72,25 @@ class GameEventStompDatasource extends BaseStompDatasource {
     addSubscription(_systemSub);
     debugPrint('[$logTag] ✅ 게임 이벤트 구독: $sysDest');
 
+    _subscribePing(gameId, team);
+  }
+
+  /// 내 팀이 바뀌었을 때(좀비 모드 감염) 핑 채널만 새 편으로 옮긴다.
+  ///
+  /// 시스템 채널은 끊지 않는다 — 다시 걸면 그 사이에 온 이벤트(마지막 생존자 감염 직후의
+  /// `GAME_OVER`)를 놓칠 수 있다. 연결 전이면 팀만 바꿔 두고, 다음 연결의
+  /// [_doSubscribe]가 새 팀으로 구독한다.
+  void resubscribePing(String team) {
+    _pendingTeam = team;
+    final gameId = _pendingGameId;
+    if (gameId == null || currentState != StompConnectionState.connected) {
+      return;
+    }
+    _pingSub?.call(unsubscribeHeaders: {});
+    _subscribePing(gameId, team);
+  }
+
+  void _subscribePing(int gameId, String team) {
     final pingDest = '/subscribe/game/$gameId/ping/${teamChannelSegment(team)}';
     _pingSub = stompClient!.subscribe(
       destination: pingDest,

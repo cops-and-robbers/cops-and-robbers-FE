@@ -52,6 +52,9 @@ class GameSettingsResponse with _$GameSettingsResponse {
     @JsonKey(fromJson: GameMode.fromJson, toJson: _modeToJson)
     @Default(GameMode.copsAndRobbers)
     GameMode gameMode,
+
+    /// 시작 좀비 수. 키가 없는 응답은 1
+    @Default(1) int startChaserCount,
   }) = _GameSettingsResponse;
 
   factory GameSettingsResponse.fromJson(Map<String, dynamic> json) =>

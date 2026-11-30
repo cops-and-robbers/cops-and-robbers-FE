@@ -198,6 +198,7 @@ class _ChatMessageListState extends State<ChatMessageList> {
                         widget.gameMode,
                         classic: l10n.gameChatAllHint,
                         tag: l10n.gameChatAllHintTag,
+                        zombie: l10n.gameChatAllHintTag, // 좀비 모드에서는 이 화면이 없다
                       ),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.tag_12.copyWith(

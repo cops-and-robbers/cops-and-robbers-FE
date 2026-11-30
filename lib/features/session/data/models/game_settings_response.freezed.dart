@@ -52,6 +52,9 @@ mixin _$GameSettingsResponse {
   @JsonKey(fromJson: GameMode.fromJson, toJson: _modeToJson)
   GameMode get gameMode => throw _privateConstructorUsedError;
 
+  /// 시작 좀비 수. 키가 없는 응답은 1
+  int get startChaserCount => throw _privateConstructorUsedError;
+
   /// Serializes this GameSettingsResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -80,6 +83,7 @@ abstract class $GameSettingsResponseCopyWith<$Res> {
     bool radioEnabled,
     @JsonKey(fromJson: GameMode.fromJson, toJson: _modeToJson)
     GameMode gameMode,
+    int startChaserCount,
   });
 }
 
@@ -110,6 +114,7 @@ class _$GameSettingsResponseCopyWithImpl<
     Object? shrinkFinalRadiusInMeters = freezed,
     Object? radioEnabled = null,
     Object? gameMode = null,
+    Object? startChaserCount = null,
   }) {
     return _then(
       _value.copyWith(
@@ -149,6 +154,10 @@ class _$GameSettingsResponseCopyWithImpl<
                 ? _value.gameMode
                 : gameMode // ignore: cast_nullable_to_non_nullable
                       as GameMode,
+            startChaserCount: null == startChaserCount
+                ? _value.startChaserCount
+                : startChaserCount // ignore: cast_nullable_to_non_nullable
+                      as int,
           )
           as $Val,
     );
@@ -175,6 +184,7 @@ abstract class _$$GameSettingsResponseImplCopyWith<$Res>
     bool radioEnabled,
     @JsonKey(fromJson: GameMode.fromJson, toJson: _modeToJson)
     GameMode gameMode,
+    int startChaserCount,
   });
 }
 
@@ -201,6 +211,7 @@ class __$$GameSettingsResponseImplCopyWithImpl<$Res>
     Object? shrinkFinalRadiusInMeters = freezed,
     Object? radioEnabled = null,
     Object? gameMode = null,
+    Object? startChaserCount = null,
   }) {
     return _then(
       _$GameSettingsResponseImpl(
@@ -240,6 +251,10 @@ class __$$GameSettingsResponseImplCopyWithImpl<$Res>
             ? _value.gameMode
             : gameMode // ignore: cast_nullable_to_non_nullable
                   as GameMode,
+        startChaserCount: null == startChaserCount
+            ? _value.startChaserCount
+            : startChaserCount // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -259,6 +274,7 @@ class _$GameSettingsResponseImpl implements _GameSettingsResponse {
     this.radioEnabled = false,
     @JsonKey(fromJson: GameMode.fromJson, toJson: _modeToJson)
     this.gameMode = GameMode.copsAndRobbers,
+    this.startChaserCount = 1,
   });
 
   factory _$GameSettingsResponseImpl.fromJson(Map<String, dynamic> json) =>
@@ -306,9 +322,14 @@ class _$GameSettingsResponseImpl implements _GameSettingsResponse {
   @JsonKey(fromJson: GameMode.fromJson, toJson: _modeToJson)
   final GameMode gameMode;
 
+  /// 시작 좀비 수. 키가 없는 응답은 1
+  @override
+  @JsonKey()
+  final int startChaserCount;
+
   @override
   String toString() {
-    return 'GameSettingsResponse(roundDurationMinutes: $roundDurationMinutes, locationRevealIntervalMinutes: $locationRevealIntervalMinutes, policeWaitMinutes: $policeWaitMinutes, maxParticipants: $maxParticipants, gameStartTime: $gameStartTime, isEventGame: $isEventGame, shrinkFinalRadiusInMeters: $shrinkFinalRadiusInMeters, radioEnabled: $radioEnabled, gameMode: $gameMode)';
+    return 'GameSettingsResponse(roundDurationMinutes: $roundDurationMinutes, locationRevealIntervalMinutes: $locationRevealIntervalMinutes, policeWaitMinutes: $policeWaitMinutes, maxParticipants: $maxParticipants, gameStartTime: $gameStartTime, isEventGame: $isEventGame, shrinkFinalRadiusInMeters: $shrinkFinalRadiusInMeters, radioEnabled: $radioEnabled, gameMode: $gameMode, startChaserCount: $startChaserCount)';
   }
 
   @override
@@ -340,7 +361,9 @@ class _$GameSettingsResponseImpl implements _GameSettingsResponse {
             (identical(other.radioEnabled, radioEnabled) ||
                 other.radioEnabled == radioEnabled) &&
             (identical(other.gameMode, gameMode) ||
-                other.gameMode == gameMode));
+                other.gameMode == gameMode) &&
+            (identical(other.startChaserCount, startChaserCount) ||
+                other.startChaserCount == startChaserCount));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -356,6 +379,7 @@ class _$GameSettingsResponseImpl implements _GameSettingsResponse {
     shrinkFinalRadiusInMeters,
     radioEnabled,
     gameMode,
+    startChaserCount,
   );
 
   /// Create a copy of GameSettingsResponse
@@ -388,6 +412,7 @@ abstract class _GameSettingsResponse implements GameSettingsResponse {
     final bool radioEnabled,
     @JsonKey(fromJson: GameMode.fromJson, toJson: _modeToJson)
     final GameMode gameMode,
+    final int startChaserCount,
   }) = _$GameSettingsResponseImpl;
 
   factory _GameSettingsResponse.fromJson(Map<String, dynamic> json) =
@@ -432,6 +457,10 @@ abstract class _GameSettingsResponse implements GameSettingsResponse {
   @override
   @JsonKey(fromJson: GameMode.fromJson, toJson: _modeToJson)
   GameMode get gameMode;
+
+  /// 시작 좀비 수. 키가 없는 응답은 1
+  @override
+  int get startChaserCount;
 
   /// Create a copy of GameSettingsResponse
   /// with the given fields replaced by the non-null parameter values.

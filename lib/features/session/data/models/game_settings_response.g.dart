@@ -22,6 +22,7 @@ _$GameSettingsResponseImpl _$$GameSettingsResponseImplFromJson(
   gameMode: json['gameMode'] == null
       ? GameMode.copsAndRobbers
       : GameMode.fromJson(json['gameMode'] as String?),
+  startChaserCount: (json['startChaserCount'] as num?)?.toInt() ?? 1,
 );
 
 Map<String, dynamic> _$$GameSettingsResponseImplToJson(
@@ -36,4 +37,5 @@ Map<String, dynamic> _$$GameSettingsResponseImplToJson(
   'shrinkFinalRadiusInMeters': instance.shrinkFinalRadiusInMeters,
   'radioEnabled': instance.radioEnabled,
   'gameMode': _modeToJson(instance.gameMode),
+  'startChaserCount': instance.startChaserCount,
 };

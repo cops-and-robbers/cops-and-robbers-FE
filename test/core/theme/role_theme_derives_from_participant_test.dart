@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:cops_and_robbers/core/constants/game_mode.dart';
 import 'package:cops_and_robbers/core/constants/game_team.dart';
 import 'package:cops_and_robbers/core/theme/role_theme_provider.dart';
 import 'package:cops_and_robbers/features/session/presentation/providers/game_participant_provider.dart';
@@ -39,6 +40,41 @@ void main() {
     participant().clear();
 
     // 여기서 true로 남으면 다음 게임 생성 화면이 다크로 뜬다
+    expect(container.read(roleThemeProvider), isFalse);
+  });
+
+  test('zombie_waiting_room_stays_light_when_lobby_team_value_is_police', () {
+    participant().setGameInfo(
+      gameId: 1,
+      nickname: 'me',
+      team: GameTeam.police,
+      gameMode: GameMode.zombie,
+    );
+    expect(container.read(roleThemeProvider), isFalse); // 아직 팀이 없다
+  });
+
+  test('zombie_is_dark_and_survivor_is_light_when_zombie_game_has_started', () {
+    participant().setGameInfo(
+      gameId: 1,
+      nickname: 'me',
+      team: GameTeam.police,
+      gameMode: GameMode.zombie,
+    );
+    participant().setGameStartTime('2026-12-01T19:00:00+09:00');
+    expect(container.read(roleThemeProvider), isTrue);
+    participant().setTeam(GameTeam.robber);
+    expect(container.read(roleThemeProvider), isFalse);
+  });
+
+  test('theme_returns_to_light_when_zombie_leaves_the_finished_game', () {
+    participant().setGameInfo(
+      gameId: 1,
+      nickname: 'me',
+      team: GameTeam.police,
+      gameMode: GameMode.zombie,
+    );
+    participant().setGameStartTime('2026-12-01T19:00:00+09:00');
+    participant().clear();
     expect(container.read(roleThemeProvider), isFalse);
   });
 }

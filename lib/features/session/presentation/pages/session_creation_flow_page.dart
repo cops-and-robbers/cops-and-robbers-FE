@@ -162,6 +162,9 @@ class _SessionCreationFlowPageState
   int _locationShareMinutes = GameSettingValues.recommendedLocationShare;
   int _policeWaitMinutes = GameSettingValues.recommendedPoliceWait;
 
+  /// 시작 좀비 수 (좀비 모드에서만 쓴다)
+  int _startZombieCount = GameSettingValues.recommendedStartZombies;
+
   /// 구역 축소 (#668). 기본 꺼짐.
   bool _shrinkEnabled = false;
 
@@ -214,6 +217,8 @@ class _SessionCreationFlowPageState
         _policeWaitMinutes =
             (draft.policeWaitMinutes ?? GameSettingValues.recommendedPoliceWait)
                 .clamp(1, 10);
+        _startZombieCount =
+            draft.startChaserCount ?? GameSettingValues.recommendedStartZombies;
         _shrinkEnabled = draft.shrinkEnabled;
         _radioEnabled = draft.radioEnabled;
       });
@@ -235,6 +240,7 @@ class _SessionCreationFlowPageState
       roundDurationMinutes: _roundDurationMinutes,
       locationShareMinutes: _locationShareMinutes,
       policeWaitMinutes: _policeWaitMinutes,
+      startChaserCount: _startZombieCount,
       shrinkEnabled: _shrinkEnabled,
       radioEnabled: _radioEnabled,
     );
@@ -250,7 +256,14 @@ class _SessionCreationFlowPageState
     _motion = motion;
   });
 
-  void _onModeSelected(GameMode mode) => setState(() => _gameMode = mode);
+  void _onModeSelected(GameMode mode) => setState(() {
+    _gameMode = mode;
+    // 다른 모드에서 참여 인원을 줄였다면 남아 있던 시작 좀비 수를 그 범위로 맞춘다
+    _startZombieCount = GameSettingValues.fitStartZombies(
+      _startZombieCount,
+      participants: _maxParticipants,
+    );
+  });
 
   /// 모드 선택 완료. 처음이면 플레이그라운드로, 확인 화면에서 열었으면 바뀐 모드에
   /// 맞게 감옥을 정리하고 확인으로 돌아간다.
@@ -445,6 +458,9 @@ class _SessionCreationFlowPageState
                 ? _shrinkFinalRadius(area)
                 : null,
             radioEnabled: _radioEnabled,
+            startChaserCount: _gameMode.assignsTeamsAtStart
+                ? _startZombieCount
+                : null,
           );
     } finally {
       // 성공/실패 무관하게 로딩 종료 보장 (최소 표시 시간은 핸들이 처리)
@@ -775,6 +791,9 @@ class _SessionCreationFlowPageState
     _roundDurationMinutes = values[GameSettingField.roundDuration];
     _locationShareMinutes = values[GameSettingField.locationShare];
     _policeWaitMinutes = values[GameSettingField.policeWait];
+    if (values.usesStartZombies) {
+      _startZombieCount = values[GameSettingField.startZombies];
+    }
   }
 
   void _onBasicSubmit(GameSettingValues values) {
@@ -957,6 +976,7 @@ class _SessionCreationFlowPageState
             initialRoundDuration: _roundDurationMinutes,
             initialLocationShare: _locationShareMinutes,
             initialPoliceWait: _policeWaitMinutes,
+            initialStartZombies: _startZombieCount,
             editTarget: target,
             onSubmit: _onBasicSubmit,
             gameMode: _gameMode,
@@ -1031,6 +1051,9 @@ class _SessionCreationFlowPageState
                       roundTimeMinutes: _roundDurationMinutes,
                       locationShareMinutes: _locationShareMinutes,
                       policeStartDelayMinutes: _policeWaitMinutes,
+                      startZombieCount: _gameMode.assignsTeamsAtStart
+                          ? _startZombieCount
+                          : null,
                     ),
                     onTapField: _onSettingRowTap,
                     gameMode: _gameMode,

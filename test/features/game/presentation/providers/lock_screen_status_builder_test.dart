@@ -19,6 +19,7 @@ void main() {
     int? total = 5,
     bool isEventGame = false,
     bool isRobberTeam = false,
+    GameMode gameMode = GameMode.copsAndRobbers,
   }) => buildLockScreenStatus(
     start: start,
     roundMinutes: 30,
@@ -29,7 +30,7 @@ void main() {
     totalRobbers: total,
     isEventGame: isEventGame,
     isRobberTeam: isRobberTeam,
-    gameMode: GameMode.copsAndRobbers,
+    gameMode: gameMode,
     l10n: l10n,
   );
 
@@ -147,4 +148,17 @@ void main() {
       expect(status.shrinkText, isNull);
     });
   });
+
+  // 10명 방(시작 좀비 2명)에서 생존자 8명 중 1명이 감염됐다.
+  // 감염자는 생존자 명단에서 빠지므로 컨트롤러가 넘기는 값은 늘 alive == total이다.
+  test(
+    'lock_screen_shows_survivors_left_without_total_when_room_is_zombie_mode',
+    () {
+      final status = build(gameMode: GameMode.zombie, alive: 7, total: 7);
+      expect(
+        (status.robbersText, status.aliveRobbers, status.totalRobbers),
+        ('남은 생존자 7명', 7, null),
+      );
+    },
+  );
 }

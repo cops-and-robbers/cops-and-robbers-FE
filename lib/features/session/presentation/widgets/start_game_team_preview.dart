@@ -40,9 +40,11 @@ class StartGameTeamPreview extends StatelessWidget {
             gameMode,
             classic: l10n.dialogStartGamePoliceCount(policeCount),
             tag: l10n.dialogStartGamePoliceCountTag(policeCount),
+            zombie: l10n.dialogStartGamePoliceCountZombie(policeCount),
           ),
           isEmpty: policeCount == 0,
           isDarkMode: isDarkMode,
+          gameMode: gameMode,
         ),
         Container(
           width: 1,
@@ -55,9 +57,11 @@ class StartGameTeamPreview extends StatelessWidget {
             gameMode,
             classic: l10n.dialogStartGameRobberCount(robberCount),
             tag: l10n.dialogStartGameRobberCountTag(robberCount),
+            zombie: l10n.dialogStartGameRobberCountZombie(robberCount),
           ),
           isEmpty: robberCount == 0,
           isDarkMode: isDarkMode,
+          gameMode: gameMode,
         ),
       ],
     );
@@ -70,6 +74,7 @@ class _TeamSide extends StatelessWidget {
     required this.label,
     required this.isEmpty,
     required this.isDarkMode,
+    required this.gameMode,
   });
 
   final String team;
@@ -78,6 +83,7 @@ class _TeamSide extends StatelessWidget {
   /// 이벤트 게임은 한 팀이 0명이어도 시작한다. 빈 팀은 흐리게 둬서 인원이 있는 팀과 구분한다.
   final bool isEmpty;
   final bool isDarkMode;
+  final GameMode gameMode;
 
   @override
   Widget build(BuildContext context) {
@@ -87,8 +93,9 @@ class _TeamSide extends StatelessWidget {
         child: Column(
           children: [
             SvgPicture.asset(
-              characterAssetPath(
-                team: GameTeam.toLowerKey(team),
+              modeCharacterAssetPath(
+                gameMode,
+                isPolice: GameTeam.isPolice(team),
                 state: 'ready',
               ),
               width: 56.w,

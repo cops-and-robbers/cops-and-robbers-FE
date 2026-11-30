@@ -96,6 +96,7 @@ class GameRulesContent extends StatelessWidget {
             gameMode,
             classic: l10n.gameRulesCopGoalPrefix,
             tag: l10n.gameRulesCopGoalPrefixTag,
+            zombie: l10n.gameRulesCopGoalPrefixZombie,
           ),
         ),
         _highlight(
@@ -103,6 +104,7 @@ class GameRulesContent extends StatelessWidget {
             gameMode,
             classic: l10n.gameRulesCopGoalSuffix,
             tag: l10n.gameRulesCopGoalSuffixTag,
+            zombie: l10n.gameRulesCopGoalSuffixZombie,
           ),
         ),
         TextSpan(
@@ -110,6 +112,7 @@ class GameRulesContent extends StatelessWidget {
             gameMode,
             classic: l10n.gameRulesRobberGoalPrefix,
             tag: l10n.gameRulesRobberGoalPrefixTag,
+            zombie: l10n.gameRulesRobberGoalPrefixZombie,
           ),
         ),
         _highlight(l10n.gameRulesRobberGoalCondition),
@@ -127,6 +130,7 @@ class GameRulesContent extends StatelessWidget {
             gameMode,
             classic: l10n.gameRulesLocationShareLine1,
             tag: l10n.gameRulesLocationShareLine1Tag,
+            zombie: l10n.gameRulesLocationShareLine1Zombie,
           ),
         ),
         _highlight(
@@ -134,6 +138,7 @@ class GameRulesContent extends StatelessWidget {
             gameMode,
             classic: l10n.gameRulesLocationShareLine2(minutes),
             tag: l10n.gameRulesLocationShareLine2Tag(minutes),
+            zombie: l10n.gameRulesLocationShareLine2Zombie(minutes),
           ),
         ),
         TextSpan(
@@ -141,6 +146,7 @@ class GameRulesContent extends StatelessWidget {
             gameMode,
             classic: l10n.gameRulesLocationShareLine3,
             tag: l10n.gameRulesLocationShareLine3Tag,
+            zombie: l10n.gameRulesLocationShareLine3Zombie,
           ),
         ),
       ],

@@ -34,6 +34,7 @@ _$SessionCreationDraftModelImpl _$$SessionCreationDraftModelImplFromJson(
   shrinkEnabled: json['shrinkEnabled'] as bool? ?? false,
   radioEnabled: json['radioEnabled'] as bool? ?? false,
   maxParticipants: (json['maxParticipants'] as num?)?.toInt(),
+  startChaserCount: (json['startChaserCount'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$$SessionCreationDraftModelImplToJson(
@@ -55,6 +56,7 @@ Map<String, dynamic> _$$SessionCreationDraftModelImplToJson(
   'shrinkEnabled': instance.shrinkEnabled,
   'radioEnabled': instance.radioEnabled,
   'maxParticipants': instance.maxParticipants,
+  'startChaserCount': instance.startChaserCount,
 };
 
 const _$GameAreaTypeEnumMap = {

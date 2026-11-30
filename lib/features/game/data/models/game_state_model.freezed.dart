@@ -251,6 +251,9 @@ mixin _$RobberLocationInfoModel {
   double get latitude => throw _privateConstructorUsedError;
   double get longitude => throw _privateConstructorUsedError;
 
+  /// 위치 주인의 팀 ("POLICE" | "ROBBER"). 키가 없는 응답은 도둑
+  String get team => throw _privateConstructorUsedError;
+
   /// Serializes this RobberLocationInfoModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -273,6 +276,7 @@ abstract class $RobberLocationInfoModelCopyWith<$Res> {
     String nickname,
     double latitude,
     double longitude,
+    String team,
   });
 }
 
@@ -298,6 +302,7 @@ class _$RobberLocationInfoModelCopyWithImpl<
     Object? nickname = null,
     Object? latitude = null,
     Object? longitude = null,
+    Object? team = null,
   }) {
     return _then(
       _value.copyWith(
@@ -317,6 +322,10 @@ class _$RobberLocationInfoModelCopyWithImpl<
                 ? _value.longitude
                 : longitude // ignore: cast_nullable_to_non_nullable
                       as double,
+            team: null == team
+                ? _value.team
+                : team // ignore: cast_nullable_to_non_nullable
+                      as String,
           )
           as $Val,
     );
@@ -337,6 +346,7 @@ abstract class _$$RobberLocationInfoModelImplCopyWith<$Res>
     String nickname,
     double latitude,
     double longitude,
+    String team,
   });
 }
 
@@ -362,6 +372,7 @@ class __$$RobberLocationInfoModelImplCopyWithImpl<$Res>
     Object? nickname = null,
     Object? latitude = null,
     Object? longitude = null,
+    Object? team = null,
   }) {
     return _then(
       _$RobberLocationInfoModelImpl(
@@ -381,6 +392,10 @@ class __$$RobberLocationInfoModelImplCopyWithImpl<$Res>
             ? _value.longitude
             : longitude // ignore: cast_nullable_to_non_nullable
                   as double,
+        team: null == team
+            ? _value.team
+            : team // ignore: cast_nullable_to_non_nullable
+                  as String,
       ),
     );
   }
@@ -394,6 +409,7 @@ class _$RobberLocationInfoModelImpl implements _RobberLocationInfoModel {
     required this.nickname,
     required this.latitude,
     required this.longitude,
+    this.team = 'ROBBER',
   });
 
   factory _$RobberLocationInfoModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -408,9 +424,14 @@ class _$RobberLocationInfoModelImpl implements _RobberLocationInfoModel {
   @override
   final double longitude;
 
+  /// 위치 주인의 팀 ("POLICE" | "ROBBER"). 키가 없는 응답은 도둑
+  @override
+  @JsonKey()
+  final String team;
+
   @override
   String toString() {
-    return 'RobberLocationInfoModel(participantId: $participantId, nickname: $nickname, latitude: $latitude, longitude: $longitude)';
+    return 'RobberLocationInfoModel(participantId: $participantId, nickname: $nickname, latitude: $latitude, longitude: $longitude, team: $team)';
   }
 
   @override
@@ -425,13 +446,20 @@ class _$RobberLocationInfoModelImpl implements _RobberLocationInfoModel {
             (identical(other.latitude, latitude) ||
                 other.latitude == latitude) &&
             (identical(other.longitude, longitude) ||
-                other.longitude == longitude));
+                other.longitude == longitude) &&
+            (identical(other.team, team) || other.team == team));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, participantId, nickname, latitude, longitude);
+  int get hashCode => Object.hash(
+    runtimeType,
+    participantId,
+    nickname,
+    latitude,
+    longitude,
+    team,
+  );
 
   /// Create a copy of RobberLocationInfoModel
   /// with the given fields replaced by the non-null parameter values.
@@ -456,6 +484,7 @@ abstract class _RobberLocationInfoModel implements RobberLocationInfoModel {
     required final String nickname,
     required final double latitude,
     required final double longitude,
+    final String team,
   }) = _$RobberLocationInfoModelImpl;
 
   factory _RobberLocationInfoModel.fromJson(Map<String, dynamic> json) =
@@ -469,6 +498,10 @@ abstract class _RobberLocationInfoModel implements RobberLocationInfoModel {
   double get latitude;
   @override
   double get longitude;
+
+  /// 위치 주인의 팀 ("POLICE" | "ROBBER"). 키가 없는 응답은 도둑
+  @override
+  String get team;
 
   /// Create a copy of RobberLocationInfoModel
   /// with the given fields replaced by the non-null parameter values.
@@ -488,6 +521,12 @@ mixin _$GameStateModel {
       throw _privateConstructorUsedError;
   List<ParticipantInfoModel> get participants =>
       throw _privateConstructorUsedError;
+
+  /// 쫓는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+  int? get chaserVisionRadiusInMeters => throw _privateConstructorUsedError;
+
+  /// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+  int? get runnerVisionRadiusInMeters => throw _privateConstructorUsedError;
 
   /// Serializes this GameStateModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -509,6 +548,8 @@ abstract class $GameStateModelCopyWith<$Res> {
   $Res call({
     List<RobberLocationInfoModel> robberLocations,
     List<ParticipantInfoModel> participants,
+    int? chaserVisionRadiusInMeters,
+    int? runnerVisionRadiusInMeters,
   });
 }
 
@@ -526,7 +567,12 @@ class _$GameStateModelCopyWithImpl<$Res, $Val extends GameStateModel>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? robberLocations = null, Object? participants = null}) {
+  $Res call({
+    Object? robberLocations = null,
+    Object? participants = null,
+    Object? chaserVisionRadiusInMeters = freezed,
+    Object? runnerVisionRadiusInMeters = freezed,
+  }) {
     return _then(
       _value.copyWith(
             robberLocations: null == robberLocations
@@ -537,6 +583,14 @@ class _$GameStateModelCopyWithImpl<$Res, $Val extends GameStateModel>
                 ? _value.participants
                 : participants // ignore: cast_nullable_to_non_nullable
                       as List<ParticipantInfoModel>,
+            chaserVisionRadiusInMeters: freezed == chaserVisionRadiusInMeters
+                ? _value.chaserVisionRadiusInMeters
+                : chaserVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            runnerVisionRadiusInMeters: freezed == runnerVisionRadiusInMeters
+                ? _value.runnerVisionRadiusInMeters
+                : runnerVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -555,6 +609,8 @@ abstract class _$$GameStateModelImplCopyWith<$Res>
   $Res call({
     List<RobberLocationInfoModel> robberLocations,
     List<ParticipantInfoModel> participants,
+    int? chaserVisionRadiusInMeters,
+    int? runnerVisionRadiusInMeters,
   });
 }
 
@@ -571,7 +627,12 @@ class __$$GameStateModelImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? robberLocations = null, Object? participants = null}) {
+  $Res call({
+    Object? robberLocations = null,
+    Object? participants = null,
+    Object? chaserVisionRadiusInMeters = freezed,
+    Object? runnerVisionRadiusInMeters = freezed,
+  }) {
     return _then(
       _$GameStateModelImpl(
         robberLocations: null == robberLocations
@@ -582,6 +643,14 @@ class __$$GameStateModelImplCopyWithImpl<$Res>
             ? _value._participants
             : participants // ignore: cast_nullable_to_non_nullable
                   as List<ParticipantInfoModel>,
+        chaserVisionRadiusInMeters: freezed == chaserVisionRadiusInMeters
+            ? _value.chaserVisionRadiusInMeters
+            : chaserVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        runnerVisionRadiusInMeters: freezed == runnerVisionRadiusInMeters
+            ? _value.runnerVisionRadiusInMeters
+            : runnerVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -593,6 +662,8 @@ class _$GameStateModelImpl implements _GameStateModel {
   const _$GameStateModelImpl({
     final List<RobberLocationInfoModel> robberLocations = const [],
     final List<ParticipantInfoModel> participants = const [],
+    this.chaserVisionRadiusInMeters,
+    this.runnerVisionRadiusInMeters,
   }) : _robberLocations = robberLocations,
        _participants = participants;
 
@@ -617,9 +688,17 @@ class _$GameStateModelImpl implements _GameStateModel {
     return EqualUnmodifiableListView(_participants);
   }
 
+  /// 쫓는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+  @override
+  final int? chaserVisionRadiusInMeters;
+
+  /// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+  @override
+  final int? runnerVisionRadiusInMeters;
+
   @override
   String toString() {
-    return 'GameStateModel(robberLocations: $robberLocations, participants: $participants)';
+    return 'GameStateModel(robberLocations: $robberLocations, participants: $participants, chaserVisionRadiusInMeters: $chaserVisionRadiusInMeters, runnerVisionRadiusInMeters: $runnerVisionRadiusInMeters)';
   }
 
   @override
@@ -634,7 +713,19 @@ class _$GameStateModelImpl implements _GameStateModel {
             const DeepCollectionEquality().equals(
               other._participants,
               _participants,
-            ));
+            ) &&
+            (identical(
+                  other.chaserVisionRadiusInMeters,
+                  chaserVisionRadiusInMeters,
+                ) ||
+                other.chaserVisionRadiusInMeters ==
+                    chaserVisionRadiusInMeters) &&
+            (identical(
+                  other.runnerVisionRadiusInMeters,
+                  runnerVisionRadiusInMeters,
+                ) ||
+                other.runnerVisionRadiusInMeters ==
+                    runnerVisionRadiusInMeters));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -643,6 +734,8 @@ class _$GameStateModelImpl implements _GameStateModel {
     runtimeType,
     const DeepCollectionEquality().hash(_robberLocations),
     const DeepCollectionEquality().hash(_participants),
+    chaserVisionRadiusInMeters,
+    runnerVisionRadiusInMeters,
   );
 
   /// Create a copy of GameStateModel
@@ -666,6 +759,8 @@ abstract class _GameStateModel implements GameStateModel {
   const factory _GameStateModel({
     final List<RobberLocationInfoModel> robberLocations,
     final List<ParticipantInfoModel> participants,
+    final int? chaserVisionRadiusInMeters,
+    final int? runnerVisionRadiusInMeters,
   }) = _$GameStateModelImpl;
 
   factory _GameStateModel.fromJson(Map<String, dynamic> json) =
@@ -675,6 +770,14 @@ abstract class _GameStateModel implements GameStateModel {
   List<RobberLocationInfoModel> get robberLocations;
   @override
   List<ParticipantInfoModel> get participants;
+
+  /// 쫓는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+  @override
+  int? get chaserVisionRadiusInMeters;
+
+  /// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+  @override
+  int? get runnerVisionRadiusInMeters;
 
   /// Create a copy of GameStateModel
   /// with the given fields replaced by the non-null parameter values.

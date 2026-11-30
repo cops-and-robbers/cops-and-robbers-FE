@@ -53,3 +53,12 @@ class InGameParticipantsResponse with _$InGameParticipantsResponse {
   factory InGameParticipantsResponse.fromJson(Map<String, dynamic> json) =>
       _$InGameParticipantsResponseFromJson(json);
 }
+
+extension InGameParticipantsTeamLookup on InGameParticipantsResponse {
+  /// 명단에서 그 사람의 팀. 어느 쪽에도 없으면 null
+  String? teamOf(int participantId) {
+    if (police.any((p) => p.participantId == participantId)) return 'POLICE';
+    if (robbers.any((p) => p.participantId == participantId)) return 'ROBBER';
+    return null;
+  }
+}

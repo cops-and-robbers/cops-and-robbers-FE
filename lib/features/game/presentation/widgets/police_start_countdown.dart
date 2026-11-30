@@ -92,6 +92,9 @@ class _PoliceStartCountdownState extends State<PoliceStartCountdown>
         tag: AppLocalizations.of(
           context,
         ).gamePoliceStartCountdownTag(_formatted),
+        zombie: AppLocalizations.of(
+          context,
+        ).gamePoliceStartCountdownZombie(_formatted),
       ),
       style: AppTextStyles.robberLabel.copyWith(
         color: isUrgent ? AppColors.red : AppColors.green,

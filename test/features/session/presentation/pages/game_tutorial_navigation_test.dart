@@ -67,6 +67,17 @@ Future<GoRouter> _openTutorial(WidgetTester tester, {GameMode? mode}) async {
   return router;
 }
 
+/// 사용자가 장면 애니메이션이 끝나길 기다렸다 "다음"을 [times]번 누른다.
+Future<void> _next(WidgetTester tester, int times) async {
+  for (var i = 0; i < times; i++) {
+    for (var t = 0; t < 7000; t += 32) {
+      await tester.pump(const Duration(milliseconds: 32));
+    }
+    await tester.tap(find.text('다음').last, warnIfMissed: false);
+  }
+  await _settle(tester);
+}
+
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 30; i++) {
     await tester.pump(const Duration(milliseconds: 32));
@@ -117,6 +128,27 @@ void main() {
     expect(await TutorialPrefs.seen(TutorialMode.tag), isTrue);
     expect(await TutorialPrefs.seen(TutorialMode.classic), isFalse);
   });
+
+  testWidgets('waiting_room_opens_zombie_tutorial_when_room_is_zombie_mode', (
+    tester,
+  ) async {
+    await _openTutorial(tester, mode: GameMode.zombie);
+    await _next(tester, 1);
+
+    expect(find.text('게임을 시작할 때\n좀비를 무작위로 뽑아요'), findsOneWidget);
+    expect(await TutorialPrefs.seen(TutorialMode.zombie), isTrue);
+    expect(await TutorialPrefs.seen(TutorialMode.classic), isFalse);
+  });
+
+  testWidgets(
+    'scan_scene_says_infected_instead_of_caught_when_tutorial_is_zombie_mode',
+    (tester) async {
+      await _openTutorial(tester, mode: GameMode.zombie);
+      await _next(tester, 6);
+
+      expect(find.text('QR을 찍으면 감염돼요'), findsOneWidget);
+    },
+  );
 
   testWidgets('tutorial_hides_skip_when_player_watches_it_for_the_first_time', (
     tester,
@@ -277,6 +309,31 @@ void main() {
         isFalse,
       );
     });
+
+    test(
+      'zombie_tutorial_still_opens_when_this_phone_already_saw_classic_and_tag',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          'tutorial_seen_classic': true,
+          'tutorial_seen_tag': true,
+        });
+
+        expect(
+          await TutorialPrefs.shouldAutoOpen(
+            TutorialMode.zombie,
+            isEventGame: false,
+          ),
+          isTrue,
+        );
+        expect(
+          await TutorialPrefs.shouldAutoOpen(
+            TutorialMode.tag,
+            isEventGame: false,
+          ),
+          isFalse,
+        );
+      },
+    );
 
     test('tag_tutorial_still_opens_when_classic_was_seen', () async {
       await TutorialPrefs.markSeen(TutorialMode.classic);

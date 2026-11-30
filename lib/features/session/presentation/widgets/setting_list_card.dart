@@ -97,6 +97,19 @@ class SettingListCard extends StatelessWidget {
               value: l10n.gameSettingMaxPlayers(settings.maxPlayers.toString()),
               isDarkMode: isDarkMode,
             ),
+            if (settings.startZombieCount != null) ...[
+              SizedBox(height: AppSpacing.vertical12),
+              _SettingRow(
+                label: l10n.fieldStartZombieCount,
+                onTap: onTapField == null
+                    ? null
+                    : () => onTapField!(GameSettingField.startZombies),
+                value: l10n.gameSettingMaxPlayers(
+                  settings.startZombieCount.toString(),
+                ),
+                isDarkMode: isDarkMode,
+              ),
+            ],
             SizedBox(height: AppSpacing.vertical12),
             _SettingRow(
               label: l10n.fieldRoundTimeLimit,
@@ -112,6 +125,7 @@ class SettingListCard extends StatelessWidget {
                 gameMode,
                 classic: l10n.fieldLocationShareInterval,
                 tag: l10n.fieldLocationShareIntervalTag,
+                zombie: l10n.fieldLocationShareIntervalZombie,
               ),
               onTap: onTapField == null
                   ? null
@@ -127,6 +141,7 @@ class SettingListCard extends StatelessWidget {
                 gameMode,
                 classic: l10n.fieldPoliceDispatchTime,
                 tag: l10n.fieldPoliceDispatchTimeTag,
+                zombie: l10n.fieldPoliceDispatchTimeZombie,
               ),
               onTap: onTapField == null
                   ? null
@@ -137,6 +152,9 @@ class SettingListCard extends StatelessWidget {
                   settings.policeStartDelayMinutes,
                 ),
                 tag: l10n.gameSettingPoliceStartDelayTag(
+                  settings.policeStartDelayMinutes,
+                ),
+                zombie: l10n.gameSettingPoliceStartDelayZombie(
                   settings.policeStartDelayMinutes,
                 ),
               ),

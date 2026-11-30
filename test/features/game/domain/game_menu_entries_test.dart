@@ -140,4 +140,48 @@ void main() {
       GameMenuEntry.myQr,
     ]);
   });
+
+  // 좀비 방은 서버가 채팅을 막는다 — 어느 메뉴에도 채팅 항목이 없다
+  test('zombie_map_menu_has_no_chat_when_radio_takes_the_chat_button', () {
+    final entries = gameMenuEntries(
+      isPolice: true,
+      isArrested: false,
+      isZoneExitActive: false,
+      isEventGame: false,
+      hasRadioButton: true,
+      allowsChat: false,
+    );
+    expect(entries, [
+      GameMenuEntry.grid,
+      GameMenuEntry.participants,
+      GameMenuEntry.arrest,
+    ]);
+  });
+
+  test('zombie_wait_scene_menu_has_no_chat_when_zombies_wait_to_move_out', () {
+    final entries = gameMenuEntries(
+      isPolice: true,
+      isArrested: false,
+      isZoneExitActive: false,
+      isEventGame: false,
+      isMapVisible: false,
+      allowsChat: false,
+    );
+    expect(entries, [GameMenuEntry.arrest, GameMenuEntry.participants]);
+  });
+
+  test(
+    'survivor_scene_menu_is_empty_when_running_out_of_the_zone_in_zombie_room',
+    () {
+      final entries = gameMenuEntries(
+        isPolice: false,
+        isArrested: false,
+        isZoneExitActive: true,
+        isEventGame: false,
+        isMapVisible: false,
+        allowsChat: false,
+      );
+      expect(entries, isEmpty);
+    },
+  );
 }

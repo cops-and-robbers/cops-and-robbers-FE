@@ -1,3 +1,5 @@
+import 'game_mode.dart';
+
 /// 참가자 캐릭터 SVG 에셋 경로를 생성한다.
 ///
 /// 반환 경로: `assets/characters/{team}/default/{state}.svg`
@@ -65,3 +67,21 @@ String startWaitBackgroundAssetPath({required bool isNight}) =>
 /// - [team] `'police'` | `'robber'`
 String mvpGlowAssetPath({required String team}) =>
     'assets/backgrounds/mvp/glow_$team.svg';
+
+/// 모드별 캐릭터 팀 식별자. 좀비 모드는 `zombie`·`survivor`, 그 외는 `police`·`robber`.
+String characterTeamKey(GameMode mode, {required bool isPolice}) =>
+    mode == GameMode.zombie
+    ? (isPolice ? 'zombie' : 'survivor')
+    : (isPolice ? 'police' : 'robber');
+
+/// 모드에 맞는 참가자 캐릭터 경로. 좀비 모드는 그림이 시작 화면용 하나뿐이라 [state]를 무시한다.
+String modeCharacterAssetPath(
+  GameMode mode, {
+  required bool isPolice,
+  String state = 'ready',
+}) {
+  final team = characterTeamKey(mode, isPolice: isPolice);
+  return mode == GameMode.zombie
+      ? startRoleCharacterAssetPath(team: team)
+      : characterAssetPath(team: team, state: state);
+}

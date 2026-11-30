@@ -26,6 +26,7 @@ String gameOverReasonMessage(
         mode,
         classic: l10n.gameOverReasonAllArrested,
         tag: l10n.gameOverReasonAllArrestedTag,
+        zombie: l10n.gameOverReasonAllArrestedZombie,
       );
     case GameResultReason.timeOver:
       return l10n.gameOverReasonTimeUp;
@@ -34,12 +35,14 @@ String gameOverReasonMessage(
         mode,
         classic: l10n.gameOverReasonPoliceForfeited,
         tag: l10n.gameOverReasonPoliceForfeitedTag,
+        zombie: l10n.gameOverReasonPoliceForfeitedZombie,
       );
     case GameResultReason.robberForfeited:
       return byMode(
         mode,
         classic: l10n.gameOverReasonRobberForfeited,
         tag: l10n.gameOverReasonRobberForfeitedTag,
+        zombie: l10n.gameOverReasonRobberForfeitedZombie,
       );
     default:
       return l10n.gameOverFallbackMessage;

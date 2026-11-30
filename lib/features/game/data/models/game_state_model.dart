@@ -32,6 +32,9 @@ class RobberLocationInfoModel with _$RobberLocationInfoModel {
     required String nickname,
     required double latitude,
     required double longitude,
+
+    /// 위치 주인의 팀 ("POLICE" | "ROBBER"). 키가 없는 응답은 도둑
+    @Default('ROBBER') String team,
   }) = _RobberLocationInfoModel;
 
   factory RobberLocationInfoModel.fromJson(Map<String, dynamic> json) =>
@@ -48,8 +51,24 @@ class GameStateModel with _$GameStateModel {
   const factory GameStateModel({
     @Default([]) List<RobberLocationInfoModel> robberLocations,
     @Default([]) List<ParticipantInfoModel> participants,
+
+    /// 쫓는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+    int? chaserVisionRadiusInMeters,
+
+    /// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+    int? runnerVisionRadiusInMeters,
   }) = _GameStateModel;
 
   factory GameStateModel.fromJson(Map<String, dynamic> json) =>
       _$GameStateModelFromJson(json);
+}
+
+extension GameStateTeamLookup on GameStateModel {
+  /// `participants`에서 그 사람의 팀. 목록에 없으면 null
+  String? teamOf(int participantId) {
+    for (final p in participants) {
+      if (p.participantId == participantId) return p.team;
+    }
+    return null;
+  }
 }

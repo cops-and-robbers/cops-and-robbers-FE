@@ -90,8 +90,11 @@ private struct IslandDetail: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       HStack(spacing: 10) {
-        if let alive = context.state.aliveRobbers, let total = context.state.totalRobbers {
-          Text("\(context.attributes.remainingRobbersLabel) \(alive)/\(total)")
+        if let alive = context.state.aliveRobbers {
+          Text(
+            "\(context.attributes.remainingRobbersLabel) "
+              + robbersCount(alive: alive, total: context.state.totalRobbers)
+          )
         }
         if let reveal = context.state.nextRevealAt {
           HStack(spacing: 4) {
@@ -190,6 +193,11 @@ struct GameStatusLiveActivity_Previews: PreviewProvider {
     startAt: normal.startAt, endAt: normal.endAt, nextRevealAt: normal.nextRevealAt,
     aliveRobbers: nil, totalRobbers: nil
   )
+  /// 좀비 모드: 감염자가 명단에서 빠져 전체 수 없이 남은 생존자 수만 온다
+  static let zombieRoom = GameStatusAttributes.ContentState(
+    startAt: normal.startAt, endAt: normal.endAt, nextRevealAt: normal.nextRevealAt,
+    aliveRobbers: 7, totalRobbers: nil
+  )
   static let noReveal = GameStatusAttributes.ContentState(
     startAt: normal.startAt, endAt: normal.endAt, nextRevealAt: nil, aliveRobbers: 3, totalRobbers: 5
   )
@@ -202,6 +210,8 @@ struct GameStatusLiveActivity_Previews: PreviewProvider {
         .previewDisplayName("도둑")
       attributes(robber: false).previewContext(noRobbers, viewKind: .content)
         .previewDisplayName("도둑 줄 없음 (이벤트 모드)")
+      attributes(robber: false).previewContext(zombieRoom, viewKind: .content)
+        .previewDisplayName("좀비 모드 — 남은 생존자 수만")
       attributes(robber: true).previewContext(noReveal, viewKind: .content)
         .previewDisplayName("공개 줄 없음")
       attributes(robber: false).previewContext(normal, isStale: true, viewKind: .content)

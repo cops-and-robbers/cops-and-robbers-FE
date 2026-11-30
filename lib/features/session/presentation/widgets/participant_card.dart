@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/character_assets.dart';
+import '../../../../core/constants/game_mode.dart';
 import '../../../../core/constants/game_team.dart';
 import '../../../../core/constants/participant_status.dart';
 import '../../../../core/constants/spacing_and_radius.dart';
@@ -31,6 +32,7 @@ class ParticipantCard extends StatelessWidget {
     this.onTap,
     this.isDarkMode = false,
     this.gameStatus,
+    this.gameMode = GameMode.copsAndRobbers,
     super.key,
   });
 
@@ -51,6 +53,9 @@ class ParticipantCard extends StatelessWidget {
   /// null 이면 대기방 컨텍스트. 값이 있으면 게임방 컨텍스트로,
   /// 도둑의 `JAILED` 상태일 때만 jailed SVG 사용.
   final String? gameStatus;
+
+  /// 캐릭터 그림을 고르는 게임 모드
+  final GameMode gameMode;
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +131,11 @@ class ParticipantCard extends StatelessWidget {
         state: 'jailed',
       );
     }
-    return characterAssetPath(team: team, state: 'ready');
+    return modeCharacterAssetPath(
+      gameMode,
+      isPolice: GameTeam.isPolice(team),
+      state: 'ready',
+    );
   }
 }
 

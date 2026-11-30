@@ -32,6 +32,7 @@ class TutorialStage extends ChangeNotifier {
   static const double jailY = -40;
   static const double jailRadius = 46;
   static const double playRadius = 250;
+  static const int crowdSize = 5;
 
   /// 내 QR 항목 원의 중심. 누르는 표시가 이 자리에 정확히 겹쳐야 한다.
   static const double myQrX = 320;
@@ -87,6 +88,23 @@ class TutorialStage extends ChangeNotifier {
     'rt': 0,
     'copy': 1,
     'grid': 0,
+    // 좀비 모드 시야 장면: 시야 밖을 덮는 막의 세기와 시야 원 반지름
+    'veil': 0,
+    'vr': 0,
+    // 위치가 한 번 찍히는 순간 내 점에서 퍼지는 물결(0~1)
+    'pg': 0,
+    // 뽑기·승리 장면에서 한 사람을 짚는 바닥 원
+    'hl': 0,
+    'hx': 0,
+    'hy': 0,
+    // 시야 변화 장면: 좀비 쪽 원(zr)과 생존자 쪽 원(sr), 각 원의 중심
+    'sa': 0,
+    'zr': 0,
+    'zx': 0,
+    'zy': 0,
+    'sr': 0,
+    'sx': 0,
+    'sy': 0,
   });
 
   final TutorialProps run = TutorialProps(const {'v': 0, 't': 0, 'sh': 0});
@@ -175,8 +193,21 @@ class TutorialStage extends ChangeNotifier {
     centered: true,
   );
 
+  /// 좀비 모드 장면에서 여럿이 서 있는 모습에 쓰는 생존자·좀비 그림.
+  final List<TutorialActor> survivors = List.generate(
+    crowdSize,
+    (_) => TutorialActor(x: 0, y: 0, width: 92, height: 76),
+  );
+  final List<TutorialActor> zombies = List.generate(
+    crowdSize,
+    (_) => TutorialActor(x: 0, y: 0, width: 92, height: 76),
+  );
+
   /// 술래잡기 튜토리얼인지. 터치 대신 QR로 잡는 장면과 문구가 달라진다.
   bool tag = false;
+
+  /// 좀비 모드 튜토리얼인지. 쫓는 쪽은 좀비, 도망치는 쪽은 생존자 그림으로 그린다.
+  bool zombie = false;
   bool dark = false;
   bool escaping = false;
   bool scanned = false;

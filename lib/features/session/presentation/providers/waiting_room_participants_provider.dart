@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../../core/constants/game_mode.dart';
 import '../../../../core/constants/game_team.dart';
 import '../../../lobby/data/models/lobby_event_dto.dart';
 
@@ -26,10 +27,21 @@ class WaitingRoomParticipantsState {
   /// 서버 시작 검사와 같게 경찰과 도둑이 각각 1명 이상이어야 한다(#661, BE #230).
   /// 혼자 있을 때와 모두 한 팀일 때가 여기에 걸린다. 이벤트 게임은 운영진만 먼저
   /// 들어오고 경찰은 시작 뒤 코드로 합류하므로 서버도 팀 구성을 보지 않는다.
-  bool canStart({required bool isEventGame}) =>
-      isEventGame ||
-      (byTeam(GameTeam.police).isNotEmpty &&
-          byTeam(GameTeam.robber).isNotEmpty);
+  ///
+  /// 좀비 모드는 팀을 시작할 때 서버가 뽑으므로 로비 팀 값을 보지 않는다. 2명 이상이고
+  /// 시작 좀비 수보다 많아야 생존자가 남는다.
+  bool canStart({
+    required bool isEventGame,
+    GameMode gameMode = GameMode.copsAndRobbers,
+    int startChaserCount = 1,
+  }) {
+    if (gameMode.assignsTeamsAtStart) {
+      return participants.length >= 2 && startChaserCount < participants.length;
+    }
+    return isEventGame ||
+        (byTeam(GameTeam.police).isNotEmpty &&
+            byTeam(GameTeam.robber).isNotEmpty);
+  }
 
   WaitingRoomParticipantsState copyWith({
     List<LobbyParticipantInfo>? participants,

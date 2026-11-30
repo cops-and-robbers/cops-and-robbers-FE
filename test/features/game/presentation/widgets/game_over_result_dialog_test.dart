@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:cops_and_robbers/core/constants/game_mode.dart';
@@ -184,6 +185,73 @@ void main() {
       expect(find.text('1'), findsOneWidget);
       expect(find.text('5:00'), findsOneWidget);
     });
+
+    testWidgets('labels_team_stats_with_infections_when_room_is_zombie_mode', (
+      tester,
+    ) async {
+      await pumpGameOverDialog(
+        tester,
+        gameResultId: 31,
+        resultFuture: () async => entity,
+        gameMode: GameMode.zombie,
+        myTeam: 'POLICE',
+        winnerTeam: 'POLICE',
+      );
+
+      expect(find.text('감염 횟수'), findsOneWidget);
+      expect(find.text('남은 생존자'), findsOneWidget);
+      expect(find.text('체포 횟수'), findsNothing);
+    });
+
+    testWidgets('keeps_arrest_wording_when_room_is_cops_and_robbers', (
+      tester,
+    ) async {
+      await pumpGameOverDialog(
+        tester,
+        gameResultId: 32,
+        resultFuture: () async => entity,
+      );
+
+      expect(find.text('체포 횟수'), findsOneWidget);
+      expect(find.text('감염 횟수'), findsNothing);
+    });
+
+    // 좀비 모드는 좀비(술래 쪽)·생존자(도망 쪽) 전용 결과 그림을 쓴다.
+    for (final c in [
+      ('POLICE', 'ROBBER', 'zombie', 'lose'), // 좀비로 졌을 때
+      ('ROBBER', 'ROBBER', 'survivor', 'win'), // 생존자로 이겼을 때
+    ]) {
+      testWidgets(
+        'draws_zombie_mode_result_art_with_arms_when_${c.$3}_${c.$4}',
+        (tester) async {
+          await pumpGameOverDialog(
+            tester,
+            gameResultId: 33,
+            resultFuture: () async => entity,
+            gameMode: GameMode.zombie,
+            myTeam: c.$1,
+            winnerTeam: c.$2,
+          );
+
+          final paths = tester
+              .widgetList<SvgPicture>(find.byType(SvgPicture))
+              .map((w) => w.bytesLoader)
+              .whereType<SvgAssetLoader>()
+              .map((l) => l.assetName)
+              .toList();
+          final dir = 'assets/characters/${c.$3}/result/default/${c.$4}';
+          expect(
+            paths,
+            containsAll([
+              '${dir}_body.svg',
+              '${dir}_arm_left.svg',
+              '${dir}_arm_right.svg',
+            ]),
+          );
+          expect(paths.where((p) => p.contains('/start/')), isEmpty);
+        },
+      );
+    }
 
     testWidgets('lists_playtime_then_arrests_then_remaining_robbers', (
       tester,
@@ -699,6 +767,7 @@ Future<void> pumpGameOverDialog(
   String myTeam = 'POLICE',
   String winnerTeam = 'POLICE',
   bool isDarkMode = false,
+  GameMode gameMode = GameMode.copsAndRobbers,
   VoidCallback? onGoHome,
   VoidCallback? onRematch,
   PlayerGameRecord record = const PlayerGameRecord(),
@@ -734,7 +803,7 @@ Future<void> pumpGameOverDialog(
               // 첫 프레임 이후 다이얼로그 오픈
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 GameOverResultDialog.show(
-                  gameMode: GameMode.copsAndRobbers,
+                  gameMode: gameMode,
                   context: context,
                   isDarkMode: isDarkMode,
                   myTeam: myTeam,

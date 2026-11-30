@@ -25,5 +25,12 @@ part 'role_theme_provider.g.dart';
 @Riverpod(keepAlive: true)
 bool roleTheme(Ref ref) {
   final info = ref.watch(gameParticipantNotifierProvider);
-  return GameTeam.isRobber(info?.team);
+  if (info == null) return false;
+  // 좀비 모드의 로비 팀 값은 의미가 없다. 게임이 시작되고 서버가 정한 팀이 들어오기 전까지는 밝게 둔다.
+  if (info.gameMode.assignsTeamsAtStart && info.gameStartTime == null) {
+    return false;
+  }
+  final team = info.team;
+  if (!GameTeam.isPolice(team) && !GameTeam.isRobber(team)) return false;
+  return info.gameMode.isDarkFor(isPolice: GameTeam.isPolice(team));
 }

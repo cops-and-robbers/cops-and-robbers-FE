@@ -232,7 +232,9 @@ class _GameOverIntroModalState extends State<GameOverIntroModal>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final reveal = _step == 0 ? null : _reveals[_step - 1];
-    final onLightStage = reveal != null && GameTeam.isPolice(reveal.team);
+    final onLightStage =
+        reveal != null &&
+        !widget.gameMode.isDarkFor(isPolice: GameTeam.isPolice(reveal.team));
 
     return PopScope(
       canPop: false,
@@ -424,7 +426,9 @@ class _MvpStageState extends State<_MvpStage>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final police = GameTeam.isPolice(widget.reveal.team);
-    final team = GameTeam.toLowerKey(widget.reveal.team);
+    final team = characterTeamKey(widget.gameMode, isPolice: police);
+    // 편(칸)은 서버가 채운 MVP 칸으로 정하고, 무대의 밝기는 그 편이 모드에서 어두운지로 정한다.
+    final dark = widget.gameMode.isDarkFor(isPolice: police);
 
     return AnimatedBuilder(
       animation: _c,
@@ -442,7 +446,7 @@ class _MvpStageState extends State<_MvpStage>
         );
 
         return ColoredBox(
-          color: police ? AppColors.white : AppColors.black,
+          color: dark ? AppColors.black : AppColors.white,
           child: Stack(
             children: [
               // 무대(빛 원 → 색종이 → 글자 순) — 조명이 꺼지는 순간 켜진다.
@@ -451,7 +455,7 @@ class _MvpStageState extends State<_MvpStage>
                 Opacity(
                   opacity: lit,
                   child: SvgPicture.asset(
-                    mvpGlowAssetPath(team: team),
+                    mvpGlowAssetPath(team: dark ? 'robber' : 'police'),
                     width: _glowSize.w,
                     height: _glowSize.w,
                   ),
@@ -480,7 +484,7 @@ class _MvpStageState extends State<_MvpStage>
                           vertical: AppSpacing.vertical6,
                         ),
                         decoration: BoxDecoration(
-                          color: police ? AppColors.blue : AppColors.green,
+                          color: dark ? AppColors.green : AppColors.blue,
                           borderRadius: AppRadius.pill,
                         ),
                         child: Text(
@@ -489,12 +493,15 @@ class _MvpStageState extends State<_MvpStage>
                             classic: police
                                 ? l10n.labelPoliceTeamMvp
                                 : l10n.labelRobberTeamMvp,
+                            zombie: police
+                                ? l10n.labelPoliceTeamMvpZombie
+                                : l10n.labelRobberTeamMvpZombie,
                             tag: police
                                 ? l10n.labelPoliceTeamMvpTag
                                 : l10n.labelRobberTeamMvpTag,
                           ),
                           style: AppTextStyles.subHeading_18.copyWith(
-                            color: police ? AppColors.white : AppColors.black,
+                            color: dark ? AppColors.black : AppColors.white,
                           ),
                         ),
                       ),
@@ -511,7 +518,8 @@ class _MvpStageState extends State<_MvpStage>
                               SvgPicture.asset(
                                 AppIcons.role(
                                   isPolice: police,
-                                  isDark: !police,
+                                  isDark: dark,
+                                  mode: widget.gameMode,
                                 ),
                                 width: 24.w,
                                 height: 24.w,
@@ -523,9 +531,9 @@ class _MvpStageState extends State<_MvpStage>
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: AppTextStyles.heading_24.copyWith(
-                                    color: police
-                                        ? AppColors.black
-                                        : AppColors.white,
+                                    color: dark
+                                        ? AppColors.white
+                                        : AppColors.black,
                                   ),
                                 ),
                               ),
@@ -538,14 +546,17 @@ class _MvpStageState extends State<_MvpStage>
                               classic: police
                                   ? l10n.mvpRevealPoliceSubtitle
                                   : l10n.mvpRevealRobberSubtitle,
+                              zombie: police
+                                  ? l10n.mvpRevealPoliceSubtitleZombie
+                                  : l10n.mvpRevealRobberSubtitleZombie,
                               tag: police
                                   ? l10n.mvpRevealPoliceSubtitleTag
                                   : l10n.mvpRevealRobberSubtitleTag,
                             ),
                             style: AppTextStyles.label16Medium.copyWith(
-                              color: police
-                                  ? AppColors.black600
-                                  : AppColors.black300,
+                              color: dark
+                                  ? AppColors.black300
+                                  : AppColors.black600,
                             ),
                           ),
                         ],
@@ -564,9 +575,17 @@ class _MvpStageState extends State<_MvpStage>
                     0,
                   )..multiply(Matrix4.diagonal3Values(squash.sx, squash.sy, 1)),
                   // 폭은 에셋 원래 크기(도둑 239 · 경찰 217)를 화면 비율로만 늘린다.
+                  // 좀비는 머리 양옆 볼트 자리로 좌우 22씩 넓다(261).
                   child: SvgPicture.asset(
+                    // 좀비 모드의 MVP 그림은 `assets/characters/{zombie,survivor}/mvp/`에 있다.
                     mvpCharacterAssetPath(team: team),
-                    width: (police ? 217 : 239).w,
+                    width:
+                        (team == 'zombie'
+                                ? 261
+                                : police
+                                ? 217
+                                : 239)
+                            .w,
                   ),
                 ),
               ),
@@ -584,7 +603,7 @@ class _MvpStageState extends State<_MvpStage>
                         0.0,
                         1.0,
                       ),
-                      beamStrength: police ? 0.45 : 1,
+                      beamStrength: dark ? 1 : 0.45,
                     ),
                   ),
                 ),

@@ -6,7 +6,7 @@ part of 'ad_service.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$adServiceHash() => r'2ce9ec712d9a6989939fb95c30fd4319667914f8';
+String _$adServiceHash() => r'1140c74c5703d5c1caf8dd81e049924795f1dabd';
 
 /// 광고 서비스 Provider (앱 생애주기 동안 단일 인스턴스 — 로드된 광고 보관)
 ///
