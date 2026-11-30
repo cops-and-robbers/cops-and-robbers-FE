@@ -23,7 +23,8 @@ void main() {
   test('dismissed_event_stays_hidden_when_home_is_opened_again', () async {
     await (await _open()).remember(_modal('xmas'), _now);
 
-    // 앱을 다시 켠 것처럼 새로 연다
+    // 앱을 다시 켠 것처럼 메모리 캐시가 아니라 저장소에서 다시 읽는다
+    await (await SharedPreferences.getInstance()).reload();
     expect((await _open()).shouldShow(_modal('xmas'), _now), isFalse);
   });
 
