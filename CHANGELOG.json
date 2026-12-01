@@ -1,11 +1,42 @@
 {
   "metadata": {
-    "lastUpdated": "2026-11-26T02:43:32Z",
-    "currentVersion": "4.1.21",
+    "lastUpdated": "2026-12-01T03:43:45Z",
+    "currentVersion": "4.2.0",
     "projectType": "flutter",
-    "totalReleases": 160
+    "totalReleases": 161
   },
   "releases": [
+    {
+      "version": "4.2.0",
+      "project_type": "flutter",
+      "date": "2026-12-01",
+      "pr_number": 744,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **새 기능**\n  * 새 게임 모드 '좀비 모드' 추가\n  * 좀비 모드 튜토리얼과 감염 연출 추가\n  * 홈 화면에 행사 안내 모달 표시\n  * 경찰이 혼자인 판은 무전 대신 채팅 버튼 표시\n\n* **버그 수정**\n  * 전화 통화가 끝나면 무전이 자동으로 다시 연결되도록 수정\n\n* **개선**\n  * 서버 팀 용어 변경에 맞춰 앱 대응",
+      "parsed_changes": {
+        "새_기능": {
+          "title": "새 기능",
+          "items": [
+            "새 게임 모드 '좀비 모드' 추가",
+            "좀비 모드 튜토리얼과 감염 연출 추가",
+            "홈 화면에 행사 안내 모달 표시",
+            "경찰이 혼자인 판은 무전 대신 채팅 버튼 표시"
+          ]
+        },
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "전화 통화가 끝나면 무전이 자동으로 다시 연결되도록 수정"
+          ]
+        },
+        "개선": {
+          "title": "개선",
+          "items": [
+            "서버 팀 용어 변경에 맞춰 앱 대응"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "4.1.21",
       "project_type": "flutter",
