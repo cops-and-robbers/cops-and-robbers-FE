@@ -322,4 +322,26 @@ void main() {
       lessThanOrEqualTo(300),
     );
   });
+
+  // 좀비 모드 좀비가 다른 좀비 무전을 듣는다 — 다크 지도 위에 파란 알약 하나만 튀면 안 된다
+  testWidgets(
+    'speaker_pill_turns_green_with_black_text_when_zombie_police_is_dark',
+    (tester) async {
+      await _pump(
+        tester,
+        const RadioSpeakerPill(label: '좀비 무전 중', isDarkMode: true),
+      );
+      final pill = tester.widget<Container>(
+        find
+            .descendant(
+              of: find.byType(RadioSpeakerPill),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      final text = tester.widget<Text>(find.text('좀비 무전 중'));
+      expect((pill.decoration! as BoxDecoration).color, AppColors.green);
+      expect(text.style!.color, AppColors.black);
+    },
+  );
 }
