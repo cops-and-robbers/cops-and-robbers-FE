@@ -798,7 +798,10 @@ class GameEventNotifier extends _$GameEventNotifier {
       ),
       remainingThieves: remainingThieves,
       robberParticipantIds: robberIds,
-      policeParticipantIds: policeIds,
+      // 쫓는 쪽은 늘기만 한다(감염은 되돌아가지 않는다). 조회 중 도착한 감염이 감염 전 응답에 지워지지 않게 합친다.
+      policeParticipantIds: policeIds == null
+          ? null
+          : {...policeIds, ...?state.policeParticipantIds},
       isApiLoading: localStateChanged ? false : state.isApiLoading,
       isEscapeInFlight: localStateChanged ? false : state.isEscapeInFlight,
       localArrestRevision: localStateChanged

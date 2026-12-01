@@ -26,10 +26,12 @@ class PhoneCallWatcher(context: Context, private val channel: MethodChannel) {
                 // 12+ 는 통화 상태 콜백에 전화 권한이 필요해 오디오 모드로 본다.
                 // 무전 자신은 MODE_IN_COMMUNICATION이라 겹치지 않는다 — 대신 다른 앱의 인터넷 통화는 못 가린다.
                 val audio = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-                val listener = AudioManager.OnModeChangedListener { mode ->
-                    report(mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_RINGTONE)
-                }
+                fun isCall(mode: Int) =
+                    mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_RINGTONE
+                val listener = AudioManager.OnModeChangedListener { mode -> report(isCall(mode)) }
                 audio.addOnModeChangedListener(appContext.mainExecutor, listener)
+                // 리스너는 지금 모드를 알려 주지 않는다 — 통화 중에 앱이 켜졌으면 그 통화의 종료를 놓치지 않게 맞춰 둔다
+                inCall = isCall(audio.mode)
                 stopWatching = { audio.removeOnModeChangedListener(listener) }
             } else {
                 // 11 이하는 권한 없이 통화 상태를 받을 수 있다

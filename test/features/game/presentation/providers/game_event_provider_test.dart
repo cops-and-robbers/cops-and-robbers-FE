@@ -1377,6 +1377,31 @@ void main() {
       },
     );
 
+    // 재접속 명단을 받는 사이 민수(11)가 지우(22)를 감염시켰다 — 응답은 감염 전 명단이라 11만 실려 온다.
+    // 감염은 되돌아가지 않으니 이미 센 좀비를 응답 때문에 빼면 안 된다.
+    test(
+      'chaser_count_stays_two_when_roster_fetched_before_infection_arrives_after_it',
+      () async {
+        await enter(myParticipantId: 11, team: GameTeam.police);
+        notifier.syncFromParticipants(
+          arrestedIds: {},
+          remainingThieves: 3,
+          robberIds: {22, 33, 44},
+          policeIds: {11},
+        );
+        await emit(arrestEvent(infection()));
+
+        notifier.syncFromParticipants(
+          arrestedIds: {},
+          remainingThieves: 3,
+          robberIds: {22, 33, 44},
+          policeIds: {11},
+        );
+
+        expect(container.read(gameEventNotifierProvider).policeCount, 2);
+      },
+    );
+
     // 경찰 둘이던 판에서 동료 경찰(12)이 게임을 나갔다 — 남은 경찰은 혼자다.
     // 나간 사람이 다음 명단에 그대로 실려 와도 다시 세지 않는다.
     test('police_count_drops_to_one_when_the_other_officer_leaves', () async {

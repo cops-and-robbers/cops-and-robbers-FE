@@ -379,9 +379,11 @@ class RadioSession extends _$RadioSession {
   /// 끊긴 뒤에는 새 토큰부터 받는다 — 만료된 토큰으로 다시 붙으면 실패한다
   Future<void> _reconnect() async {
     if (!_isActive) return;
-    _gen++; // 아직 진행 중인 옛 접속 흐름은 여기서 손을 뗀다
+    final gen = ++_gen; // 아직 진행 중인 옛 접속 흐름은 여기서 손을 뗀다
     _timer?.cancel();
     await _closeRoom();
+    // 방에서 나오는 사이 게임이 끝났거나 새로 시작됐으면 이 흐름은 손을 뗀다
+    if (_stale(gen)) return;
     _floor = const RadioFloor();
     state = state.copyWith(
       status: RadioStatus.reconnecting,

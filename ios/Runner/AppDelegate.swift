@@ -16,6 +16,8 @@ final class PhoneCallWatcher: NSObject, CXCallObserverDelegate {
   init(channel: FlutterMethodChannel) {
     self.channel = channel
     super.init()
+    // 델리게이트는 이미 진행 중인 통화를 알려 주지 않는다 — 통화 중에 앱이 켜졌으면 그 통화의 종료를 놓치지 않게 맞춰 둔다
+    inCall = observer.calls.contains { !$0.hasEnded }
     observer.setDelegate(self, queue: .main)
   }
 

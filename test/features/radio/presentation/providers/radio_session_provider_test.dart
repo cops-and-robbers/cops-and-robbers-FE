@@ -94,8 +94,14 @@ class _FakeRoom implements RadioRoomPort {
   @override
   Future<void> setMicMuted(bool muted) async => micMuted = muted;
 
+  /// 있으면 방 나가기를 이 시점까지 붙잡아 둔다 — 나가는 도중에 게임이 끝나는 경우
+  Completer<void>? holdDisconnect;
+
   @override
-  Future<void> disconnect() async => disconnected = true;
+  Future<void> disconnect() async {
+    disconnected = true;
+    await holdDisconnect?.future;
+  }
 }
 
 /// 화면 꺼짐용 마이크 서비스 — 네이티브 경계
@@ -343,6 +349,25 @@ void main() {
         async.flushMicrotasks();
         expect(h.api.requestedAt.length, 1);
         expect(h.state.status, RadioStatus.off);
+      });
+    });
+
+    // 통화를 끊자마자 게임이 끝났다 — 옛 방에서 나오는 사이 끝났어도 무전은 꺼진 채여야 한다
+    test('stays_off_when_game_ends_while_leaving_room_after_call', () {
+      inGame((async, h) {
+        h.session.start(policeReleaseAt: gameStart);
+        async.flushMicrotasks();
+        final leaving = Completer<void>();
+        h.room.holdDisconnect = leaving;
+        h.background.phoneCall.add(true);
+        h.background.phoneCall.add(false);
+        async.flushMicrotasks();
+        h.session.stop();
+        async.flushMicrotasks();
+        leaving.complete();
+        async.flushMicrotasks();
+        expect(h.state.status, RadioStatus.off);
+        expect(h.api.requestedAt.length, 1);
       });
     });
 
