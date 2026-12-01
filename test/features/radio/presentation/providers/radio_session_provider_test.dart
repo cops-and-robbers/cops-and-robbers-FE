@@ -94,13 +94,24 @@ class _FakeRoom implements RadioRoomPort {
   @override
   Future<void> setMicMuted(bool muted) async => micMuted = muted;
 
+  /// 있으면 방 나가기를 이 시점까지 붙잡아 둔다 — 나가는 도중에 게임이 끝나는 경우
+  Completer<void>? holdDisconnect;
+
   @override
-  Future<void> disconnect() async => disconnected = true;
+  Future<void> disconnect() async {
+    disconnected = true;
+    await holdDisconnect?.future;
+  }
 }
 
 /// 화면 꺼짐용 마이크 서비스 — 네이티브 경계
 class _FakeBackground extends NoopBackgroundService {
   bool radioRunning = false;
+
+  /// 폰의 전화 통화 시작(true)·종료(false) — OS가 알려 주는 값
+  final phoneCall = StreamController<bool>.broadcast();
+  @override
+  Stream<bool> get phoneCalls => phoneCall.stream;
   @override
   Future<void> startRadio() async => radioRunning = true;
   @override
@@ -266,6 +277,112 @@ void main() {
       expect(h.api.requestedAt.length, 2);
       expect(h.rooms.length, 2);
       expect(h.state.status, RadioStatus.ready);
+    });
+  });
+
+  // 전화는 무전 방 연결을 끊지 않고 폰의 마이크·스피커만 가져간다 — 끊김 이벤트가 오지 않는다 (#741)
+  group('phone call', () {
+    test('rejoins_with_new_token_when_phone_call_ends_during_radio', () {
+      inGame((async, h) {
+        h.session.start(policeReleaseAt: gameStart);
+        async.flushMicrotasks();
+        h.background.phoneCall.add(true); // 순찰 중 걸려 온 전화를 받았다
+        async.elapse(const Duration(seconds: 40));
+        expect(h.rooms.length, 1); // 통화 중에는 다시 붙지 않는다
+        h.background.phoneCall.add(false); // 끊었다
+        async.flushMicrotasks();
+        expect(h.api.requestedAt.length, 2);
+        expect(h.rooms.length, 2);
+        expect(h.rooms.first.disconnected, isTrue);
+        expect(h.state.status, RadioStatus.ready);
+        expect(h.state.isMicReady, isTrue);
+      });
+    });
+
+    test('rejoins_when_call_that_started_before_the_game_ends', () {
+      inGame((async, h) {
+        // 통화하면서 게임이 시작됐다 — 통화 시작은 무전보다 먼저라 앱은 끝난 것만 듣는다
+        h.session.start(policeReleaseAt: gameStart);
+        async.flushMicrotasks();
+        h.background.phoneCall.add(false);
+        async.flushMicrotasks();
+        expect(h.rooms.length, 2);
+        expect(h.state.status, RadioStatus.ready);
+      });
+    });
+
+    test('closes_mic_when_phone_rings_while_talking', () {
+      inGame((async, h) {
+        h.session.start(policeReleaseAt: gameStart);
+        async.flushMicrotasks();
+        h.session.press();
+        async.flushMicrotasks();
+        h.background.phoneCall.add(true); // 말하는 중에 벨이 울렸다
+        async.flushMicrotasks();
+        expect(h.room.micMuted, isTrue);
+        expect(h.state.isTalking, isFalse);
+      });
+    });
+
+    test('does_not_rejoin_when_phone_call_ends_before_police_release', () {
+      inGame((async, h) {
+        h.session.start(policeReleaseAt: release);
+        h.background.phoneCall.add(true);
+        async.elapse(const Duration(minutes: 1));
+        h.background.phoneCall.add(false); // 경찰 대기 중에 통화가 끝났다 — 아직 방이 없다
+        async.flushMicrotasks();
+        expect(h.api.requestedAt, isEmpty);
+        expect(h.state.status, RadioStatus.waitingPolice);
+        async.elapse(const Duration(minutes: 3));
+        expect(h.rooms.length, 1); // 출동 때 한 번만 들어간다
+      });
+    });
+
+    test('stays_off_when_phone_call_ends_after_game_over', () {
+      inGame((async, h) {
+        h.session.start(policeReleaseAt: gameStart);
+        async.flushMicrotasks();
+        h.background.phoneCall.add(true);
+        h.session.stop(); // 통화 중에 게임이 끝났다
+        async.flushMicrotasks();
+        h.background.phoneCall.add(false);
+        async.flushMicrotasks();
+        expect(h.api.requestedAt.length, 1);
+        expect(h.state.status, RadioStatus.off);
+      });
+    });
+
+    // 통화를 끊자마자 게임이 끝났다 — 옛 방에서 나오는 사이 끝났어도 무전은 꺼진 채여야 한다
+    test('stays_off_when_game_ends_while_leaving_room_after_call', () {
+      inGame((async, h) {
+        h.session.start(policeReleaseAt: gameStart);
+        async.flushMicrotasks();
+        final leaving = Completer<void>();
+        h.room.holdDisconnect = leaving;
+        h.background.phoneCall.add(true);
+        h.background.phoneCall.add(false);
+        async.flushMicrotasks();
+        h.session.stop();
+        async.flushMicrotasks();
+        leaving.complete();
+        async.flushMicrotasks();
+        expect(h.state.status, RadioStatus.off);
+        expect(h.api.requestedAt.length, 1);
+      });
+    });
+
+    // 화면을 껐다 켜는 건 통화가 아니다 — 주머니에서 꺼낼 때마다 다시 붙으면 버튼이 1~2초씩 잠긴다
+    test('keeps_room_when_screen_turns_back_on_without_a_call', () {
+      inGame((async, h) {
+        h.session.start(policeReleaseAt: gameStart);
+        async.flushMicrotasks();
+        h.session.onAppPaused();
+        async.elapse(const Duration(seconds: 30));
+        h.session.onAppResumed();
+        async.flushMicrotasks();
+        expect(h.rooms.length, 1);
+        expect(h.state.status, RadioStatus.ready);
+      });
     });
   });
 

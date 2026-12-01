@@ -367,7 +367,24 @@ class _GamePageState extends ConsumerState<GamePage>
       isPolice: GameTeam.isPolice(_team),
       isEventGame: info?.isEventGame ?? false,
       isRadioEnabled: info?.radioEnabled ?? false,
+      policeCount: ref.read(gameEventNotifierProvider).policeCount,
     );
+  }
+
+  /// 경찰 인원이 바뀌었다 — 둘 이상이 되면 무전을 켜고, 혼자 남으면 끈다 (#741).
+  /// 좀비 모드는 첫 감염으로 좀비가 둘이 되는 순간 여기서 무전이 열린다.
+  void _onPoliceCountChanged() {
+    if (!mounted || _isLeaving) return;
+    if (ref.read(gameEventNotifierProvider).isGameOver) return;
+    final releaseAt = _policeReleaseAt;
+    if (_hasRadio) {
+      if (releaseAt != null) _startRadioIfAllowed(releaseAt);
+    } else {
+      // 화면이 더는 지켜보지 않아 세션이 정리된다 — 낡은 참조를 남기지 않는다
+      unawaited(_radioSession?.stop());
+      _radioSession = null;
+    }
+    setState(() {});
   }
 
   @override
@@ -1091,6 +1108,7 @@ class _GamePageState extends ConsumerState<GamePage>
             remainingThieves: remainingThieves,
             // 잠금 화면 현황이 추가 조회 없이 도주 중 수를 세는 기준 명단
             robberIds: result.robbers.map((p) => p.participantId).toSet(),
+            policeIds: result.police.map((p) => p.participantId).toSet(),
           );
       _isGameStateSynchronized = true;
     } on DioException catch (e) {
@@ -2900,6 +2918,11 @@ class _GamePageState extends ConsumerState<GamePage>
         _showGameOverDialog(next.winnerTeam, next.gameOverReason);
       }
     });
+
+    ref.listen(
+      gameEventNotifierProvider.select((s) => s.policeCount),
+      (_, _) => _onPoliceCountChanged(),
+    );
 
     // 무전 서버 혼잡·복구 안내 (#722) — 노티파이어는 상태만 바꾸고 스낵바는 화면이 띄운다.
     // 혼잡한 동안 상태가 serverBusy에 머물러 10초 재시도마다 다시 뜨지 않는다.

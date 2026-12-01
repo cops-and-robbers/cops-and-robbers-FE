@@ -113,6 +113,7 @@ class RadioSession extends _$RadioSession {
 
   RadioRoomPort? _room;
   StreamSubscription<RadioRoomEvent>? _sub;
+  StreamSubscription<bool>? _phoneCallSub;
   Timer? _timer;
   RadioFloor _floor = const RadioFloor();
   bool _isActive = false;
@@ -144,6 +145,7 @@ class RadioSession extends _$RadioSession {
     if (_isActive) return;
     _isActive = true;
     SoundService.instance().isRadioActive = true;
+    _phoneCallSub = _background.phoneCalls.listen(_onPhoneCall);
     final wait = policeReleaseAt.difference(clock.now());
     if (wait > Duration.zero) {
       state = state.copyWith(status: RadioStatus.waitingPolice);
@@ -205,11 +207,23 @@ class RadioSession extends _$RadioSession {
     if (_isActive && _isJoinPending) _connect();
   }
 
+  /// 전화는 방 연결을 끊지 않고 폰의 마이크·스피커만 가져가서 끊김 이벤트가 오지 않는다.
+  /// 통화가 끝나면 방을 새로 잡아야 소리가 돌아온다 — 앱을 다시 켰을 때와 같은 길이다 (#741)
+  void _onPhoneCall(bool inCall) {
+    if (inCall) {
+      unawaited(release());
+    } else if (_room != null) {
+      // 방 밖(출동 대기·재시도 중)이면 이미 잡혀 있는 타이머가 통화가 끝난 뒤 알아서 들어간다
+      unawaited(_reconnect());
+    }
+  }
+
   Future<void> stop() async {
     _gen++;
     _isActive = false;
     _isJoinPending = false;
     _timer?.cancel();
+    unawaited(_phoneCallSub?.cancel());
     SoundService.instance().isRadioActive = false;
     unawaited(_background.stopRadio());
     _floor = const RadioFloor();
@@ -365,9 +379,11 @@ class RadioSession extends _$RadioSession {
   /// 끊긴 뒤에는 새 토큰부터 받는다 — 만료된 토큰으로 다시 붙으면 실패한다
   Future<void> _reconnect() async {
     if (!_isActive) return;
-    _gen++; // 아직 진행 중인 옛 접속 흐름은 여기서 손을 뗀다
+    final gen = ++_gen; // 아직 진행 중인 옛 접속 흐름은 여기서 손을 뗀다
     _timer?.cancel();
     await _closeRoom();
+    // 방에서 나오는 사이 게임이 끝났거나 새로 시작됐으면 이 흐름은 손을 뗀다
+    if (_stale(gen)) return;
     _floor = const RadioFloor();
     state = state.copyWith(
       status: RadioStatus.reconnecting,
@@ -398,6 +414,7 @@ class RadioSession extends _$RadioSession {
     _isJoinPending = false;
     SoundService.instance().isRadioActive = false;
     _timer?.cancel();
+    _phoneCallSub?.cancel();
     _sub?.cancel();
     _sub = null;
     _room?.disconnect();

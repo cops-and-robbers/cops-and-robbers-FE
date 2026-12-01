@@ -28,6 +28,31 @@ void main() {
       );
     });
 
+    // 경찰 1명·도둑 3명 판 — 들을 동료가 없어 무전 대신 채팅 버튼을 둔다 (#741)
+    test('radio_hidden_for_police_when_they_are_the_only_officer', () {
+      expect(
+        radioAvailable(
+          isPolice: true,
+          isEventGame: false,
+          isRadioEnabled: true,
+          policeCount: 1,
+        ),
+        isFalse,
+      );
+    });
+
+    test('radio_shown_for_police_when_there_are_two_officers', () {
+      expect(
+        radioAvailable(
+          isPolice: true,
+          isEventGame: false,
+          isRadioEnabled: true,
+          policeCount: 2,
+        ),
+        isTrue,
+      );
+    });
+
     // 도둑끼리 대화가 되면 추격 정보가 공유된다 (DEC-0114)
     test('radio_hidden_for_robber_when_room_has_radio', () {
       expect(

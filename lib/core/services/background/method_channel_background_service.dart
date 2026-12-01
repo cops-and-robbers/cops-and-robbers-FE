@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -21,8 +23,16 @@ class MethodChannelBackgroundService implements BackgroundService {
   /// 표시가 영영 비어 있을 수 있다.
   LockScreenStatus? _latest;
 
+  final _phoneCalls = StreamController<bool>.broadcast();
+
   MethodChannelBackgroundService({MethodChannel? channel})
-    : _channel = channel ?? const MethodChannel(channelName);
+    : _channel = channel ?? const MethodChannel(channelName) {
+    // 네이티브 → Dart 방향은 통화 알림 하나다 (MainActivity.kt·AppDelegate.swift의 PhoneCallWatcher)
+    _channel.setMethodCallHandler((call) async {
+      final inCall = call.arguments;
+      if (call.method == 'phoneCall' && inCall is bool) _phoneCalls.add(inCall);
+    });
+  }
 
   @override
   bool get isRunning => _isRunning == true;
@@ -95,6 +105,9 @@ class MethodChannelBackgroundService implements BackgroundService {
 
   @override
   Future<void> stopRadio() => _radio('stopRadio');
+
+  @override
+  Stream<bool> get phoneCalls => _phoneCalls.stream;
 
   // iOS는 audio 배경 모드가 맡아 네이티브 호출이 없다. 실패해도 무전·게임은 계속된다.
   Future<void> _radio(String method) async {

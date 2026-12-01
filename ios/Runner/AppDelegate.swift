@@ -1,10 +1,39 @@
+import CallKit
 import Flutter
 import UIKit
 import GoogleMaps
 import google_mobile_ads
 
+/// 전화 통화 시작·종료를 Dart에 알린다 (#741).
+///
+/// 통화는 무전 방 연결을 끊지 않고 마이크·스피커만 가져가서, 무전은 이 신호를 받아야 통화가 끝난 뒤
+/// 방을 다시 잡는다. 오디오 인터럽션 알림은 종료가 오지 않을 수 있어 통화 상태를 직접 본다.
+final class PhoneCallWatcher: NSObject, CXCallObserverDelegate {
+  private let observer = CXCallObserver()
+  private let channel: FlutterMethodChannel
+  private var inCall = false
+
+  init(channel: FlutterMethodChannel) {
+    self.channel = channel
+    super.init()
+    // 델리게이트는 이미 진행 중인 통화를 알려 주지 않는다 — 통화 중에 앱이 켜졌으면 그 통화의 종료를 놓치지 않게 맞춰 둔다
+    inCall = observer.calls.contains { !$0.hasEnded }
+    observer.setDelegate(self, queue: .main)
+  }
+
+  func callObserver(_ callObserver: CXCallObserver, callChanged call: CXCall) {
+    // 벨이 울리는 동안에도 오디오를 뺏기므로 끝나지 않은 통화는 모두 통화 중으로 본다
+    let nowInCall = callObserver.calls.contains { !$0.hasEnded }
+    guard nowInCall != inCall else { return }
+    inCall = nowInCall
+    channel.invokeMethod("phoneCall", arguments: nowInCall)
+  }
+}
+
 @main
 @objc class AppDelegate: FlutterAppDelegate {
+  private var phoneCallWatcher: PhoneCallWatcher?
+
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -73,6 +102,7 @@ import google_mobile_ads
         name: "cops_and_robbers/background_service",
         binaryMessenger: controller.binaryMessenger
       )
+      phoneCallWatcher = PhoneCallWatcher(channel: backgroundChannel)
       backgroundChannel.setMethodCallHandler { call, result in
         guard #available(iOS 16.2, *) else {
           result(nil)

@@ -20,6 +20,8 @@ class MainActivity : FlutterActivity() {
         private val ICON_ALIASES = listOf("app_icon_en", "app_icon_ko", "app_icon_ja")
     }
 
+    private var phoneCallWatcher: PhoneCallWatcher? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // Android 15(API 35)부터 SDK 35 타겟 앱에 edge-to-edge 강제 적용.
         // decorView가 시스템 바 inset을 직접 처리하지 않도록 설정 — Play Console 경고 해소.
@@ -34,7 +36,11 @@ class MainActivity : FlutterActivity() {
             flutterEngine, "communityNative", CommunityNativeAdFactory(this),
         )
 
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_NAME)
+        val backgroundChannel =
+            MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_NAME)
+        // 통화가 끝나면 무전이 방을 다시 잡는다 (#741)
+        phoneCallWatcher = PhoneCallWatcher(this, backgroundChannel).also { it.start() }
+        backgroundChannel
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "start" -> {
@@ -115,6 +121,8 @@ class MainActivity : FlutterActivity() {
         ComponentName(packageName, "$packageName.$alias")
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        phoneCallWatcher?.stop()
+        phoneCallWatcher = null
         GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "communityNative")
         super.cleanUpFlutterEngine(flutterEngine)
     }
