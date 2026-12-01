@@ -48,9 +48,13 @@ import '../game_creation_entry.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../game/presentation/widgets/qr_scanner_page.dart';
 import '../providers/game_participant_provider.dart';
+import '../../data/datasources/home_event_local_datasource.dart';
+import '../../data/models/home_event_modal_model.dart';
 import '../../data/models/join_game_response.dart';
+import '../../domain/entities/home_event_link.dart';
 import '../providers/session_provider.dart';
 import '../widgets/home_banner.dart';
+import '../widgets/home_event_modal_view.dart';
 import '../widgets/home_profile_card.dart';
 
 class _UpperCaseFormatter extends TextInputFormatter {
@@ -78,6 +82,7 @@ class HomePage extends ConsumerStatefulWidget {
   static Future<void> resetSafetyNotice() async {
     _HomePageState._safetyNoticeShown = false;
     _HomePageState._activeGameChecked = false;
+    _HomePageState._homeEventChecked = false;
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_HomePageState._safetyNoticePrefKey);
   }
@@ -95,6 +100,10 @@ class _HomePageState extends ConsumerState<HomePage> {
   /// 홈 진입 시 활성 게임 체크 완료 여부 (세션당 1회)
   static bool _activeGameChecked = false;
 
+  /// 행사 모달을 이번 앱 실행에서 이미 확인했는지 (#730).
+  /// 홈 탭을 오갈 때마다 다시 뜨면 성가시다 — 앱을 켤 때 한 번만 본다.
+  static bool _homeEventChecked = false;
+
   StreamSubscription<void>? _remoteConfigSubscription;
 
   @override
@@ -109,9 +118,14 @@ class _HomePageState extends ConsumerState<HomePage> {
             debugPrint('⚠️ Remote Config 실시간 연결 실패: $error');
           },
         );
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _showSafetyNoticeIfNeeded();
-      _checkActiveGameAndRedirect();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final activeGameCheck = _checkActiveGameAndRedirect();
+      await _showSafetyNoticeIfNeeded();
+      // 행사 모달은 안전 안내를 닫은 뒤, 진행 중인 게임으로 보내는지 확인한
+      // 뒤에 띄운다. 창 두 개가 겹치거나 게임 화면 위에 뜨지 않게 하기 위해서다.
+      await activeGameCheck;
+      if (!mounted) return;
+      await _showHomeEventIfNeeded();
     });
   }
 
@@ -135,7 +149,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     bool doNotShowToday = false;
     final l10n = AppLocalizations.of(context);
 
-    AppDialog.show(
+    await AppDialog.show(
       context: context,
       title: l10n.dialogSafetyWarningTitle,
       message: l10n.dialogSafetyWarningMessage,
@@ -176,6 +190,85 @@ class _HomePageState extends ConsumerState<HomePage> {
         }
       },
     );
+  }
+
+  /// 홈 행사 모달 (#730). Remote Config `home_event_modal` 값으로 띄운다.
+  ///
+  /// 그림이 있는 행사는 그림을 다 받은 뒤에 띄우고, 받지 못하면 띄우지 않는다.
+  /// 빈 카드가 뜨거나 그림이 늦게 채워지며 카드가 커지는 걸 막기 위해서다.
+  Future<void> _showHomeEventIfNeeded() async {
+    if (_homeEventChecked) return;
+    _homeEventChecked = true;
+
+    final modal = HomeEventModalModel.tryParse(
+      RemoteConfigService.instance.homeEventModalJson,
+    );
+    if (modal == null) return;
+
+    final store = await HomeEventLocalDatasource.open();
+    if (!store.shouldShow(modal, DateTime.now())) return;
+    if (!mounted) return;
+
+    ImageProvider? image;
+    if (modal.hasImage) {
+      final candidate = NetworkImage(modal.imageUrl!);
+      var failed = false;
+      await precacheImage(
+        candidate,
+        context,
+        onError: (error, _) {
+          failed = true;
+          debugPrint('⚠️ 행사 모달 그림을 받지 못해 띄우지 않음: $error');
+        },
+      );
+      if (failed) return;
+      image = candidate;
+    }
+
+    // 그림을 받는 사이 다른 탭이나 화면으로 갔거나, 기간이 끝났으면 띄우지 않는다
+    if (!mounted || !_isHomeOnTop()) return;
+    if (!modal.isActiveAt(DateTime.now())) return;
+    // 다른 언어 문구만 있으면 빈 카드가 뜬다
+    if (!modal.hasContentFor(Localizations.localeOf(context).languageCode)) {
+      return;
+    }
+
+    final action = await showHomeEventModal(
+      context,
+      modal: modal,
+      image: image,
+      routeChanges: GoRouter.of(context).routerDelegate,
+    );
+    switch (action) {
+      case HomeEventModalAction.open:
+        final link = modal.button?.link;
+        if (link != null && mounted) _openHomeEventLink(link);
+      case HomeEventModalAction.dismiss:
+        await store.remember(modal, DateTime.now());
+      case HomeEventModalAction.close:
+        break;
+    }
+  }
+
+  /// 홈 탭이 보이고 위에 다른 화면(대기방, 게임 등)이 없는지.
+  /// 방 참여 다이얼로그처럼 루트 내비게이터에 뜬 창은 홈 탭 라우트의
+  /// isCurrent 로는 보이지 않아 루트도 따로 본다
+  bool _isHomeOnTop() =>
+      ModalRoute.of(context)?.isCurrent != false &&
+      !Navigator.of(context, rootNavigator: true).canPop() &&
+      ref.read(currentBranchIndexProvider) == RoutePaths.homeBranchIndex;
+
+  void _openHomeEventLink(HomeEventLink link) {
+    switch (link) {
+      case HomeEventInAppLink(:final path):
+        if (link.isTabRoot) {
+          context.go(path);
+        } else {
+          context.push(path);
+        }
+      case HomeEventExternalLink(:final uri):
+        launchExternalUrl(uri.toString());
+    }
   }
 
   /// 활성 게임 존재 시 자동 리다이렉트 (스플래시 실패 안전망)

@@ -379,6 +379,8 @@
   "dialogSafetyWarningMessage": "画面だけを見ていると危険です\n道路や周りを確認しながら遊んでください",
   "buttonAcknowledgedSurroundings": "確認しました！",
   "homePageDontShowToday": "今日はもう表示しない",
+  "homeEventDontShowAgain": "今後表示しない",
+  "homeEventSemanticsLabel": "イベントのお知らせ",
   "errorAlreadyInGame": "すでに参加中のゲームがあります",
   "errorUnknownGameState": "不明なゲーム状態です",
   "buttonGoToSettings": "設定へ移動",
