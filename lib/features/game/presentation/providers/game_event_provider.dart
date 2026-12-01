@@ -1097,9 +1097,33 @@ class GameEventNotifier extends _$GameEventNotifier {
       ref.read(playerGameRecordNotifierProvider.notifier).recordCaught();
       if (infects) adoptTeam(GameTeam.police);
     }
+    // 감염 수가 바뀌면 양쪽 시야가 바뀐다. ARREST에는 반경이 없어 다음 위치 공개까지 기다리지 않고 바로 조회한다
+    if (infects) unawaited(_refreshVisionRadii());
     debugPrint(
       '[GameEventNotifier] ✅ ARREST 이벤트 → robberPid: $robberPid, 남은: $remaining',
     );
+  }
+
+  /// 서버 `GET /state`는 부를 때의 감염 수로 시야 반경을 계산한다 — 반경만 가져와 덮어쓴다.
+  /// 위치·팀은 건드리지 않는다(마지막 공개 시점 그대로여야 한다).
+  Future<void> _refreshVisionRadii() async {
+    final gameId = _gameId;
+    if (gameId == null) return;
+    final preRevealTime = state.lastLocationRevealTime;
+    try {
+      final gameState = await ref
+          .read(gameSystemApiProvider)
+          .getGameState(gameId);
+      // 기다리는 사이 새 위치 공개가 왔으면 그쪽 반경이 더 최신이다
+      if (_isDisposed || state.lastLocationRevealTime != preRevealTime) return;
+      state = state.copyWith(
+        chaserVisionRadiusMeters: gameState.chaserVisionRadiusInMeters,
+        runnerVisionRadiusMeters: gameState.runnerVisionRadiusInMeters,
+      );
+    } catch (e) {
+      // 실패하면 다음 위치 공개가 반경을 다시 준다 — 지금 값을 유지한다
+      debugPrint('[GameEventNotifier] ⚠️ 감염 후 시야 반경 조회 실패: $e');
+    }
   }
 
   void _handleEscape(Map<String, dynamic> data) {

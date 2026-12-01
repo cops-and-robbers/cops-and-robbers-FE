@@ -112,6 +112,7 @@ import '../widgets/start/chase_scene_rules.dart';
 import '../widgets/start/start_banners.dart';
 import '../widgets/infection_alarm.dart';
 import '../widgets/infection_glitch.dart';
+import '../widgets/vision_shade.dart';
 import 'package:cops_and_robbers/core/constants/game_config.dart';
 import 'package:cops_and_robbers/core/constants/game_event_messages.dart';
 import 'package:cops_and_robbers/core/constants/game_mode.dart';
@@ -210,6 +211,10 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 무전을 시작한 경우만 — dispose 중에는 ref를 못 써서 잡아 둔다
   RadioSession? _radioSession;
+
+  /// 무전을 켠 순간부터 세션을 붙잡아 둔다 — build의 watch는 다음 프레임에야 붙어서,
+  /// 그 사이 지켜보는 곳이 없으면 autoDispose가 방금 켠 세션을 버리고 꺼진 새 세션이 화면에 붙는다
+  ProviderSubscription<RadioSessionState>? _radioKeepAlive;
 
   /// dispose 이후 ref 무효화 대비, 사전에 저장한 내 기록 notifier.
   late final PlayerGameRecordNotifier _recordNotifier;
@@ -383,6 +388,8 @@ class _GamePageState extends ConsumerState<GamePage>
       // 화면이 더는 지켜보지 않아 세션이 정리된다 — 낡은 참조를 남기지 않는다
       unawaited(_radioSession?.stop());
       _radioSession = null;
+      _radioKeepAlive?.close();
+      _radioKeepAlive = null;
     }
     setState(() {});
   }
@@ -698,6 +705,10 @@ class _GamePageState extends ConsumerState<GamePage>
   /// (`start`는 두 번 불러도 한 번만 켠다).
   void _startRadioIfAllowed(DateTime releaseAt) {
     if (!_hasRadio) return;
+    _radioKeepAlive ??= ref.listenManual(
+      radioSessionProvider(_gameId),
+      (_, _) {},
+    );
     final session = ref.read(radioSessionProvider(_gameId).notifier);
     _radioSession = session;
     session.start(policeReleaseAt: releaseAt);
@@ -1760,26 +1771,12 @@ class _GamePageState extends ConsumerState<GamePage>
     return polygons;
   }
 
-  /// 위경도 원을 [points]개 꼭짓점 다각형으로 근사
+  /// 위경도 원을 [points]개 꼭짓점 다각형으로 근사 — 시야 그림자와 같은 계산을 쓴다
   List<LatLng> _approximateCircle(
     LatLng center,
     double radiusMeters, {
     int points = 64,
-  }) {
-    const earthRadius = 6371000.0;
-    return List.generate(points, (i) {
-      final angle = i * 2 * math.pi / points;
-      final latOffset = (radiusMeters / earthRadius) * (180 / math.pi);
-      final lngOffset =
-          (radiusMeters / earthRadius) *
-          (180 / math.pi) /
-          math.cos(center.latitude * math.pi / 180);
-      return LatLng(
-        center.latitude + latOffset * math.cos(angle),
-        center.longitude + lngOffset * math.sin(angle),
-      );
-    });
-  }
+  }) => approximateCircle(center, radiusMeters, points: points);
 
   /// 구역 경계·외부 딤·축소 표시를 한 번에 다시 그린다.
   /// [circle]을 주면 그 원을 지금 원으로 그린다(줄어드는 중간 원). 다음 경계 점선은 다 줄어든 뒤에 보인다.
@@ -3290,6 +3287,8 @@ class _GamePageState extends ConsumerState<GamePage>
       },
       child: Scaffold(
         resizeToAvoidBottomInset: false,
+        // 감염 지직거림이 본문을 좌우로 밀면 비는 자리에 이 배경이 보인다 — 기본 흰색이면 다크 화면 옆으로 흰 띠가 번쩍인다
+        backgroundColor: _isDarkMode ? AppColors.black : null,
         // 감염 지직거림은 늘 감싸 두고 진행도만 움직인다. 도는 동안 한 겹이 끼므로 본문 Stack은 키로 고정한다.
         body: InfectionGlitch(
           progress: _infectionGlitch,
@@ -3487,6 +3486,7 @@ class _GamePageState extends ConsumerState<GamePage>
                   right: 20.w,
                   bottom: actionButtonBottom + 56.w + AppSpacing.vertical8,
                   child: RadioSpeakerPill(
+                    isDarkMode: _isDarkMode,
                     label: radioSpeakerLabel(
                       l10n,
                       radio.speakerIdentity!,
@@ -3840,6 +3840,7 @@ class _GamePageState extends ConsumerState<GamePage>
     final session = ref.read(radioSessionProvider(_gameId).notifier);
     return RadioPttButton(
       state: radio,
+      isDarkMode: _isDarkMode,
       onPress: () async {
         final wasDenied = radio.status == RadioStatus.micDenied;
         await session.press();

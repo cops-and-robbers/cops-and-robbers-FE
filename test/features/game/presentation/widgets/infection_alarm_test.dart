@@ -1,3 +1,4 @@
+import 'package:cops_and_robbers/core/constants/app_colors.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/infection_alarm.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -136,6 +137,33 @@ void main() {
           reason: '${ms}ms',
         );
       }
+    });
+
+    // 게임 시작 때 좀비로 뽑힌 사람 — 덜컹하며 밀린 화면 옆으로 아래층(흰 장면)이 비치면 안 된다
+    testWidgets('alarm_backs_screen_with_black_only_while_it_jolts', (
+      tester,
+    ) async {
+      final progress = ValueNotifier<double>(0);
+      addTearDown(progress.dispose);
+      await pumpAlarm(tester, progress);
+      Color backing() => tester
+          .widget<ColoredBox>(
+            find
+                .descendant(
+                  of: find.byType(InfectionAlarm),
+                  matching: find.byType(ColoredBox),
+                )
+                .first,
+          )
+          .color;
+
+      progress.value = at(700);
+      await tester.pump();
+      expect(backing(), AppColors.transparent);
+
+      progress.value = at(1900);
+      await tester.pump();
+      expect(backing(), AppColors.pureBlack);
     });
   });
 

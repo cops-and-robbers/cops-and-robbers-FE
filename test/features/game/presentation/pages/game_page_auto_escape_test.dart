@@ -2989,6 +2989,11 @@ void main() {
     expect(find.byType(RadioPttButton), findsOneWidget);
     expect(radio.tokenRequests, 1);
     expect(chat.subscribes, 0); // 감염돼도 채팅에는 붙지 않는다
+    // 토큰만 받고 화면의 무전이 꺼진 채면 아이콘만 뜨고 말이 안 통한다 — 화면에 붙은 무전이 연결됐다
+    expect(
+      tester.widget<RadioPttButton>(find.byType(RadioPttButton)).state.status,
+      RadioStatus.ready,
+    );
     expect(chatButtonFinder, findsNothing);
     await advance(tester, const Duration(seconds: 60));
   });
@@ -3071,6 +3076,11 @@ void main() {
     expect(find.byType(RadioPttButton), findsOneWidget);
     // 버튼만 뜨고 방에 안 들어가면 말이 안 나간다 — 둘이 된 뒤 무전 방에 들어갔다
     expect(radio.tokenRequests, requestsWhileAlone + 1);
+    // 토큰만 받고 화면의 무전이 꺼진 채면 아이콘만 뜨고 말이 안 통한다 — 화면에 붙은 무전이 연결됐다
+    expect(
+      tester.widget<RadioPttButton>(find.byType(RadioPttButton)).state.status,
+      RadioStatus.ready,
+    );
     await advance(tester, const Duration(seconds: 60));
   });
 

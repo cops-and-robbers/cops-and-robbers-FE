@@ -101,6 +101,13 @@ class RadioSession extends _$RadioSession {
   /// 출동 대기로 거절됐을 때 다시 시도할 간격 — 서버의 출동 반영이 예정 시각보다 조금 늦다
   static const _retryWhileWaiting = Duration(seconds: 2);
 
+  /// 통화가 끝난 뒤 방에 다시 들어가기까지 기다릴 시간.
+  ///
+  /// 통화 종료 신호는 폰이 마이크를 돌려주기 전에 온다 — 바로 마이크를 올리면 iOS가 거절하고
+  /// (AURemoteIO 561017449, 실기기 로그 #745) 버튼만 눌리는 죽은 마이크가 남는다.
+  // ponytail: 고정 2초 — 실측 간격은 수십 ms. 느린 기기에서 또 죽으면 오디오 세션 활성 알림을 받아 붙는다
+  static const _settleAfterCall = Duration(seconds: 2);
+
   /// 이 코드로 거절되면 이 게임에서 무전은 끝이다
   static const _endCodes = {
     'GAME_NOT_IN_PROGRESS',
@@ -130,6 +137,9 @@ class RadioSession extends _$RadioSession {
   /// 손가락이 버튼 위에 있다 — 권한 팝업·마이크 준비가 끝났을 때 아직 누르고 있으면 바로 말한다
   bool _isHolding = false;
   bool _isPreparingMic = false;
+
+  /// 통화를 끊고 방 밖에서 폰이 마이크를 돌려주기를 기다리는 중
+  bool _isSettlingAfterCall = false;
   late BackgroundService _background;
 
   @override
@@ -210,11 +220,17 @@ class RadioSession extends _$RadioSession {
   /// 전화는 방 연결을 끊지 않고 폰의 마이크·스피커만 가져가서 끊김 이벤트가 오지 않는다.
   /// 통화가 끝나면 방을 새로 잡아야 소리가 돌아온다 — 앱을 다시 켰을 때와 같은 길이다 (#741)
   void _onPhoneCall(bool inCall) {
+    debugPrint(
+      '[Radio] 📞 통화 ${inCall ? '시작' : '종료'} — 방 ${_room == null ? '없음' : '있음'}, '
+      '상태 ${state.status.name}, 화면 ${ref.read(radioAppInForegroundProvider)() ? '앞' : '뒤'}',
+    );
     if (inCall) {
       unawaited(release());
-    } else if (_room != null) {
+      // 직전 통화를 끊고 기다리던 중이면 입장을 접는다 — 이 통화가 끝나면 다시 건다
+      if (_isSettlingAfterCall) _timer?.cancel();
+    } else if (_room != null || _isSettlingAfterCall) {
       // 방 밖(출동 대기·재시도 중)이면 이미 잡혀 있는 타이머가 통화가 끝난 뒤 알아서 들어간다
-      unawaited(_reconnect());
+      unawaited(_reconnect(settle: _settleAfterCall));
     }
   }
 
@@ -222,6 +238,7 @@ class RadioSession extends _$RadioSession {
     _gen++;
     _isActive = false;
     _isJoinPending = false;
+    _isSettlingAfterCall = false;
     _timer?.cancel();
     unawaited(_phoneCallSub?.cancel());
     SoundService.instance().isRadioActive = false;
@@ -242,10 +259,12 @@ class RadioSession extends _$RadioSession {
   Future<void> _connect() async {
     if (!_isActive) return;
     if (!ref.read(radioAppInForegroundProvider)()) {
+      debugPrint('[Radio] ⏸️ 화면이 뒤에 있어 입장을 미룸');
       _isJoinPending = true;
       return;
     }
     _isJoinPending = false;
+    _isSettlingAfterCall = false;
     final gen = _gen;
     // 혼잡 중 재시도마다 "연결 중"으로 돌아가면 혼잡 안내가 10초마다 다시 뜬다
     if (state.status != RadioStatus.reconnecting &&
@@ -272,6 +291,7 @@ class RadioSession extends _$RadioSession {
       return;
     }
     if (_stale(gen)) return;
+    debugPrint('[Radio] ✅ 무전 방 접속 (세대 $gen)');
     // 듣기는 바로 된다. 마이크는 예전에 허용한 기기만 지금 올리고, 아니면 첫 누름에 묻는다.
     state = state.copyWith(status: RadioStatus.ready, isMicReady: false);
     _scheduleRefresh(token.lifetime);
@@ -298,6 +318,7 @@ class RadioSession extends _$RadioSession {
       _isPreparingMic = false;
     }
     if (_stale(gen) || !identical(room, _room)) return false;
+    debugPrint('[Radio] 🎙️ 마이크 준비됨 (세대 $gen)');
     unawaited(ref.read(radioMicMemoryProvider).rememberGranted());
     state = state.copyWith(status: RadioStatus.ready, isMicReady: true);
     // 마이크를 받은 뒤에만 — 권한 없이 microphone 서비스를 띄우면 Android 14+가 거절한다
@@ -377,10 +398,13 @@ class RadioSession extends _$RadioSession {
   }
 
   /// 끊긴 뒤에는 새 토큰부터 받는다 — 만료된 토큰으로 다시 붙으면 실패한다
-  Future<void> _reconnect() async {
+  ///
+  /// [settle]을 주면 방에서 나온 뒤 그만큼 기다렸다가 들어간다.
+  Future<void> _reconnect({Duration? settle}) async {
     if (!_isActive) return;
     final gen = ++_gen; // 아직 진행 중인 옛 접속 흐름은 여기서 손을 뗀다
     _timer?.cancel();
+    _isSettlingAfterCall = false;
     await _closeRoom();
     // 방에서 나오는 사이 게임이 끝났거나 새로 시작됐으면 이 흐름은 손을 뗀다
     if (_stale(gen)) return;
@@ -391,7 +415,9 @@ class RadioSession extends _$RadioSession {
       speakerIdentity: null,
       isMicReady: false,
     );
-    await _connect();
+    if (settle == null) return _connect();
+    _isSettlingAfterCall = true;
+    _timer = Timer(settle, _connect);
   }
 
   Future<void> _closeRoom() async {
@@ -412,6 +438,7 @@ class RadioSession extends _$RadioSession {
     _gen++;
     _isActive = false;
     _isJoinPending = false;
+    _isSettlingAfterCall = false;
     SoundService.instance().isRadioActive = false;
     _timer?.cancel();
     _phoneCallSub?.cancel();

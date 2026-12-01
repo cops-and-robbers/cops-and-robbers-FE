@@ -813,6 +813,8 @@ class _ResultTitleRow extends StatelessWidget {
       width: double.infinity,
       child: Stack(
         alignment: Alignment.center,
+        // 줄 높이는 타이틀(18, line-height 1.0)이 정하는데 아이콘은 20.w라 위아래로 넘친다 — 자르지 않는다
+        clipBehavior: Clip.none,
         children: [
           _ResultTitle(isDarkMode: isDarkMode, isWin: isWin),
           Positioned(

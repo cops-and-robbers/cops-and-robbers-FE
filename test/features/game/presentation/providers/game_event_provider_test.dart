@@ -1090,6 +1090,34 @@ void main() {
       },
     );
 
+    // 구역 500m, 생존자 8명 — 첫 감염 전 생존자 시야 100m. 한 명이 감염되면 서버 계산이
+    // 좀비 400m·생존자 200m로 바뀐다. 다음 위치 공개(수 분 뒤)까지 기다리지 않고 바로 반영돼야 한다
+    test(
+      'both_sights_follow_server_right_after_infection_without_waiting_for_next_reveal',
+      () async {
+        final c = await connectAs(
+          startedAgo: const Duration(minutes: 5),
+          policeWaitMinutes: 3,
+          beforeConnected: (ds) async {},
+        );
+        final ds =
+            c.read(gameEventStompDatasourceProvider)
+                as _EventInjectableDatasource;
+        lastApi.gameState = const GameStateModel(
+          chaserVisionRadiusInMeters: 400,
+          runnerVisionRadiusInMeters: 200,
+        );
+        ds.emitArrest(policeId: 11, robberId: 22, robberNickname: '하늘');
+        await tick();
+        await tick();
+        final s = c.read(gameEventNotifierProvider);
+        expect(
+          (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
+          (400, 200),
+        );
+      },
+    );
+
     // 방장이 위치 공유 간격을 0(공유 안 함)으로 둔 방 — 공개 이벤트가 오지 않아도 시야는 있어야 한다
     test(
       'survivor_sight_is_known_when_zombie_room_never_shares_locations',

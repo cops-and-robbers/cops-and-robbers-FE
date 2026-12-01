@@ -110,6 +110,11 @@ class InfectionAlarm extends StatelessWidget {
         return Stack(
           fit: StackFit.expand,
           children: [
+            // 덜컹이 화면을 옆으로 밀면 가장자리로 아래층(지도·장면)이 비친다 — 그동안만 좀비 화면 색으로 받친다.
+            // 늘 깔면 배너가 들어오는 동안 비치던 아래층까지 가려진다
+            ColoredBox(
+              color: jolt != 0 ? AppColors.pureBlack : AppColors.transparent,
+            ),
             Transform.translate(
               offset: Offset(jolt * unit, 0),
               child: Stack(

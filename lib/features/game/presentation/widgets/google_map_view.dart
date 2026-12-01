@@ -12,11 +12,13 @@ import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/map_styles.dart';
 import '../../../../../core/services/location/device_location_service.dart';
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/constants/game_mode.dart';
 import '../../domain/entities/ping.dart';
 import '../../domain/zone_grid.dart';
 import 'grid_label_marker_factory.dart';
 import 'map_error_widget.dart';
 import 'ping_marker_factory.dart';
+import 'vision_shade.dart';
 
 enum LocationCameraResult {
   failed,
@@ -120,6 +122,10 @@ class GoogleMapViewState extends State<GoogleMapView>
   // 도둑 공개 위치 마커
   BitmapDescriptor? _redRobberMarker;
   BitmapDescriptor? _greenRobberMarker;
+
+  // 좀비 모드 공개 위치 마커 — 양쪽이 섞여 공개되므로 발자국 대신 팀 얼굴로 구분한다
+  BitmapDescriptor? _zombieMarker;
+  BitmapDescriptor? _survivorMarker;
   Set<Marker> _robberMarkers = {};
 
   // 핑 마커 (도둑 마커와 별도 세트, build에서 병합)
@@ -193,25 +199,36 @@ class GoogleMapViewState extends State<GoogleMapView>
   static const _shoeprintWidth = 54.0;
   static const _shoeprintHeight = 38.0;
 
+  /// 좀비 모드 팀 얼굴 마커 한 변 (logical px)
+  static const _teamFaceSize = 32.0;
+
   /// 발자국(shoeprint) SVG 기반 도둑 공개 위치 마커 BitmapDescriptor 생성
   ///
   /// SVG fill 색상을 교체한 뒤 flutter_svg로 렌더링하여 PNG 바이트로 변환.
   /// [color] 경찰 시점: AppColors.red / 도둑 시점: AppColors.green
   Future<BitmapDescriptor> _createShoeprintDescriptor(Color color) async {
-    final dpr =
-        WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
-
-    final physWidth = (_shoeprintWidth * dpr).round();
-    final physHeight = (_shoeprintHeight * dpr).round();
-
     // SVG 로드 후 fill 색상 교체 (#080A0C → 타겟 색상)
     final svgString = await rootBundle.loadString(AppIcons.shoeprint);
     final hex =
         '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
     final colorized = svgString.replaceAll('fill="#080A0C"', 'fill="$hex"');
+    return _svgDescriptor(colorized, _shoeprintWidth, _shoeprintHeight);
+  }
+
+  /// SVG 문자열을 [width]x[height] (logical px) 마커 비트맵으로 굽는다
+  Future<BitmapDescriptor> _svgDescriptor(
+    String svg,
+    double width,
+    double height,
+  ) async {
+    final dpr =
+        WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
+
+    final physWidth = (width * dpr).round();
+    final physHeight = (height * dpr).round();
 
     // flutter_svg → vector_graphics Picture 생성
-    final pictureInfo = await vg.loadPicture(SvgStringLoader(colorized), null);
+    final pictureInfo = await vg.loadPicture(SvgStringLoader(svg), null);
 
     // 물리 픽셀 크기로 스케일 조정 후 캔버스에 렌더링
     final recorder = ui.PictureRecorder();
@@ -248,6 +265,21 @@ class GoogleMapViewState extends State<GoogleMapView>
     try {
       _redRobberMarker = await _createShoeprintDescriptor(AppColors.red);
       _greenRobberMarker = await _createShoeprintDescriptor(AppColors.green);
+      for (final isZombie in [true, false]) {
+        final svg = await rootBundle.loadString(
+          AppIcons.role(
+            isPolice: isZombie,
+            isDark: false,
+            mode: GameMode.zombie,
+          ),
+        );
+        final icon = await _svgDescriptor(svg, _teamFaceSize, _teamFaceSize);
+        if (isZombie) {
+          _zombieMarker = icon;
+        } else {
+          _survivorMarker = icon;
+        }
+      }
       debugPrint('✅ GoogleMapView: 발자국 마커 아이콘 로드 완료');
     } catch (e) {
       // SVG 로드 실패 시 기본 마커로 대체 — null 상태로 두면 pendingRobbers가 영구 대기
@@ -257,6 +289,10 @@ class GoogleMapViewState extends State<GoogleMapView>
       );
       _greenRobberMarker ??= BitmapDescriptor.defaultMarkerWithHue(
         BitmapDescriptor.hueGreen,
+      );
+      _zombieMarker ??= _greenRobberMarker;
+      _survivorMarker ??= BitmapDescriptor.defaultMarkerWithHue(
+        BitmapDescriptor.hueAzure,
       );
     } finally {
       _applyPendingUpdates();
@@ -477,7 +513,7 @@ class GoogleMapViewState extends State<GoogleMapView>
     _startFadeAnimation(rotationApplied: isFirstAppearance);
   }
 
-  /// 좀비 모드 시야 원. [center]나 [radiusMeters]가 null이면(위치 모름·구역 전체) 지운다.
+  /// 좀비 모드 시야(그림자). [center]나 [radiusMeters]가 null이면(위치 모름·구역 전체) 지운다.
   /// 색은 화면 테마를 따른다 — 좀비 모드에서는 좀비 화면만 어둡다.
   void updateVisionCircle({LatLng? center, double? radiusMeters}) {
     if (!mounted) return;
@@ -488,17 +524,14 @@ class GoogleMapViewState extends State<GoogleMapView>
     });
   }
 
-  Circle? _buildVisionCircle() {
+  /// 시야 밖 그림자. 선은 없다 — 구역 원·축소 점선과 원이 겹쳐 헷갈리지 않게 밝은 곳 자체가 시야다
+  Set<Polygon> _buildVisionShade() {
     final vision = _vision;
-    if (vision == null) return null;
-    final color = widget.isDarkMode ? AppColors.zombie : AppColors.blue;
-    return Circle(
-      circleId: const CircleId('vision'),
-      center: vision.center,
-      radius: vision.radius,
-      strokeWidth: 2,
-      strokeColor: color,
-      fillColor: color.withValues(alpha: 0.08),
+    if (vision == null) return const {};
+    return visionShadePolygons(
+      vision.center,
+      vision.radius,
+      isDark: widget.isDarkMode,
     );
   }
 
@@ -629,9 +662,12 @@ class GoogleMapViewState extends State<GoogleMapView>
     final green = _greenRobberMarker;
     if (red == null || green == null || !mounted) return;
     final allies = _robberAllyIds;
+    // 좀비 모드: 내 편이면 내 팀, 아니면 상대 팀 — 좀비(경찰 쪽)인 나에게 내 편은 좀비다
+    bool isZombie(int id) => allies!.contains(id) == _robberIsPolice;
     BitmapDescriptor iconFor(int id) => allies == null
         ? (_robberIsPolice ? red : green)
-        : (allies.contains(id) ? green : red);
+        : ((isZombie(id) ? _zombieMarker : _survivorMarker) ??
+              (allies.contains(id) ? green : red));
     setState(() {
       _robberMarkers = _robberLocations.entries
           .map(
@@ -640,7 +676,8 @@ class GoogleMapViewState extends State<GoogleMapView>
               position: e.value,
               icon: iconFor(e.key),
               alpha: alpha,
-              rotation: _robberRotations[e.key] ?? 0,
+              // 발자국만 돌린다 — 얼굴 마커가 돌면 누운 것처럼 보인다
+              rotation: allies == null ? _robberRotations[e.key] ?? 0 : 0,
               anchor: const Offset(0.5, 0.5),
               flat: true,
               consumeTapEvents: false,
@@ -713,7 +750,6 @@ class GoogleMapViewState extends State<GoogleMapView>
               )
             else
               circle,
-          ?_buildVisionCircle(),
         },
         polygons: {
           for (final polygon in _areaPolygons)
@@ -730,6 +766,7 @@ class GoogleMapViewState extends State<GoogleMapView>
               )
             else
               polygon,
+          ..._buildVisionShade(),
         },
         polylines: {
           if (_grid case final grid?)

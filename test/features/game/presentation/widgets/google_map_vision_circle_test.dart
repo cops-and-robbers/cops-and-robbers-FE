@@ -9,7 +9,7 @@ import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platf
 
 import '../../../session/presentation/pages/creation_flow_fakes.dart';
 
-/// 좀비 모드 시야 원 — google_map_boundary_test.dart와 같은 방식으로 지도를 띄운다.
+/// 좀비 모드 시야 그림자 — google_map_boundary_test.dart와 같은 방식으로 지도를 띄운다.
 void main() {
   final key = GlobalKey<GoogleMapViewState>();
 
@@ -44,8 +44,13 @@ void main() {
   GoogleMap googleMap(WidgetTester tester) =>
       tester.widget<GoogleMap>(find.byType(GoogleMap));
 
+  Iterable<Polygon> shade(WidgetTester tester) => googleMap(
+    tester,
+  ).polygons.where((p) => p.polygonId.value.startsWith('vision_shade_'));
+
+  // 생존자 시야 100m — 내 둘레 100m부터 그림자가 깔리고, 선(원)은 그리지 않는다
   testWidgets(
-    'vision_circle_is_drawn_at_100m_around_me_when_survivor_sight_is_100m',
+    'vision_shade_opens_100m_around_me_without_a_ring_when_survivor_sight_is_100m',
     (tester) async {
       await pumpMap(tester);
       mapState(tester).updateVisionCircle(
@@ -53,17 +58,25 @@ void main() {
         radiusMeters: 100,
       );
       await tester.pump();
-      final circle = googleMap(
+      final innermost = shade(
         tester,
-      ).circles.singleWhere((c) => c.circleId.value == 'vision');
+      ).firstWhere((p) => p.polygonId.value == 'vision_shade_0');
+      final hole = innermost.holes.single;
+      final distance = Geolocator.distanceBetween(
+        37.55,
+        127.07,
+        hole.first.latitude,
+        hole.first.longitude,
+      );
+      expect(distance, closeTo(100, 1));
       expect(
-        (circle.center, circle.radius),
-        (const LatLng(37.55, 127.07), 100),
+        googleMap(tester).circles.where((c) => c.circleId.value == 'vision'),
+        isEmpty,
       );
     },
   );
 
-  testWidgets('vision_circle_disappears_when_sight_becomes_unlimited', (
+  testWidgets('vision_shade_disappears_when_sight_becomes_unlimited', (
     tester,
   ) async {
     await pumpMap(tester);
@@ -76,9 +89,6 @@ void main() {
       radiusMeters: null,
     );
     await tester.pump();
-    expect(
-      googleMap(tester).circles.where((c) => c.circleId.value == 'vision'),
-      isEmpty,
-    );
+    expect(shade(tester), isEmpty);
   });
 }
