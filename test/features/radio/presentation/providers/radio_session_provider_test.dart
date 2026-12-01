@@ -291,11 +291,33 @@ void main() {
         expect(h.rooms.length, 1); // 통화 중에는 다시 붙지 않는다
         h.background.phoneCall.add(false); // 끊었다
         async.flushMicrotasks();
+        // 끊은 직후엔 폰이 아직 마이크를 돌려주지 않았다 — 옛 방에서만 나오고 "다시 연결 중"으로 기다린다
+        expect(h.rooms.first.disconnected, isTrue);
+        expect(h.rooms.length, 1);
+        expect(h.state.status, RadioStatus.reconnecting);
+        async.elapse(const Duration(seconds: 2));
         expect(h.api.requestedAt.length, 2);
         expect(h.rooms.length, 2);
-        expect(h.rooms.first.disconnected, isTrue);
         expect(h.state.status, RadioStatus.ready);
         expect(h.state.isMicReady, isTrue);
+      });
+    });
+
+    // 끊고 기다리는 2초 사이에 전화가 또 왔다 — 통화 중에 마이크를 올리면 또 죽으니 이 통화가 끝난 뒤에 붙는다
+    test('waits_for_second_call_to_end_when_phone_rings_again_right_after', () {
+      inGame((async, h) {
+        h.session.start(policeReleaseAt: gameStart);
+        async.flushMicrotasks();
+        h.background.phoneCall.add(true);
+        h.background.phoneCall.add(false);
+        async.elapse(const Duration(seconds: 1));
+        h.background.phoneCall.add(true); // 끊자마자 다시 걸려 왔다
+        async.elapse(const Duration(seconds: 30));
+        expect(h.rooms.length, 1);
+        h.background.phoneCall.add(false);
+        async.elapse(const Duration(seconds: 2));
+        expect(h.rooms.length, 2);
+        expect(h.state.status, RadioStatus.ready);
       });
     });
 
@@ -305,7 +327,7 @@ void main() {
         h.session.start(policeReleaseAt: gameStart);
         async.flushMicrotasks();
         h.background.phoneCall.add(false);
-        async.flushMicrotasks();
+        async.elapse(const Duration(seconds: 2));
         expect(h.rooms.length, 2);
         expect(h.state.status, RadioStatus.ready);
       });

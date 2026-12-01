@@ -212,6 +212,10 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 무전을 시작한 경우만 — dispose 중에는 ref를 못 써서 잡아 둔다
   RadioSession? _radioSession;
 
+  /// 무전을 켠 순간부터 세션을 붙잡아 둔다 — build의 watch는 다음 프레임에야 붙어서,
+  /// 그 사이 지켜보는 곳이 없으면 autoDispose가 방금 켠 세션을 버리고 꺼진 새 세션이 화면에 붙는다
+  ProviderSubscription<RadioSessionState>? _radioKeepAlive;
+
   /// dispose 이후 ref 무효화 대비, 사전에 저장한 내 기록 notifier.
   late final PlayerGameRecordNotifier _recordNotifier;
 
@@ -384,6 +388,8 @@ class _GamePageState extends ConsumerState<GamePage>
       // 화면이 더는 지켜보지 않아 세션이 정리된다 — 낡은 참조를 남기지 않는다
       unawaited(_radioSession?.stop());
       _radioSession = null;
+      _radioKeepAlive?.close();
+      _radioKeepAlive = null;
     }
     setState(() {});
   }
@@ -699,6 +705,10 @@ class _GamePageState extends ConsumerState<GamePage>
   /// (`start`는 두 번 불러도 한 번만 켠다).
   void _startRadioIfAllowed(DateTime releaseAt) {
     if (!_hasRadio) return;
+    _radioKeepAlive ??= ref.listenManual(
+      radioSessionProvider(_gameId),
+      (_, _) {},
+    );
     final session = ref.read(radioSessionProvider(_gameId).notifier);
     _radioSession = session;
     session.start(policeReleaseAt: releaseAt);
