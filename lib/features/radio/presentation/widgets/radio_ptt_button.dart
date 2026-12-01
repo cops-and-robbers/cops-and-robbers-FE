@@ -37,9 +37,13 @@ class RadioPttButton extends StatelessWidget {
     required this.onPress,
     required this.onRelease,
     required this.onBlockedTap,
+    this.isDarkMode = false,
   });
 
   final RadioSessionState state;
+
+  /// 좀비 모드 경찰(좀비)은 다크 테마다 — 옆 버튼들처럼 검정 배경 + 초록으로 바꾼다
+  final bool isDarkMode;
   final VoidCallback onPress;
   final VoidCallback onRelease;
 
@@ -52,11 +56,13 @@ class RadioPttButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isTalking = state.isTalking;
+    final accent = isDarkMode ? AppColors.green : AppColors.blue;
     final iconColor = isTalking
-        ? AppColors.white
+        // 초록 위 흰 아이콘은 대비가 약해 다크에선 검정으로 뺀다
+        ? (isDarkMode ? AppColors.black : AppColors.white)
         : _canTalk
-        ? AppColors.blue
-        : AppColors.black200;
+        ? accent
+        : (isDarkMode ? AppColors.black700 : AppColors.black200);
 
     return Semantics(
       button: true,
@@ -80,9 +86,11 @@ class RadioPttButton extends StatelessWidget {
             width: 56.w,
             height: 56.w,
             decoration: BoxDecoration(
-              color: isTalking ? AppColors.blue : AppColors.white,
+              color: isTalking
+                  ? accent
+                  : (isDarkMode ? AppColors.black : AppColors.white),
               borderRadius: AppRadius.xlarge,
-              boxShadow: AppShadows.softThemed(false),
+              boxShadow: AppShadows.softThemed(isDarkMode),
             ),
             alignment: Alignment.center,
             child: SvgPicture.asset(

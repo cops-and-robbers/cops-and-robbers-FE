@@ -1,3 +1,4 @@
+import 'package:cops_and_robbers/core/constants/app_colors.dart';
 import 'package:cops_and_robbers/core/constants/game_mode.dart';
 import 'package:cops_and_robbers/features/radio/presentation/providers/radio_session_provider.dart';
 import 'package:cops_and_robbers/features/radio/presentation/widgets/radio_ptt_button.dart';
@@ -5,6 +6,7 @@ import 'package:cops_and_robbers/features/radio/presentation/widgets/radio_speak
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../session/presentation/pages/creation_flow_fakes.dart'
@@ -133,6 +135,35 @@ void main() {
         await tester.tap(find.byType(RadioPttButton));
         expect(pressed, 0);
         expect(blocked, 1);
+      },
+    );
+
+    // 좀비 모드 경찰은 다크 테마 — 흰 버튼이 검은 지도 위에 혼자 떠 있으면 안 된다
+    testWidgets(
+      'ptt_button_turns_black_with_green_mic_when_zombie_police_is_dark',
+      (tester) async {
+        await _pump(
+          tester,
+          RadioPttButton(
+            state: const RadioSessionState(status: RadioStatus.ready),
+            isDarkMode: true,
+            onPress: () {},
+            onRelease: () {},
+            onBlockedTap: () {},
+          ),
+        );
+        final box = tester.widget<Container>(
+          find.descendant(
+            of: find.byType(RadioPttButton),
+            matching: find.byType(Container),
+          ),
+        );
+        final icon = tester.widget<SvgPicture>(find.byType(SvgPicture));
+        expect((box.decoration! as BoxDecoration).color, AppColors.black);
+        expect(
+          icon.colorFilter,
+          const ColorFilter.mode(AppColors.green, BlendMode.srcIn),
+        );
       },
     );
   });

@@ -3840,6 +3840,7 @@ class _GamePageState extends ConsumerState<GamePage>
     final session = ref.read(radioSessionProvider(_gameId).notifier);
     return RadioPttButton(
       state: radio,
+      isDarkMode: _isDarkMode,
       onPress: () async {
         final wasDenied = radio.status == RadioStatus.micDenied;
         await session.press();
