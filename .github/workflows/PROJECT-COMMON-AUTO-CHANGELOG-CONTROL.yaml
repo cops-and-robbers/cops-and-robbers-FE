@@ -210,12 +210,12 @@ jobs:
 
           echo "🔍 커밋 분석으로 릴리스 노트 생성 중..."
 
-          # deploy 브랜치 대비 커밋 목록 수집 ([skip ci] 제외)
+          # deploy 브랜치 대비 커밋 목록 수집 ([skip ci]·버전 봇 커밋 제외)
           git fetch origin deploy 2>/dev/null || true
-          COMMITS=$(git log origin/deploy..HEAD --pretty=format:"%s" 2>/dev/null | grep -v "\[skip ci\]" | head -60)
+          COMMITS=$(git log origin/deploy..HEAD --pretty=format:"%s" 2>/dev/null | grep -v -e "\[skip ci\]" -e "버전 정보 관리:" -e "README 버전 정보 업데이트" | head -60)
 
           if [ -z "$COMMITS" ]; then
-            COMMITS=$(git log --pretty=format:"%s" -30 | grep -v "\[skip ci\]")
+            COMMITS=$(git log --pretty=format:"%s" -30 | grep -v -e "\[skip ci\]" -e "버전 정보 관리:" -e "README 버전 정보 업데이트")
           fi
 
           COMMIT_COUNT=$(echo "$COMMITS" | wc -l | tr -d ' ')
