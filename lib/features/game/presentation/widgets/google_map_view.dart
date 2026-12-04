@@ -146,9 +146,17 @@ class GoogleMapViewState extends State<GoogleMapView>
   /// 좀비 모드: 같은 편 id(초록). null이면 [_robberIsPolice]로 전부 한 색
   Set<int>? _robberAllyIds;
 
-  /// 좀비 모드 시야 원(중심·반경) — 구역 원과 따로 들고 build에서 합친다.
+  /// 좀비 모드 시야(중심·화면 반경·진하기) — 구역 원과 따로 들고 build에서 합친다.
   /// 색은 build에서 정한다: 감염으로 테마가 바뀌면 다음 위치 틱 전에도 바로 따라간다.
-  ({LatLng center, double radius})? _vision;
+  ({LatLng center, double radius, double opacity})? _vision;
+
+  /// 안개 그림(바닥 무늬·3D 구름) — 테마별로 한 번만 굽는다. key = isDark
+  final Map<bool, ({BytesMapBitmap texture, BitmapDescriptor puff})>
+  _fogImages = {};
+
+  /// 구역 축소 연출의 기울기 진행(0 평면 ~ 1 다 기욺). 0보다 크면 3D 구름을 세운다
+  double _fogTilt = 0;
+  Timer? _fogTiltTimer;
 
   // 도둑별 발자국 회전 각도
   final _random = Random();
@@ -178,6 +186,7 @@ class GoogleMapViewState extends State<GoogleMapView>
     debugPrint('========================================');
     _initialTarget = widget.initialTarget;
     _preloadIcons();
+    unawaited(_loadFogImages());
     _loadInitialLocation();
   }
 
@@ -186,6 +195,7 @@ class GoogleMapViewState extends State<GoogleMapView>
     debugPrint('🗺️ GoogleMapView dispose');
     _blinkTimer?.cancel();
     _jailPulseTimer?.cancel();
+    _fogTiltTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _controller?.dispose();
     super.dispose();
@@ -427,6 +437,7 @@ class GoogleMapViewState extends State<GoogleMapView>
       CameraUpdate at(double b) => CameraUpdate.newCameraPosition(
         CameraPosition(target: center, zoom: zoom, tilt: 58, bearing: b),
       );
+      _animateFogTilt(1, _shrinkTiltIn);
       await controller.animateCamera(at(bearing), duration: _shrinkTiltIn);
       // 다음 경계 점선을 잠깐 보여 준 뒤 줄인다
       await Future<void>.delayed(_shrinkHoldBefore);
@@ -434,6 +445,7 @@ class GoogleMapViewState extends State<GoogleMapView>
       onShrink();
       // 원이 줄어드는 걸 기울인 채로 보여 준다 (원은 game_page가 0.9초에 걸쳐 줄인다)
       await Future<void>.delayed(_shrinkHoldAfter);
+      _animateFogTilt(0, _shrinkTiltOut);
       await controller.animateCamera(
         CameraUpdate.newCameraPosition(
           before ?? CameraPosition(target: center, zoom: zoom),
@@ -444,6 +456,7 @@ class GoogleMapViewState extends State<GoogleMapView>
       debugPrint('❌ 구역 축소 카메라 연출 실패: $e');
     } finally {
       if (!shrunk) onShrink();
+      _animateFogTilt(0, _shrinkTiltOut);
       if (mounted) {
         setState(() {
           _gesturesLocked = false;
@@ -513,26 +526,121 @@ class GoogleMapViewState extends State<GoogleMapView>
     _startFadeAnimation(rotationApplied: isFirstAppearance);
   }
 
-  /// 좀비 모드 시야(그림자). [center]나 [radiusMeters]가 null이면(위치 모름·구역 전체) 지운다.
+  /// 좀비 모드 시야 안개. [center]나 [radiusMeters]가 null이면(위치 모름·구역 전체) 지운다.
+  /// [radiusMeters]는 화면 반경(서버 반경 × 구역 비율), [opacity]는 안개가 생기고 사라질 때의 진하기.
   /// 색은 화면 테마를 따른다 — 좀비 모드에서는 좀비 화면만 어둡다.
-  void updateVisionCircle({LatLng? center, double? radiusMeters}) {
+  void updateVisionCircle({
+    LatLng? center,
+    double? radiusMeters,
+    double opacity = 1,
+  }) {
     if (!mounted) return;
     setState(() {
       _vision = center == null || radiusMeters == null
           ? null
-          : (center: center, radius: radiusMeters);
+          : (center: center, radius: radiusMeters, opacity: opacity);
     });
   }
 
-  /// 시야 밖 그림자. 선은 없다 — 구역 원·축소 점선과 원이 겹쳐 헷갈리지 않게 밝은 곳 자체가 시야다
-  Set<Polygon> _buildVisionShade() {
+  Future<void> _loadFogImages() async {
+    try {
+      for (final isDark in [true, false]) {
+        final texture = await paintFogTexture(isDark: isDark);
+        final puff = await paintFogPuff(isDark: isDark);
+        _fogImages[isDark] = (
+          texture: BytesMapBitmap(
+            texture,
+            bitmapScaling: MapBitmapScaling.none,
+          ),
+          puff: BitmapDescriptor.bytes(puff, imagePixelRatio: 2),
+        );
+      }
+      if (mounted) setState(() {});
+    } catch (e) {
+      // 그림이 없으면 바깥 단색만 남는다 — 시야는 계속 읽힌다
+      debugPrint('❌ 시야 안개 그림 생성 실패: $e');
+    }
+  }
+
+  /// 구역 축소 연출의 기울기에 맞춰 3D 구름을 세우거나 눕힌다.
+  /// 지도 카메라와 같은 시간에 움직이고, 네이티브 지도 업데이트는 40ms 간격으로 제한한다.
+  void _animateFogTilt(double to, Duration duration) {
+    _fogTiltTimer?.cancel();
+    if (_vision == null || !mounted) {
+      _fogTilt = to;
+      return;
+    }
+    final from = _fogTilt;
+    final startedAt = DateTime.now();
+    _fogTiltTimer = Timer.periodic(const Duration(milliseconds: 40), (t) {
+      if (!mounted) return t.cancel();
+      final p =
+          DateTime.now().difference(startedAt).inMilliseconds /
+          duration.inMilliseconds;
+      if (p >= 1) t.cancel();
+      setState(() => _fogTilt = from + (to - from) * p.clamp(0.0, 1.0));
+    });
+  }
+
+  /// 시야 밖 안개 — 바닥 그림 바깥을 덮는 단색 다각형. 선은 없다(밝은 곳 자체가 시야)
+  Set<Polygon> _buildVisionFogOuter() {
     final vision = _vision;
     if (vision == null) return const {};
-    return visionShadePolygons(
-      vision.center,
-      vision.radius,
-      isDark: widget.isDarkMode,
-    );
+    return {
+      fogOuterPolygon(
+        vision.center,
+        vision.radius,
+        isDark: widget.isDarkMode,
+        // 바닥 그림과 같이 옅어져야 그림 가장자리에 이음매가 안 생긴다
+        opacity: _fogGroundOpacity(vision.opacity),
+        pictureReady: _fogImages.containsKey(widget.isDarkMode),
+      ),
+    };
+  }
+
+  /// 시야 밖 바닥 안개 그림. 기울면 구름이 솟는 만큼 옅어진다
+  Set<GroundOverlay> _buildVisionFogGround() {
+    final vision = _vision;
+    final images = _fogImages[widget.isDarkMode];
+    if (vision == null || images == null) return const {};
+    final opacity = _fogGroundOpacity(vision.opacity);
+    return {
+      GroundOverlay.fromBounds(
+        groundOverlayId: const GroundOverlayId('vision_fog'),
+        image: images.texture,
+        bounds: fogBounds(vision.center, vision.radius),
+        transparency: 1 - opacity,
+        zIndex: 1,
+      ),
+    };
+  }
+
+  /// 바닥 안개(그림·바깥 단색) 진하기. 기울면 구름이 솟는 만큼 옅어진다
+  double _fogGroundOpacity(double opacity) =>
+      (opacity * (1 - 0.55 * _fogTilt)).clamp(0.0, 1.0);
+
+  /// 구역 축소 연출 중 시야 경계 둘레에 서는 3D 구름. 아래에서 솟아오르며 나타난다
+  Set<Marker> _buildVisionFogPuffs() {
+    final vision = _vision;
+    final images = _fogImages[widget.isDarkMode];
+    if (vision == null || images == null || _fogTilt <= 0) return const {};
+    return {
+      for (final (i, spot) in fogPuffSpots(
+        vision.center,
+        vision.radius,
+      ).indexed)
+        if (fogPuffRise(_fogTilt, spot.delay) case final rise when rise > 0)
+          Marker(
+            markerId: MarkerId('vision_fog_puff_$i'),
+            position: spot.at,
+            icon: images.puff,
+            // 기준점을 아래로 내려 두었다가 올리면 땅에서 솟아오르는 것처럼 보인다
+            anchor: Offset(0.5, 0.4 + 0.6 * rise),
+            alpha: rise * vision.opacity,
+            zIndexInt: 1,
+            consumeTapEvents: false,
+          ),
+    };
   }
 
   /// LatLng → Flutter logical-pixel Offset 변환
@@ -766,8 +874,9 @@ class GoogleMapViewState extends State<GoogleMapView>
               )
             else
               polygon,
-          ..._buildVisionShade(),
+          ..._buildVisionFogOuter(),
         },
+        groundOverlays: _buildVisionFogGround(),
         polylines: {
           if (_grid case final grid?)
             for (final (i, line) in grid.lines.indexed)
@@ -785,6 +894,7 @@ class GoogleMapViewState extends State<GoogleMapView>
           ..._robberMarkers,
           ..._pingMarkers,
           if (_gridLabelsVisible) ..._gridLabelMarkers,
+          ..._buildVisionFogPuffs(),
         },
       );
     } catch (e, stack) {

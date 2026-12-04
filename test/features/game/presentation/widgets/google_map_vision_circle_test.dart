@@ -9,7 +9,7 @@ import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platf
 
 import '../../../session/presentation/pages/creation_flow_fakes.dart';
 
-/// 좀비 모드 시야 그림자 — google_map_boundary_test.dart와 같은 방식으로 지도를 띄운다.
+/// 좀비 모드 시야 안개 (#754) — google_map_boundary_test.dart와 같은 방식으로 지도를 띄운다.
 void main() {
   final key = GlobalKey<GoogleMapViewState>();
 
@@ -44,13 +44,13 @@ void main() {
   GoogleMap googleMap(WidgetTester tester) =>
       tester.widget<GoogleMap>(find.byType(GoogleMap));
 
-  Iterable<Polygon> shade(WidgetTester tester) => googleMap(
+  Iterable<Polygon> fog(WidgetTester tester) => googleMap(
     tester,
-  ).polygons.where((p) => p.polygonId.value.startsWith('vision_shade_'));
+  ).polygons.where((p) => p.polygonId.value == 'vision_fog_outer');
 
-  // 생존자 시야 100m — 내 둘레 100m부터 그림자가 깔리고, 선(원)은 그리지 않는다
+  // 생존자 시야 100m — 안개는 내 둘레 100m 밖에만 깔리고, 선(원)은 그리지 않는다
   testWidgets(
-    'vision_shade_opens_100m_around_me_without_a_ring_when_survivor_sight_is_100m',
+    'vision_fog_opens_100m_around_me_without_a_ring_when_survivor_sight_is_100m',
     (tester) async {
       await pumpMap(tester);
       mapState(tester).updateVisionCircle(
@@ -58,15 +58,13 @@ void main() {
         radiusMeters: 100,
       );
       await tester.pump();
-      final innermost = shade(
-        tester,
-      ).firstWhere((p) => p.polygonId.value == 'vision_shade_0');
-      final hole = innermost.holes.single;
+      // 테스트에서는 안개 그림을 굽지 않으므로 단색이 시야 원 바로 밖부터 덮는다
+      final edge = fog(tester).single.holes.single.first;
       final distance = Geolocator.distanceBetween(
         37.55,
         127.07,
-        hole.first.latitude,
-        hole.first.longitude,
+        edge.latitude,
+        edge.longitude,
       );
       expect(distance, closeTo(100, 1));
       expect(
@@ -76,7 +74,7 @@ void main() {
     },
   );
 
-  testWidgets('vision_shade_disappears_when_sight_becomes_unlimited', (
+  testWidgets('vision_fog_disappears_when_sight_becomes_unlimited', (
     tester,
   ) async {
     await pumpMap(tester);
@@ -84,11 +82,13 @@ void main() {
       center: const LatLng(37.55, 127.07),
       radiusMeters: 100,
     );
+    await tester.pump();
+    expect(fog(tester), hasLength(1));
     mapState(tester).updateVisionCircle(
       center: const LatLng(37.55, 127.07),
       radiusMeters: null,
     );
     await tester.pump();
-    expect(shade(tester), isEmpty);
+    expect(fog(tester), isEmpty);
   });
 }
