@@ -77,13 +77,17 @@ abstract final class TutorialTeamOverlays {
     ];
   }
 
-  // 게임 화면 무전 버튼(RadioPttButton)과 같은 모습 — 오른쪽 아래, 누르면 파랗게 차고 커진다
+  // 게임 화면 무전 버튼(RadioPttButton)과 같은 모습 — 오른쪽 아래, 누르면 팀 색으로 차고 커진다.
+  // 좀비 모드(다크)는 검정 배경 + 초록, 초록 위 아이콘은 검정이다
   static Widget _radioButton(TutorialStage stage) {
     final q = stage.q;
+    final dark = stage.dark;
     final press = q['ptt'].clamp(0.0, 1.0);
+    final accent = dark ? AppColors.green : AppColors.blue;
+    final idle = dark ? AppColors.black : AppColors.white;
     final icon = q['lock'] > .5
-        ? AppColors.black200
-        : Color.lerp(AppColors.blue, AppColors.white, press)!;
+        ? (dark ? AppColors.black700 : AppColors.black200)
+        : Color.lerp(accent, dark ? AppColors.black : AppColors.white, press)!;
     return Positioned(
       left: tutorialStageWidth - 20 - 56,
       top: tutorialStageHeight - 20 - 56,
@@ -96,9 +100,9 @@ abstract final class TutorialTeamOverlays {
             height: 56,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: Color.lerp(AppColors.white, AppColors.blue, press),
+              color: Color.lerp(idle, accent, press),
               borderRadius: AppRadius.xlarge,
-              boxShadow: AppShadows.softThemed(false),
+              boxShadow: AppShadows.softThemed(dark),
             ),
             child: SvgPicture.asset(
               AppIcons.mic,
@@ -113,52 +117,52 @@ abstract final class TutorialTeamOverlays {
   }
 
   // 게임 화면 "OO 무전 중" 알약(RadioSpeakerPill)과 같은 모습 — 무전 버튼 바로 위
-  static Widget _radioPill(TutorialStage stage, AppLocalizations l10n) =>
-      Positioned(
-        right: 20,
-        bottom: 20 + 56 + 8,
-        child: Opacity(
-          opacity: stage.q['pill'].clamp(0.0, 1.0),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            decoration: BoxDecoration(
-              color: AppColors.blue,
-              borderRadius: AppRadius.pill,
-              boxShadow: AppShadows.soft,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: const BoxDecoration(
-                    color: AppColors.white,
-                    shape: BoxShape.circle,
-                  ),
+  static Widget _radioPill(TutorialStage stage, AppLocalizations l10n) {
+    final dark = stage.dark;
+    final onPill = dark ? AppColors.black : AppColors.white;
+    return Positioned(
+      right: 20,
+      bottom: 20 + 56 + 8,
+      child: Opacity(
+        opacity: stage.q['pill'].clamp(0.0, 1.0),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            color: dark ? AppColors.green : AppColors.blue,
+            borderRadius: AppRadius.pill,
+            boxShadow: dark ? AppShadows.softThemed(true) : AppShadows.soft,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  color: onPill,
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(width: 6),
-                SvgPicture.asset(
-                  AppIcons.mic,
-                  width: 16,
-                  height: 16,
-                  colorFilter: const ColorFilter.mode(
-                    AppColors.white,
-                    BlendMode.srcIn,
-                  ),
+              ),
+              const SizedBox(width: 6),
+              SvgPicture.asset(
+                AppIcons.mic,
+                width: 16,
+                height: 16,
+                colorFilter: ColorFilter.mode(onPill, BlendMode.srcIn),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                l10n.radioSpeaking(l10n.tutorialRadioSampleName),
+                style: AppTextStyles.paragraph14Semibold.copyWith(
+                  color: onPill,
                 ),
-                const SizedBox(width: 6),
-                Text(
-                  l10n.radioSpeaking(l10n.tutorialRadioSampleName),
-                  style: AppTextStyles.paragraph14Semibold.copyWith(
-                    color: AppColors.white,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    );
+  }
 
   // 경찰이 무전을 켠 지도 메뉴(gameMenuEntries): 좌표, 참가자, 체포, 채팅.
   // GameFabMenu처럼 반지름 132의 호(1.19π~1.81π)에 펼친다.

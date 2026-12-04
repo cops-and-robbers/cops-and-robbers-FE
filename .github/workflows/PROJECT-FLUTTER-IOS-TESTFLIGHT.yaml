@@ -71,7 +71,7 @@ on:
 # ============================================
 env:
   FLUTTER_VERSION: "3.38.9"
-  XCODE_VERSION: "26.0" # macos-26 runner + iOS 26 SDK (TestFlight 경고 90725 대응 - 2026년 4월 필수)
+  XCODE_VERSION: "27.2" # xcode-27 runner + iOS 27 SDK (TestFlight 경고 90725 대응 - 2027년 4월 필수)
   PROJECT_TYPE: "flutter"
 
   # ============================================
@@ -88,7 +88,7 @@ env:
 jobs:
   prepare-build:
     name: 환경 설정 및 준비
-    runs-on: macos-26 # iOS 26 SDK 지원 (2026년 4월 App Store 정책 대응)
+    runs-on: xcode-27 # iOS 27 SDK 지원 (2027년 4월 App Store 정책 대응)
     if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name != 'workflow_run' }}
 
     outputs:
@@ -106,9 +106,9 @@ jobs:
       - name: Pull latest changes
         run: git pull origin deploy
 
-      - name: Select Xcode 26 and verify SDK
+      - name: Select Xcode 27 and verify SDK
         run: |
-          # Xcode 26 명시적 선택
+          # Xcode 27 명시적 선택
           sudo xcode-select -s /Applications/Xcode_${{ env.XCODE_VERSION }}.app/Contents/Developer || true
 
           # 현재 Xcode 버전 확인
@@ -125,12 +125,12 @@ jobs:
           echo "🎯 xcode-select path:"
           xcode-select -p
 
-          # iOS 26 SDK 존재 여부 확인 (필수)
+          # iOS 27 SDK 존재 여부 확인 (필수)
           echo ""
-          if xcodebuild -showsdks | grep -q "iOS 26"; then
-            echo "✅ iOS 26 SDK available - TestFlight warning 90725 will be resolved"
+          if xcodebuild -showsdks | grep -q "iOS 27"; then
+            echo "✅ iOS 27 SDK available - TestFlight warning 90725 will be resolved"
           else
-            echo "❌ iOS 26 SDK NOT FOUND - Build will fail"
+            echo "❌ iOS 27 SDK NOT FOUND - Build will fail"
             echo "📦 Available Xcode versions:"
             ls /Applications | grep "Xcode_"
             exit 1
@@ -273,7 +273,7 @@ jobs:
   # ============================================
   build-ios:
     name: iOS 앱 빌드
-    runs-on: macos-26 # iOS 26 SDK 지원 (2026년 4월 App Store 정책 대응)
+    runs-on: xcode-27 # iOS 27 SDK 지원 (2027년 4월 App Store 정책 대응)
     needs: prepare-build
 
     steps:
@@ -286,9 +286,9 @@ jobs:
       - name: Pull latest changes
         run: git pull origin deploy
 
-      - name: Select Xcode 26 and verify SDK
+      - name: Select Xcode 27 and verify SDK
         run: |
-          # Xcode 26 명시적 선택
+          # Xcode 27 명시적 선택
           sudo xcode-select -s /Applications/Xcode_${{ env.XCODE_VERSION }}.app/Contents/Developer || true
 
           # 현재 Xcode 버전 확인
@@ -305,23 +305,23 @@ jobs:
           echo "🎯 xcode-select path:"
           xcode-select -p
 
-          # iOS 26 SDK 존재 여부 확인 (필수)
+          # iOS 27 SDK 존재 여부 확인 (필수)
           echo ""
-          if xcodebuild -showsdks | grep -q "iOS 26"; then
-            echo "✅ iOS 26 SDK available - TestFlight warning 90725 will be resolved"
+          if xcodebuild -showsdks | grep -q "iOS 27"; then
+            echo "✅ iOS 27 SDK available - TestFlight warning 90725 will be resolved"
           else
-            echo "❌ iOS 26 SDK NOT FOUND - Build will fail"
+            echo "❌ iOS 27 SDK NOT FOUND - Build will fail"
             echo "📦 Available Xcode versions:"
             ls /Applications | grep "Xcode_"
             exit 1
           fi
 
-      - name: Install iOS 26 device platform
+      - name: Install iOS 27 device platform
         run: |
           # Xcode 26부터 디바이스용 iOS platform이 별도 다운로드 필요
-          echo "📥 iOS 26 device platform 설치 중..."
+          echo "📥 iOS 27 device platform 설치 중..."
           xcodebuild -downloadPlatform iOS
-          echo "✅ iOS 26 device platform 설치 완료"
+          echo "✅ iOS 27 device platform 설치 완료"
 
       - name: Download project files
         uses: actions/download-artifact@v4
