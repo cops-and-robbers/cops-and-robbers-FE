@@ -53,6 +53,7 @@ import '../../domain/arrest_lock_visibility.dart';
 import '../../domain/distance_send_policy.dart';
 import '../../domain/location_send_policy.dart';
 import '../../domain/vision_filter.dart';
+import '../../domain/vision_radius_animator.dart';
 import '../../domain/jail_escape_detector.dart';
 import '../../domain/qr_payload.dart';
 import '../../domain/zone_exit_detector.dart';
@@ -227,6 +228,13 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 같은 결과면 마커를 다시 그리지 않는다(다시 그리면 깜빡임 연출이 돈다).
   GeoPoint? _myPosition;
   ({Map<int, GeoPoint> visible, Set<int> allies})? _lastVision;
+
+  /// 좀비 모드 시야 안개의 서버 반경 애니메이션 (#754). 화면 반경은 여기에 구역 비율을 곱한다
+  final _visionAnimator = VisionRadiusAnimator();
+  Timer? _visionTimer;
+
+  /// 시야 반경을 마지막으로 고른 팀 — 바뀌면(내가 감염됨) 애니메이션 없이 새 팀 반경으로
+  String? _visionTeam;
   DateTime? _lastDistanceSentTime;
   double? _lastSentDistanceMeters;
 
@@ -633,6 +641,7 @@ class _GamePageState extends ConsumerState<GamePage>
     _shrinkTweenTimer?.cancel();
     _shrinkRetryTimer?.cancel();
     _zoneWarningTicker?.cancel();
+    _visionTimer?.cancel();
     // dispose() 중 provider 상태 수정은 Riverpod이 차단하므로 다음 프레임으로 지연.
     // gameEventNotifier.disconnect()는 내부에서 ref.read()를 호출하므로
     // provider가 dispose된 후 호출 시 에러 가능. datasource를 직접 참조해 우회.
@@ -1794,6 +1803,8 @@ class _GamePageState extends ConsumerState<GamePage>
     map?.updateBoundaryPolylines(
       circle == null ? _buildNextBoundary(shrink) : const {},
     );
+    // 시야 안개도 구역이 줄어드는 만큼 같이 줄인다 (#754)
+    _drawVision();
   }
 
   /// 축소로 잃은 땅 = 원래 원 − 지금 원. 원래 구역 밖은 기존 검정 딤이 그대로 덮는다 (#668)
@@ -2213,7 +2224,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 좀비 모드: 공개된 양 팀 위치 중 같은 편은 전부, 상대는 내 편 시야 반경 안만 그린다.
   ///
-  /// 반경은 서버가 준 값을 그대로 쓴다. 공개 위치가 없어도 반경이 있으면 시야 원은 그린다.
+  /// 반경은 서버 값에 구역 비율을 곱한다(DEC-0214). 공개 위치가 없어도 반경이 있으면 시야 안개는 그린다.
   void _refreshVision() {
     if (!_gameMode.revealsBothTeams) return;
     final map = _googleMapKey.currentState;
@@ -2221,11 +2232,24 @@ class _GamePageState extends ConsumerState<GamePage>
     final state = ref.read(gameEventNotifierProvider);
     final myTeam = _team;
     final isPolice = GameTeam.isPolice(myTeam);
-    final radius = visionRadiusFor(
+    final serverRadius = visionRadiusFor(
       isPolice: isPolice,
       chaserRadiusMeters: state.chaserVisionRadiusMeters,
       runnerRadiusMeters: state.runnerVisionRadiusMeters,
     );
+    // 내가 감염되면 팀이 먼저 바뀌고 새 반경(GET /state)은 나중에 온다 — 생존자 반경에서
+    // 커지는 애니메이션 없이 다크 전환과 함께 좀비 반경으로 바꾼다
+    final teamChanged = _visionTeam != null && _visionTeam != myTeam;
+    _visionTeam = myTeam;
+    _visionAnimator.setTarget(
+      serverRadius?.toDouble(),
+      at: clock.now(),
+      snap: teamChanged,
+    );
+    // 상대가 보이는지는 그림 애니메이션을 기다리지 않고 목표 반경으로 바로 정한다
+    final radius = serverRadius == null
+        ? null
+        : (serverRadius * _zoneRatio(drawn: false)).round();
     final visible = visibleReveals(
       reveals: {
         for (final MapEntry(key: id, value: loc)
@@ -2256,11 +2280,48 @@ class _GamePageState extends ConsumerState<GamePage>
         allyIds: allies,
       );
     }
+    _drawVision();
+  }
+
+  /// 시야 안개를 지금 프레임으로 그린다. 서버 반경이 움직이는 동안은 40ms마다 다시 그린다.
+  /// 화면 반경 = 서버 반경(애니메이션) × 지금 그려진 구역 비율(축소 원 애니메이션) — 둘을 따로 움직여
+  /// 축소 중 감염 같은 겹침도 그대로 이어진다.
+  void _drawVision() {
+    if (!_gameMode.revealsBothTeams) return;
+    final map = _googleMapKey.currentState;
+    if (map == null) return;
+    final now = clock.now();
+    final frame = _visionAnimator.frameAt(now);
     final me = _myPosition;
     map.updateVisionCircle(
       center: me == null ? null : LatLng(me.latitude, me.longitude),
-      radiusMeters: radius?.toDouble(),
+      radiusMeters: frame == null
+          ? null
+          : frame.radius * _zoneRatio(drawn: true),
+      opacity: frame?.opacity ?? 1,
     );
+    if (!_visionAnimator.isAnimatingAt(now)) {
+      _visionTimer?.cancel();
+      _visionTimer = null;
+    } else {
+      _visionTimer ??= Timer.periodic(const Duration(milliseconds: 40), (_) {
+        if (mounted) _drawVision();
+      });
+    }
+  }
+
+  /// 지금 구역 반경 ÷ 처음 구역 반경. 서버 시야는 처음 구역으로 계산되고 축소는 앱만 안다(DEC-0145).
+  /// [drawn]이면 지도에 그려진(줄어드는 중인) 원, 아니면 지금 시각의 판정 원.
+  /// 축소가 없거나 원이 아니면 1.
+  double _zoneRatio({required bool drawn}) {
+    final area = ref.read(gameAreaProvider(_gameId)).valueOrNull;
+    if (area?.playground case final CircleShape start?) {
+      final current = drawn ? _drawnShrinkCircle : _judgedPlayground(area!);
+      if (current case final CircleShape now? when start.radiusInMeters > 0) {
+        return now.radiusInMeters / start.radiusInMeters;
+      }
+    }
+    return 1;
   }
 
   /// 게임 종료 다이얼로그를 띄우기 전 화면/소켓/위치 리소스를 정리한다.
