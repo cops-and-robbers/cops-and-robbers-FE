@@ -31,7 +31,7 @@ final class PhoneCallWatcher: NSObject, CXCallObserverDelegate {
 }
 
 @main
-@objc class AppDelegate: FlutterAppDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var phoneCallWatcher: PhoneCallWatcher?
 
   override func application(
@@ -56,18 +56,26 @@ final class PhoneCallWatcher: NSObject, CXCallObserverDelegate {
       MainActor.assumeIsolated { GameStatusActivityManager.shared.restore() }
     }
 
-    GeneratedPluginRegistrant.register(with: self)
+    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  /// UIScene 생명주기(iOS 27 SDK 필수, #748)에서는 실행 시점에 window가 비어 있어
+  /// 플러그인·채널을 엔진이 만들어진 뒤 여기서 붙인다.
+  func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
 
     FLTGoogleMobileAdsPlugin.registerNativeAdFactory(
-      self, factoryId: "communityNative", nativeAdFactory: CommunityNativeAdFactory()
+      engineBridge.pluginRegistry, factoryId: "communityNative", nativeAdFactory: CommunityNativeAdFactory()
     )
+
+    let messenger = engineBridge.applicationRegistrar.messenger()
 
     // 로케일 기반 동적 앱 아이콘 — Android와 동일 채널(cops_and_robbers/app_icon)을 공유한다.
     // Primary(영어)는 식별자 "app_icon_en"으로 주고받고, iOS에선 nil(Primary)로 매핑한다.
-    if let controller = window?.rootViewController as? FlutterViewController {
+    do {
       let iconChannel = FlutterMethodChannel(
         name: "cops_and_robbers/app_icon",
-        binaryMessenger: controller.binaryMessenger
+        binaryMessenger: messenger
       )
       iconChannel.setMethodCallHandler { call, result in
         switch call.method {
@@ -100,7 +108,7 @@ final class PhoneCallWatcher: NSObject, CXCallObserverDelegate {
       // start는 할 일이 없고, 잠금 화면 현황(Live Activity)만 update/stop으로 다룬다.
       let backgroundChannel = FlutterMethodChannel(
         name: "cops_and_robbers/background_service",
-        binaryMessenger: controller.binaryMessenger
+        binaryMessenger: messenger
       )
       phoneCallWatcher = PhoneCallWatcher(channel: backgroundChannel)
       backgroundChannel.setMethodCallHandler { call, result in
@@ -156,7 +164,5 @@ final class PhoneCallWatcher: NSObject, CXCallObserverDelegate {
         }
       }
     }
-
-    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }
