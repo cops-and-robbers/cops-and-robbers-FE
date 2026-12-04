@@ -235,6 +235,11 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 시야 반경을 마지막으로 고른 팀 — 바뀌면(내가 감염됨) 애니메이션 없이 새 팀 반경으로
   String? _visionTeam;
+
+  /// 내가 감염된 뒤 이 시각까지 오는 반경은 애니메이션 없이 바로 바꾼다.
+  /// 팀(ARREST)이 먼저 바뀌고 새 반경(GET /state)은 조금 뒤에 오기 때문이다
+  DateTime? _visionSnapUntil;
+  static const _visionSnapWindow = Duration(seconds: 3);
   DateTime? _lastDistanceSentTime;
   double? _lastSentDistanceMeters;
 
@@ -1803,8 +1808,8 @@ class _GamePageState extends ConsumerState<GamePage>
     map?.updateBoundaryPolylines(
       circle == null ? _buildNextBoundary(shrink) : const {},
     );
-    // 시야 안개도 구역이 줄어드는 만큼 같이 줄인다 (#754)
-    _drawVision();
+    // 시야 안개도 구역이 줄어드는 만큼 같이 줄이고, 줄어든 판정 반경 밖 상대 마커는 바로 뺀다 (#754)
+    _refreshVision();
   }
 
   /// 축소로 잃은 땅 = 원래 원 − 지금 원. 원래 구역 밖은 기존 검정 딤이 그대로 덮는다 (#668)
@@ -2239,12 +2244,16 @@ class _GamePageState extends ConsumerState<GamePage>
     );
     // 내가 감염되면 팀이 먼저 바뀌고 새 반경(GET /state)은 나중에 온다 — 생존자 반경에서
     // 커지는 애니메이션 없이 다크 전환과 함께 좀비 반경으로 바꾼다
-    final teamChanged = _visionTeam != null && _visionTeam != myTeam;
+    final now = clock.now();
+    if (_visionTeam != null && _visionTeam != myTeam) {
+      _visionSnapUntil = now.add(_visionSnapWindow);
+    }
     _visionTeam = myTeam;
+    final snapUntil = _visionSnapUntil;
     _visionAnimator.setTarget(
       serverRadius?.toDouble(),
-      at: clock.now(),
-      snap: teamChanged,
+      at: now,
+      snap: snapUntil != null && now.isBefore(snapUntil),
     );
     // 상대가 보이는지는 그림 애니메이션을 기다리지 않고 목표 반경으로 바로 정한다
     final radius = serverRadius == null

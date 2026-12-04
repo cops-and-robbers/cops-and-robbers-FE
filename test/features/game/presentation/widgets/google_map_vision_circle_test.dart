@@ -1,5 +1,4 @@
 import 'package:cops_and_robbers/features/game/presentation/widgets/google_map_view.dart';
-import 'package:cops_and_robbers/features/game/presentation/widgets/vision_shade.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,14 +58,15 @@ void main() {
         radiusMeters: 100,
       );
       await tester.pump();
-      final corner = fog(tester).single.holes.single.first;
-      final halfWidth = Geolocator.distanceBetween(
+      // 테스트에서는 안개 그림을 굽지 않으므로 단색이 시야 원 바로 밖부터 덮는다
+      final edge = fog(tester).single.holes.single.first;
+      final distance = Geolocator.distanceBetween(
         37.55,
         127.07,
-        37.55,
-        corner.longitude,
+        edge.latitude,
+        edge.longitude,
       );
-      expect(halfWidth * fogHoleFraction, closeTo(100, 1));
+      expect(distance, closeTo(100, 1));
       expect(
         googleMap(tester).circles.where((c) => c.circleId.value == 'vision'),
         isEmpty,

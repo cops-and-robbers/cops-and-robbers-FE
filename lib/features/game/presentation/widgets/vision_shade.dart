@@ -63,12 +63,14 @@ LatLngBounds fogBounds(LatLng center, double radiusMeters) {
   );
 }
 
-/// 안개 그림 바깥을 덮는 단색 다각형 — 그림 범위와 똑같은 사각 구멍
+/// 안개 그림 바깥을 덮는 단색 다각형 — 그림 범위와 똑같은 사각 구멍.
+/// 그림이 아직 없으면([pictureReady] false — 굽는 중·실패) 시야 원 바로 밖부터 단색으로 덮는다
 Polygon fogOuterPolygon(
   LatLng center,
   double radiusMeters, {
   required bool isDark,
   required double opacity,
+  bool pictureReady = true,
 }) {
   final b = fogBounds(center, radiusMeters);
   // 구역 밖 딤과 같은 크기의 바깥 테두리 — 카메라가 구역 근처로 묶여 있어 화면을 다 덮는다
@@ -84,12 +86,15 @@ Polygon fogOuterPolygon(
     ],
     // 구멍은 바깥과 반대 방향으로 감아야 뚫린다
     holes: [
-      [
-        b.southwest,
-        LatLng(b.southwest.latitude, b.northeast.longitude),
-        b.northeast,
-        LatLng(b.northeast.latitude, b.southwest.longitude),
-      ],
+      if (pictureReady)
+        [
+          b.southwest,
+          LatLng(b.southwest.latitude, b.northeast.longitude),
+          b.northeast,
+          LatLng(b.northeast.latitude, b.southwest.longitude),
+        ]
+      else
+        approximateCircle(center, radiusMeters).reversed.toList(),
     ],
     fillColor: base.withValues(alpha: base.a * opacity),
     strokeWidth: 0,

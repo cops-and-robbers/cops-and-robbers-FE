@@ -89,4 +89,21 @@ void main() {
 
     expect(a.frameAt(at(800)), (radius: 300.0, opacity: 1.0));
   });
+
+  // 첫 감염으로 좀비 안개가 생기는 중(200ms, 진하기 절반)에 두 번째 감염(300m)이 오면
+  // 진하기가 한 번에 짙어지지 않고 그 자리에서 이어 짙어진다
+  test(
+    'fog_keeps_fading_in_from_half_when_second_infection_arrives_mid_fade',
+    () {
+      final a = VisionRadiusAnimator()
+        ..setTarget(null, at: t0)
+        ..setTarget(400, at: t0);
+      final half = a.frameAt(at(200))!.opacity;
+
+      a.setTarget(300, at: at(200));
+
+      expect(a.frameAt(at(200))!.opacity, closeTo(half, 0.001));
+      expect(a.frameAt(at(1000)), (radius: 300.0, opacity: 1.0));
+    },
+  );
 }

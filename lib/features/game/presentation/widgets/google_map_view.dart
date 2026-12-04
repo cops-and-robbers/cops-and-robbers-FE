@@ -591,7 +591,9 @@ class GoogleMapViewState extends State<GoogleMapView>
         vision.center,
         vision.radius,
         isDark: widget.isDarkMode,
-        opacity: vision.opacity,
+        // 바닥 그림과 같이 옅어져야 그림 가장자리에 이음매가 안 생긴다
+        opacity: _fogGroundOpacity(vision.opacity),
+        pictureReady: _fogImages.containsKey(widget.isDarkMode),
       ),
     };
   }
@@ -601,17 +603,21 @@ class GoogleMapViewState extends State<GoogleMapView>
     final vision = _vision;
     final images = _fogImages[widget.isDarkMode];
     if (vision == null || images == null) return const {};
-    final opacity = vision.opacity * (1 - 0.55 * _fogTilt);
+    final opacity = _fogGroundOpacity(vision.opacity);
     return {
       GroundOverlay.fromBounds(
         groundOverlayId: const GroundOverlayId('vision_fog'),
         image: images.texture,
         bounds: fogBounds(vision.center, vision.radius),
-        transparency: 1 - opacity.clamp(0.0, 1.0),
+        transparency: 1 - opacity,
         zIndex: 1,
       ),
     };
   }
+
+  /// 바닥 안개(그림·바깥 단색) 진하기. 기울면 구름이 솟는 만큼 옅어진다
+  double _fogGroundOpacity(double opacity) =>
+      (opacity * (1 - 0.55 * _fogTilt)).clamp(0.0, 1.0);
 
   /// 구역 축소 연출 중 시야 경계 둘레에 서는 3D 구름. 아래에서 솟아오르며 나타난다
   Set<Marker> _buildVisionFogPuffs() {

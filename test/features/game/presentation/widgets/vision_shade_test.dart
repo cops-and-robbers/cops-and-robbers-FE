@@ -44,6 +44,25 @@ void main() {
     });
   });
 
+  // 앱을 켠 직후 안개 그림을 굽는 동안(또는 실패) — 단색이 시야 원 바로 밖부터 덮어야
+  // 200m 시야인데 300m 떨어진 곳이 그대로 보이지 않는다
+  test(
+    'flat_fog_covers_from_the_sight_edge_while_fog_picture_is_not_ready',
+    () {
+      final outer = fogOuterPolygon(
+        me,
+        200,
+        isDark: true,
+        opacity: 1,
+        pictureReady: false,
+      );
+      final farthest = outer.holes.single
+          .map((p) => metersFrom(me, p))
+          .reduce(math.max);
+      expect(farthest, closeTo(200, 1.5));
+    },
+  );
+
   // 첫 감염으로 좀비 안개가 생기는 중간 — 단색도 그림과 같이 옅어져야 이음매가 안 보인다
   test('flat_fog_is_half_as_dense_when_fog_is_half_faded_in', () {
     final full = fogOuterPolygon(me, 400, isDark: true, opacity: 1);

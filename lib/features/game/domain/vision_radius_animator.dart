@@ -60,7 +60,11 @@ class VisionRadiusAnimator {
       return (radius: target, opacity: _fromOpacity + (1 - _fromOpacity) * p);
     }
     final p = _easeOutCubic(_progress(elapsed, resize));
-    return (radius: from + (target - from) * p, opacity: 1.0);
+    // 생기는 중에 반경이 또 바뀌면 진하기도 그 자리에서 이어 짙어진다 (평소엔 1 그대로)
+    return (
+      radius: from + (target - from) * p,
+      opacity: _fromOpacity + (1 - _fromOpacity) * p,
+    );
   }
 
   bool isAnimatingAt(DateTime now) {
