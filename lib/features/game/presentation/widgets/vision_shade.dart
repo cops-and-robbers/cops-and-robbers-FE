@@ -119,7 +119,8 @@ const _fogSoftEdge = 0.25;
         base: AppColors.black900.withValues(alpha: 0.40),
         puff: AppColors.black400,
       )
-    : (base: AppColors.black300.withValues(alpha: 0.30), puff: AppColors.white);
+    // 밝은 지도 위에서는 흰 안개만으로는 묻힌다 — 회색 바탕을 짙게 깔고 흰 구름 무늬를 얹는다
+    : (base: AppColors.black600.withValues(alpha: 0.60), puff: AppColors.white);
 
 /// 테마별 안개 무늬 한 장(바탕색 + 흐린 원 260개, 고정 시드). 한 번 그려 두고 구멍만 다시 뚫는다(#759)
 Future<ui.Image> paintFogPattern({required bool isDark}) {
