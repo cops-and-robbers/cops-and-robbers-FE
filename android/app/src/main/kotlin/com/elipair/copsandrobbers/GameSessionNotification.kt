@@ -84,12 +84,21 @@ object GameSessionNotification {
         // 막으므로(승격 조건) 시스템 모양 안에서 바꿀 수 있는 것만 쓴다.
         if (status != null) {
             val isRobber = status["isRobberTeam"] as? Boolean ?: false
-            builder.setColor(if (isRobber) ROBBER_ACCENT else POLICE_ACCENT)
+            // 강조색·그림은 Dart가 앱 게임 화면과 같게 정해 넘긴다(#757). 값이 없으면 기존 팀 값으로.
+            builder.setColor(
+                (status["accentArgb"] as? Number)?.toInt() ?: if (isRobber) ROBBER_ACCENT else POLICE_ACCENT,
+            )
             (status["teamLabel"] as? String)?.takeIf { it.isNotEmpty() }?.let { builder.setSubText(it) }
             builder.setLargeIcon(
                 BitmapFactory.decodeResource(
                     context.resources,
-                    if (isRobber) R.drawable.lock_character_robber else R.drawable.lock_character_police,
+                    when (status["characterKey"] as? String) {
+                        "zombie" -> R.drawable.lock_character_zombie
+                        "survivor" -> R.drawable.lock_character_survivor
+                        "robber" -> R.drawable.lock_character_robber
+                        "police" -> R.drawable.lock_character_police
+                        else -> if (isRobber) R.drawable.lock_character_robber else R.drawable.lock_character_police
+                    },
                 ),
             )
         }

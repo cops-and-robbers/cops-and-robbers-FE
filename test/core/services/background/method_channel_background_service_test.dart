@@ -19,6 +19,9 @@ LockScreenStatus _status(int alive) => LockScreenStatus(
   isRobberTeam: false,
   teamLabel: 'e',
   localeCode: 'ko',
+  characterKey: 'police',
+  isDark: false,
+  accentArgb: 0xFF0088FF,
 );
 
 void main() {

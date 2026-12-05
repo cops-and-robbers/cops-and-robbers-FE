@@ -17,11 +17,11 @@ struct GameStatusLiveActivity: Widget {
         appIcon: context.appIcon,
         character: context.character
       )
-      .activityBackgroundTint(GameStatusTheme.of(isRobberTeam: context.attributes.isRobberTeam).background)
-      .activitySystemActionForegroundColor(GameStatusTheme.of(isRobberTeam: context.attributes.isRobberTeam).primary)
+      .activityBackgroundTint(context.theme.background)
+      .activitySystemActionForegroundColor(context.theme.primary)
     } dynamicIsland: { context in
       // 다이내믹 아일랜드 배경은 항상 검정 — 팀과 무관하게 밝은 글자, 강조색만 팀을 따른다.
-      let accent = GameStatusTheme.of(isRobberTeam: context.attributes.isRobberTeam).accent
+      let accent = context.theme.accent
       return DynamicIsland {
         // 펼침 위쪽은 아일랜드 모서리가 둥글어 붙여 두면 잘린다 — 좌우·위로 띄운다.
         DynamicIslandExpandedRegion(.leading) {
@@ -131,12 +131,12 @@ extension ActivityViewContext where Attributes == GameStatusAttributes {
   var cardModel: GameStatusCardModel {
     GameStatusCardModel(
       title: attributes.title,
-      teamLabel: attributes.teamLabel,
+      teamLabel: state.teamLabel ?? attributes.teamLabel,
       remainingTimeLabel: attributes.remainingTimeLabel,
       remainingRobbersLabel: attributes.remainingRobbersLabel,
       locationRevealLabel: attributes.locationRevealLabel,
       gameOverLabel: attributes.gameOverLabel,
-      isRobberTeam: attributes.isRobberTeam,
+      theme: theme,
       startAt: state.startAt,
       endAt: state.endAt,
       nextRevealAt: state.nextRevealAt,
@@ -154,8 +154,19 @@ extension ActivityViewContext where Attributes == GameStatusAttributes {
     return Image("app_icon_\(code)")
   }
 
+  /// 팀·테마는 state가 우선(감염으로 게임 중에 바뀐다, #757). 없으면 처음 만들 때의 팀 값.
+  var theme: GameStatusTheme {
+    .of(
+      isDark: state.isDark ?? attributes.isRobberTeam,
+      accent: state.accentArgb.map { Color(hex: UInt32(truncatingIfNeeded: $0) & 0xFFFFFF) }
+    )
+  }
+
   var character: Image {
-    Image(attributes.isRobberTeam ? "character_robber" : "character_police")
+    let fallback = attributes.isRobberTeam ? "robber" : "police"
+    // 모르는 이름(새 모드를 모르는 확장 기능)은 그림이 비지 않게 기존 그림으로 둔다.
+    let key = state.characterKey.flatMap { ["police", "robber", "zombie", "survivor"].contains($0) ? $0 : nil }
+    return Image("character_\(key ?? fallback)")
   }
 
   /// 아일랜드 왼쪽에 두는 캐릭터 — 그림이 왼쪽을 보고 있어 좌우를 뒤집어 아일랜드 안쪽을 보게 한다.
@@ -196,7 +207,14 @@ struct GameStatusLiveActivity_Previews: PreviewProvider {
   /// 좀비 모드: 감염자가 명단에서 빠져 전체 수 없이 남은 생존자 수만 온다
   static let zombieRoom = GameStatusAttributes.ContentState(
     startAt: normal.startAt, endAt: normal.endAt, nextRevealAt: normal.nextRevealAt,
-    aliveRobbers: 7, totalRobbers: nil
+    aliveRobbers: 7, totalRobbers: nil,
+    teamLabel: "좀비", characterKey: "zombie", isDark: true, accentArgb: 0xFF73C9A6
+  )
+  /// 같은 방의 생존자 — 밝은 판·파랑 (감염되면 위 state로 바뀐다)
+  static let survivorRoom = GameStatusAttributes.ContentState(
+    startAt: normal.startAt, endAt: normal.endAt, nextRevealAt: normal.nextRevealAt,
+    aliveRobbers: 7, totalRobbers: nil,
+    teamLabel: "생존자", characterKey: "survivor", isDark: false, accentArgb: 0xFF0088FF
   )
   static let noReveal = GameStatusAttributes.ContentState(
     startAt: normal.startAt, endAt: normal.endAt, nextRevealAt: nil, aliveRobbers: 3, totalRobbers: 5
@@ -211,7 +229,9 @@ struct GameStatusLiveActivity_Previews: PreviewProvider {
       attributes(robber: false).previewContext(noRobbers, viewKind: .content)
         .previewDisplayName("도둑 줄 없음 (이벤트 모드)")
       attributes(robber: false).previewContext(zombieRoom, viewKind: .content)
-        .previewDisplayName("좀비 모드 — 남은 생존자 수만")
+        .previewDisplayName("좀비 모드 — 좀비")
+      attributes(robber: true).previewContext(survivorRoom, viewKind: .content)
+        .previewDisplayName("좀비 모드 — 생존자")
       attributes(robber: true).previewContext(noReveal, viewKind: .content)
         .previewDisplayName("공개 줄 없음")
       attributes(robber: false).previewContext(normal, isStale: true, viewKind: .content)

@@ -1,5 +1,7 @@
 import 'package:intl/intl.dart';
 
+import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/character_assets.dart';
 import '../../../../core/constants/game_mode.dart';
 import '../../../../core/i18n/role_names.dart';
 import '../../../../core/services/background/lock_screen_status.dart';
@@ -33,6 +35,11 @@ LockScreenStatus buildLockScreenStatus({
   // 감염 모드는 잡힌 생존자가 명단에서 빠져 전체 수가 늘 남은 수와 같다 — 분모를 보내지 않는다.
   // iOS 카드는 전체 수가 없으면 이 줄을 숨긴다.
   final showTotal = showRobbers && !gameMode.infectsOnCatch;
+  // 테마는 앱 게임 화면(역할 공개 배너)과 같은 규칙: 밝은 판은 파랑, 어두운 판은 초록(좀비 모드는 좀비 색).
+  final isDark = gameMode.isDarkFor(isPolice: !isRobberTeam);
+  final accent = !isDark
+      ? AppColors.blue
+      : (gameMode == GameMode.zombie ? AppColors.zombie : AppColors.green);
 
   return LockScreenStatus(
     startAt: start,
@@ -69,6 +76,9 @@ LockScreenStatus buildLockScreenStatus({
     isRobberTeam: isRobberTeam,
     teamLabel: roleLabel(l10n, gameMode, isPolice: !isRobberTeam),
     localeCode: l10n.localeName,
+    characterKey: characterTeamKey(gameMode, isPolice: !isRobberTeam),
+    isDark: isDark,
+    accentArgb: accent.toARGB32(),
     nextShrinkAt: nextShrinkAt,
     shrinkText: nextShrinkAt == null
         ? null

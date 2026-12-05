@@ -8,7 +8,7 @@ struct GameStatusCardModel {
   var remainingRobbersLabel: String
   var locationRevealLabel: String
   var gameOverLabel: String
-  var isRobberTeam: Bool
+  var theme: GameStatusTheme
   var startAt: Date
   var endAt: Date
   var nextRevealAt: Date?
@@ -21,34 +21,37 @@ struct GameStatusCardModel {
 }
 
 /// 경찰과도둑 디자인 시스템(AppColors·AppTextStyles)의 팀 테마를 옮긴 값.
-/// 경찰 = 라이트(white·black·blue), 도둑 = 다크(black·white·green). 서체는 양 팀 모두 시스템 서체.
+/// 밝은 판(white·black) / 어두운 판(black·white). 어느 판·어느 강조색인지는 Dart가 앱 게임 화면과 같게 정해 넘긴다(#757).
+/// 서체는 모두 시스템 서체.
 struct GameStatusTheme {
   let background: Color
   let primary: Color
   let secondary: Color
   let accent: Color
   let onAccent: Color
-  /// 숫자 값(도둑 수·공개 카운트다운) 색 — 경찰은 본문색, 도둑은 강조 초록(앱의 도둑 강조 규칙)
+  /// 숫자 값(도둑 수·공개 카운트다운) 색 — 밝은 판은 본문색, 어두운 판은 강조색(앱의 도둑 강조 규칙)
   let value: Color
   let timerFont: Font
 
-  static func of(isRobberTeam: Bool) -> GameStatusTheme {
-    isRobberTeam
+  /// 강조색을 모를 때(이전 Activity)는 기존 팀 색 — 밝은 판 파랑, 어두운 판 초록.
+  static func of(isDark: Bool, accent: Color? = nil) -> GameStatusTheme {
+    let accent = accent ?? Color(hex: isDark ? 0x38F55B : 0x0088FF)  // AppColors.green / blue
+    return isDark
       ? GameStatusTheme(
         background: Color(hex: 0x080A0C),  // AppColors.black
         primary: Color(hex: 0xFFFFFF),  // AppColors.white
         secondary: Color(hex: 0x93A2B3),  // AppColors.black400
-        accent: Color(hex: 0x38F55B),  // AppColors.green
-        onAccent: Color(hex: 0x080A0C),  // 도둑 CTA 글자 = black
-        value: Color(hex: 0x38F55B),
+        accent: accent,
+        onAccent: Color(hex: 0x080A0C),  // 어두운 판 CTA 글자 = black
+        value: accent,
         timerFont: .cardFont(36)
       )
       : GameStatusTheme(
         background: Color(hex: 0xFFFFFF),  // AppColors.white
         primary: Color(hex: 0x080A0C),  // AppColors.black
         secondary: Color(hex: 0x5D6F83),  // AppColors.black600
-        accent: Color(hex: 0x0088FF),  // AppColors.blue
-        onAccent: Color(hex: 0xFFFFFF),  // 경찰 CTA 글자 = white
+        accent: accent,
+        onAccent: Color(hex: 0xFFFFFF),  // 밝은 판 CTA 글자 = white
         value: Color(hex: 0x080A0C),
         timerFont: .cardFont(36)
       )
@@ -87,7 +90,7 @@ struct GameStatusCard: View {
   let appIcon: Image
   let character: Image
 
-  private var theme: GameStatusTheme { .of(isRobberTeam: model.isRobberTeam) }
+  private var theme: GameStatusTheme { model.theme }
 
   var body: some View {
     // 잠금 화면 카드 높이 상한은 160pt — 36pt 타이머가 들어가도록 세로 간격을 8·4로 줄였다.
