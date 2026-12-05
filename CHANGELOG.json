@@ -1,11 +1,55 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-04T14:19:53Z",
-    "currentVersion": "4.3.3",
+    "lastUpdated": "2026-12-05T15:58:10Z",
+    "currentVersion": "4.3.7",
     "projectType": "flutter",
-    "totalReleases": 164
+    "totalReleases": 165
   },
   "releases": [
+    {
+      "version": "4.3.7",
+      "project_type": "flutter",
+      "date": "2026-12-05",
+      "pr_number": 764,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **새 기능**\n\n  * 좀비 시야 안개를 구역 안에 채우고 3D 구름 제거, 안개 PNG 압축 가속 #759\n\n* **버그 수정**\n\n  * 다크 화면 QR 버튼 아이콘을 초록으로 #762\n  * 끊긴 무전 방에서 나가다 시간 초과가 나도 재접속이 이어지게 #762\n  * 라이트 모드 시야 안개가 밝은 지도에 묻히지 않게 바탕을 짙게 #759\n\n* **문서**\n\n  * #754 리포트 리뷰 반영 갱신과 #757 이슈 문서 추가 #759\n\n* **기타**\n\n  * chore : 이슈 문서 #759\n  * chore : 이슈 문서 #762\n  * Merge pull request #763 from cops-and-robbers/20261206_#762_무전_나가기_시간초과\n  * Merge pull request #761 from cops-and-robbers/20261206_#759_라이트_안개_진하게\n  * Merge pull request #760 from cops-and-robbers/20261205_#759_시야_안개를_구역_안에_채우기\n  * Merge pull request #758 from cops-and-robbers/20261205_#757_기능개선_잠금화면_좀비_모드_카드_테마와_캐릭터\n  * docs : 좀비 모드 잠금 화면 카드 작업 리포트 #757\n  * docs : 좀비 모드 잠금 화면 카드 이슈 문서 #757\n  * feat : 좀비 모드 잠금 화면 카드 테마와 캐릭터 #757\n\n> 💡 더 정확한 릴리스 노트를 원한다면 Claude Code에서 `/github` 스킬로 PR 릴리스 노트를 업데이트할 수 있습니다.",
+      "parsed_changes": {
+        "새_기능": {
+          "title": "새 기능",
+          "items": [
+            "좀비 시야 안개를 구역 안에 채우고 3D 구름 제거, 안개 PNG 압축 가속 #759"
+          ]
+        },
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "다크 화면 QR 버튼 아이콘을 초록으로 #762",
+            "끊긴 무전 방에서 나가다 시간 초과가 나도 재접속이 이어지게 #762",
+            "라이트 모드 시야 안개가 밝은 지도에 묻히지 않게 바탕을 짙게 #759"
+          ]
+        },
+        "문서": {
+          "title": "문서",
+          "items": [
+            "#754 리포트 리뷰 반영 갱신과 #757 이슈 문서 추가 #759"
+          ]
+        },
+        "기타": {
+          "title": "기타",
+          "items": [
+            "chore : 이슈 문서 #759",
+            "chore : 이슈 문서 #762",
+            "Merge pull request #763 from cops-and-robbers/20261206_#762_무전_나가기_시간초과",
+            "Merge pull request #761 from cops-and-robbers/20261206_#759_라이트_안개_진하게",
+            "Merge pull request #760 from cops-and-robbers/20261205_#759_시야_안개를_구역_안에_채우기",
+            "Merge pull request #758 from cops-and-robbers/20261205_#757_기능개선_잠금화면_좀비_모드_카드_테마와_캐릭터",
+            "docs : 좀비 모드 잠금 화면 카드 작업 리포트 #757",
+            "docs : 좀비 모드 잠금 화면 카드 이슈 문서 #757",
+            "feat : 좀비 모드 잠금 화면 카드 테마와 캐릭터 #757"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "4.3.3",
       "project_type": "flutter",
