@@ -426,7 +426,17 @@ class RadioSession extends _$RadioSession {
     _sub = null;
     final room = _room;
     _room = null;
-    await room?.disconnect();
+    if (room != null) await _leave(room);
+  }
+
+  /// 방에서 나간다. 실패해도 넘어간다 — 이미 끊긴 방은 서버의 퇴장 응답이 오지 않아 SDK가
+  /// 10초 뒤 시간 초과를 던지는데(#762), 그 방은 어차피 버리고 새로 만든다.
+  Future<void> _leave(RadioRoomPort room) async {
+    try {
+      await room.disconnect();
+    } catch (e) {
+      debugPrint('[Radio] ⚠️ 방 나가기 응답 없음(무시): $e');
+    }
   }
 
   /// 게임 화면이 닫힐 때 — 상태는 건드리지 않고 타이머·방·마이크 서비스만 즉시 정리한다.
@@ -444,7 +454,8 @@ class RadioSession extends _$RadioSession {
     _phoneCallSub?.cancel();
     _sub?.cancel();
     _sub = null;
-    _room?.disconnect();
+    final room = _room;
     _room = null;
+    if (room != null) unawaited(_leave(room));
   }
 }
