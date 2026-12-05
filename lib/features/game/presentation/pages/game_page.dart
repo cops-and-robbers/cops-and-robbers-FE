@@ -2307,6 +2307,10 @@ class _GamePageState extends ConsumerState<GamePage>
       radiusMeters: frame == null
           ? null
           : frame.radius * _zoneRatio(drawn: true),
+      // 안개는 지금 그려진(줄어드는 중인) 구역 안에만 깐다(#759)
+      zone:
+          _drawnShrinkCircle ??
+          ref.read(gameAreaProvider(_gameId)).valueOrNull?.playground,
       opacity: frame?.opacity ?? 1,
     );
     if (!_visionAnimator.isAnimatingAt(now)) {
