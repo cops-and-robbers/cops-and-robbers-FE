@@ -4103,6 +4103,8 @@ class _GamePageState extends ConsumerState<GamePage>
     return SvgIconButton(
       assetPath: GameTeam.isPolice(_team) ? AppIcons.qrScan : AppIcons.qrCode,
       onPressed: GameTeam.isPolice(_team) ? _openQrScanner : _showMyQrCode,
+      // 다크 화면에서는 무전 버튼·메뉴와 같은 초록 — 아이콘 원본색(파랑)은 라이트 전용
+      iconColor: _isDarkMode ? AppColors.green : null,
       backgroundColor: _isDarkMode ? AppColors.black : null,
       isDarkMode: _isDarkMode,
     );

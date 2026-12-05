@@ -97,10 +97,14 @@ class _FakeRoom implements RadioRoomPort {
   /// 있으면 방 나가기를 이 시점까지 붙잡아 둔다 — 나가는 도중에 게임이 끝나는 경우
   Completer<void>? holdDisconnect;
 
+  /// 있으면 방 나가기가 이 오류로 끝난다 — 서버의 퇴장 응답이 10초 안에 오지 않은 경우
+  Object? disconnectError;
+
   @override
   Future<void> disconnect() async {
     disconnected = true;
     await holdDisconnect?.future;
+    if (disconnectError case final e?) throw e;
   }
 }
 
@@ -277,6 +281,32 @@ void main() {
       expect(h.api.requestedAt.length, 2);
       expect(h.rooms.length, 2);
       expect(h.state.status, RadioStatus.ready);
+    });
+  });
+
+  // 터널에서 끊겼다 — 이미 끊긴 방은 나가기 응답이 오지 않아 SDK가 10초 뒤 시간 초과를 던진다 (#762)
+  test('rejoins_with_new_token_when_leaving_the_dropped_room_times_out', () {
+    inGame((async, h) {
+      h.session.start(policeReleaseAt: gameStart);
+      async.flushMicrotasks();
+      h.room.disconnectError = Exception('LiveKit Exception: Timeout');
+      h.room.emit(const RoomDisconnected());
+      async.flushMicrotasks();
+      expect(h.api.requestedAt.length, 2);
+      expect(h.rooms.length, 2);
+      expect(h.state.status, RadioStatus.ready);
+    });
+  });
+
+  // 게임 화면을 닫는 순간 방 나가기가 시간 초과로 끝나도 잡히지 않은 오류가 남지 않는다 (#762)
+  test('closing_the_game_screen_is_quiet_when_leaving_the_room_times_out', () {
+    inGame((async, h) {
+      h.session.start(policeReleaseAt: gameStart);
+      async.flushMicrotasks();
+      h.room.disconnectError = Exception('LiveKit Exception: Timeout');
+      h.session.shutdown();
+      async.flushMicrotasks();
+      expect(h.room.disconnected, isTrue);
     });
   });
 
