@@ -22,6 +22,9 @@ class LockScreenStatus {
     required this.isRobberTeam,
     required this.teamLabel,
     required this.localeCode,
+    required this.characterKey,
+    required this.isDark,
+    required this.accentArgb,
     this.nextShrinkAt,
     this.shrinkText,
     this.shrinkLabel,
@@ -55,8 +58,17 @@ class LockScreenStatus {
   final String locationRevealLabel;
   final String gameOverLabel;
 
-  /// 내 팀이 도둑인지 — 카드 테마(경찰 밝음·파랑 / 도둑 어두움·초록)와 캐릭터를 고른다.
+  /// 내 팀이 도둑(쫓기는 쪽)인지. 이 값만 아는 이전 네이티브 코드·이전 Activity가 테마를 고르는 데 쓴다.
   final bool isRobberTeam;
+
+  /// 카드 그림 이름(police·robber·zombie·survivor) (#757)
+  final String characterKey;
+
+  /// 어두운 판인지. 앱 게임 화면과 같다 — 좀비 모드는 쫓는 쪽(좀비)이 어둡다.
+  final bool isDark;
+
+  /// 강조색 ARGB. 색 값을 네이티브에 따로 두지 않으려고 AppColors 값을 그대로 넘긴다.
+  final int accentArgb;
 
   /// 카드 오른쪽 위 팀 표시 ("경찰"/"도둑", 앱 언어)
   final String teamLabel;
@@ -81,6 +93,9 @@ class LockScreenStatus {
     'isRobberTeam': isRobberTeam,
     'teamLabel': teamLabel,
     'localeCode': localeCode,
+    'characterKey': characterKey,
+    'isDark': isDark,
+    'accentArgb': accentArgb,
     'nextShrinkAtMs': nextShrinkAt?.millisecondsSinceEpoch,
     'shrinkText': shrinkText,
     'shrinkLabel': shrinkLabel,

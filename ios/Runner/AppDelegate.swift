@@ -148,7 +148,11 @@ final class PhoneCallWatcher: NSObject, CXCallObserverDelegate {
             aliveRobbers: (args["aliveRobbers"] as? NSNumber)?.intValue,
             totalRobbers: (args["totalRobbers"] as? NSNumber)?.intValue,
             nextShrinkAt: date("nextShrinkAtMs"),
-            shrinkLabel: args["shrinkLabel"] as? String
+            shrinkLabel: args["shrinkLabel"] as? String,
+            teamLabel: args["teamLabel"] as? String,
+            characterKey: args["characterKey"] as? String,
+            isDark: args["isDark"] as? Bool,
+            accentArgb: (args["accentArgb"] as? NSNumber)?.intValue
           )
           // 채널 핸들러는 메인 스레드에서 불린다. Task로 예약하면 update·stop의 실행 순서가 보장되지 않아
           // stop 뒤에 늦게 돈 update가 끝난 게임의 Live Activity를 다시 만들 수 있다 — 그 자리에서 실행한다.

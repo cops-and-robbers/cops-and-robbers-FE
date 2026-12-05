@@ -42,6 +42,9 @@ void main() {
     String? revealText,
     bool isRobberTeam = false,
     String teamLabel = '경찰',
+    String characterKey = 'police',
+    bool isDark = false,
+    int accentArgb = 0xFF0088FF,
   }) => LockScreenStatus(
     startAt: DateTime(2026, 9, 30, 10),
     endAt: DateTime(2026, 9, 30, 10, 30),
@@ -58,6 +61,9 @@ void main() {
     isRobberTeam: isRobberTeam,
     teamLabel: teamLabel,
     localeCode: 'ko',
+    characterKey: characterKey,
+    isDark: isDark,
+    accentArgb: accentArgb,
   );
 
   test('status_shows_robbers_and_reveal_when_normal_game_midway', () {
@@ -113,6 +119,9 @@ void main() {
         revealText: '10:14 위치 공개',
         isRobberTeam: true,
         teamLabel: '도둑',
+        characterKey: 'robber',
+        isDark: true,
+        accentArgb: 0xFF38F55B,
       ),
     );
   });
@@ -161,4 +170,63 @@ void main() {
       );
     },
   );
+
+  group('모드별 카드 테마 (#757)', () {
+    ({String label, String character, bool dark, int accent}) theme(
+      GameMode mode, {
+      required bool isRobberTeam,
+    }) {
+      final s = build(gameMode: mode, isRobberTeam: isRobberTeam);
+      return (
+        label: s.teamLabel,
+        character: s.characterKey,
+        dark: s.isDark,
+        accent: s.accentArgb,
+      );
+    }
+
+    // 좀비 방에서 시작 좀비로 뽑힌 사람: 앱 게임 화면처럼 어두운 판에 좀비 색.
+    test(
+      'zombie_player_gets_dark_card_with_zombie_art_when_room_is_zombie_mode',
+      () {
+        expect(theme(GameMode.zombie, isRobberTeam: false), (
+          label: '좀비',
+          character: 'zombie',
+          dark: true,
+          accent: 0xFF73C9A6,
+        ));
+      },
+    );
+
+    // 같은 방의 생존자: 밝은 판에 파랑. 감염되면 팀이 바뀌어 위 카드로 넘어간다.
+    test(
+      'survivor_gets_light_card_with_survivor_art_when_room_is_zombie_mode',
+      () {
+        expect(theme(GameMode.zombie, isRobberTeam: true), (
+          label: '생존자',
+          character: 'survivor',
+          dark: false,
+          accent: 0xFF0088FF,
+        ));
+      },
+    );
+
+    // 술래잡기는 앱에서도 경찰·도둑 그림과 테마를 쓴다.
+    test('hider_keeps_robber_art_and_dark_card_when_room_is_hide_and_seek', () {
+      expect(theme(GameMode.hideAndSeek, isRobberTeam: true), (
+        label: '도망자',
+        character: 'robber',
+        dark: true,
+        accent: 0xFF38F55B,
+      ));
+    });
+
+    test('theme_values_reach_native_channel_when_survivor_gets_infected', () {
+      final map = build(gameMode: GameMode.zombie, isRobberTeam: false).toMap();
+      expect(
+        (map['characterKey'], map['isDark'], map['accentArgb']),
+        ('zombie', true, 0xFF73C9A6),
+      );
+    });
+  });
 }
