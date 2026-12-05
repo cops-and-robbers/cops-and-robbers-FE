@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -5,6 +6,7 @@ import 'dart:ui' as ui;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../domain/entities/area_shape.dart';
 
 /// 위경도 원을 [points]개 꼭짓점 다각형으로 근사
 List<LatLng> approximateCircle(
@@ -34,11 +36,79 @@ List<LatLng> approximateCircle(
 // 무늬는 고정이다. 가만히 있으면 다시 그릴 것이 없다.
 // ---------------------------------------------------------------------------
 
-/// 안개 그림 한 변의 픽셀
-const fogTexturePx = 1024;
+/// 안개 그림 한 변의 픽셀. 움직일 때마다 다시 굽기 때문에 512로 둔다(#759) — 실기기 굽는 시간 보고 조정
+const fogTexturePx = 512;
 
-/// 그림 반 폭 중 뚫린 구멍(시야) 반경의 비율. 그림은 땅 위에서 시야 반경 ÷ 이 값만큼 퍼진다
-const fogHoleFraction = 0.2;
+/// 안개 그림 한 장을 굽는 입력(#759). 값이 같으면 같은 그림이라 다시 굽지 않는다 —
+/// 구멍 좌표를 그림 픽셀로 반올림해 두므로 GPS 잔떨림은 여기서 걸러진다.
+typedef FogSpec = ({
+  LatLngBounds bounds, // 구역을 감싸는 미터 정사각형
+  AreaShape zone,
+  int holeX, // 그림 px, 왼쪽 위(북서쪽)가 (0,0)
+  int holeY,
+  int holeRadius,
+  bool isDark,
+});
+
+/// 구역을 감싸는 정사각형에 고정된 안개 그림의 입력. 구역이 비정상(반경 ≤ 0, 점 3개 미만)이면 null
+FogSpec? fogSpec({
+  required AreaShape zone,
+  required LatLng me,
+  required double radiusMeters,
+  required bool isDark,
+}) {
+  final square = zone.when(
+    circle: (c, r) =>
+        r > 0 ? (center: LatLng(c.latitude, c.longitude), half: r) : null,
+    polygon: (points) {
+      if (points.length < 3) return null;
+      final lats = points.map((p) => p.latitude);
+      final lngs = points.map((p) => p.longitude);
+      final south = lats.reduce(math.min), north = lats.reduce(math.max);
+      final west = lngs.reduce(math.min), east = lngs.reduce(math.max);
+      final center = LatLng((south + north) / 2, (west + east) / 2);
+      final height = _metersPerDegLat * (north - south);
+      final width =
+          _metersPerDegLat *
+          (east - west) *
+          math.cos(center.latitude * math.pi / 180);
+      final half = math.max(width, height) / 2;
+      return half > 0 ? (center: center, half: half) : null;
+    },
+  );
+  if (square == null) return null;
+  final (:center, :half) = square;
+  final sw = _offsetXY(center, -half, -half);
+  final ne = _offsetXY(center, half, half);
+  final px = fogTexturePx / (2 * half); // 미터 → 그림 px
+  final hole = _offsetXYInverse(center, me);
+  return (
+    bounds: LatLngBounds(southwest: sw, northeast: ne),
+    zone: zone,
+    holeX: ((hole.x + half) * px).round(),
+    holeY: ((half - hole.y) * px).round(),
+    holeRadius: (radiusMeters * px).round(),
+    isDark: isDark,
+  );
+}
+
+const _metersPerDegLat = 6371000.0 * math.pi / 180;
+
+/// [center]에서 동쪽 [x]m, 북쪽 [y]m
+LatLng _offsetXY(LatLng center, double x, double y) => LatLng(
+  center.latitude + y / _metersPerDegLat,
+  center.longitude +
+      x / (_metersPerDegLat * math.cos(center.latitude * math.pi / 180)),
+);
+
+/// [_offsetXY]의 역 — [p]가 [center]에서 동쪽·북쪽으로 몇 m인지
+({double x, double y}) _offsetXYInverse(LatLng center, LatLng p) => (
+  x:
+      (p.longitude - center.longitude) *
+      _metersPerDegLat *
+      math.cos(center.latitude * math.pi / 180),
+  y: (p.latitude - center.latitude) * _metersPerDegLat,
+);
 
 /// 시야 경계에서 안개가 다 짙어지기까지(반경 대비). 경계선 대신 부드럽게 시작한다
 const _fogSoftEdge = 0.25;
@@ -51,117 +121,24 @@ const _fogSoftEdge = 0.25;
       )
     : (base: AppColors.black300.withValues(alpha: 0.30), puff: AppColors.white);
 
-/// 안개 그림이 땅 위에 깔리는 범위. 미터로 정사각형이라 구멍이 원으로 남는다
-LatLngBounds fogBounds(LatLng center, double radiusMeters) {
-  final half = radiusMeters / fogHoleFraction;
-  const earthRadius = 6371000.0;
-  final dLat = (half / earthRadius) * (180 / math.pi);
-  final dLng = dLat / math.cos(center.latitude * math.pi / 180);
-  return LatLngBounds(
-    southwest: LatLng(center.latitude - dLat, center.longitude - dLng),
-    northeast: LatLng(center.latitude + dLat, center.longitude + dLng),
-  );
-}
-
-/// 안개 그림 바깥을 덮는 단색 다각형 — 그림 범위와 똑같은 사각 구멍.
-/// 그림이 아직 없으면([pictureReady] false — 굽는 중·실패) 시야 원 바로 밖부터 단색으로 덮는다
-Polygon fogOuterPolygon(
-  LatLng center,
-  double radiusMeters, {
-  required bool isDark,
-  required double opacity,
-  bool pictureReady = true,
-}) {
-  final b = fogBounds(center, radiusMeters);
-  // 구역 밖 딤과 같은 크기의 바깥 테두리 — 카메라가 구역 근처로 묶여 있어 화면을 다 덮는다
-  const delta = 2.0;
-  final base = fogColors(isDark: isDark).base;
-  return Polygon(
-    polygonId: const PolygonId('vision_fog_outer'),
-    points: [
-      LatLng(center.latitude + delta, center.longitude - delta),
-      LatLng(center.latitude + delta, center.longitude + delta),
-      LatLng(center.latitude - delta, center.longitude + delta),
-      LatLng(center.latitude - delta, center.longitude - delta),
-    ],
-    // 구멍은 바깥과 반대 방향으로 감아야 뚫린다
-    holes: [
-      if (pictureReady)
-        [
-          b.southwest,
-          LatLng(b.southwest.latitude, b.northeast.longitude),
-          b.northeast,
-          LatLng(b.northeast.latitude, b.southwest.longitude),
-        ]
-      else
-        approximateCircle(center, radiusMeters).reversed.toList(),
-    ],
-    fillColor: base.withValues(alpha: base.a * opacity),
-    strokeWidth: 0,
-    zIndex: 1,
-    consumeTapEvents: false,
-  );
-}
-
-/// 3D 안개 구름 한 개의 자리. [delay]는 기울기 진행(0~1) 중 솟기 시작하는 지점 —
-/// 경계에 가까운 구름부터 솟아 한꺼번에 튀어나오지 않는다
-typedef FogPuffSpot = ({LatLng at, double delay});
-
-/// 시야 경계 바깥 두 줄로 구름 자리를 잡는다
-List<FogPuffSpot> fogPuffSpots(LatLng center, double radiusMeters) => [
-  for (final (ring, count, scale, delay) in const [
-    (0, 18, 1.08, 0.0),
-    (1, 22, 1.35, 0.25),
-  ])
-    for (var i = 0; i < count; i++)
-      (
-        at: _offset(
-          center,
-          radiusMeters * scale,
-          // 두 줄이 같은 방향에 겹치지 않게 반 칸 어긋낸다
-          2 * math.pi * (i + ring * 0.5) / count,
-        ),
-        delay: delay,
-      ),
-];
-
-/// 구름이 솟은 정도(0~1). [tilt]는 기울기 진행(0 평면 ~ 1 다 기욺)
-double fogPuffRise(double tilt, double delay) {
-  final u = ((tilt - delay) / 0.6).clamp(0.0, 1.0);
-  return u * u * (3 - 2 * u);
-}
-
-LatLng _offset(LatLng center, double meters, double angle) {
-  const earthRadius = 6371000.0;
-  final dLat = (meters / earthRadius) * (180 / math.pi);
-  final dLng = dLat / math.cos(center.latitude * math.pi / 180);
-  return LatLng(
-    center.latitude + dLat * math.cos(angle),
-    center.longitude + dLng * math.sin(angle),
-  );
-}
-
-/// 바닥 안개 그림(PNG). 가운데 구멍이 시야, 가장자리는 단색([fogColors].base)으로 끝난다
-Future<Uint8List> paintFogTexture({required bool isDark}) async {
+/// 테마별 안개 무늬 한 장(바탕색 + 흐린 원 260개, 고정 시드). 한 번 그려 두고 구멍만 다시 뚫는다(#759)
+Future<ui.Image> paintFogPattern({required bool isDark}) {
   const size = fogTexturePx;
   final colors = fogColors(isDark: isDark);
   final recorder = ui.PictureRecorder();
   final canvas = ui.Canvas(recorder);
-  const rect = ui.Rect.fromLTWH(0, 0, size + 0.0, size + 0.0);
-  canvas.saveLayer(rect, ui.Paint());
-  canvas.drawRect(rect, ui.Paint()..color = colors.base);
-  // 고정 시드 — 매번 같은 무늬
+  canvas.drawRect(
+    const ui.Rect.fromLTWH(0, 0, size + 0.0, size + 0.0),
+    ui.Paint()..color = colors.base,
+  );
   final random = math.Random(7);
-  const holeRadius = size / 2 * fogHoleFraction;
+  // 무늬 원 크기는 시야가 가장 좁을 때(구역 반경의 20%) 지금 화면과 같은 크기
+  const unit = size / 2 * 0.2;
   for (var i = 0; i < 260; i++) {
     final x = random.nextDouble() * size;
     final y = random.nextDouble() * size;
-    final r = holeRadius * (0.25 + random.nextDouble() * 0.45);
-    // 가장자리 120px 안에서 무늬가 옅어져 바깥 단색과 이어진다
-    final edge = [x, y, size - x, size - y].reduce(math.min);
-    final fade = (edge / 120).clamp(0.0, 1.0);
-    final alpha = (0.08 + random.nextDouble() * 0.22) * fade;
-    if (alpha <= 0) continue;
+    final r = unit * (0.25 + random.nextDouble() * 0.45);
+    final alpha = 0.08 + random.nextDouble() * 0.22;
     canvas.drawCircle(
       ui.Offset(x, y),
       r,
@@ -170,60 +147,126 @@ Future<Uint8List> paintFogTexture({required bool isDark}) async {
         ..maskFilter = ui.MaskFilter.blur(ui.BlurStyle.normal, r * 0.6),
     );
   }
-  // 시야 구멍 — 경계부터 [_fogSoftEdge]만큼 부드럽게 짙어진다
-  const c = ui.Offset(size / 2, size / 2);
-  const outer = holeRadius * (1 + _fogSoftEdge);
-  canvas.drawCircle(
-    c,
-    outer,
-    ui.Paint()
-      ..blendMode = ui.BlendMode.dstOut
-      ..shader = ui.Gradient.radial(
-        c,
-        outer,
-        const [
-          ui.Color(0xFF000000),
-          ui.Color(0xFF000000),
-          ui.Color(0x00000000),
-        ],
-        const [0.0, 1 / (1 + _fogSoftEdge), 1.0],
-      ),
-  );
-  canvas.restore();
-  return _png(recorder, size, size);
+  final picture = recorder.endRecording();
+  return picture.toImage(size, size).whenComplete(picture.dispose);
 }
 
-/// 3D 안개 구름 한 덩어리(PNG, 2배 해상도). 마커로 세워서 기울어진 지도 위에 서 있게 한다
-Future<Uint8List> paintFogPuff({required bool isDark}) async {
-  const w = 240, h = 168;
-  final color = fogColors(isDark: isDark).puff;
+/// 구역 모양으로 자른 무늬에 시야 구멍을 뚫은 그림. 구역 밖은 투명이다
+Future<ui.Image> renderFog(FogSpec spec, ui.Image pattern) {
+  const size = fogTexturePx;
+  final b = spec.bounds;
+  final center = LatLng(
+    (b.southwest.latitude + b.northeast.latitude) / 2,
+    (b.southwest.longitude + b.northeast.longitude) / 2,
+  );
+  final half = (b.northeast.latitude - center.latitude) * _metersPerDegLat;
+  final px = size / (2 * half);
+  ui.Offset toPx(GeoPoint p) {
+    final m = _offsetXYInverse(center, LatLng(p.latitude, p.longitude));
+    return ui.Offset((m.x + half) * px, (half - m.y) * px);
+  }
+
+  final clip = spec.zone.when(
+    circle: (_, _) =>
+        ui.Path()
+          ..addOval(const ui.Rect.fromLTWH(0, 0, size + 0.0, size + 0.0)),
+    polygon: (points) => ui.Path()..addPolygon(points.map(toPx).toList(), true),
+  );
   final recorder = ui.PictureRecorder();
   final canvas = ui.Canvas(recorder);
-  final alpha = isDark ? 0.5 : 0.6;
-  // 아래가 넓은 뭉게구름 — 큰 원 하나에 작은 원들을 얹는다
-  for (final (x, y, r, a) in const [
-    (120.0, 112.0, 56.0, 1.0),
-    (72.0, 120.0, 40.0, 0.8),
-    (168.0, 120.0, 42.0, 0.8),
-    (100.0, 78.0, 36.0, 0.6),
-    (146.0, 84.0, 30.0, 0.6),
-  ]) {
+  const rect = ui.Rect.fromLTWH(0, 0, size + 0.0, size + 0.0);
+  canvas.saveLayer(rect, ui.Paint());
+  canvas.clipPath(clip);
+  canvas.drawImage(pattern, ui.Offset.zero, ui.Paint());
+  // 시야 구멍 — 경계부터 [_fogSoftEdge]만큼 부드럽게 짙어진다
+  final c = ui.Offset(spec.holeX.toDouble(), spec.holeY.toDouble());
+  final outer = spec.holeRadius * (1 + _fogSoftEdge);
+  if (outer > 0) {
     canvas.drawCircle(
-      ui.Offset(x, y),
-      r,
+      c,
+      outer,
       ui.Paint()
-        ..color = color.withValues(alpha: alpha * a)
-        ..maskFilter = ui.MaskFilter.blur(ui.BlurStyle.normal, r * 0.45),
+        ..blendMode = ui.BlendMode.dstOut
+        ..shader = ui.Gradient.radial(
+          c,
+          outer,
+          const [
+            ui.Color(0xFF000000),
+            ui.Color(0xFF000000),
+            ui.Color(0x00000000),
+          ],
+          const [0.0, 1 / (1 + _fogSoftEdge), 1.0],
+        ),
     );
   }
-  return _png(recorder, w, h);
+  canvas.restore();
+  final picture = recorder.endRecording();
+  return picture.toImage(size, size).whenComplete(picture.dispose);
 }
 
-Future<Uint8List> _png(ui.PictureRecorder recorder, int w, int h) async {
-  final picture = recorder.endRecording();
-  final image = await picture.toImage(w, h);
-  picture.dispose();
-  final data = await image.toByteData(format: ui.ImageByteFormat.png);
-  image.dispose();
-  return data!.buffer.asUint8List();
+/// [renderFog] 결과를 지도에 넘길 PNG로
+Future<Uint8List> bakeFog(FogSpec spec, ui.Image pattern) async {
+  final image = await renderFog(spec, pattern);
+  try {
+    // 엔진 PNG 인코더는 압축이 느려 굽는 시간의 대부분을 쓴다 — 픽셀만 꺼내 빠른 압축으로 직접 조립한다
+    final data = await image.toByteData(
+      format: ui.ImageByteFormat.rawStraightRgba,
+    );
+    return encodePng(data!.buffer.asUint8List(), image.width, image.height);
+  } finally {
+    image.dispose();
+  }
+}
+
+/// 알파를 곱하지 않은 RGBA 픽셀을 PNG로(8비트 RGBA, 필터 없음). 안개는 자주 굽기 때문에 크기보다 속도를 택한다
+Uint8List encodePng(Uint8List rgba, int width, int height) {
+  final stride = width * 4;
+  final rows = Uint8List((stride + 1) * height); // 줄마다 필터 바이트 0
+  for (var y = 0; y < height; y++) {
+    rows.setRange(
+      y * (stride + 1) + 1,
+      (y + 1) * (stride + 1),
+      rgba,
+      y * stride,
+    );
+  }
+  final header = ByteData(13)
+    ..setUint32(0, width)
+    ..setUint32(4, height)
+    ..setUint8(8, 8) // 채널당 비트
+    ..setUint8(9, 6); // RGBA
+  final out = BytesBuilder(copy: false)
+    ..add(const [137, 80, 78, 71, 13, 10, 26, 10]);
+  Uint8List u32(int v) => (ByteData(4)..setUint32(0, v)).buffer.asUint8List();
+  void chunk(String type, List<int> body) {
+    final crc = _crc32(body, _crc32(type.codeUnits, 0xFFFFFFFF)) ^ 0xFFFFFFFF;
+    out
+      ..add(u32(body.length))
+      ..add(type.codeUnits)
+      ..add(body)
+      ..add(u32(crc));
+  }
+
+  chunk('IHDR', header.buffer.asUint8List());
+  chunk('IDAT', ZLibEncoder(level: 1).convert(rows));
+  chunk('IEND', const []);
+  return out.takeBytes();
+}
+
+final _crcTable = Uint32List.fromList(
+  List.generate(256, (n) {
+    var c = n;
+    for (var k = 0; k < 8; k++) {
+      c = c & 1 != 0 ? 0xEDB88320 ^ (c >> 1) : c >> 1;
+    }
+    return c;
+  }),
+);
+
+/// CRC를 [bytes]만큼 이어 계산한다(시작값 0xFFFFFFFF, 끝에 뒤집기는 호출부)
+int _crc32(List<int> bytes, int c) {
+  for (var i = 0; i < bytes.length; i++) {
+    c = _crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >> 8);
+  }
+  return c;
 }
