@@ -79,7 +79,7 @@ Future<bool> shareImageBytes(
 /// 권한 거부 또는 플랫폼 저장 실패 시 false를 반환한다.
 Future<bool> saveImageBytes(Uint8List bytes) async {
   try {
-    if (!await Gal.requestAccess()) return false;
+    if (!await Gal.requestPermission()) return false;
     await Gal.putImageBytes(bytes, name: 'cops_record');
     return true;
   } catch (e) {

@@ -13,7 +13,7 @@ void main() {
 
   test('save_image_returns_true_when_gallery_accepts_image', () async {
     messenger.setMockMethodCallHandler(channel, (call) async {
-      if (call.method == 'requestAccess') return true;
+      if (call.method == 'requestPermission') return true;
       if (call.method == 'putImageBytes') return null;
       throw MissingPluginException();
     });
