@@ -2,11 +2,14 @@
 
 part of 'session_remote_datasource.dart';
 
+// dart format off
+
 // **************************************************************************
 // RetrofitGenerator
 // **************************************************************************
 
-// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter
+// ignore_for_file: type=lint
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter,avoid_unused_constructor_parameters,unreachable_from_main,avoid_redundant_argument_values
 
 class _SessionRemoteDataSource implements SessionRemoteDataSource {
   _SessionRemoteDataSource(this._dio, {this.baseUrl, this.errorLogger});
@@ -24,7 +27,8 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = request;
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
     final _options = _setStreamType<CreateSessionResponse>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -40,7 +44,7 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     try {
       _value = CreateSessionResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
+      errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
     }
     return _value;
@@ -67,7 +71,7 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     try {
       _value = LeaveGameResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
+      errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
     }
     return _value;
@@ -97,7 +101,8 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = request;
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
     final _options = _setStreamType<void>(
       Options(method: 'PATCH', headers: _headers, extra: _extra)
           .compose(
@@ -116,7 +121,8 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = request;
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
     final _options = _setStreamType<JoinGameResponse>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -132,7 +138,7 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     try {
       _value = JoinGameResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
+      errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
     }
     return _value;
@@ -159,7 +165,7 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     try {
       _value = LobbyInfoResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
+      errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
     }
     return _value;
@@ -186,7 +192,7 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     try {
       _value = GameSettingsResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
+      errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
     }
     return _value;
@@ -213,7 +219,7 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     try {
       _value = InGameParticipantsResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
+      errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
     }
     return _value;
@@ -240,7 +246,7 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     try {
       _value = GameAreaModel.fromJson(_result.data!);
     } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
+      errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
     }
     return _value;
@@ -254,7 +260,8 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = request;
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
     final _options = _setStreamType<GameSettingsResponse>(
       Options(method: 'PUT', headers: _headers, extra: _extra)
           .compose(
@@ -270,7 +277,7 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     try {
       _value = GameSettingsResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
+      errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
     }
     return _value;
@@ -284,7 +291,8 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = request;
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
     final _options = _setStreamType<GameAreaModel>(
       Options(method: 'PUT', headers: _headers, extra: _extra)
           .compose(
@@ -300,7 +308,7 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     try {
       _value = GameAreaModel.fromJson(_result.data!);
     } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
+      errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
     }
     return _value;
@@ -314,7 +322,8 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = request;
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
     final _options = _setStreamType<void>(
       Options(method: 'PUT', headers: _headers, extra: _extra)
           .compose(
@@ -368,7 +377,7 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     try {
       _value = UserGameStatusModel.fromJson(_result.data!);
     } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
+      errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
     }
     return _value;
@@ -401,3 +410,5 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
     return Uri.parse(dioBaseUrl).resolveUri(url).toString();
   }
 }
+
+// dart format on
