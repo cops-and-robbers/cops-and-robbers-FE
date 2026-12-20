@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'bug_report_request_model.dart';
@@ -9,170 +9,277 @@ part of 'bug_report_request_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-BugReportRequestModel _$BugReportRequestModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _BugReportRequestModel.fromJson(json);
-}
 
 /// @nodoc
 mixin _$BugReportRequestModel {
-  String get content => throw _privateConstructorUsedError;
+
+ String get content;
+/// Create a copy of BugReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BugReportRequestModelCopyWith<BugReportRequestModel> get copyWith => _$BugReportRequestModelCopyWithImpl<BugReportRequestModel>(this as BugReportRequestModel, _$identity);
 
   /// Serializes this BugReportRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of BugReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $BugReportRequestModelCopyWith<BugReportRequestModel> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as BugReportRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BugReportRequestModel&&(identical(other.content, _this.content) || other.content == _this.content));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as BugReportRequestModel;
+  return Object.hash(runtimeType,_this.content);
+}
+
+@override
+String toString() {
+  final _this = this as BugReportRequestModel;
+  return 'BugReportRequestModel(content: ${_this.content})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $BugReportRequestModelCopyWith<$Res> {
-  factory $BugReportRequestModelCopyWith(
-    BugReportRequestModel value,
-    $Res Function(BugReportRequestModel) then,
-  ) = _$BugReportRequestModelCopyWithImpl<$Res, BugReportRequestModel>;
-  @useResult
-  $Res call({String content});
-}
+abstract mixin class $BugReportRequestModelCopyWith<$Res>  {
+  factory $BugReportRequestModelCopyWith(BugReportRequestModel value, $Res Function(BugReportRequestModel) _then) = _$BugReportRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ String content
+});
 
+
+
+
+}
 /// @nodoc
-class _$BugReportRequestModelCopyWithImpl<
-  $Res,
-  $Val extends BugReportRequestModel
->
+class _$BugReportRequestModelCopyWithImpl<$Res>
     implements $BugReportRequestModelCopyWith<$Res> {
-  _$BugReportRequestModelCopyWithImpl(this._value, this._then);
+  _$BugReportRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final BugReportRequestModel _self;
+  final $Res Function(BugReportRequestModel) _then;
 
-  /// Create a copy of BugReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? content = null}) {
-    return _then(
-      _value.copyWith(
-            content: null == content
-                ? _value.content
-                : content // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of BugReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? content = null,}) {
+  return _then(BugReportRequestModel(
+content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$BugReportRequestModelImplCopyWith<$Res>
-    implements $BugReportRequestModelCopyWith<$Res> {
-  factory _$$BugReportRequestModelImplCopyWith(
-    _$BugReportRequestModelImpl value,
-    $Res Function(_$BugReportRequestModelImpl) then,
-  ) = __$$BugReportRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String content});
 }
 
-/// @nodoc
-class __$$BugReportRequestModelImplCopyWithImpl<$Res>
-    extends
-        _$BugReportRequestModelCopyWithImpl<$Res, _$BugReportRequestModelImpl>
-    implements _$$BugReportRequestModelImplCopyWith<$Res> {
-  __$$BugReportRequestModelImplCopyWithImpl(
-    _$BugReportRequestModelImpl _value,
-    $Res Function(_$BugReportRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of BugReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? content = null}) {
-    return _then(
-      _$BugReportRequestModelImpl(
-        content: null == content
-            ? _value.content
-            : content // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [BugReportRequestModel].
+extension BugReportRequestModelPatterns on BugReportRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BugReportRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BugReportRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BugReportRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _BugReportRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BugReportRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BugReportRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String content)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BugReportRequestModel() when $default != null:
+return $default(_that.content);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String content)  $default,) {final _that = this;
+switch (_that) {
+case _BugReportRequestModel():
+return $default(_that.content);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String content)?  $default,) {final _that = this;
+switch (_that) {
+case _BugReportRequestModel() when $default != null:
+return $default(_that.content);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$BugReportRequestModelImpl implements _BugReportRequestModel {
-  const _$BugReportRequestModelImpl({required this.content});
 
-  factory _$BugReportRequestModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$BugReportRequestModelImplFromJson(json);
+class _BugReportRequestModel implements BugReportRequestModel {
+  const _BugReportRequestModel({required this.content});
+  factory _BugReportRequestModel.fromJson(Map<String, dynamic> json) => _$BugReportRequestModelFromJson(json);
 
-  @override
-  final String content;
+@override final  String content;
 
-  @override
-  String toString() {
+/// Create a copy of BugReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BugReportRequestModelCopyWith<_BugReportRequestModel> get copyWith => __$BugReportRequestModelCopyWithImpl<_BugReportRequestModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$BugReportRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BugReportRequestModel&&(identical(other.content, content) || other.content == content));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,content);
+}
+
+@override
+String toString() {
     return 'BugReportRequestModel(content: $content)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$BugReportRequestModelImpl &&
-            (identical(other.content, content) || other.content == content));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, content);
-
-  /// Create a copy of BugReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$BugReportRequestModelImplCopyWith<_$BugReportRequestModelImpl>
-  get copyWith =>
-      __$$BugReportRequestModelImplCopyWithImpl<_$BugReportRequestModelImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$BugReportRequestModelImplToJson(this);
-  }
 }
 
-abstract class _BugReportRequestModel implements BugReportRequestModel {
-  const factory _BugReportRequestModel({required final String content}) =
-      _$BugReportRequestModelImpl;
 
-  factory _BugReportRequestModel.fromJson(Map<String, dynamic> json) =
-      _$BugReportRequestModelImpl.fromJson;
-
-  @override
-  String get content;
-
-  /// Create a copy of BugReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$BugReportRequestModelImplCopyWith<_$BugReportRequestModelImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$BugReportRequestModelCopyWith<$Res> implements $BugReportRequestModelCopyWith<$Res> {
+  factory _$BugReportRequestModelCopyWith(_BugReportRequestModel value, $Res Function(_BugReportRequestModel) _then) = __$BugReportRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ String content
+});
+
+
+
+
+}
+/// @nodoc
+class __$BugReportRequestModelCopyWithImpl<$Res>
+    implements _$BugReportRequestModelCopyWith<$Res> {
+  __$BugReportRequestModelCopyWithImpl(this._self, this._then);
+
+  final _BugReportRequestModel _self;
+  final $Res Function(_BugReportRequestModel) _then;
+
+/// Create a copy of BugReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? content = null,}) {
+  return _then(_BugReportRequestModel(
+content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

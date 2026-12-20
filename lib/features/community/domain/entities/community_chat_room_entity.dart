@@ -10,7 +10,8 @@ part 'community_chat_room_entity.freezed.dart';
 /// [senderNickname]은 BE 이슈(`docs/projectops/issue/20260824_BE요청_…`)에 요청한 필드라 서버가
 /// 아직 안 줄 수 있다 — null이면 미리보기가 타입별 일반 문구로 물러선다.
 @freezed
-class CommunityChatLastMessageEntity with _$CommunityChatLastMessageEntity {
+abstract class CommunityChatLastMessageEntity
+    with _$CommunityChatLastMessageEntity {
   const factory CommunityChatLastMessageEntity({
     required int id,
     required CommunityChatMessageBody body,
@@ -22,7 +23,7 @@ class CommunityChatLastMessageEntity with _$CommunityChatLastMessageEntity {
 
 /// 내가 참여 중인 채팅방 한 칸 (`GET /chat/rooms` 원소)
 @freezed
-class CommunityChatRoomEntity with _$CommunityChatRoomEntity {
+abstract class CommunityChatRoomEntity with _$CommunityChatRoomEntity {
   const factory CommunityChatRoomEntity({
     required int postId,
     required String title,

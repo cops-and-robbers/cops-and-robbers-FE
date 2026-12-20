@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'community_chat_member_entity.dart';
@@ -9,407 +9,555 @@ part of 'community_chat_member_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
 /// @nodoc
 mixin _$CommunityChatMemberEntity {
-  int get userId => throw _privateConstructorUsedError;
-  String get nickname => throw _privateConstructorUsedError;
 
-  /// 프로필 아이콘 번호. 탈퇴한 멤버는 서버가 기본값을 채워 준다 (DEC-0041).
-  int? get profileIcon => throw _privateConstructorUsedError;
-  bool get isAuthor => throw _privateConstructorUsedError;
+ int get userId; String get nickname;/// 프로필 아이콘 번호. 탈퇴한 멤버는 서버가 기본값을 채워 준다 (DEC-0041).
+ int? get profileIcon; bool get isAuthor;
+/// Create a copy of CommunityChatMemberEntity
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityChatMemberEntityCopyWith<CommunityChatMemberEntity> get copyWith => _$CommunityChatMemberEntityCopyWithImpl<CommunityChatMemberEntity>(this as CommunityChatMemberEntity, _$identity);
 
-  /// Create a copy of CommunityChatMemberEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityChatMemberEntityCopyWith<CommunityChatMemberEntity> get copyWith =>
-      throw _privateConstructorUsedError;
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityChatMemberEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityChatMemberEntity&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname)&&(identical(other.profileIcon, _this.profileIcon) || other.profileIcon == _this.profileIcon)&&(identical(other.isAuthor, _this.isAuthor) || other.isAuthor == _this.isAuthor));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as CommunityChatMemberEntity;
+  return Object.hash(runtimeType,_this.userId,_this.nickname,_this.profileIcon,_this.isAuthor);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityChatMemberEntity;
+  return 'CommunityChatMemberEntity(userId: ${_this.userId}, nickname: ${_this.nickname}, profileIcon: ${_this.profileIcon}, isAuthor: ${_this.isAuthor})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityChatMemberEntityCopyWith<$Res> {
-  factory $CommunityChatMemberEntityCopyWith(
-    CommunityChatMemberEntity value,
-    $Res Function(CommunityChatMemberEntity) then,
-  ) = _$CommunityChatMemberEntityCopyWithImpl<$Res, CommunityChatMemberEntity>;
-  @useResult
-  $Res call({int userId, String nickname, int? profileIcon, bool isAuthor});
-}
+abstract mixin class $CommunityChatMemberEntityCopyWith<$Res>  {
+  factory $CommunityChatMemberEntityCopyWith(CommunityChatMemberEntity value, $Res Function(CommunityChatMemberEntity) _then) = _$CommunityChatMemberEntityCopyWithImpl;
+@useResult
+$Res call({
+ int userId, String nickname, int? profileIcon, bool isAuthor
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityChatMemberEntityCopyWithImpl<
-  $Res,
-  $Val extends CommunityChatMemberEntity
->
+class _$CommunityChatMemberEntityCopyWithImpl<$Res>
     implements $CommunityChatMemberEntityCopyWith<$Res> {
-  _$CommunityChatMemberEntityCopyWithImpl(this._value, this._then);
+  _$CommunityChatMemberEntityCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityChatMemberEntity _self;
+  final $Res Function(CommunityChatMemberEntity) _then;
 
-  /// Create a copy of CommunityChatMemberEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? userId = null,
-    Object? nickname = null,
-    Object? profileIcon = freezed,
-    Object? isAuthor = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            userId: null == userId
-                ? _value.userId
-                : userId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            nickname: null == nickname
-                ? _value.nickname
-                : nickname // ignore: cast_nullable_to_non_nullable
-                      as String,
-            profileIcon: freezed == profileIcon
-                ? _value.profileIcon
-                : profileIcon // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            isAuthor: null == isAuthor
-                ? _value.isAuthor
-                : isAuthor // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityChatMemberEntity
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? nickname = null,Object? profileIcon = freezed,Object? isAuthor = null,}) {
+  return _then(CommunityChatMemberEntity(
+userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,profileIcon: freezed == profileIcon ? _self.profileIcon : profileIcon // ignore: cast_nullable_to_non_nullable
+as int?,isAuthor: null == isAuthor ? _self.isAuthor : isAuthor // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CommunityChatMemberEntity].
+extension CommunityChatMemberEntityPatterns on CommunityChatMemberEntity {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityChatMemberEntity value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityChatMemberEntity() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityChatMemberEntity value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityChatMemberEntity():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityChatMemberEntity value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityChatMemberEntity() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int userId,  String nickname,  int? profileIcon,  bool isAuthor)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityChatMemberEntity() when $default != null:
+return $default(_that.userId,_that.nickname,_that.profileIcon,_that.isAuthor);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int userId,  String nickname,  int? profileIcon,  bool isAuthor)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityChatMemberEntity():
+return $default(_that.userId,_that.nickname,_that.profileIcon,_that.isAuthor);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int userId,  String nickname,  int? profileIcon,  bool isAuthor)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityChatMemberEntity() when $default != null:
+return $default(_that.userId,_that.nickname,_that.profileIcon,_that.isAuthor);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$CommunityChatMemberEntityImplCopyWith<$Res>
-    implements $CommunityChatMemberEntityCopyWith<$Res> {
-  factory _$$CommunityChatMemberEntityImplCopyWith(
-    _$CommunityChatMemberEntityImpl value,
-    $Res Function(_$CommunityChatMemberEntityImpl) then,
-  ) = __$$CommunityChatMemberEntityImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int userId, String nickname, int? profileIcon, bool isAuthor});
+
+
+class _CommunityChatMemberEntity implements CommunityChatMemberEntity {
+  const _CommunityChatMemberEntity({required this.userId, required this.nickname, this.profileIcon, required this.isAuthor});
+  
+
+@override final  int userId;
+@override final  String nickname;
+/// 프로필 아이콘 번호. 탈퇴한 멤버는 서버가 기본값을 채워 준다 (DEC-0041).
+@override final  int? profileIcon;
+@override final  bool isAuthor;
+
+/// Create a copy of CommunityChatMemberEntity
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityChatMemberEntityCopyWith<_CommunityChatMemberEntity> get copyWith => __$CommunityChatMemberEntityCopyWithImpl<_CommunityChatMemberEntity>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityChatMemberEntity&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.profileIcon, profileIcon) || other.profileIcon == profileIcon)&&(identical(other.isAuthor, isAuthor) || other.isAuthor == isAuthor));
 }
 
-/// @nodoc
-class __$$CommunityChatMemberEntityImplCopyWithImpl<$Res>
-    extends
-        _$CommunityChatMemberEntityCopyWithImpl<
-          $Res,
-          _$CommunityChatMemberEntityImpl
-        >
-    implements _$$CommunityChatMemberEntityImplCopyWith<$Res> {
-  __$$CommunityChatMemberEntityImplCopyWithImpl(
-    _$CommunityChatMemberEntityImpl _value,
-    $Res Function(_$CommunityChatMemberEntityImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityChatMemberEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? userId = null,
-    Object? nickname = null,
-    Object? profileIcon = freezed,
-    Object? isAuthor = null,
-  }) {
-    return _then(
-      _$CommunityChatMemberEntityImpl(
-        userId: null == userId
-            ? _value.userId
-            : userId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        nickname: null == nickname
-            ? _value.nickname
-            : nickname // ignore: cast_nullable_to_non_nullable
-                  as String,
-        profileIcon: freezed == profileIcon
-            ? _value.profileIcon
-            : profileIcon // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        isAuthor: null == isAuthor
-            ? _value.isAuthor
-            : isAuthor // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
+@override
+int get hashCode {
+    return Object.hash(runtimeType,userId,nickname,profileIcon,isAuthor);
 }
 
-/// @nodoc
-
-class _$CommunityChatMemberEntityImpl implements _CommunityChatMemberEntity {
-  const _$CommunityChatMemberEntityImpl({
-    required this.userId,
-    required this.nickname,
-    this.profileIcon,
-    required this.isAuthor,
-  });
-
-  @override
-  final int userId;
-  @override
-  final String nickname;
-
-  /// 프로필 아이콘 번호. 탈퇴한 멤버는 서버가 기본값을 채워 준다 (DEC-0041).
-  @override
-  final int? profileIcon;
-  @override
-  final bool isAuthor;
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'CommunityChatMemberEntity(userId: $userId, nickname: $nickname, profileIcon: $profileIcon, isAuthor: $isAuthor)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityChatMemberEntityImpl &&
-            (identical(other.userId, userId) || other.userId == userId) &&
-            (identical(other.nickname, nickname) ||
-                other.nickname == nickname) &&
-            (identical(other.profileIcon, profileIcon) ||
-                other.profileIcon == profileIcon) &&
-            (identical(other.isAuthor, isAuthor) ||
-                other.isAuthor == isAuthor));
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, userId, nickname, profileIcon, isAuthor);
-
-  /// Create a copy of CommunityChatMemberEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityChatMemberEntityImplCopyWith<_$CommunityChatMemberEntityImpl>
-  get copyWith =>
-      __$$CommunityChatMemberEntityImplCopyWithImpl<
-        _$CommunityChatMemberEntityImpl
-      >(this, _$identity);
 }
 
-abstract class _CommunityChatMemberEntity implements CommunityChatMemberEntity {
-  const factory _CommunityChatMemberEntity({
-    required final int userId,
-    required final String nickname,
-    final int? profileIcon,
-    required final bool isAuthor,
-  }) = _$CommunityChatMemberEntityImpl;
 
-  @override
-  int get userId;
-  @override
-  String get nickname;
+}
 
-  /// 프로필 아이콘 번호. 탈퇴한 멤버는 서버가 기본값을 채워 준다 (DEC-0041).
-  @override
-  int? get profileIcon;
-  @override
-  bool get isAuthor;
+/// @nodoc
+abstract mixin class _$CommunityChatMemberEntityCopyWith<$Res> implements $CommunityChatMemberEntityCopyWith<$Res> {
+  factory _$CommunityChatMemberEntityCopyWith(_CommunityChatMemberEntity value, $Res Function(_CommunityChatMemberEntity) _then) = __$CommunityChatMemberEntityCopyWithImpl;
+@override @useResult
+$Res call({
+ int userId, String nickname, int? profileIcon, bool isAuthor
+});
 
-  /// Create a copy of CommunityChatMemberEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityChatMemberEntityImplCopyWith<_$CommunityChatMemberEntityImpl>
-  get copyWith => throw _privateConstructorUsedError;
+
+
+
+}
+/// @nodoc
+class __$CommunityChatMemberEntityCopyWithImpl<$Res>
+    implements _$CommunityChatMemberEntityCopyWith<$Res> {
+  __$CommunityChatMemberEntityCopyWithImpl(this._self, this._then);
+
+  final _CommunityChatMemberEntity _self;
+  final $Res Function(_CommunityChatMemberEntity) _then;
+
+/// Create a copy of CommunityChatMemberEntity
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? nickname = null,Object? profileIcon = freezed,Object? isAuthor = null,}) {
+  return _then(_CommunityChatMemberEntity(
+userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,profileIcon: freezed == profileIcon ? _self.profileIcon : profileIcon // ignore: cast_nullable_to_non_nullable
+as int?,isAuthor: null == isAuthor ? _self.isAuthor : isAuthor // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
 }
 
 /// @nodoc
 mixin _$CommunityChatMembersEntity {
-  bool get notificationEnabled => throw _privateConstructorUsedError;
-  List<CommunityChatMemberEntity> get members =>
-      throw _privateConstructorUsedError;
 
-  /// Create a copy of CommunityChatMembersEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityChatMembersEntityCopyWith<CommunityChatMembersEntity>
-  get copyWith => throw _privateConstructorUsedError;
+ bool get notificationEnabled; List<CommunityChatMemberEntity> get members;
+/// Create a copy of CommunityChatMembersEntity
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityChatMembersEntityCopyWith<CommunityChatMembersEntity> get copyWith => _$CommunityChatMembersEntityCopyWithImpl<CommunityChatMembersEntity>(this as CommunityChatMembersEntity, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityChatMembersEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityChatMembersEntity&&(identical(other.notificationEnabled, _this.notificationEnabled) || other.notificationEnabled == _this.notificationEnabled)&&const DeepCollectionEquality().equals(other.members, _this.members));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as CommunityChatMembersEntity;
+  return Object.hash(runtimeType,_this.notificationEnabled,const DeepCollectionEquality().hash(_this.members));
+}
+
+@override
+String toString() {
+  final _this = this as CommunityChatMembersEntity;
+  return 'CommunityChatMembersEntity(notificationEnabled: ${_this.notificationEnabled}, members: ${_this.members})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityChatMembersEntityCopyWith<$Res> {
-  factory $CommunityChatMembersEntityCopyWith(
-    CommunityChatMembersEntity value,
-    $Res Function(CommunityChatMembersEntity) then,
-  ) =
-      _$CommunityChatMembersEntityCopyWithImpl<
-        $Res,
-        CommunityChatMembersEntity
-      >;
-  @useResult
-  $Res call({
-    bool notificationEnabled,
-    List<CommunityChatMemberEntity> members,
-  });
-}
+abstract mixin class $CommunityChatMembersEntityCopyWith<$Res>  {
+  factory $CommunityChatMembersEntityCopyWith(CommunityChatMembersEntity value, $Res Function(CommunityChatMembersEntity) _then) = _$CommunityChatMembersEntityCopyWithImpl;
+@useResult
+$Res call({
+ bool notificationEnabled, List<CommunityChatMemberEntity> members
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityChatMembersEntityCopyWithImpl<
-  $Res,
-  $Val extends CommunityChatMembersEntity
->
+class _$CommunityChatMembersEntityCopyWithImpl<$Res>
     implements $CommunityChatMembersEntityCopyWith<$Res> {
-  _$CommunityChatMembersEntityCopyWithImpl(this._value, this._then);
+  _$CommunityChatMembersEntityCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityChatMembersEntity _self;
+  final $Res Function(CommunityChatMembersEntity) _then;
 
-  /// Create a copy of CommunityChatMembersEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? notificationEnabled = null, Object? members = null}) {
-    return _then(
-      _value.copyWith(
-            notificationEnabled: null == notificationEnabled
-                ? _value.notificationEnabled
-                : notificationEnabled // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            members: null == members
-                ? _value.members
-                : members // ignore: cast_nullable_to_non_nullable
-                      as List<CommunityChatMemberEntity>,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityChatMembersEntity
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? notificationEnabled = null,Object? members = null,}) {
+  return _then(CommunityChatMembersEntity(
+notificationEnabled: null == notificationEnabled ? _self.notificationEnabled : notificationEnabled // ignore: cast_nullable_to_non_nullable
+as bool,members: null == members ? _self.members : members // ignore: cast_nullable_to_non_nullable
+as List<CommunityChatMemberEntity>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CommunityChatMembersEntity].
+extension CommunityChatMembersEntityPatterns on CommunityChatMembersEntity {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityChatMembersEntity value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityChatMembersEntity() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityChatMembersEntity value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityChatMembersEntity():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityChatMembersEntity value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityChatMembersEntity() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool notificationEnabled,  List<CommunityChatMemberEntity> members)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityChatMembersEntity() when $default != null:
+return $default(_that.notificationEnabled,_that.members);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool notificationEnabled,  List<CommunityChatMemberEntity> members)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityChatMembersEntity():
+return $default(_that.notificationEnabled,_that.members);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool notificationEnabled,  List<CommunityChatMemberEntity> members)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityChatMembersEntity() when $default != null:
+return $default(_that.notificationEnabled,_that.members);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$CommunityChatMembersEntityImplCopyWith<$Res>
-    implements $CommunityChatMembersEntityCopyWith<$Res> {
-  factory _$$CommunityChatMembersEntityImplCopyWith(
-    _$CommunityChatMembersEntityImpl value,
-    $Res Function(_$CommunityChatMembersEntityImpl) then,
-  ) = __$$CommunityChatMembersEntityImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    bool notificationEnabled,
-    List<CommunityChatMemberEntity> members,
-  });
+
+
+class _CommunityChatMembersEntity implements CommunityChatMembersEntity {
+  const _CommunityChatMembersEntity({this.notificationEnabled = true, required  List<CommunityChatMemberEntity> members}): _members = members;
+  
+
+@override@JsonKey() final  bool notificationEnabled;
+ final  List<CommunityChatMemberEntity> _members;
+@override List<CommunityChatMemberEntity> get members {
+  if (_members is EqualUnmodifiableListView) return _members;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_members);
 }
 
-/// @nodoc
-class __$$CommunityChatMembersEntityImplCopyWithImpl<$Res>
-    extends
-        _$CommunityChatMembersEntityCopyWithImpl<
-          $Res,
-          _$CommunityChatMembersEntityImpl
-        >
-    implements _$$CommunityChatMembersEntityImplCopyWith<$Res> {
-  __$$CommunityChatMembersEntityImplCopyWithImpl(
-    _$CommunityChatMembersEntityImpl _value,
-    $Res Function(_$CommunityChatMembersEntityImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityChatMembersEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? notificationEnabled = null, Object? members = null}) {
-    return _then(
-      _$CommunityChatMembersEntityImpl(
-        notificationEnabled: null == notificationEnabled
-            ? _value.notificationEnabled
-            : notificationEnabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        members: null == members
-            ? _value._members
-            : members // ignore: cast_nullable_to_non_nullable
-                  as List<CommunityChatMemberEntity>,
-      ),
-    );
-  }
+/// Create a copy of CommunityChatMembersEntity
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityChatMembersEntityCopyWith<_CommunityChatMembersEntity> get copyWith => __$CommunityChatMembersEntityCopyWithImpl<_CommunityChatMembersEntity>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityChatMembersEntity&&(identical(other.notificationEnabled, notificationEnabled) || other.notificationEnabled == notificationEnabled)&&const DeepCollectionEquality().equals(other.members, _members));
 }
 
-/// @nodoc
 
-class _$CommunityChatMembersEntityImpl implements _CommunityChatMembersEntity {
-  const _$CommunityChatMembersEntityImpl({
-    this.notificationEnabled = true,
-    required final List<CommunityChatMemberEntity> members,
-  }) : _members = members;
+@override
+int get hashCode {
+    return Object.hash(runtimeType,notificationEnabled,const DeepCollectionEquality().hash(_members));
+}
 
-  @override
-  @JsonKey()
-  final bool notificationEnabled;
-  final List<CommunityChatMemberEntity> _members;
-  @override
-  List<CommunityChatMemberEntity> get members {
-    if (_members is EqualUnmodifiableListView) return _members;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_members);
-  }
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'CommunityChatMembersEntity(notificationEnabled: $notificationEnabled, members: $members)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityChatMembersEntityImpl &&
-            (identical(other.notificationEnabled, notificationEnabled) ||
-                other.notificationEnabled == notificationEnabled) &&
-            const DeepCollectionEquality().equals(other._members, _members));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    notificationEnabled,
-    const DeepCollectionEquality().hash(_members),
-  );
-
-  /// Create a copy of CommunityChatMembersEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityChatMembersEntityImplCopyWith<_$CommunityChatMembersEntityImpl>
-  get copyWith =>
-      __$$CommunityChatMembersEntityImplCopyWithImpl<
-        _$CommunityChatMembersEntityImpl
-      >(this, _$identity);
 }
 
-abstract class _CommunityChatMembersEntity
-    implements CommunityChatMembersEntity {
-  const factory _CommunityChatMembersEntity({
-    final bool notificationEnabled,
-    required final List<CommunityChatMemberEntity> members,
-  }) = _$CommunityChatMembersEntityImpl;
 
-  @override
-  bool get notificationEnabled;
-  @override
-  List<CommunityChatMemberEntity> get members;
-
-  /// Create a copy of CommunityChatMembersEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityChatMembersEntityImplCopyWith<_$CommunityChatMembersEntityImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$CommunityChatMembersEntityCopyWith<$Res> implements $CommunityChatMembersEntityCopyWith<$Res> {
+  factory _$CommunityChatMembersEntityCopyWith(_CommunityChatMembersEntity value, $Res Function(_CommunityChatMembersEntity) _then) = __$CommunityChatMembersEntityCopyWithImpl;
+@override @useResult
+$Res call({
+ bool notificationEnabled, List<CommunityChatMemberEntity> members
+});
+
+
+
+
+}
+/// @nodoc
+class __$CommunityChatMembersEntityCopyWithImpl<$Res>
+    implements _$CommunityChatMembersEntityCopyWith<$Res> {
+  __$CommunityChatMembersEntityCopyWithImpl(this._self, this._then);
+
+  final _CommunityChatMembersEntity _self;
+  final $Res Function(_CommunityChatMembersEntity) _then;
+
+/// Create a copy of CommunityChatMembersEntity
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? notificationEnabled = null,Object? members = null,}) {
+  return _then(_CommunityChatMembersEntity(
+notificationEnabled: null == notificationEnabled ? _self.notificationEnabled : notificationEnabled // ignore: cast_nullable_to_non_nullable
+as bool,members: null == members ? _self._members : members // ignore: cast_nullable_to_non_nullable
+as List<CommunityChatMemberEntity>,
+  ));
+}
+
+
+}
+
+// dart format on

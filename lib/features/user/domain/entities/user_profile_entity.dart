@@ -6,7 +6,7 @@ part 'user_profile_entity.freezed.dart';
 ///
 /// `/api/user/me` 에서 가져온 사용자 정보를 나타냅니다.
 @freezed
-class UserProfileEntity with _$UserProfileEntity {
+abstract class UserProfileEntity with _$UserProfileEntity {
   const factory UserProfileEntity({
     /// 사용자 ID
     required int userId,

@@ -6,17 +6,17 @@ part of 'game_state_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ParticipantInfoModelImpl _$$ParticipantInfoModelImplFromJson(
+_ParticipantInfoModel _$ParticipantInfoModelFromJson(
   Map<String, dynamic> json,
-) => _$ParticipantInfoModelImpl(
+) => _ParticipantInfoModel(
   participantId: (json['participantId'] as num).toInt(),
   nickname: json['nickname'] as String,
   team: json['team'] as String,
   status: json['status'] as String,
 );
 
-Map<String, dynamic> _$$ParticipantInfoModelImplToJson(
-  _$ParticipantInfoModelImpl instance,
+Map<String, dynamic> _$ParticipantInfoModelToJson(
+  _ParticipantInfoModel instance,
 ) => <String, dynamic>{
   'participantId': instance.participantId,
   'nickname': instance.nickname,
@@ -24,9 +24,9 @@ Map<String, dynamic> _$$ParticipantInfoModelImplToJson(
   'status': instance.status,
 };
 
-_$RobberLocationInfoModelImpl _$$RobberLocationInfoModelImplFromJson(
+_RobberLocationInfoModel _$RobberLocationInfoModelFromJson(
   Map<String, dynamic> json,
-) => _$RobberLocationInfoModelImpl(
+) => _RobberLocationInfoModel(
   participantId: (json['participantId'] as num).toInt(),
   nickname: json['nickname'] as String,
   latitude: (json['latitude'] as num).toDouble(),
@@ -34,8 +34,8 @@ _$RobberLocationInfoModelImpl _$$RobberLocationInfoModelImplFromJson(
   team: json['team'] as String? ?? 'ROBBER',
 );
 
-Map<String, dynamic> _$$RobberLocationInfoModelImplToJson(
-  _$RobberLocationInfoModelImpl instance,
+Map<String, dynamic> _$RobberLocationInfoModelToJson(
+  _RobberLocationInfoModel instance,
 ) => <String, dynamic>{
   'participantId': instance.participantId,
   'nickname': instance.nickname,
@@ -44,8 +44,8 @@ Map<String, dynamic> _$$RobberLocationInfoModelImplToJson(
   'team': instance.team,
 };
 
-_$GameStateModelImpl _$$GameStateModelImplFromJson(Map<String, dynamic> json) =>
-    _$GameStateModelImpl(
+_GameStateModel _$GameStateModelFromJson(Map<String, dynamic> json) =>
+    _GameStateModel(
       robberLocations:
           (json['robberLocations'] as List<dynamic>?)
               ?.map(
@@ -67,8 +67,8 @@ _$GameStateModelImpl _$$GameStateModelImplFromJson(Map<String, dynamic> json) =>
           ?.toInt(),
     );
 
-Map<String, dynamic> _$$GameStateModelImplToJson(
-  _$GameStateModelImpl instance,
+Map<String, dynamic> _$GameStateModelToJson(
+  _GameStateModel instance,
 ) => <String, dynamic>{
   'robberLocations': instance.robberLocations.map((e) => e.toJson()).toList(),
   'participants': instance.participants.map((e) => e.toJson()).toList(),

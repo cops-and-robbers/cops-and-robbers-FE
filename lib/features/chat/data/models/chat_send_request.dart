@@ -14,7 +14,7 @@ part 'chat_send_request.g.dart';
 /// }
 /// ```
 @freezed
-class ChatSendRequest with _$ChatSendRequest {
+abstract class ChatSendRequest with _$ChatSendRequest {
   const factory ChatSendRequest({
     required String message,
 

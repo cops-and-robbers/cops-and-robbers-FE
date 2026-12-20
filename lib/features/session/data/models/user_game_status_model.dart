@@ -8,7 +8,7 @@ part 'user_game_status_model.g.dart';
 /// `GET /api/user/me/game` 응답 최상위 객체.
 /// [isParticipating]이 false이면 [participationInfo]는 null.
 @freezed
-class UserGameStatusModel with _$UserGameStatusModel {
+abstract class UserGameStatusModel with _$UserGameStatusModel {
   const factory UserGameStatusModel({
     required bool isParticipating,
     UserGameParticipationModel? participationInfo,
@@ -20,7 +20,7 @@ class UserGameStatusModel with _$UserGameStatusModel {
 
 /// 참여 중인 게임의 상세 정보 DTO
 @freezed
-class UserGameParticipationModel with _$UserGameParticipationModel {
+abstract class UserGameParticipationModel with _$UserGameParticipationModel {
   const factory UserGameParticipationModel({
     required int gameId,
     required int participantId,

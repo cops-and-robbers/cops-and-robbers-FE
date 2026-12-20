@@ -21,7 +21,7 @@ part 'login_response_model.g.dart';
 /// }
 /// ```
 @freezed
-class LoginResponseModel with _$LoginResponseModel {
+abstract class LoginResponseModel with _$LoginResponseModel {
   const factory LoginResponseModel({
     /// 사용자 ID
     required int userId,
@@ -51,7 +51,7 @@ class LoginResponseModel with _$LoginResponseModel {
 ///
 /// Access Token과 Refresh Token을 포함합니다.
 @freezed
-class TokensModel with _$TokensModel {
+abstract class TokensModel with _$TokensModel {
   const factory TokensModel({
     /// JWT Access Token
     required String accessToken,

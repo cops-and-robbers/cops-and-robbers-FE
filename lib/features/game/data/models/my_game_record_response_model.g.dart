@@ -6,9 +6,9 @@ part of 'my_game_record_response_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$MyGameRecordResponseModelImpl _$$MyGameRecordResponseModelImplFromJson(
+_MyGameRecordResponseModel _$MyGameRecordResponseModelFromJson(
   Map<String, dynamic> json,
-) => _$MyGameRecordResponseModelImpl(
+) => _MyGameRecordResponseModel(
   nickname: json['nickname'] as String,
   team: json['team'] as String,
   status: json['status'] as String,
@@ -18,8 +18,8 @@ _$MyGameRecordResponseModelImpl _$$MyGameRecordResponseModelImplFromJson(
   isMvp: json['isMvp'] as bool? ?? false,
 );
 
-Map<String, dynamic> _$$MyGameRecordResponseModelImplToJson(
-  _$MyGameRecordResponseModelImpl instance,
+Map<String, dynamic> _$MyGameRecordResponseModelToJson(
+  _MyGameRecordResponseModel instance,
 ) => <String, dynamic>{
   'nickname': instance.nickname,
   'team': instance.team,

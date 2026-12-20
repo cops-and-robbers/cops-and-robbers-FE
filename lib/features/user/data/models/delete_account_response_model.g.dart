@@ -6,10 +6,10 @@ part of 'delete_account_response_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$DeleteAccountResponseModelImpl _$$DeleteAccountResponseModelImplFromJson(
+_DeleteAccountResponseModel _$DeleteAccountResponseModelFromJson(
   Map<String, dynamic> json,
-) => _$DeleteAccountResponseModelImpl(message: json['message'] as String);
+) => _DeleteAccountResponseModel(message: json['message'] as String);
 
-Map<String, dynamic> _$$DeleteAccountResponseModelImplToJson(
-  _$DeleteAccountResponseModelImpl instance,
+Map<String, dynamic> _$DeleteAccountResponseModelToJson(
+  _DeleteAccountResponseModel instance,
 ) => <String, dynamic>{'message': instance.message};

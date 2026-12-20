@@ -14,7 +14,7 @@ part 'in_game_participants_response.g.dart';
 /// - `ALIVE`: 도둑 도주 중
 /// - `JAILED`: 도둑 수감됨
 @freezed
-class InGameParticipant with _$InGameParticipant {
+abstract class InGameParticipant with _$InGameParticipant {
   const factory InGameParticipant({
     /// 참가자 ID
     required int participantId,
@@ -41,7 +41,7 @@ class InGameParticipant with _$InGameParticipant {
 /// }
 /// ```
 @freezed
-class InGameParticipantsResponse with _$InGameParticipantsResponse {
+abstract class InGameParticipantsResponse with _$InGameParticipantsResponse {
   const factory InGameParticipantsResponse({
     /// 경찰 목록
     required List<InGameParticipant> police,

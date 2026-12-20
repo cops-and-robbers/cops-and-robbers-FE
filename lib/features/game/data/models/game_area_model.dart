@@ -16,7 +16,7 @@ enum GameAreaType {
 
 /// 위도/경도 좌표 DTO
 @freezed
-class LatLngModel with _$LatLngModel {
+abstract class LatLngModel with _$LatLngModel {
   const factory LatLngModel({
     required double latitude,
     required double longitude,
@@ -28,7 +28,7 @@ class LatLngModel with _$LatLngModel {
 
 /// 원형 구역 DTO (areaType == CIRCLE 전용)
 @freezed
-class CircleAreaModel with _$CircleAreaModel {
+abstract class CircleAreaModel with _$CircleAreaModel {
   const factory CircleAreaModel({
     required LatLngModel playgroundCenter,
     required double playgroundRadiusInMeters,
@@ -42,7 +42,7 @@ class CircleAreaModel with _$CircleAreaModel {
 
 /// 다각형 구역 DTO (areaType == POLYGON 전용)
 @freezed
-class PolygonAreaModel with _$PolygonAreaModel {
+abstract class PolygonAreaModel with _$PolygonAreaModel {
   const factory PolygonAreaModel({
     required List<LatLngModel> playgroundPolygon,
     List<LatLngModel>? jailPolygon,
@@ -57,7 +57,7 @@ class PolygonAreaModel with _$PolygonAreaModel {
 /// `GET /api/games/{gameId}/area` 응답 (v2.13.0 areaType 중첩 구조).
 /// areaType에 해당하는 객체(circle/polygon) 하나만 채워진다.
 @freezed
-class GameAreaModel with _$GameAreaModel {
+abstract class GameAreaModel with _$GameAreaModel {
   const factory GameAreaModel({
     required GameAreaType areaType,
     CircleAreaModel? circle,

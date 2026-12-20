@@ -6,7 +6,7 @@ part 'session_settings.freezed.dart';
 ///
 /// 참여 인원, 라운드 시간, 위치 공유 간격 등 게임 설정을 표현합니다.
 @freezed
-class SessionSettings with _$SessionSettings {
+abstract class SessionSettings with _$SessionSettings {
   const factory SessionSettings({
     required int maxPlayers,
     required int roundTimeMinutes,

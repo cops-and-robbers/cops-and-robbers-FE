@@ -5,7 +5,7 @@ part 'ping_message_dto.g.dart';
 
 /// 서버 핑 수신 payload (`/subscribe/game/{gameId}/ping/{team}`)
 @freezed
-class PingMessageDto with _$PingMessageDto {
+abstract class PingMessageDto with _$PingMessageDto {
   const factory PingMessageDto({
     required String id, // 서버 UUID
     required int gameId,
@@ -21,7 +21,7 @@ class PingMessageDto with _$PingMessageDto {
 
 /// 핑 위치 정보 DTO
 @freezed
-class PingLocationDto with _$PingLocationDto {
+abstract class PingLocationDto with _$PingLocationDto {
   const factory PingLocationDto({
     required double latitude,
     required double longitude,
@@ -33,7 +33,7 @@ class PingLocationDto with _$PingLocationDto {
 
 /// 핑 발신자 정보 DTO
 @freezed
-class PingSenderDto with _$PingSenderDto {
+abstract class PingSenderDto with _$PingSenderDto {
   const factory PingSenderDto({
     required int participantId,
     required String nickname,

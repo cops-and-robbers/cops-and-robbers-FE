@@ -6,9 +6,9 @@ part of 'session_creation_draft_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$SessionCreationDraftModelImpl _$$SessionCreationDraftModelImplFromJson(
+_SessionCreationDraftModel _$SessionCreationDraftModelFromJson(
   Map<String, dynamic> json,
-) => _$SessionCreationDraftModelImpl(
+) => _SessionCreationDraftModel(
   gameMode: json['gameMode'] as String?,
   playgroundCenter: const LatLngConverter().fromJson(
     json['playgroundCenter'] as Map<String, dynamic>?,
@@ -37,8 +37,8 @@ _$SessionCreationDraftModelImpl _$$SessionCreationDraftModelImplFromJson(
   startChaserCount: (json['startChaserCount'] as num?)?.toInt(),
 );
 
-Map<String, dynamic> _$$SessionCreationDraftModelImplToJson(
-  _$SessionCreationDraftModelImpl instance,
+Map<String, dynamic> _$SessionCreationDraftModelToJson(
+  _SessionCreationDraftModel instance,
 ) => <String, dynamic>{
   'gameMode': instance.gameMode,
   'playgroundCenter': const LatLngConverter().toJson(instance.playgroundCenter),

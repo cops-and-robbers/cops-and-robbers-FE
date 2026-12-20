@@ -7,7 +7,7 @@ part 'notice_entity.freezed.dart';
 /// UI가 직접 보는 형태. DTO에서 사용하지 않는 필드(`updatedAt`)는 제외.
 /// JSON 직렬화 미지원(외부 의존성 없음).
 @freezed
-class NoticeEntity with _$NoticeEntity {
+abstract class NoticeEntity with _$NoticeEntity {
   const factory NoticeEntity({
     required int id,
     required String title,
@@ -29,7 +29,7 @@ class NoticeEntity with _$NoticeEntity {
 /// `NoticesNotifier`의 상태(`AsyncValue<NoticePageEntity>`)로 사용된다.
 /// `currentPage`는 0-based.
 @freezed
-class NoticePageEntity with _$NoticePageEntity {
+abstract class NoticePageEntity with _$NoticePageEntity {
   const factory NoticePageEntity({
     required List<NoticeEntity> items,
     required int currentPage,

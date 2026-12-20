@@ -10,7 +10,7 @@ part 'community_notification_model.g.dart';
 /// [type]을 enum이 아니라 `String`으로 받는 이유는 `CommunityPostStatus`와 같다
 /// — 도메인 변환은 Repository 경계(`community_wire.dart`)에서 한다.
 @freezed
-class CommunityNotificationResponseModel
+abstract class CommunityNotificationResponseModel
     with _$CommunityNotificationResponseModel {
   const factory CommunityNotificationResponseModel({
     required int id,
@@ -33,7 +33,7 @@ class CommunityNotificationResponseModel
 ///
 /// 커서가 평평한 정수라 [CommunityScrapListResponseModel]과 같은 봉투 모양이다.
 @freezed
-class CommunityNotificationListResponseModel
+abstract class CommunityNotificationListResponseModel
     with _$CommunityNotificationListResponseModel {
   const factory CommunityNotificationListResponseModel({
     required List<CommunityNotificationResponseModel> content,
@@ -50,7 +50,7 @@ class CommunityNotificationListResponseModel
 ///
 /// 백엔드 스키마: api-docs.json#CommunityNotificationUnreadCountResponse (v2.27.0)
 @freezed
-class CommunityNotificationUnreadCountResponseModel
+abstract class CommunityNotificationUnreadCountResponseModel
     with _$CommunityNotificationUnreadCountResponseModel {
   const factory CommunityNotificationUnreadCountResponseModel({
     required int unreadCount,

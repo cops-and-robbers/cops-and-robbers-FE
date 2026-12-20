@@ -6,9 +6,9 @@ part of 'create_session_response.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$CreateSessionResponseImpl _$$CreateSessionResponseImplFromJson(
+_CreateSessionResponse _$CreateSessionResponseFromJson(
   Map<String, dynamic> json,
-) => _$CreateSessionResponseImpl(
+) => _CreateSessionResponse(
   gameId: (json['gameId'] as num).toInt(),
   inviteCode: json['inviteCode'] as String,
   status: json['status'] as String,
@@ -20,8 +20,8 @@ _$CreateSessionResponseImpl _$$CreateSessionResponseImplFromJson(
   createdAt: DateTime.parse(json['createdAt'] as String),
 );
 
-Map<String, dynamic> _$$CreateSessionResponseImplToJson(
-  _$CreateSessionResponseImpl instance,
+Map<String, dynamic> _$CreateSessionResponseToJson(
+  _CreateSessionResponse instance,
 ) => <String, dynamic>{
   'gameId': instance.gameId,
   'inviteCode': instance.inviteCode,

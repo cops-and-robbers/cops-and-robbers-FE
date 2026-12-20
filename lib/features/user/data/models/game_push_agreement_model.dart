@@ -7,7 +7,8 @@ part 'game_push_agreement_model.g.dart';
 ///
 /// `GET /api/user/agreements/game-push` 응답.
 @freezed
-class GamePushAgreementResponseModel with _$GamePushAgreementResponseModel {
+abstract class GamePushAgreementResponseModel
+    with _$GamePushAgreementResponseModel {
   const factory GamePushAgreementResponseModel({required bool allowGamePush}) =
       _GamePushAgreementResponseModel;
 
@@ -19,7 +20,8 @@ class GamePushAgreementResponseModel with _$GamePushAgreementResponseModel {
 ///
 /// `PUT /api/user/agreements/game-push` 요청 바디.
 @freezed
-class GamePushAgreementRequestModel with _$GamePushAgreementRequestModel {
+abstract class GamePushAgreementRequestModel
+    with _$GamePushAgreementRequestModel {
   const factory GamePushAgreementRequestModel({required bool allowGamePush}) =
       _GamePushAgreementRequestModel;
 

@@ -6,9 +6,9 @@ part of 'agreement_response_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$AgreementResponseModelImpl _$$AgreementResponseModelImplFromJson(
+_AgreementResponseModel _$AgreementResponseModelFromJson(
   Map<String, dynamic> json,
-) => _$AgreementResponseModelImpl(
+) => _AgreementResponseModel(
   termsOfServiceAgreed: json['termsOfServiceAgreed'] as bool,
   privacyPolicyAgreed: json['privacyPolicyAgreed'] as bool,
   locationTermsAgreed: json['locationTermsAgreed'] as bool,
@@ -17,8 +17,8 @@ _$AgreementResponseModelImpl _$$AgreementResponseModelImplFromJson(
   marketingAgreedAt: json['marketingAgreedAt'] as String?,
 );
 
-Map<String, dynamic> _$$AgreementResponseModelImplToJson(
-  _$AgreementResponseModelImpl instance,
+Map<String, dynamic> _$AgreementResponseModelToJson(
+  _AgreementResponseModel instance,
 ) => <String, dynamic>{
   'termsOfServiceAgreed': instance.termsOfServiceAgreed,
   'privacyPolicyAgreed': instance.privacyPolicyAgreed,

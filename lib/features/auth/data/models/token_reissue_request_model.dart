@@ -7,7 +7,7 @@ part 'token_reissue_request_model.g.dart';
 ///
 /// `POST /api/auth/reissue` 요청 바디
 @freezed
-class TokenReissueRequestModel with _$TokenReissueRequestModel {
+abstract class TokenReissueRequestModel with _$TokenReissueRequestModel {
   const factory TokenReissueRequestModel({
     /// Refresh Token
     required String refreshToken,

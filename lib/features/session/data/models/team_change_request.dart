@@ -16,7 +16,7 @@ part 'team_change_request.g.dart';
 /// }
 /// ```
 @freezed
-class TeamChangeRequest with _$TeamChangeRequest {
+abstract class TeamChangeRequest with _$TeamChangeRequest {
   const factory TeamChangeRequest({
     /// 변경할 팀 ("POLICE" 또는 "ROBBER")
     /// 앱 값(POLICE/ROBBER)을 서버 새 값(CHASER/RUNNER)으로 보낸다 (BE #254)

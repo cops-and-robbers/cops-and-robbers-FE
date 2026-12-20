@@ -39,7 +39,7 @@ part 'game_create_request_model.g.dart';
 /// }
 /// ```
 @freezed
-class GameCreateRequestModel with _$GameCreateRequestModel {
+abstract class GameCreateRequestModel with _$GameCreateRequestModel {
   const factory GameCreateRequestModel({
     /// 게임 모드 (최상위 키, 서버 값 COPS_AND_ROBBERS / TAG)
     @JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson)
@@ -63,7 +63,7 @@ String gameModeToJson(GameMode mode) => mode.toJson();
 ///
 /// areaType에 해당하는 객체 하나만 채워 전송한다. null 필드는 직렬화에서 제외.
 @freezed
-class GameAreaRequestModel with _$GameAreaRequestModel {
+abstract class GameAreaRequestModel with _$GameAreaRequestModel {
   const factory GameAreaRequestModel({
     required GameAreaType areaType,
     @JsonKey(includeIfNull: false) CircleAreaRequestModel? circle,
@@ -76,7 +76,7 @@ class GameAreaRequestModel with _$GameAreaRequestModel {
 
 /// 원형 구역 요청 DTO
 @freezed
-class CircleAreaRequestModel with _$CircleAreaRequestModel {
+abstract class CircleAreaRequestModel with _$CircleAreaRequestModel {
   const factory CircleAreaRequestModel({
     /// 플레이그라운드 중심 좌표
     required CoordinatesRequestModel playgroundCenter,
@@ -98,7 +98,7 @@ class CircleAreaRequestModel with _$CircleAreaRequestModel {
 
 /// 다각형 구역 요청 DTO (꼭짓점은 경계 순서로 정렬된 상태로 전송)
 @freezed
-class PolygonAreaRequestModel with _$PolygonAreaRequestModel {
+abstract class PolygonAreaRequestModel with _$PolygonAreaRequestModel {
   const factory PolygonAreaRequestModel({
     /// 플레이그라운드 꼭짓점 좌표 목록
     required List<CoordinatesRequestModel> playgroundPolygon,
@@ -115,7 +115,7 @@ class PolygonAreaRequestModel with _$PolygonAreaRequestModel {
 ///
 /// 위도(latitude)와 경도(longitude)를 포함합니다.
 @freezed
-class CoordinatesRequestModel with _$CoordinatesRequestModel {
+abstract class CoordinatesRequestModel with _$CoordinatesRequestModel {
   const factory CoordinatesRequestModel({
     /// 위도
     required double latitude,
@@ -132,7 +132,7 @@ class CoordinatesRequestModel with _$CoordinatesRequestModel {
 ///
 /// 라운드 시간, 위치 공개 주기, 경찰 대기 시간, 최대 참여 인원을 포함합니다.
 @freezed
-class GameSettingsRequestModel with _$GameSettingsRequestModel {
+abstract class GameSettingsRequestModel with _$GameSettingsRequestModel {
   const factory GameSettingsRequestModel({
     /// 라운드 시간 (10~180분)
     required int roundDurationMinutes,

@@ -9,7 +9,7 @@ part 'community_push_agreement_model.g.dart';
 /// 계약에 `required`가 없어 게임 푸시 DTO와 달리 기본값을 둔다 —
 /// 가입 기본값이 동의(true)다.
 @freezed
-class CommunityPushAgreementResponseModel
+abstract class CommunityPushAgreementResponseModel
     with _$CommunityPushAgreementResponseModel {
   const factory CommunityPushAgreementResponseModel({
     @Default(true) bool allowCommunityPush,
@@ -25,7 +25,7 @@ class CommunityPushAgreementResponseModel
 /// `PUT /api/user/agreements/community-push` 요청 바디. 끄면 푸시만 오지 않고
 /// 알림함에는 그대로 쌓인다 — 게시글별·댓글별 설정과 독립이다.
 @freezed
-class CommunityPushAgreementRequestModel
+abstract class CommunityPushAgreementRequestModel
     with _$CommunityPushAgreementRequestModel {
   const factory CommunityPushAgreementRequestModel({
     required bool allowCommunityPush,

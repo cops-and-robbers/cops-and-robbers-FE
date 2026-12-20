@@ -25,7 +25,7 @@ part 'my_game_record_response_model.g.dart';
 /// }
 /// ```
 @freezed
-class MyGameRecordResponseModel with _$MyGameRecordResponseModel {
+abstract class MyGameRecordResponseModel with _$MyGameRecordResponseModel {
   const factory MyGameRecordResponseModel({
     /// 게임 시작 시점 닉네임
     required String nickname,

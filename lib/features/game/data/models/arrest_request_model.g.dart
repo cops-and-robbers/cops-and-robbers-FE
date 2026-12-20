@@ -6,12 +6,10 @@ part of 'arrest_request_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ArrestRequestModelImpl _$$ArrestRequestModelImplFromJson(
-  Map<String, dynamic> json,
-) => _$ArrestRequestModelImpl(
-  robberParticipantId: (json['runnerParticipantId'] as num).toInt(),
-);
+_ArrestRequestModel _$ArrestRequestModelFromJson(Map<String, dynamic> json) =>
+    _ArrestRequestModel(
+      robberParticipantId: (json['runnerParticipantId'] as num).toInt(),
+    );
 
-Map<String, dynamic> _$$ArrestRequestModelImplToJson(
-  _$ArrestRequestModelImpl instance,
-) => <String, dynamic>{'runnerParticipantId': instance.robberParticipantId};
+Map<String, dynamic> _$ArrestRequestModelToJson(_ArrestRequestModel instance) =>
+    <String, dynamic>{'runnerParticipantId': instance.robberParticipantId};

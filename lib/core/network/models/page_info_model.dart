@@ -10,7 +10,7 @@ part 'page_info_model.g.dart';
 /// feature가 아니라 core에 둔다.
 /// [number]는 0-based 페이지 인덱스.
 @freezed
-class PageInfoModel with _$PageInfoModel {
+abstract class PageInfoModel with _$PageInfoModel {
   const factory PageInfoModel({
     required int size,
     required int number,

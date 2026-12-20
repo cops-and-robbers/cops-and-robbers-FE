@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'agreement_request_model.dart';
@@ -9,272 +9,294 @@ part of 'agreement_request_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-AgreementRequestModel _$AgreementRequestModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _AgreementRequestModel.fromJson(json);
-}
 
 /// @nodoc
 mixin _$AgreementRequestModel {
-  /// 이용약관 동의 여부 (필수)
-  bool get termsOfService => throw _privateConstructorUsedError;
 
-  /// 개인정보 처리방침 동의 여부 (필수)
-  bool get privacyPolicy => throw _privateConstructorUsedError;
-
-  /// 위치정보 이용약관 동의 여부 (필수)
-  bool get locationTerms => throw _privateConstructorUsedError;
-
-  /// 마케팅 수신 동의 여부 (선택)
-  bool get marketing => throw _privateConstructorUsedError;
+/// 이용약관 동의 여부 (필수)
+ bool get termsOfService;/// 개인정보 처리방침 동의 여부 (필수)
+ bool get privacyPolicy;/// 위치정보 이용약관 동의 여부 (필수)
+ bool get locationTerms;/// 마케팅 수신 동의 여부 (선택)
+ bool get marketing;
+/// Create a copy of AgreementRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AgreementRequestModelCopyWith<AgreementRequestModel> get copyWith => _$AgreementRequestModelCopyWithImpl<AgreementRequestModel>(this as AgreementRequestModel, _$identity);
 
   /// Serializes this AgreementRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of AgreementRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $AgreementRequestModelCopyWith<AgreementRequestModel> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as AgreementRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AgreementRequestModel&&(identical(other.termsOfService, _this.termsOfService) || other.termsOfService == _this.termsOfService)&&(identical(other.privacyPolicy, _this.privacyPolicy) || other.privacyPolicy == _this.privacyPolicy)&&(identical(other.locationTerms, _this.locationTerms) || other.locationTerms == _this.locationTerms)&&(identical(other.marketing, _this.marketing) || other.marketing == _this.marketing));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as AgreementRequestModel;
+  return Object.hash(runtimeType,_this.termsOfService,_this.privacyPolicy,_this.locationTerms,_this.marketing);
+}
+
+@override
+String toString() {
+  final _this = this as AgreementRequestModel;
+  return 'AgreementRequestModel(termsOfService: ${_this.termsOfService}, privacyPolicy: ${_this.privacyPolicy}, locationTerms: ${_this.locationTerms}, marketing: ${_this.marketing})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $AgreementRequestModelCopyWith<$Res> {
-  factory $AgreementRequestModelCopyWith(
-    AgreementRequestModel value,
-    $Res Function(AgreementRequestModel) then,
-  ) = _$AgreementRequestModelCopyWithImpl<$Res, AgreementRequestModel>;
-  @useResult
-  $Res call({
-    bool termsOfService,
-    bool privacyPolicy,
-    bool locationTerms,
-    bool marketing,
-  });
-}
+abstract mixin class $AgreementRequestModelCopyWith<$Res>  {
+  factory $AgreementRequestModelCopyWith(AgreementRequestModel value, $Res Function(AgreementRequestModel) _then) = _$AgreementRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ bool termsOfService, bool privacyPolicy, bool locationTerms, bool marketing
+});
 
+
+
+
+}
 /// @nodoc
-class _$AgreementRequestModelCopyWithImpl<
-  $Res,
-  $Val extends AgreementRequestModel
->
+class _$AgreementRequestModelCopyWithImpl<$Res>
     implements $AgreementRequestModelCopyWith<$Res> {
-  _$AgreementRequestModelCopyWithImpl(this._value, this._then);
+  _$AgreementRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final AgreementRequestModel _self;
+  final $Res Function(AgreementRequestModel) _then;
 
-  /// Create a copy of AgreementRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? termsOfService = null,
-    Object? privacyPolicy = null,
-    Object? locationTerms = null,
-    Object? marketing = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            termsOfService: null == termsOfService
-                ? _value.termsOfService
-                : termsOfService // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            privacyPolicy: null == privacyPolicy
-                ? _value.privacyPolicy
-                : privacyPolicy // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            locationTerms: null == locationTerms
-                ? _value.locationTerms
-                : locationTerms // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            marketing: null == marketing
-                ? _value.marketing
-                : marketing // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of AgreementRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? termsOfService = null,Object? privacyPolicy = null,Object? locationTerms = null,Object? marketing = null,}) {
+  return _then(AgreementRequestModel(
+termsOfService: null == termsOfService ? _self.termsOfService : termsOfService // ignore: cast_nullable_to_non_nullable
+as bool,privacyPolicy: null == privacyPolicy ? _self.privacyPolicy : privacyPolicy // ignore: cast_nullable_to_non_nullable
+as bool,locationTerms: null == locationTerms ? _self.locationTerms : locationTerms // ignore: cast_nullable_to_non_nullable
+as bool,marketing: null == marketing ? _self.marketing : marketing // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
 }
 
-/// @nodoc
-abstract class _$$AgreementRequestModelImplCopyWith<$Res>
-    implements $AgreementRequestModelCopyWith<$Res> {
-  factory _$$AgreementRequestModelImplCopyWith(
-    _$AgreementRequestModelImpl value,
-    $Res Function(_$AgreementRequestModelImpl) then,
-  ) = __$$AgreementRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    bool termsOfService,
-    bool privacyPolicy,
-    bool locationTerms,
-    bool marketing,
-  });
 }
 
-/// @nodoc
-class __$$AgreementRequestModelImplCopyWithImpl<$Res>
-    extends
-        _$AgreementRequestModelCopyWithImpl<$Res, _$AgreementRequestModelImpl>
-    implements _$$AgreementRequestModelImplCopyWith<$Res> {
-  __$$AgreementRequestModelImplCopyWithImpl(
-    _$AgreementRequestModelImpl _value,
-    $Res Function(_$AgreementRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of AgreementRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? termsOfService = null,
-    Object? privacyPolicy = null,
-    Object? locationTerms = null,
-    Object? marketing = null,
-  }) {
-    return _then(
-      _$AgreementRequestModelImpl(
-        termsOfService: null == termsOfService
-            ? _value.termsOfService
-            : termsOfService // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        privacyPolicy: null == privacyPolicy
-            ? _value.privacyPolicy
-            : privacyPolicy // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        locationTerms: null == locationTerms
-            ? _value.locationTerms
-            : locationTerms // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        marketing: null == marketing
-            ? _value.marketing
-            : marketing // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [AgreementRequestModel].
+extension AgreementRequestModelPatterns on AgreementRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AgreementRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AgreementRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AgreementRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _AgreementRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AgreementRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AgreementRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool termsOfService,  bool privacyPolicy,  bool locationTerms,  bool marketing)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AgreementRequestModel() when $default != null:
+return $default(_that.termsOfService,_that.privacyPolicy,_that.locationTerms,_that.marketing);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool termsOfService,  bool privacyPolicy,  bool locationTerms,  bool marketing)  $default,) {final _that = this;
+switch (_that) {
+case _AgreementRequestModel():
+return $default(_that.termsOfService,_that.privacyPolicy,_that.locationTerms,_that.marketing);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool termsOfService,  bool privacyPolicy,  bool locationTerms,  bool marketing)?  $default,) {final _that = this;
+switch (_that) {
+case _AgreementRequestModel() when $default != null:
+return $default(_that.termsOfService,_that.privacyPolicy,_that.locationTerms,_that.marketing);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$AgreementRequestModelImpl implements _AgreementRequestModel {
-  const _$AgreementRequestModelImpl({
-    required this.termsOfService,
-    required this.privacyPolicy,
-    required this.locationTerms,
-    required this.marketing,
-  });
 
-  factory _$AgreementRequestModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$AgreementRequestModelImplFromJson(json);
+class _AgreementRequestModel implements AgreementRequestModel {
+  const _AgreementRequestModel({required this.termsOfService, required this.privacyPolicy, required this.locationTerms, required this.marketing});
+  factory _AgreementRequestModel.fromJson(Map<String, dynamic> json) => _$AgreementRequestModelFromJson(json);
 
-  /// 이용약관 동의 여부 (필수)
-  @override
-  final bool termsOfService;
+/// 이용약관 동의 여부 (필수)
+@override final  bool termsOfService;
+/// 개인정보 처리방침 동의 여부 (필수)
+@override final  bool privacyPolicy;
+/// 위치정보 이용약관 동의 여부 (필수)
+@override final  bool locationTerms;
+/// 마케팅 수신 동의 여부 (선택)
+@override final  bool marketing;
 
-  /// 개인정보 처리방침 동의 여부 (필수)
-  @override
-  final bool privacyPolicy;
+/// Create a copy of AgreementRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AgreementRequestModelCopyWith<_AgreementRequestModel> get copyWith => __$AgreementRequestModelCopyWithImpl<_AgreementRequestModel>(this, _$identity);
 
-  /// 위치정보 이용약관 동의 여부 (필수)
-  @override
-  final bool locationTerms;
+@override
+Map<String, dynamic> toJson() {
+  return _$AgreementRequestModelToJson(this, );
+}
 
-  /// 마케팅 수신 동의 여부 (선택)
-  @override
-  final bool marketing;
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AgreementRequestModel&&(identical(other.termsOfService, termsOfService) || other.termsOfService == termsOfService)&&(identical(other.privacyPolicy, privacyPolicy) || other.privacyPolicy == privacyPolicy)&&(identical(other.locationTerms, locationTerms) || other.locationTerms == locationTerms)&&(identical(other.marketing, marketing) || other.marketing == marketing));
+}
 
-  @override
-  String toString() {
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,termsOfService,privacyPolicy,locationTerms,marketing);
+}
+
+@override
+String toString() {
     return 'AgreementRequestModel(termsOfService: $termsOfService, privacyPolicy: $privacyPolicy, locationTerms: $locationTerms, marketing: $marketing)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AgreementRequestModelImpl &&
-            (identical(other.termsOfService, termsOfService) ||
-                other.termsOfService == termsOfService) &&
-            (identical(other.privacyPolicy, privacyPolicy) ||
-                other.privacyPolicy == privacyPolicy) &&
-            (identical(other.locationTerms, locationTerms) ||
-                other.locationTerms == locationTerms) &&
-            (identical(other.marketing, marketing) ||
-                other.marketing == marketing));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    termsOfService,
-    privacyPolicy,
-    locationTerms,
-    marketing,
-  );
-
-  /// Create a copy of AgreementRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AgreementRequestModelImplCopyWith<_$AgreementRequestModelImpl>
-  get copyWith =>
-      __$$AgreementRequestModelImplCopyWithImpl<_$AgreementRequestModelImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$AgreementRequestModelImplToJson(this);
-  }
 }
 
-abstract class _AgreementRequestModel implements AgreementRequestModel {
-  const factory _AgreementRequestModel({
-    required final bool termsOfService,
-    required final bool privacyPolicy,
-    required final bool locationTerms,
-    required final bool marketing,
-  }) = _$AgreementRequestModelImpl;
 
-  factory _AgreementRequestModel.fromJson(Map<String, dynamic> json) =
-      _$AgreementRequestModelImpl.fromJson;
-
-  /// 이용약관 동의 여부 (필수)
-  @override
-  bool get termsOfService;
-
-  /// 개인정보 처리방침 동의 여부 (필수)
-  @override
-  bool get privacyPolicy;
-
-  /// 위치정보 이용약관 동의 여부 (필수)
-  @override
-  bool get locationTerms;
-
-  /// 마케팅 수신 동의 여부 (선택)
-  @override
-  bool get marketing;
-
-  /// Create a copy of AgreementRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$AgreementRequestModelImplCopyWith<_$AgreementRequestModelImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$AgreementRequestModelCopyWith<$Res> implements $AgreementRequestModelCopyWith<$Res> {
+  factory _$AgreementRequestModelCopyWith(_AgreementRequestModel value, $Res Function(_AgreementRequestModel) _then) = __$AgreementRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ bool termsOfService, bool privacyPolicy, bool locationTerms, bool marketing
+});
+
+
+
+
+}
+/// @nodoc
+class __$AgreementRequestModelCopyWithImpl<$Res>
+    implements _$AgreementRequestModelCopyWith<$Res> {
+  __$AgreementRequestModelCopyWithImpl(this._self, this._then);
+
+  final _AgreementRequestModel _self;
+  final $Res Function(_AgreementRequestModel) _then;
+
+/// Create a copy of AgreementRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? termsOfService = null,Object? privacyPolicy = null,Object? locationTerms = null,Object? marketing = null,}) {
+  return _then(_AgreementRequestModel(
+termsOfService: null == termsOfService ? _self.termsOfService : termsOfService // ignore: cast_nullable_to_non_nullable
+as bool,privacyPolicy: null == privacyPolicy ? _self.privacyPolicy : privacyPolicy // ignore: cast_nullable_to_non_nullable
+as bool,locationTerms: null == locationTerms ? _self.locationTerms : locationTerms // ignore: cast_nullable_to_non_nullable
+as bool,marketing: null == marketing ? _self.marketing : marketing // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+// dart format on

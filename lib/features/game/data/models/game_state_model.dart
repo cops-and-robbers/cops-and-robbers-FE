@@ -9,7 +9,7 @@ part 'game_state_model.g.dart';
 /// team: "POLICE" | "ROBBER"
 /// status: "WAITING" | "ALIVE" | "JAILED" | "POLICE_WAITING"
 @freezed
-class ParticipantInfoModel with _$ParticipantInfoModel {
+abstract class ParticipantInfoModel with _$ParticipantInfoModel {
   const factory ParticipantInfoModel({
     required int participantId,
     required String nickname,
@@ -26,7 +26,7 @@ class ParticipantInfoModel with _$ParticipantInfoModel {
 /// `GET /api/games/{gameId}/state` 응답의 `robberLocations` 항목.
 /// 가장 최근 위치 공개 주기 기준 생존 도둑 위치 목록 (JAILED 제외).
 @freezed
-class RobberLocationInfoModel with _$RobberLocationInfoModel {
+abstract class RobberLocationInfoModel with _$RobberLocationInfoModel {
   const factory RobberLocationInfoModel({
     required int participantId,
     required String nickname,
@@ -47,7 +47,7 @@ class RobberLocationInfoModel with _$RobberLocationInfoModel {
 /// - robberLocations: 경찰 대기 중이거나 첫 공개 전이면 빈 배열
 /// - participants: 전체 참여자 팀·상태 목록
 @freezed
-class GameStateModel with _$GameStateModel {
+abstract class GameStateModel with _$GameStateModel {
   const factory GameStateModel({
     @Default([]) List<RobberLocationInfoModel> robberLocations,
     @Default([]) List<ParticipantInfoModel> participants,

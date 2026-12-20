@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'game_state_model.dart';
@@ -9,780 +9,865 @@ part of 'game_state_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-ParticipantInfoModel _$ParticipantInfoModelFromJson(Map<String, dynamic> json) {
-  return _ParticipantInfoModel.fromJson(json);
-}
 
 /// @nodoc
 mixin _$ParticipantInfoModel {
-  int get participantId => throw _privateConstructorUsedError;
-  String get nickname => throw _privateConstructorUsedError;
-  String get team => throw _privateConstructorUsedError;
-  String get status => throw _privateConstructorUsedError;
+
+ int get participantId; String get nickname; String get team; String get status;
+/// Create a copy of ParticipantInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ParticipantInfoModelCopyWith<ParticipantInfoModel> get copyWith => _$ParticipantInfoModelCopyWithImpl<ParticipantInfoModel>(this as ParticipantInfoModel, _$identity);
 
   /// Serializes this ParticipantInfoModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of ParticipantInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $ParticipantInfoModelCopyWith<ParticipantInfoModel> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ParticipantInfoModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParticipantInfoModel&&(identical(other.participantId, _this.participantId) || other.participantId == _this.participantId)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname)&&(identical(other.team, _this.team) || other.team == _this.team)&&(identical(other.status, _this.status) || other.status == _this.status));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ParticipantInfoModel;
+  return Object.hash(runtimeType,_this.participantId,_this.nickname,_this.team,_this.status);
+}
+
+@override
+String toString() {
+  final _this = this as ParticipantInfoModel;
+  return 'ParticipantInfoModel(participantId: ${_this.participantId}, nickname: ${_this.nickname}, team: ${_this.team}, status: ${_this.status})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ParticipantInfoModelCopyWith<$Res> {
-  factory $ParticipantInfoModelCopyWith(
-    ParticipantInfoModel value,
-    $Res Function(ParticipantInfoModel) then,
-  ) = _$ParticipantInfoModelCopyWithImpl<$Res, ParticipantInfoModel>;
-  @useResult
-  $Res call({int participantId, String nickname, String team, String status});
-}
+abstract mixin class $ParticipantInfoModelCopyWith<$Res>  {
+  factory $ParticipantInfoModelCopyWith(ParticipantInfoModel value, $Res Function(ParticipantInfoModel) _then) = _$ParticipantInfoModelCopyWithImpl;
+@useResult
+$Res call({
+ int participantId, String nickname, String team, String status
+});
 
+
+
+
+}
 /// @nodoc
-class _$ParticipantInfoModelCopyWithImpl<
-  $Res,
-  $Val extends ParticipantInfoModel
->
+class _$ParticipantInfoModelCopyWithImpl<$Res>
     implements $ParticipantInfoModelCopyWith<$Res> {
-  _$ParticipantInfoModelCopyWithImpl(this._value, this._then);
+  _$ParticipantInfoModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final ParticipantInfoModel _self;
+  final $Res Function(ParticipantInfoModel) _then;
 
-  /// Create a copy of ParticipantInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? participantId = null,
-    Object? nickname = null,
-    Object? team = null,
-    Object? status = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            participantId: null == participantId
-                ? _value.participantId
-                : participantId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            nickname: null == nickname
-                ? _value.nickname
-                : nickname // ignore: cast_nullable_to_non_nullable
-                      as String,
-            team: null == team
-                ? _value.team
-                : team // ignore: cast_nullable_to_non_nullable
-                      as String,
-            status: null == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of ParticipantInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? participantId = null,Object? nickname = null,Object? team = null,Object? status = null,}) {
+  return _then(ParticipantInfoModel(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$ParticipantInfoModelImplCopyWith<$Res>
-    implements $ParticipantInfoModelCopyWith<$Res> {
-  factory _$$ParticipantInfoModelImplCopyWith(
-    _$ParticipantInfoModelImpl value,
-    $Res Function(_$ParticipantInfoModelImpl) then,
-  ) = __$$ParticipantInfoModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int participantId, String nickname, String team, String status});
 }
 
-/// @nodoc
-class __$$ParticipantInfoModelImplCopyWithImpl<$Res>
-    extends _$ParticipantInfoModelCopyWithImpl<$Res, _$ParticipantInfoModelImpl>
-    implements _$$ParticipantInfoModelImplCopyWith<$Res> {
-  __$$ParticipantInfoModelImplCopyWithImpl(
-    _$ParticipantInfoModelImpl _value,
-    $Res Function(_$ParticipantInfoModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of ParticipantInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? participantId = null,
-    Object? nickname = null,
-    Object? team = null,
-    Object? status = null,
-  }) {
-    return _then(
-      _$ParticipantInfoModelImpl(
-        participantId: null == participantId
-            ? _value.participantId
-            : participantId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        nickname: null == nickname
-            ? _value.nickname
-            : nickname // ignore: cast_nullable_to_non_nullable
-                  as String,
-        team: null == team
-            ? _value.team
-            : team // ignore: cast_nullable_to_non_nullable
-                  as String,
-        status: null == status
-            ? _value.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [ParticipantInfoModel].
+extension ParticipantInfoModelPatterns on ParticipantInfoModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ParticipantInfoModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ParticipantInfoModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ParticipantInfoModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _ParticipantInfoModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ParticipantInfoModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ParticipantInfoModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int participantId,  String nickname,  String team,  String status)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ParticipantInfoModel() when $default != null:
+return $default(_that.participantId,_that.nickname,_that.team,_that.status);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int participantId,  String nickname,  String team,  String status)  $default,) {final _that = this;
+switch (_that) {
+case _ParticipantInfoModel():
+return $default(_that.participantId,_that.nickname,_that.team,_that.status);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int participantId,  String nickname,  String team,  String status)?  $default,) {final _that = this;
+switch (_that) {
+case _ParticipantInfoModel() when $default != null:
+return $default(_that.participantId,_that.nickname,_that.team,_that.status);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$ParticipantInfoModelImpl implements _ParticipantInfoModel {
-  const _$ParticipantInfoModelImpl({
-    required this.participantId,
-    required this.nickname,
-    required this.team,
-    required this.status,
-  });
 
-  factory _$ParticipantInfoModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ParticipantInfoModelImplFromJson(json);
+class _ParticipantInfoModel implements ParticipantInfoModel {
+  const _ParticipantInfoModel({required this.participantId, required this.nickname, required this.team, required this.status});
+  factory _ParticipantInfoModel.fromJson(Map<String, dynamic> json) => _$ParticipantInfoModelFromJson(json);
 
-  @override
-  final int participantId;
-  @override
-  final String nickname;
-  @override
-  final String team;
-  @override
-  final String status;
+@override final  int participantId;
+@override final  String nickname;
+@override final  String team;
+@override final  String status;
 
-  @override
-  String toString() {
+/// Create a copy of ParticipantInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ParticipantInfoModelCopyWith<_ParticipantInfoModel> get copyWith => __$ParticipantInfoModelCopyWithImpl<_ParticipantInfoModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ParticipantInfoModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParticipantInfoModel&&(identical(other.participantId, participantId) || other.participantId == participantId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.team, team) || other.team == team)&&(identical(other.status, status) || other.status == status));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,participantId,nickname,team,status);
+}
+
+@override
+String toString() {
     return 'ParticipantInfoModel(participantId: $participantId, nickname: $nickname, team: $team, status: $status)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ParticipantInfoModelImpl &&
-            (identical(other.participantId, participantId) ||
-                other.participantId == participantId) &&
-            (identical(other.nickname, nickname) ||
-                other.nickname == nickname) &&
-            (identical(other.team, team) || other.team == team) &&
-            (identical(other.status, status) || other.status == status));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, participantId, nickname, team, status);
-
-  /// Create a copy of ParticipantInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ParticipantInfoModelImplCopyWith<_$ParticipantInfoModelImpl>
-  get copyWith =>
-      __$$ParticipantInfoModelImplCopyWithImpl<_$ParticipantInfoModelImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$ParticipantInfoModelImplToJson(this);
-  }
 }
 
-abstract class _ParticipantInfoModel implements ParticipantInfoModel {
-  const factory _ParticipantInfoModel({
-    required final int participantId,
-    required final String nickname,
-    required final String team,
-    required final String status,
-  }) = _$ParticipantInfoModelImpl;
 
-  factory _ParticipantInfoModel.fromJson(Map<String, dynamic> json) =
-      _$ParticipantInfoModelImpl.fromJson;
-
-  @override
-  int get participantId;
-  @override
-  String get nickname;
-  @override
-  String get team;
-  @override
-  String get status;
-
-  /// Create a copy of ParticipantInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ParticipantInfoModelImplCopyWith<_$ParticipantInfoModelImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-RobberLocationInfoModel _$RobberLocationInfoModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _RobberLocationInfoModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$ParticipantInfoModelCopyWith<$Res> implements $ParticipantInfoModelCopyWith<$Res> {
+  factory _$ParticipantInfoModelCopyWith(_ParticipantInfoModel value, $Res Function(_ParticipantInfoModel) _then) = __$ParticipantInfoModelCopyWithImpl;
+@override @useResult
+$Res call({
+ int participantId, String nickname, String team, String status
+});
+
+
+
+
 }
+/// @nodoc
+class __$ParticipantInfoModelCopyWithImpl<$Res>
+    implements _$ParticipantInfoModelCopyWith<$Res> {
+  __$ParticipantInfoModelCopyWithImpl(this._self, this._then);
+
+  final _ParticipantInfoModel _self;
+  final $Res Function(_ParticipantInfoModel) _then;
+
+/// Create a copy of ParticipantInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? participantId = null,Object? nickname = null,Object? team = null,Object? status = null,}) {
+  return _then(_ParticipantInfoModel(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$RobberLocationInfoModel {
-  int get participantId => throw _privateConstructorUsedError;
-  String get nickname => throw _privateConstructorUsedError;
-  double get latitude => throw _privateConstructorUsedError;
-  double get longitude => throw _privateConstructorUsedError;
 
-  /// 위치 주인의 팀 ("POLICE" | "ROBBER"). 키가 없는 응답은 도둑
-  String get team => throw _privateConstructorUsedError;
+ int get participantId; String get nickname; double get latitude; double get longitude;/// 위치 주인의 팀 ("POLICE" | "ROBBER"). 키가 없는 응답은 도둑
+ String get team;
+/// Create a copy of RobberLocationInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RobberLocationInfoModelCopyWith<RobberLocationInfoModel> get copyWith => _$RobberLocationInfoModelCopyWithImpl<RobberLocationInfoModel>(this as RobberLocationInfoModel, _$identity);
 
   /// Serializes this RobberLocationInfoModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of RobberLocationInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $RobberLocationInfoModelCopyWith<RobberLocationInfoModel> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as RobberLocationInfoModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RobberLocationInfoModel&&(identical(other.participantId, _this.participantId) || other.participantId == _this.participantId)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.team, _this.team) || other.team == _this.team));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as RobberLocationInfoModel;
+  return Object.hash(runtimeType,_this.participantId,_this.nickname,_this.latitude,_this.longitude,_this.team);
+}
+
+@override
+String toString() {
+  final _this = this as RobberLocationInfoModel;
+  return 'RobberLocationInfoModel(participantId: ${_this.participantId}, nickname: ${_this.nickname}, latitude: ${_this.latitude}, longitude: ${_this.longitude}, team: ${_this.team})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $RobberLocationInfoModelCopyWith<$Res> {
-  factory $RobberLocationInfoModelCopyWith(
-    RobberLocationInfoModel value,
-    $Res Function(RobberLocationInfoModel) then,
-  ) = _$RobberLocationInfoModelCopyWithImpl<$Res, RobberLocationInfoModel>;
-  @useResult
-  $Res call({
-    int participantId,
-    String nickname,
-    double latitude,
-    double longitude,
-    String team,
-  });
-}
+abstract mixin class $RobberLocationInfoModelCopyWith<$Res>  {
+  factory $RobberLocationInfoModelCopyWith(RobberLocationInfoModel value, $Res Function(RobberLocationInfoModel) _then) = _$RobberLocationInfoModelCopyWithImpl;
+@useResult
+$Res call({
+ int participantId, String nickname, double latitude, double longitude, String team
+});
 
+
+
+
+}
 /// @nodoc
-class _$RobberLocationInfoModelCopyWithImpl<
-  $Res,
-  $Val extends RobberLocationInfoModel
->
+class _$RobberLocationInfoModelCopyWithImpl<$Res>
     implements $RobberLocationInfoModelCopyWith<$Res> {
-  _$RobberLocationInfoModelCopyWithImpl(this._value, this._then);
+  _$RobberLocationInfoModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final RobberLocationInfoModel _self;
+  final $Res Function(RobberLocationInfoModel) _then;
 
-  /// Create a copy of RobberLocationInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? participantId = null,
-    Object? nickname = null,
-    Object? latitude = null,
-    Object? longitude = null,
-    Object? team = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            participantId: null == participantId
-                ? _value.participantId
-                : participantId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            nickname: null == nickname
-                ? _value.nickname
-                : nickname // ignore: cast_nullable_to_non_nullable
-                      as String,
-            latitude: null == latitude
-                ? _value.latitude
-                : latitude // ignore: cast_nullable_to_non_nullable
-                      as double,
-            longitude: null == longitude
-                ? _value.longitude
-                : longitude // ignore: cast_nullable_to_non_nullable
-                      as double,
-            team: null == team
-                ? _value.team
-                : team // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of RobberLocationInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? participantId = null,Object? nickname = null,Object? latitude = null,Object? longitude = null,Object? team = null,}) {
+  return _then(RobberLocationInfoModel(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$RobberLocationInfoModelImplCopyWith<$Res>
-    implements $RobberLocationInfoModelCopyWith<$Res> {
-  factory _$$RobberLocationInfoModelImplCopyWith(
-    _$RobberLocationInfoModelImpl value,
-    $Res Function(_$RobberLocationInfoModelImpl) then,
-  ) = __$$RobberLocationInfoModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    int participantId,
-    String nickname,
-    double latitude,
-    double longitude,
-    String team,
-  });
 }
 
-/// @nodoc
-class __$$RobberLocationInfoModelImplCopyWithImpl<$Res>
-    extends
-        _$RobberLocationInfoModelCopyWithImpl<
-          $Res,
-          _$RobberLocationInfoModelImpl
-        >
-    implements _$$RobberLocationInfoModelImplCopyWith<$Res> {
-  __$$RobberLocationInfoModelImplCopyWithImpl(
-    _$RobberLocationInfoModelImpl _value,
-    $Res Function(_$RobberLocationInfoModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of RobberLocationInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? participantId = null,
-    Object? nickname = null,
-    Object? latitude = null,
-    Object? longitude = null,
-    Object? team = null,
-  }) {
-    return _then(
-      _$RobberLocationInfoModelImpl(
-        participantId: null == participantId
-            ? _value.participantId
-            : participantId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        nickname: null == nickname
-            ? _value.nickname
-            : nickname // ignore: cast_nullable_to_non_nullable
-                  as String,
-        latitude: null == latitude
-            ? _value.latitude
-            : latitude // ignore: cast_nullable_to_non_nullable
-                  as double,
-        longitude: null == longitude
-            ? _value.longitude
-            : longitude // ignore: cast_nullable_to_non_nullable
-                  as double,
-        team: null == team
-            ? _value.team
-            : team // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [RobberLocationInfoModel].
+extension RobberLocationInfoModelPatterns on RobberLocationInfoModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _RobberLocationInfoModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _RobberLocationInfoModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _RobberLocationInfoModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _RobberLocationInfoModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _RobberLocationInfoModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _RobberLocationInfoModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int participantId,  String nickname,  double latitude,  double longitude,  String team)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _RobberLocationInfoModel() when $default != null:
+return $default(_that.participantId,_that.nickname,_that.latitude,_that.longitude,_that.team);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int participantId,  String nickname,  double latitude,  double longitude,  String team)  $default,) {final _that = this;
+switch (_that) {
+case _RobberLocationInfoModel():
+return $default(_that.participantId,_that.nickname,_that.latitude,_that.longitude,_that.team);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int participantId,  String nickname,  double latitude,  double longitude,  String team)?  $default,) {final _that = this;
+switch (_that) {
+case _RobberLocationInfoModel() when $default != null:
+return $default(_that.participantId,_that.nickname,_that.latitude,_that.longitude,_that.team);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$RobberLocationInfoModelImpl implements _RobberLocationInfoModel {
-  const _$RobberLocationInfoModelImpl({
-    required this.participantId,
-    required this.nickname,
-    required this.latitude,
-    required this.longitude,
-    this.team = 'ROBBER',
-  });
 
-  factory _$RobberLocationInfoModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$RobberLocationInfoModelImplFromJson(json);
+class _RobberLocationInfoModel implements RobberLocationInfoModel {
+  const _RobberLocationInfoModel({required this.participantId, required this.nickname, required this.latitude, required this.longitude, this.team = 'ROBBER'});
+  factory _RobberLocationInfoModel.fromJson(Map<String, dynamic> json) => _$RobberLocationInfoModelFromJson(json);
 
-  @override
-  final int participantId;
-  @override
-  final String nickname;
-  @override
-  final double latitude;
-  @override
-  final double longitude;
+@override final  int participantId;
+@override final  String nickname;
+@override final  double latitude;
+@override final  double longitude;
+/// 위치 주인의 팀 ("POLICE" | "ROBBER"). 키가 없는 응답은 도둑
+@override@JsonKey() final  String team;
 
-  /// 위치 주인의 팀 ("POLICE" | "ROBBER"). 키가 없는 응답은 도둑
-  @override
-  @JsonKey()
-  final String team;
+/// Create a copy of RobberLocationInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$RobberLocationInfoModelCopyWith<_RobberLocationInfoModel> get copyWith => __$RobberLocationInfoModelCopyWithImpl<_RobberLocationInfoModel>(this, _$identity);
 
-  @override
-  String toString() {
+@override
+Map<String, dynamic> toJson() {
+  return _$RobberLocationInfoModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RobberLocationInfoModel&&(identical(other.participantId, participantId) || other.participantId == participantId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.team, team) || other.team == team));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,participantId,nickname,latitude,longitude,team);
+}
+
+@override
+String toString() {
     return 'RobberLocationInfoModel(participantId: $participantId, nickname: $nickname, latitude: $latitude, longitude: $longitude, team: $team)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RobberLocationInfoModelImpl &&
-            (identical(other.participantId, participantId) ||
-                other.participantId == participantId) &&
-            (identical(other.nickname, nickname) ||
-                other.nickname == nickname) &&
-            (identical(other.latitude, latitude) ||
-                other.latitude == latitude) &&
-            (identical(other.longitude, longitude) ||
-                other.longitude == longitude) &&
-            (identical(other.team, team) || other.team == team));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    participantId,
-    nickname,
-    latitude,
-    longitude,
-    team,
-  );
-
-  /// Create a copy of RobberLocationInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RobberLocationInfoModelImplCopyWith<_$RobberLocationInfoModelImpl>
-  get copyWith =>
-      __$$RobberLocationInfoModelImplCopyWithImpl<
-        _$RobberLocationInfoModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$RobberLocationInfoModelImplToJson(this);
-  }
 }
 
-abstract class _RobberLocationInfoModel implements RobberLocationInfoModel {
-  const factory _RobberLocationInfoModel({
-    required final int participantId,
-    required final String nickname,
-    required final double latitude,
-    required final double longitude,
-    final String team,
-  }) = _$RobberLocationInfoModelImpl;
 
-  factory _RobberLocationInfoModel.fromJson(Map<String, dynamic> json) =
-      _$RobberLocationInfoModelImpl.fromJson;
-
-  @override
-  int get participantId;
-  @override
-  String get nickname;
-  @override
-  double get latitude;
-  @override
-  double get longitude;
-
-  /// 위치 주인의 팀 ("POLICE" | "ROBBER"). 키가 없는 응답은 도둑
-  @override
-  String get team;
-
-  /// Create a copy of RobberLocationInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$RobberLocationInfoModelImplCopyWith<_$RobberLocationInfoModelImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-GameStateModel _$GameStateModelFromJson(Map<String, dynamic> json) {
-  return _GameStateModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$RobberLocationInfoModelCopyWith<$Res> implements $RobberLocationInfoModelCopyWith<$Res> {
+  factory _$RobberLocationInfoModelCopyWith(_RobberLocationInfoModel value, $Res Function(_RobberLocationInfoModel) _then) = __$RobberLocationInfoModelCopyWithImpl;
+@override @useResult
+$Res call({
+ int participantId, String nickname, double latitude, double longitude, String team
+});
+
+
+
+
 }
+/// @nodoc
+class __$RobberLocationInfoModelCopyWithImpl<$Res>
+    implements _$RobberLocationInfoModelCopyWith<$Res> {
+  __$RobberLocationInfoModelCopyWithImpl(this._self, this._then);
+
+  final _RobberLocationInfoModel _self;
+  final $Res Function(_RobberLocationInfoModel) _then;
+
+/// Create a copy of RobberLocationInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? participantId = null,Object? nickname = null,Object? latitude = null,Object? longitude = null,Object? team = null,}) {
+  return _then(_RobberLocationInfoModel(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$GameStateModel {
-  List<RobberLocationInfoModel> get robberLocations =>
-      throw _privateConstructorUsedError;
-  List<ParticipantInfoModel> get participants =>
-      throw _privateConstructorUsedError;
 
-  /// 쫓는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
-  int? get chaserVisionRadiusInMeters => throw _privateConstructorUsedError;
-
-  /// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
-  int? get runnerVisionRadiusInMeters => throw _privateConstructorUsedError;
+ List<RobberLocationInfoModel> get robberLocations; List<ParticipantInfoModel> get participants;/// 쫓는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+ int? get chaserVisionRadiusInMeters;/// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+ int? get runnerVisionRadiusInMeters;
+/// Create a copy of GameStateModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GameStateModelCopyWith<GameStateModel> get copyWith => _$GameStateModelCopyWithImpl<GameStateModel>(this as GameStateModel, _$identity);
 
   /// Serializes this GameStateModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of GameStateModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $GameStateModelCopyWith<GameStateModel> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as GameStateModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameStateModel&&const DeepCollectionEquality().equals(other.robberLocations, _this.robberLocations)&&const DeepCollectionEquality().equals(other.participants, _this.participants)&&(identical(other.chaserVisionRadiusInMeters, _this.chaserVisionRadiusInMeters) || other.chaserVisionRadiusInMeters == _this.chaserVisionRadiusInMeters)&&(identical(other.runnerVisionRadiusInMeters, _this.runnerVisionRadiusInMeters) || other.runnerVisionRadiusInMeters == _this.runnerVisionRadiusInMeters));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as GameStateModel;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.robberLocations),const DeepCollectionEquality().hash(_this.participants),_this.chaserVisionRadiusInMeters,_this.runnerVisionRadiusInMeters);
+}
+
+@override
+String toString() {
+  final _this = this as GameStateModel;
+  return 'GameStateModel(robberLocations: ${_this.robberLocations}, participants: ${_this.participants}, chaserVisionRadiusInMeters: ${_this.chaserVisionRadiusInMeters}, runnerVisionRadiusInMeters: ${_this.runnerVisionRadiusInMeters})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $GameStateModelCopyWith<$Res> {
-  factory $GameStateModelCopyWith(
-    GameStateModel value,
-    $Res Function(GameStateModel) then,
-  ) = _$GameStateModelCopyWithImpl<$Res, GameStateModel>;
-  @useResult
-  $Res call({
-    List<RobberLocationInfoModel> robberLocations,
-    List<ParticipantInfoModel> participants,
-    int? chaserVisionRadiusInMeters,
-    int? runnerVisionRadiusInMeters,
-  });
-}
+abstract mixin class $GameStateModelCopyWith<$Res>  {
+  factory $GameStateModelCopyWith(GameStateModel value, $Res Function(GameStateModel) _then) = _$GameStateModelCopyWithImpl;
+@useResult
+$Res call({
+ List<RobberLocationInfoModel> robberLocations, List<ParticipantInfoModel> participants, int? chaserVisionRadiusInMeters, int? runnerVisionRadiusInMeters
+});
 
+
+
+
+}
 /// @nodoc
-class _$GameStateModelCopyWithImpl<$Res, $Val extends GameStateModel>
+class _$GameStateModelCopyWithImpl<$Res>
     implements $GameStateModelCopyWith<$Res> {
-  _$GameStateModelCopyWithImpl(this._value, this._then);
+  _$GameStateModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final GameStateModel _self;
+  final $Res Function(GameStateModel) _then;
 
-  /// Create a copy of GameStateModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? robberLocations = null,
-    Object? participants = null,
-    Object? chaserVisionRadiusInMeters = freezed,
-    Object? runnerVisionRadiusInMeters = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            robberLocations: null == robberLocations
-                ? _value.robberLocations
-                : robberLocations // ignore: cast_nullable_to_non_nullable
-                      as List<RobberLocationInfoModel>,
-            participants: null == participants
-                ? _value.participants
-                : participants // ignore: cast_nullable_to_non_nullable
-                      as List<ParticipantInfoModel>,
-            chaserVisionRadiusInMeters: freezed == chaserVisionRadiusInMeters
-                ? _value.chaserVisionRadiusInMeters
-                : chaserVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            runnerVisionRadiusInMeters: freezed == runnerVisionRadiusInMeters
-                ? _value.runnerVisionRadiusInMeters
-                : runnerVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
-                      as int?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of GameStateModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? robberLocations = null,Object? participants = null,Object? chaserVisionRadiusInMeters = freezed,Object? runnerVisionRadiusInMeters = freezed,}) {
+  return _then(GameStateModel(
+robberLocations: null == robberLocations ? _self.robberLocations : robberLocations // ignore: cast_nullable_to_non_nullable
+as List<RobberLocationInfoModel>,participants: null == participants ? _self.participants : participants // ignore: cast_nullable_to_non_nullable
+as List<ParticipantInfoModel>,chaserVisionRadiusInMeters: freezed == chaserVisionRadiusInMeters ? _self.chaserVisionRadiusInMeters : chaserVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
+as int?,runnerVisionRadiusInMeters: freezed == runnerVisionRadiusInMeters ? _self.runnerVisionRadiusInMeters : runnerVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
+as int?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$GameStateModelImplCopyWith<$Res>
-    implements $GameStateModelCopyWith<$Res> {
-  factory _$$GameStateModelImplCopyWith(
-    _$GameStateModelImpl value,
-    $Res Function(_$GameStateModelImpl) then,
-  ) = __$$GameStateModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    List<RobberLocationInfoModel> robberLocations,
-    List<ParticipantInfoModel> participants,
-    int? chaserVisionRadiusInMeters,
-    int? runnerVisionRadiusInMeters,
-  });
 }
 
-/// @nodoc
-class __$$GameStateModelImplCopyWithImpl<$Res>
-    extends _$GameStateModelCopyWithImpl<$Res, _$GameStateModelImpl>
-    implements _$$GameStateModelImplCopyWith<$Res> {
-  __$$GameStateModelImplCopyWithImpl(
-    _$GameStateModelImpl _value,
-    $Res Function(_$GameStateModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of GameStateModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? robberLocations = null,
-    Object? participants = null,
-    Object? chaserVisionRadiusInMeters = freezed,
-    Object? runnerVisionRadiusInMeters = freezed,
-  }) {
-    return _then(
-      _$GameStateModelImpl(
-        robberLocations: null == robberLocations
-            ? _value._robberLocations
-            : robberLocations // ignore: cast_nullable_to_non_nullable
-                  as List<RobberLocationInfoModel>,
-        participants: null == participants
-            ? _value._participants
-            : participants // ignore: cast_nullable_to_non_nullable
-                  as List<ParticipantInfoModel>,
-        chaserVisionRadiusInMeters: freezed == chaserVisionRadiusInMeters
-            ? _value.chaserVisionRadiusInMeters
-            : chaserVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        runnerVisionRadiusInMeters: freezed == runnerVisionRadiusInMeters
-            ? _value.runnerVisionRadiusInMeters
-            : runnerVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
-                  as int?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [GameStateModel].
+extension GameStateModelPatterns on GameStateModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _GameStateModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _GameStateModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _GameStateModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _GameStateModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _GameStateModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _GameStateModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<RobberLocationInfoModel> robberLocations,  List<ParticipantInfoModel> participants,  int? chaserVisionRadiusInMeters,  int? runnerVisionRadiusInMeters)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _GameStateModel() when $default != null:
+return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiusInMeters,_that.runnerVisionRadiusInMeters);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<RobberLocationInfoModel> robberLocations,  List<ParticipantInfoModel> participants,  int? chaserVisionRadiusInMeters,  int? runnerVisionRadiusInMeters)  $default,) {final _that = this;
+switch (_that) {
+case _GameStateModel():
+return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiusInMeters,_that.runnerVisionRadiusInMeters);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<RobberLocationInfoModel> robberLocations,  List<ParticipantInfoModel> participants,  int? chaserVisionRadiusInMeters,  int? runnerVisionRadiusInMeters)?  $default,) {final _that = this;
+switch (_that) {
+case _GameStateModel() when $default != null:
+return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiusInMeters,_that.runnerVisionRadiusInMeters);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$GameStateModelImpl implements _GameStateModel {
-  const _$GameStateModelImpl({
-    final List<RobberLocationInfoModel> robberLocations = const [],
-    final List<ParticipantInfoModel> participants = const [],
-    this.chaserVisionRadiusInMeters,
-    this.runnerVisionRadiusInMeters,
-  }) : _robberLocations = robberLocations,
-       _participants = participants;
 
-  factory _$GameStateModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$GameStateModelImplFromJson(json);
+class _GameStateModel implements GameStateModel {
+  const _GameStateModel({ List<RobberLocationInfoModel> robberLocations = const [],  List<ParticipantInfoModel> participants = const [], this.chaserVisionRadiusInMeters, this.runnerVisionRadiusInMeters}): _robberLocations = robberLocations,_participants = participants;
+  factory _GameStateModel.fromJson(Map<String, dynamic> json) => _$GameStateModelFromJson(json);
 
-  final List<RobberLocationInfoModel> _robberLocations;
-  @override
-  @JsonKey()
-  List<RobberLocationInfoModel> get robberLocations {
-    if (_robberLocations is EqualUnmodifiableListView) return _robberLocations;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_robberLocations);
-  }
+ final  List<RobberLocationInfoModel> _robberLocations;
+@override@JsonKey() List<RobberLocationInfoModel> get robberLocations {
+  if (_robberLocations is EqualUnmodifiableListView) return _robberLocations;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_robberLocations);
+}
 
-  final List<ParticipantInfoModel> _participants;
-  @override
-  @JsonKey()
-  List<ParticipantInfoModel> get participants {
-    if (_participants is EqualUnmodifiableListView) return _participants;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_participants);
-  }
+ final  List<ParticipantInfoModel> _participants;
+@override@JsonKey() List<ParticipantInfoModel> get participants {
+  if (_participants is EqualUnmodifiableListView) return _participants;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_participants);
+}
 
-  /// 쫓는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
-  @override
-  final int? chaserVisionRadiusInMeters;
+/// 쫓는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+@override final  int? chaserVisionRadiusInMeters;
+/// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
+@override final  int? runnerVisionRadiusInMeters;
 
-  /// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
-  @override
-  final int? runnerVisionRadiusInMeters;
+/// Create a copy of GameStateModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GameStateModelCopyWith<_GameStateModel> get copyWith => __$GameStateModelCopyWithImpl<_GameStateModel>(this, _$identity);
 
-  @override
-  String toString() {
+@override
+Map<String, dynamic> toJson() {
+  return _$GameStateModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameStateModel&&const DeepCollectionEquality().equals(other.robberLocations, _robberLocations)&&const DeepCollectionEquality().equals(other.participants, _participants)&&(identical(other.chaserVisionRadiusInMeters, chaserVisionRadiusInMeters) || other.chaserVisionRadiusInMeters == chaserVisionRadiusInMeters)&&(identical(other.runnerVisionRadiusInMeters, runnerVisionRadiusInMeters) || other.runnerVisionRadiusInMeters == runnerVisionRadiusInMeters));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_robberLocations),const DeepCollectionEquality().hash(_participants),chaserVisionRadiusInMeters,runnerVisionRadiusInMeters);
+}
+
+@override
+String toString() {
     return 'GameStateModel(robberLocations: $robberLocations, participants: $participants, chaserVisionRadiusInMeters: $chaserVisionRadiusInMeters, runnerVisionRadiusInMeters: $runnerVisionRadiusInMeters)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GameStateModelImpl &&
-            const DeepCollectionEquality().equals(
-              other._robberLocations,
-              _robberLocations,
-            ) &&
-            const DeepCollectionEquality().equals(
-              other._participants,
-              _participants,
-            ) &&
-            (identical(
-                  other.chaserVisionRadiusInMeters,
-                  chaserVisionRadiusInMeters,
-                ) ||
-                other.chaserVisionRadiusInMeters ==
-                    chaserVisionRadiusInMeters) &&
-            (identical(
-                  other.runnerVisionRadiusInMeters,
-                  runnerVisionRadiusInMeters,
-                ) ||
-                other.runnerVisionRadiusInMeters ==
-                    runnerVisionRadiusInMeters));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    const DeepCollectionEquality().hash(_robberLocations),
-    const DeepCollectionEquality().hash(_participants),
-    chaserVisionRadiusInMeters,
-    runnerVisionRadiusInMeters,
-  );
-
-  /// Create a copy of GameStateModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GameStateModelImplCopyWith<_$GameStateModelImpl> get copyWith =>
-      __$$GameStateModelImplCopyWithImpl<_$GameStateModelImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$GameStateModelImplToJson(this);
-  }
 }
 
-abstract class _GameStateModel implements GameStateModel {
-  const factory _GameStateModel({
-    final List<RobberLocationInfoModel> robberLocations,
-    final List<ParticipantInfoModel> participants,
-    final int? chaserVisionRadiusInMeters,
-    final int? runnerVisionRadiusInMeters,
-  }) = _$GameStateModelImpl;
 
-  factory _GameStateModel.fromJson(Map<String, dynamic> json) =
-      _$GameStateModelImpl.fromJson;
-
-  @override
-  List<RobberLocationInfoModel> get robberLocations;
-  @override
-  List<ParticipantInfoModel> get participants;
-
-  /// 쫓는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
-  @override
-  int? get chaserVisionRadiusInMeters;
-
-  /// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
-  @override
-  int? get runnerVisionRadiusInMeters;
-
-  /// Create a copy of GameStateModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$GameStateModelImplCopyWith<_$GameStateModelImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$GameStateModelCopyWith<$Res> implements $GameStateModelCopyWith<$Res> {
+  factory _$GameStateModelCopyWith(_GameStateModel value, $Res Function(_GameStateModel) _then) = __$GameStateModelCopyWithImpl;
+@override @useResult
+$Res call({
+ List<RobberLocationInfoModel> robberLocations, List<ParticipantInfoModel> participants, int? chaserVisionRadiusInMeters, int? runnerVisionRadiusInMeters
+});
+
+
+
+
+}
+/// @nodoc
+class __$GameStateModelCopyWithImpl<$Res>
+    implements _$GameStateModelCopyWith<$Res> {
+  __$GameStateModelCopyWithImpl(this._self, this._then);
+
+  final _GameStateModel _self;
+  final $Res Function(_GameStateModel) _then;
+
+/// Create a copy of GameStateModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? robberLocations = null,Object? participants = null,Object? chaserVisionRadiusInMeters = freezed,Object? runnerVisionRadiusInMeters = freezed,}) {
+  return _then(_GameStateModel(
+robberLocations: null == robberLocations ? _self._robberLocations : robberLocations // ignore: cast_nullable_to_non_nullable
+as List<RobberLocationInfoModel>,participants: null == participants ? _self._participants : participants // ignore: cast_nullable_to_non_nullable
+as List<ParticipantInfoModel>,chaserVisionRadiusInMeters: freezed == chaserVisionRadiusInMeters ? _self.chaserVisionRadiusInMeters : chaserVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
+as int?,runnerVisionRadiusInMeters: freezed == runnerVisionRadiusInMeters ? _self.runnerVisionRadiusInMeters : runnerVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
+as int?,
+  ));
+}
+
+
+}
+
+// dart format on

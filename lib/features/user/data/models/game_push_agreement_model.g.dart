@@ -6,22 +6,22 @@ part of 'game_push_agreement_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$GamePushAgreementResponseModelImpl
-_$$GamePushAgreementResponseModelImplFromJson(Map<String, dynamic> json) =>
-    _$GamePushAgreementResponseModelImpl(
-      allowGamePush: json['allowGamePush'] as bool,
-    );
+_GamePushAgreementResponseModel _$GamePushAgreementResponseModelFromJson(
+  Map<String, dynamic> json,
+) => _GamePushAgreementResponseModel(
+  allowGamePush: json['allowGamePush'] as bool,
+);
 
-Map<String, dynamic> _$$GamePushAgreementResponseModelImplToJson(
-  _$GamePushAgreementResponseModelImpl instance,
+Map<String, dynamic> _$GamePushAgreementResponseModelToJson(
+  _GamePushAgreementResponseModel instance,
 ) => <String, dynamic>{'allowGamePush': instance.allowGamePush};
 
-_$GamePushAgreementRequestModelImpl
-_$$GamePushAgreementRequestModelImplFromJson(Map<String, dynamic> json) =>
-    _$GamePushAgreementRequestModelImpl(
-      allowGamePush: json['allowGamePush'] as bool,
-    );
+_GamePushAgreementRequestModel _$GamePushAgreementRequestModelFromJson(
+  Map<String, dynamic> json,
+) => _GamePushAgreementRequestModel(
+  allowGamePush: json['allowGamePush'] as bool,
+);
 
-Map<String, dynamic> _$$GamePushAgreementRequestModelImplToJson(
-  _$GamePushAgreementRequestModelImpl instance,
+Map<String, dynamic> _$GamePushAgreementRequestModelToJson(
+  _GamePushAgreementRequestModel instance,
 ) => <String, dynamic>{'allowGamePush': instance.allowGamePush};

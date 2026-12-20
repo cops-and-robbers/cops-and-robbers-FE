@@ -14,7 +14,8 @@ part 'community_comment_model.g.dart';
 /// 탈퇴한 작성자는 반대다. `writerId`가 남고 닉네임은 "알수없음", 아이콘은
 /// 기본값으로 **채워서** 온다 (DEC-0041) — 비우는 삭제와 별개 규칙이다.
 @freezed
-class CommunityCommentResponseModel with _$CommunityCommentResponseModel {
+abstract class CommunityCommentResponseModel
+    with _$CommunityCommentResponseModel {
   const factory CommunityCommentResponseModel({
     required int id,
 
@@ -48,7 +49,7 @@ class CommunityCommentResponseModel with _$CommunityCommentResponseModel {
 /// 백엔드 스키마: api-docs.json#CommunityCommentListResponse (v2.24.0)
 /// 커서 페이징이라 총 개수는 제공되지 않는다.
 @freezed
-class CommunityCommentListResponseModel
+abstract class CommunityCommentListResponseModel
     with _$CommunityCommentListResponseModel {
   const factory CommunityCommentListResponseModel({
     /// 1depth 댓글 목록 (오래된 순). 각 댓글의 답글은 `replies`에 모두 담긴다.
@@ -70,7 +71,7 @@ class CommunityCommentListResponseModel
 /// `parentId`를 보내면 답글, 생략하면 일반 댓글이다.
 /// 답글에 답글을 달면 서버가 `400 INVALID_COMMENT_DEPTH`로 거절한다 (DEC-0034).
 @freezed
-class CommunityCommentCreateRequestModel
+abstract class CommunityCommentCreateRequestModel
     with _$CommunityCommentCreateRequestModel {
   const factory CommunityCommentCreateRequestModel({
     int? parentId,
@@ -88,7 +89,7 @@ class CommunityCommentCreateRequestModel
 /// 작성자만 바꿀 수 있다(403 `FORBIDDEN_NOT_COMMENT_AUTHOR`). 게시글 알림
 /// 설정과 독립이다.
 @freezed
-class CommunityCommentNotificationRequestModel
+abstract class CommunityCommentNotificationRequestModel
     with _$CommunityCommentNotificationRequestModel {
   const factory CommunityCommentNotificationRequestModel({
     required bool replyNotificationsEnabled,

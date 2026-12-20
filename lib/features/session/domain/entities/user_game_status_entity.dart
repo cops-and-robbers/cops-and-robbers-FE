@@ -6,7 +6,7 @@ part 'user_game_status_entity.freezed.dart';
 ///
 /// [isParticipating]이 false이면 [participationInfo]는 null.
 @freezed
-class UserGameStatusEntity with _$UserGameStatusEntity {
+abstract class UserGameStatusEntity with _$UserGameStatusEntity {
   const factory UserGameStatusEntity({
     required bool isParticipating,
     UserGameParticipationEntity? participationInfo,
@@ -15,7 +15,7 @@ class UserGameStatusEntity with _$UserGameStatusEntity {
 
 /// 참여 중인 게임의 상세 정보 엔티티
 @freezed
-class UserGameParticipationEntity with _$UserGameParticipationEntity {
+abstract class UserGameParticipationEntity with _$UserGameParticipationEntity {
   const factory UserGameParticipationEntity({
     required int gameId,
     required int participantId,

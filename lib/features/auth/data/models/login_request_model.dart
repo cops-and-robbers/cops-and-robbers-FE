@@ -14,7 +14,7 @@ part 'login_request_model.g.dart';
 /// - [deviceType]: 디바이스 타입 (`IOS`, `ANDROID`)
 /// - [deviceId]: 고유 디바이스 ID
 @freezed
-class LoginRequestModel with _$LoginRequestModel {
+abstract class LoginRequestModel with _$LoginRequestModel {
   const factory LoginRequestModel({
     /// 소셜 플랫폼 (`GOOGLE`, `APPLE`)
     required String socialPlatform,

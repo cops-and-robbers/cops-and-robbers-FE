@@ -4,7 +4,7 @@ part 'community_chat_member_entity.freezed.dart';
 
 /// 채팅방 멤버 — BE 이슈에 요청한 `GET /chat/members`의 원소
 @freezed
-class CommunityChatMemberEntity with _$CommunityChatMemberEntity {
+abstract class CommunityChatMemberEntity with _$CommunityChatMemberEntity {
   const factory CommunityChatMemberEntity({
     required int userId,
     required String nickname,
@@ -20,7 +20,7 @@ class CommunityChatMemberEntity with _$CommunityChatMemberEntity {
 /// `notificationEnabled`가 멤버별이 아니라 응답 최상위에 하나뿐이라 목록과 같이
 /// 묶는다. 사이드바가 토글의 초기 상태를 여기서 받는다.
 @freezed
-class CommunityChatMembersEntity with _$CommunityChatMembersEntity {
+abstract class CommunityChatMembersEntity with _$CommunityChatMembersEntity {
   const factory CommunityChatMembersEntity({
     @Default(true) bool notificationEnabled,
     required List<CommunityChatMemberEntity> members,

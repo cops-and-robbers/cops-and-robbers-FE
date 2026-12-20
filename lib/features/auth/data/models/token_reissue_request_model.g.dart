@@ -6,12 +6,10 @@ part of 'token_reissue_request_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$TokenReissueRequestModelImpl _$$TokenReissueRequestModelImplFromJson(
+_TokenReissueRequestModel _$TokenReissueRequestModelFromJson(
   Map<String, dynamic> json,
-) => _$TokenReissueRequestModelImpl(
-  refreshToken: json['refreshToken'] as String,
-);
+) => _TokenReissueRequestModel(refreshToken: json['refreshToken'] as String);
 
-Map<String, dynamic> _$$TokenReissueRequestModelImplToJson(
-  _$TokenReissueRequestModelImpl instance,
+Map<String, dynamic> _$TokenReissueRequestModelToJson(
+  _TokenReissueRequestModel instance,
 ) => <String, dynamic>{'refreshToken': instance.refreshToken};

@@ -6,8 +6,8 @@ part of 'ping_message_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$PingMessageDtoImpl _$$PingMessageDtoImplFromJson(Map<String, dynamic> json) =>
-    _$PingMessageDtoImpl(
+_PingMessageDto _$PingMessageDtoFromJson(Map<String, dynamic> json) =>
+    _PingMessageDto(
       id: json['id'] as String,
       gameId: (json['gameId'] as num).toInt(),
       pingType: json['pingType'] as String,
@@ -20,38 +20,35 @@ _$PingMessageDtoImpl _$$PingMessageDtoImplFromJson(Map<String, dynamic> json) =>
       timestamp: json['timestamp'] as String,
     );
 
-Map<String, dynamic> _$$PingMessageDtoImplToJson(
-  _$PingMessageDtoImpl instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'gameId': instance.gameId,
-  'pingType': instance.pingType,
-  'location': instance.location.toJson(),
-  'pingSender': instance.pingSender.toJson(),
-  'timestamp': instance.timestamp,
-};
+Map<String, dynamic> _$PingMessageDtoToJson(_PingMessageDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'gameId': instance.gameId,
+      'pingType': instance.pingType,
+      'location': instance.location.toJson(),
+      'pingSender': instance.pingSender.toJson(),
+      'timestamp': instance.timestamp,
+    };
 
-_$PingLocationDtoImpl _$$PingLocationDtoImplFromJson(
-  Map<String, dynamic> json,
-) => _$PingLocationDtoImpl(
-  latitude: (json['latitude'] as num).toDouble(),
-  longitude: (json['longitude'] as num).toDouble(),
-);
+_PingLocationDto _$PingLocationDtoFromJson(Map<String, dynamic> json) =>
+    _PingLocationDto(
+      latitude: (json['latitude'] as num).toDouble(),
+      longitude: (json['longitude'] as num).toDouble(),
+    );
 
-Map<String, dynamic> _$$PingLocationDtoImplToJson(
-  _$PingLocationDtoImpl instance,
-) => <String, dynamic>{
-  'latitude': instance.latitude,
-  'longitude': instance.longitude,
-};
+Map<String, dynamic> _$PingLocationDtoToJson(_PingLocationDto instance) =>
+    <String, dynamic>{
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
+    };
 
-_$PingSenderDtoImpl _$$PingSenderDtoImplFromJson(Map<String, dynamic> json) =>
-    _$PingSenderDtoImpl(
+_PingSenderDto _$PingSenderDtoFromJson(Map<String, dynamic> json) =>
+    _PingSenderDto(
       participantId: (json['participantId'] as num).toInt(),
       nickname: json['nickname'] as String,
     );
 
-Map<String, dynamic> _$$PingSenderDtoImplToJson(_$PingSenderDtoImpl instance) =>
+Map<String, dynamic> _$PingSenderDtoToJson(_PingSenderDto instance) =>
     <String, dynamic>{
       'participantId': instance.participantId,
       'nickname': instance.nickname,

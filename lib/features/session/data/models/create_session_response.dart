@@ -22,7 +22,7 @@ part 'create_session_response.g.dart';
 /// }
 /// ```
 @freezed
-class CreateSessionResponse with _$CreateSessionResponse {
+abstract class CreateSessionResponse with _$CreateSessionResponse {
   const factory CreateSessionResponse({
     /// 게임 세션 ID
     required int gameId,

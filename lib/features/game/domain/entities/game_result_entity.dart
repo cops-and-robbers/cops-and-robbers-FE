@@ -8,7 +8,7 @@ part 'game_result_entity.freezed.dart';
 /// Presentation Layer는 이 엔티티만 참조합니다.
 /// DTO → Entity 변환은 `GameResultResponseModel.toEntity()`에서 수행합니다.
 @freezed
-class GameResultEntity with _$GameResultEntity {
+abstract class GameResultEntity with _$GameResultEntity {
   const factory GameResultEntity({
     /// 승리 팀 ("POLICE" | "ROBBER")
     required String winnerTeam,

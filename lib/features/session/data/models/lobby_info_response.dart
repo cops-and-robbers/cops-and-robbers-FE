@@ -20,7 +20,7 @@ part 'lobby_info_response.g.dart';
 /// 게임 기본 설정(maxParticipants, locationRevealIntervalMinutes 등)은
 /// `GET /api/games/{gameId}` ([GameSettingsResponse])로 별도 조회합니다.
 @freezed
-class LobbyInfoResponse with _$LobbyInfoResponse {
+abstract class LobbyInfoResponse with _$LobbyInfoResponse {
   const factory LobbyInfoResponse({
     /// 내 participantId
     required int myParticipantId,

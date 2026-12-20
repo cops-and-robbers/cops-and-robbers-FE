@@ -54,7 +54,7 @@ enum HomeEventRatio {
 
 /// 언어별 문구
 @freezed
-class LocalizedText with _$LocalizedText {
+abstract class LocalizedText with _$LocalizedText {
   const LocalizedText._();
 
   const factory LocalizedText(Map<String, String> values) = _LocalizedText;
@@ -73,7 +73,7 @@ class LocalizedText with _$LocalizedText {
 
 /// 모달 버튼. 이동할 곳이 없으면 버튼째 없다
 @freezed
-class HomeEventButton with _$HomeEventButton {
+abstract class HomeEventButton with _$HomeEventButton {
   const factory HomeEventButton({
     /// 버튼 글자. 그림형(poster)은 그림을 누르면 이동하므로 비어도 된다
     required LocalizedText label,
@@ -90,7 +90,7 @@ class HomeEventButton with _$HomeEventButton {
 /// 칸을 비우면 그 줄이 사라지는 규칙은 웹 행사 설정(dongsim-web
 /// `lib/event/settings.ts`)과 같다.
 @freezed
-class HomeEventModal with _$HomeEventModal {
+abstract class HomeEventModal with _$HomeEventModal {
   const HomeEventModal._();
 
   const factory HomeEventModal({

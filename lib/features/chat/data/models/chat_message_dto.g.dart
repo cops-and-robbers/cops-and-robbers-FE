@@ -6,8 +6,8 @@ part of 'chat_message_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ChatMessageDtoImpl _$$ChatMessageDtoImplFromJson(Map<String, dynamic> json) =>
-    _$ChatMessageDtoImpl(
+_ChatMessageDto _$ChatMessageDtoFromJson(Map<String, dynamic> json) =>
+    _ChatMessageDto(
       id: json['id'] as String,
       gameId: (json['gameId'] as num).toInt(),
       sender: ChatSenderDto.fromJson(json['sender'] as Map<String, dynamic>),
@@ -16,25 +16,24 @@ _$ChatMessageDtoImpl _$$ChatMessageDtoImplFromJson(Map<String, dynamic> json) =>
       scope: json['scope'] as String,
     );
 
-Map<String, dynamic> _$$ChatMessageDtoImplToJson(
-  _$ChatMessageDtoImpl instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'gameId': instance.gameId,
-  'sender': instance.sender.toJson(),
-  'message': instance.message,
-  'timestamp': instance.timestamp,
-  'scope': instance.scope,
-};
+Map<String, dynamic> _$ChatMessageDtoToJson(_ChatMessageDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'gameId': instance.gameId,
+      'sender': instance.sender.toJson(),
+      'message': instance.message,
+      'timestamp': instance.timestamp,
+      'scope': instance.scope,
+    };
 
-_$ChatSenderDtoImpl _$$ChatSenderDtoImplFromJson(Map<String, dynamic> json) =>
-    _$ChatSenderDtoImpl(
+_ChatSenderDto _$ChatSenderDtoFromJson(Map<String, dynamic> json) =>
+    _ChatSenderDto(
       participantId: (json['participantId'] as num).toInt(),
       nickname: json['nickname'] as String,
       team: json['team'] as String,
     );
 
-Map<String, dynamic> _$$ChatSenderDtoImplToJson(_$ChatSenderDtoImpl instance) =>
+Map<String, dynamic> _$ChatSenderDtoToJson(_ChatSenderDto instance) =>
     <String, dynamic>{
       'participantId': instance.participantId,
       'nickname': instance.nickname,

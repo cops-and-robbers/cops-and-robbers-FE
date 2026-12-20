@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'chat_send_request.dart';
@@ -9,185 +9,282 @@ part of 'chat_send_request.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-ChatSendRequest _$ChatSendRequestFromJson(Map<String, dynamic> json) {
-  return _ChatSendRequest.fromJson(json);
-}
 
 /// @nodoc
 mixin _$ChatSendRequest {
-  String get message => throw _privateConstructorUsedError;
 
-  /// "TEAM" 또는 "ALL"
-  String get scope => throw _privateConstructorUsedError;
+ String get message;/// "TEAM" 또는 "ALL"
+ String get scope;
+/// Create a copy of ChatSendRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ChatSendRequestCopyWith<ChatSendRequest> get copyWith => _$ChatSendRequestCopyWithImpl<ChatSendRequest>(this as ChatSendRequest, _$identity);
 
   /// Serializes this ChatSendRequest to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of ChatSendRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $ChatSendRequestCopyWith<ChatSendRequest> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ChatSendRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatSendRequest&&(identical(other.message, _this.message) || other.message == _this.message)&&(identical(other.scope, _this.scope) || other.scope == _this.scope));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ChatSendRequest;
+  return Object.hash(runtimeType,_this.message,_this.scope);
+}
+
+@override
+String toString() {
+  final _this = this as ChatSendRequest;
+  return 'ChatSendRequest(message: ${_this.message}, scope: ${_this.scope})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ChatSendRequestCopyWith<$Res> {
-  factory $ChatSendRequestCopyWith(
-    ChatSendRequest value,
-    $Res Function(ChatSendRequest) then,
-  ) = _$ChatSendRequestCopyWithImpl<$Res, ChatSendRequest>;
-  @useResult
-  $Res call({String message, String scope});
-}
+abstract mixin class $ChatSendRequestCopyWith<$Res>  {
+  factory $ChatSendRequestCopyWith(ChatSendRequest value, $Res Function(ChatSendRequest) _then) = _$ChatSendRequestCopyWithImpl;
+@useResult
+$Res call({
+ String message, String scope
+});
 
+
+
+
+}
 /// @nodoc
-class _$ChatSendRequestCopyWithImpl<$Res, $Val extends ChatSendRequest>
+class _$ChatSendRequestCopyWithImpl<$Res>
     implements $ChatSendRequestCopyWith<$Res> {
-  _$ChatSendRequestCopyWithImpl(this._value, this._then);
+  _$ChatSendRequestCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final ChatSendRequest _self;
+  final $Res Function(ChatSendRequest) _then;
 
-  /// Create a copy of ChatSendRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? message = null, Object? scope = null}) {
-    return _then(
-      _value.copyWith(
-            message: null == message
-                ? _value.message
-                : message // ignore: cast_nullable_to_non_nullable
-                      as String,
-            scope: null == scope
-                ? _value.scope
-                : scope // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of ChatSendRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? message = null,Object? scope = null,}) {
+  return _then(ChatSendRequest(
+message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,scope: null == scope ? _self.scope : scope // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$ChatSendRequestImplCopyWith<$Res>
-    implements $ChatSendRequestCopyWith<$Res> {
-  factory _$$ChatSendRequestImplCopyWith(
-    _$ChatSendRequestImpl value,
-    $Res Function(_$ChatSendRequestImpl) then,
-  ) = __$$ChatSendRequestImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String message, String scope});
 }
 
-/// @nodoc
-class __$$ChatSendRequestImplCopyWithImpl<$Res>
-    extends _$ChatSendRequestCopyWithImpl<$Res, _$ChatSendRequestImpl>
-    implements _$$ChatSendRequestImplCopyWith<$Res> {
-  __$$ChatSendRequestImplCopyWithImpl(
-    _$ChatSendRequestImpl _value,
-    $Res Function(_$ChatSendRequestImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of ChatSendRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? message = null, Object? scope = null}) {
-    return _then(
-      _$ChatSendRequestImpl(
-        message: null == message
-            ? _value.message
-            : message // ignore: cast_nullable_to_non_nullable
-                  as String,
-        scope: null == scope
-            ? _value.scope
-            : scope // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [ChatSendRequest].
+extension ChatSendRequestPatterns on ChatSendRequest {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ChatSendRequest value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ChatSendRequest() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ChatSendRequest value)  $default,){
+final _that = this;
+switch (_that) {
+case _ChatSendRequest():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ChatSendRequest value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ChatSendRequest() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String message,  String scope)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ChatSendRequest() when $default != null:
+return $default(_that.message,_that.scope);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String message,  String scope)  $default,) {final _that = this;
+switch (_that) {
+case _ChatSendRequest():
+return $default(_that.message,_that.scope);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String message,  String scope)?  $default,) {final _that = this;
+switch (_that) {
+case _ChatSendRequest() when $default != null:
+return $default(_that.message,_that.scope);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$ChatSendRequestImpl implements _ChatSendRequest {
-  const _$ChatSendRequestImpl({required this.message, required this.scope});
 
-  factory _$ChatSendRequestImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ChatSendRequestImplFromJson(json);
+class _ChatSendRequest implements ChatSendRequest {
+  const _ChatSendRequest({required this.message, required this.scope});
+  factory _ChatSendRequest.fromJson(Map<String, dynamic> json) => _$ChatSendRequestFromJson(json);
 
-  @override
-  final String message;
+@override final  String message;
+/// "TEAM" 또는 "ALL"
+@override final  String scope;
 
-  /// "TEAM" 또는 "ALL"
-  @override
-  final String scope;
+/// Create a copy of ChatSendRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ChatSendRequestCopyWith<_ChatSendRequest> get copyWith => __$ChatSendRequestCopyWithImpl<_ChatSendRequest>(this, _$identity);
 
-  @override
-  String toString() {
+@override
+Map<String, dynamic> toJson() {
+  return _$ChatSendRequestToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatSendRequest&&(identical(other.message, message) || other.message == message)&&(identical(other.scope, scope) || other.scope == scope));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,message,scope);
+}
+
+@override
+String toString() {
     return 'ChatSendRequest(message: $message, scope: $scope)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ChatSendRequestImpl &&
-            (identical(other.message, message) || other.message == message) &&
-            (identical(other.scope, scope) || other.scope == scope));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, message, scope);
-
-  /// Create a copy of ChatSendRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ChatSendRequestImplCopyWith<_$ChatSendRequestImpl> get copyWith =>
-      __$$ChatSendRequestImplCopyWithImpl<_$ChatSendRequestImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$ChatSendRequestImplToJson(this);
-  }
 }
 
-abstract class _ChatSendRequest implements ChatSendRequest {
-  const factory _ChatSendRequest({
-    required final String message,
-    required final String scope,
-  }) = _$ChatSendRequestImpl;
 
-  factory _ChatSendRequest.fromJson(Map<String, dynamic> json) =
-      _$ChatSendRequestImpl.fromJson;
-
-  @override
-  String get message;
-
-  /// "TEAM" 또는 "ALL"
-  @override
-  String get scope;
-
-  /// Create a copy of ChatSendRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ChatSendRequestImplCopyWith<_$ChatSendRequestImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$ChatSendRequestCopyWith<$Res> implements $ChatSendRequestCopyWith<$Res> {
+  factory _$ChatSendRequestCopyWith(_ChatSendRequest value, $Res Function(_ChatSendRequest) _then) = __$ChatSendRequestCopyWithImpl;
+@override @useResult
+$Res call({
+ String message, String scope
+});
+
+
+
+
+}
+/// @nodoc
+class __$ChatSendRequestCopyWithImpl<$Res>
+    implements _$ChatSendRequestCopyWith<$Res> {
+  __$ChatSendRequestCopyWithImpl(this._self, this._then);
+
+  final _ChatSendRequest _self;
+  final $Res Function(_ChatSendRequest) _then;
+
+/// Create a copy of ChatSendRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? message = null,Object? scope = null,}) {
+  return _then(_ChatSendRequest(
+message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,scope: null == scope ? _self.scope : scope // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

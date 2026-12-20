@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'home_event_link.dart';
@@ -9,361 +9,303 @@ part of 'home_event_link.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
 /// @nodoc
 mixin _$HomeEventLink {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String path) inApp,
-    required TResult Function(Uri uri) external,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String path)? inApp,
-    TResult? Function(Uri uri)? external,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String path)? inApp,
-    TResult Function(Uri uri)? external,
-    required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(HomeEventInAppLink value) inApp,
-    required TResult Function(HomeEventExternalLink value) external,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(HomeEventInAppLink value)? inApp,
-    TResult? Function(HomeEventExternalLink value)? external,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(HomeEventInAppLink value)? inApp,
-    TResult Function(HomeEventExternalLink value)? external,
-    required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeEventLink);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'HomeEventLink()';
+}
+
+
 }
 
 /// @nodoc
-abstract class $HomeEventLinkCopyWith<$Res> {
-  factory $HomeEventLinkCopyWith(
-    HomeEventLink value,
-    $Res Function(HomeEventLink) then,
-  ) = _$HomeEventLinkCopyWithImpl<$Res, HomeEventLink>;
+class $HomeEventLinkCopyWith<$Res>  {
+$HomeEventLinkCopyWith(HomeEventLink _, $Res Function(HomeEventLink) __);
+}
+
+
+/// Adds pattern-matching-related methods to [HomeEventLink].
+extension HomeEventLinkPatterns on HomeEventLink {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( HomeEventInAppLink value)?  inApp,TResult Function( HomeEventExternalLink value)?  external,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case HomeEventInAppLink() when inApp != null:
+return inApp(_that);case HomeEventExternalLink() when external != null:
+return external(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( HomeEventInAppLink value)  inApp,required TResult Function( HomeEventExternalLink value)  external,}){
+final _that = this;
+switch (_that) {
+case HomeEventInAppLink():
+return inApp(_that);case HomeEventExternalLink():
+return external(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( HomeEventInAppLink value)?  inApp,TResult? Function( HomeEventExternalLink value)?  external,}){
+final _that = this;
+switch (_that) {
+case HomeEventInAppLink() when inApp != null:
+return inApp(_that);case HomeEventExternalLink() when external != null:
+return external(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String path)?  inApp,TResult Function( Uri uri)?  external,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case HomeEventInAppLink() when inApp != null:
+return inApp(_that.path);case HomeEventExternalLink() when external != null:
+return external(_that.uri);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String path)  inApp,required TResult Function( Uri uri)  external,}) {final _that = this;
+switch (_that) {
+case HomeEventInAppLink():
+return inApp(_that.path);case HomeEventExternalLink():
+return external(_that.uri);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String path)?  inApp,TResult? Function( Uri uri)?  external,}) {final _that = this;
+switch (_that) {
+case HomeEventInAppLink() when inApp != null:
+return inApp(_that.path);case HomeEventExternalLink() when external != null:
+return external(_that.uri);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-class _$HomeEventLinkCopyWithImpl<$Res, $Val extends HomeEventLink>
-    implements $HomeEventLinkCopyWith<$Res> {
-  _$HomeEventLinkCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
 
-  /// Create a copy of HomeEventLink
-  /// with the given fields replaced by the non-null parameter values.
+class HomeEventInAppLink extends HomeEventLink {
+  const HomeEventInAppLink(this.path): super._();
+  
+
+ final  String path;
+
+/// Create a copy of HomeEventLink
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$HomeEventInAppLinkCopyWith<HomeEventInAppLink> get copyWith => _$HomeEventInAppLinkCopyWithImpl<HomeEventInAppLink>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeEventInAppLink&&(identical(other.path, path) || other.path == path));
 }
 
-/// @nodoc
-abstract class _$$HomeEventInAppLinkImplCopyWith<$Res> {
-  factory _$$HomeEventInAppLinkImplCopyWith(
-    _$HomeEventInAppLinkImpl value,
-    $Res Function(_$HomeEventInAppLinkImpl) then,
-  ) = __$$HomeEventInAppLinkImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String path});
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,path);
 }
 
-/// @nodoc
-class __$$HomeEventInAppLinkImplCopyWithImpl<$Res>
-    extends _$HomeEventLinkCopyWithImpl<$Res, _$HomeEventInAppLinkImpl>
-    implements _$$HomeEventInAppLinkImplCopyWith<$Res> {
-  __$$HomeEventInAppLinkImplCopyWithImpl(
-    _$HomeEventInAppLinkImpl _value,
-    $Res Function(_$HomeEventInAppLinkImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of HomeEventLink
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? path = null}) {
-    return _then(
-      _$HomeEventInAppLinkImpl(
-        null == path
-            ? _value.path
-            : path // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-
-class _$HomeEventInAppLinkImpl extends HomeEventInAppLink {
-  const _$HomeEventInAppLinkImpl(this.path) : super._();
-
-  @override
-  final String path;
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'HomeEventLink.inApp(path: $path)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$HomeEventInAppLinkImpl &&
-            (identical(other.path, path) || other.path == path));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, path);
-
-  /// Create a copy of HomeEventLink
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$HomeEventInAppLinkImplCopyWith<_$HomeEventInAppLinkImpl> get copyWith =>
-      __$$HomeEventInAppLinkImplCopyWithImpl<_$HomeEventInAppLinkImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String path) inApp,
-    required TResult Function(Uri uri) external,
-  }) {
-    return inApp(path);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String path)? inApp,
-    TResult? Function(Uri uri)? external,
-  }) {
-    return inApp?.call(path);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String path)? inApp,
-    TResult Function(Uri uri)? external,
-    required TResult orElse(),
-  }) {
-    if (inApp != null) {
-      return inApp(path);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(HomeEventInAppLink value) inApp,
-    required TResult Function(HomeEventExternalLink value) external,
-  }) {
-    return inApp(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(HomeEventInAppLink value)? inApp,
-    TResult? Function(HomeEventExternalLink value)? external,
-  }) {
-    return inApp?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(HomeEventInAppLink value)? inApp,
-    TResult Function(HomeEventExternalLink value)? external,
-    required TResult orElse(),
-  }) {
-    if (inApp != null) {
-      return inApp(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class HomeEventInAppLink extends HomeEventLink {
-  const factory HomeEventInAppLink(final String path) =
-      _$HomeEventInAppLinkImpl;
-  const HomeEventInAppLink._() : super._();
 
-  String get path;
-
-  /// Create a copy of HomeEventLink
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$HomeEventInAppLinkImplCopyWith<_$HomeEventInAppLinkImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$HomeEventExternalLinkImplCopyWith<$Res> {
-  factory _$$HomeEventExternalLinkImplCopyWith(
-    _$HomeEventExternalLinkImpl value,
-    $Res Function(_$HomeEventExternalLinkImpl) then,
-  ) = __$$HomeEventExternalLinkImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({Uri uri});
+abstract mixin class $HomeEventInAppLinkCopyWith<$Res> implements $HomeEventLinkCopyWith<$Res> {
+  factory $HomeEventInAppLinkCopyWith(HomeEventInAppLink value, $Res Function(HomeEventInAppLink) _then) = _$HomeEventInAppLinkCopyWithImpl;
+@useResult
+$Res call({
+ String path
+});
+
+
+
+
+}
+/// @nodoc
+class _$HomeEventInAppLinkCopyWithImpl<$Res>
+    implements $HomeEventInAppLinkCopyWith<$Res> {
+  _$HomeEventInAppLinkCopyWithImpl(this._self, this._then);
+
+  final HomeEventInAppLink _self;
+  final $Res Function(HomeEventInAppLink) _then;
+
+/// Create a copy of HomeEventLink
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? path = null,}) {
+  return _then(HomeEventInAppLink(
+null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$HomeEventExternalLinkImplCopyWithImpl<$Res>
-    extends _$HomeEventLinkCopyWithImpl<$Res, _$HomeEventExternalLinkImpl>
-    implements _$$HomeEventExternalLinkImplCopyWith<$Res> {
-  __$$HomeEventExternalLinkImplCopyWithImpl(
-    _$HomeEventExternalLinkImpl _value,
-    $Res Function(_$HomeEventExternalLinkImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of HomeEventLink
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? uri = null}) {
-    return _then(
-      _$HomeEventExternalLinkImpl(
-        null == uri
-            ? _value.uri
-            : uri // ignore: cast_nullable_to_non_nullable
-                  as Uri,
-      ),
-    );
-  }
 }
 
 /// @nodoc
 
-class _$HomeEventExternalLinkImpl extends HomeEventExternalLink {
-  const _$HomeEventExternalLinkImpl(this.uri) : super._();
 
-  @override
-  final Uri uri;
+class HomeEventExternalLink extends HomeEventLink {
+  const HomeEventExternalLink(this.uri): super._();
+  
 
-  @override
-  String toString() {
+ final  Uri uri;
+
+/// Create a copy of HomeEventLink
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$HomeEventExternalLinkCopyWith<HomeEventExternalLink> get copyWith => _$HomeEventExternalLinkCopyWithImpl<HomeEventExternalLink>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeEventExternalLink&&(identical(other.uri, uri) || other.uri == uri));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,uri);
+}
+
+@override
+String toString() {
     return 'HomeEventLink.external(uri: $uri)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$HomeEventExternalLinkImpl &&
-            (identical(other.uri, uri) || other.uri == uri));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, uri);
-
-  /// Create a copy of HomeEventLink
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$HomeEventExternalLinkImplCopyWith<_$HomeEventExternalLinkImpl>
-  get copyWith =>
-      __$$HomeEventExternalLinkImplCopyWithImpl<_$HomeEventExternalLinkImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String path) inApp,
-    required TResult Function(Uri uri) external,
-  }) {
-    return external(uri);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String path)? inApp,
-    TResult? Function(Uri uri)? external,
-  }) {
-    return external?.call(uri);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String path)? inApp,
-    TResult Function(Uri uri)? external,
-    required TResult orElse(),
-  }) {
-    if (external != null) {
-      return external(uri);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(HomeEventInAppLink value) inApp,
-    required TResult Function(HomeEventExternalLink value) external,
-  }) {
-    return external(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(HomeEventInAppLink value)? inApp,
-    TResult? Function(HomeEventExternalLink value)? external,
-  }) {
-    return external?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(HomeEventInAppLink value)? inApp,
-    TResult Function(HomeEventExternalLink value)? external,
-    required TResult orElse(),
-  }) {
-    if (external != null) {
-      return external(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class HomeEventExternalLink extends HomeEventLink {
-  const factory HomeEventExternalLink(final Uri uri) =
-      _$HomeEventExternalLinkImpl;
-  const HomeEventExternalLink._() : super._();
 
-  Uri get uri;
-
-  /// Create a copy of HomeEventLink
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$HomeEventExternalLinkImplCopyWith<_$HomeEventExternalLinkImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class $HomeEventExternalLinkCopyWith<$Res> implements $HomeEventLinkCopyWith<$Res> {
+  factory $HomeEventExternalLinkCopyWith(HomeEventExternalLink value, $Res Function(HomeEventExternalLink) _then) = _$HomeEventExternalLinkCopyWithImpl;
+@useResult
+$Res call({
+ Uri uri
+});
+
+
+
+
+}
+/// @nodoc
+class _$HomeEventExternalLinkCopyWithImpl<$Res>
+    implements $HomeEventExternalLinkCopyWith<$Res> {
+  _$HomeEventExternalLinkCopyWithImpl(this._self, this._then);
+
+  final HomeEventExternalLink _self;
+  final $Res Function(HomeEventExternalLink) _then;
+
+/// Create a copy of HomeEventLink
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? uri = null,}) {
+  return _then(HomeEventExternalLink(
+null == uri ? _self.uri : uri // ignore: cast_nullable_to_non_nullable
+as Uri,
+  ));
+}
+
+
+}
+
+// dart format on

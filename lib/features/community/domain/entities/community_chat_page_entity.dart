@@ -8,7 +8,7 @@ part 'community_chat_page_entity.freezed.dart';
 ///
 /// [messages]는 최신순이다. [hasNext]가 true일 때만 [nextCursor]로 다음을 받는다.
 @freezed
-class CommunityChatPageEntity with _$CommunityChatPageEntity {
+abstract class CommunityChatPageEntity with _$CommunityChatPageEntity {
   const factory CommunityChatPageEntity({
     required List<CommunityChatMessageEntity> messages,
     required int? nextCursor,

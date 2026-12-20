@@ -14,7 +14,7 @@ part 'nickname_update_request_model.g.dart';
 /// }
 /// ```
 @freezed
-class NicknameUpdateRequestModel with _$NicknameUpdateRequestModel {
+abstract class NicknameUpdateRequestModel with _$NicknameUpdateRequestModel {
   const factory NicknameUpdateRequestModel({
     /// 변경할 닉네임 (최대 10자)
     required String nickname,

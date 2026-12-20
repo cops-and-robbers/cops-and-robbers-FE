@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'game_push_agreement_model.dart';
@@ -9,362 +9,547 @@ part of 'game_push_agreement_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-GamePushAgreementResponseModel _$GamePushAgreementResponseModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _GamePushAgreementResponseModel.fromJson(json);
-}
 
 /// @nodoc
 mixin _$GamePushAgreementResponseModel {
-  bool get allowGamePush => throw _privateConstructorUsedError;
+
+ bool get allowGamePush;
+/// Create a copy of GamePushAgreementResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GamePushAgreementResponseModelCopyWith<GamePushAgreementResponseModel> get copyWith => _$GamePushAgreementResponseModelCopyWithImpl<GamePushAgreementResponseModel>(this as GamePushAgreementResponseModel, _$identity);
 
   /// Serializes this GamePushAgreementResponseModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of GamePushAgreementResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $GamePushAgreementResponseModelCopyWith<GamePushAgreementResponseModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as GamePushAgreementResponseModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GamePushAgreementResponseModel&&(identical(other.allowGamePush, _this.allowGamePush) || other.allowGamePush == _this.allowGamePush));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as GamePushAgreementResponseModel;
+  return Object.hash(runtimeType,_this.allowGamePush);
+}
+
+@override
+String toString() {
+  final _this = this as GamePushAgreementResponseModel;
+  return 'GamePushAgreementResponseModel(allowGamePush: ${_this.allowGamePush})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $GamePushAgreementResponseModelCopyWith<$Res> {
-  factory $GamePushAgreementResponseModelCopyWith(
-    GamePushAgreementResponseModel value,
-    $Res Function(GamePushAgreementResponseModel) then,
-  ) =
-      _$GamePushAgreementResponseModelCopyWithImpl<
-        $Res,
-        GamePushAgreementResponseModel
-      >;
-  @useResult
-  $Res call({bool allowGamePush});
-}
+abstract mixin class $GamePushAgreementResponseModelCopyWith<$Res>  {
+  factory $GamePushAgreementResponseModelCopyWith(GamePushAgreementResponseModel value, $Res Function(GamePushAgreementResponseModel) _then) = _$GamePushAgreementResponseModelCopyWithImpl;
+@useResult
+$Res call({
+ bool allowGamePush
+});
 
+
+
+
+}
 /// @nodoc
-class _$GamePushAgreementResponseModelCopyWithImpl<
-  $Res,
-  $Val extends GamePushAgreementResponseModel
->
+class _$GamePushAgreementResponseModelCopyWithImpl<$Res>
     implements $GamePushAgreementResponseModelCopyWith<$Res> {
-  _$GamePushAgreementResponseModelCopyWithImpl(this._value, this._then);
+  _$GamePushAgreementResponseModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final GamePushAgreementResponseModel _self;
+  final $Res Function(GamePushAgreementResponseModel) _then;
 
-  /// Create a copy of GamePushAgreementResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? allowGamePush = null}) {
-    return _then(
-      _value.copyWith(
-            allowGamePush: null == allowGamePush
-                ? _value.allowGamePush
-                : allowGamePush // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of GamePushAgreementResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? allowGamePush = null,}) {
+  return _then(GamePushAgreementResponseModel(
+allowGamePush: null == allowGamePush ? _self.allowGamePush : allowGamePush // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
 }
 
-/// @nodoc
-abstract class _$$GamePushAgreementResponseModelImplCopyWith<$Res>
-    implements $GamePushAgreementResponseModelCopyWith<$Res> {
-  factory _$$GamePushAgreementResponseModelImplCopyWith(
-    _$GamePushAgreementResponseModelImpl value,
-    $Res Function(_$GamePushAgreementResponseModelImpl) then,
-  ) = __$$GamePushAgreementResponseModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({bool allowGamePush});
 }
 
-/// @nodoc
-class __$$GamePushAgreementResponseModelImplCopyWithImpl<$Res>
-    extends
-        _$GamePushAgreementResponseModelCopyWithImpl<
-          $Res,
-          _$GamePushAgreementResponseModelImpl
-        >
-    implements _$$GamePushAgreementResponseModelImplCopyWith<$Res> {
-  __$$GamePushAgreementResponseModelImplCopyWithImpl(
-    _$GamePushAgreementResponseModelImpl _value,
-    $Res Function(_$GamePushAgreementResponseModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of GamePushAgreementResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? allowGamePush = null}) {
-    return _then(
-      _$GamePushAgreementResponseModelImpl(
-        allowGamePush: null == allowGamePush
-            ? _value.allowGamePush
-            : allowGamePush // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [GamePushAgreementResponseModel].
+extension GamePushAgreementResponseModelPatterns on GamePushAgreementResponseModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _GamePushAgreementResponseModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _GamePushAgreementResponseModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _GamePushAgreementResponseModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _GamePushAgreementResponseModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _GamePushAgreementResponseModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _GamePushAgreementResponseModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool allowGamePush)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _GamePushAgreementResponseModel() when $default != null:
+return $default(_that.allowGamePush);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool allowGamePush)  $default,) {final _that = this;
+switch (_that) {
+case _GamePushAgreementResponseModel():
+return $default(_that.allowGamePush);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool allowGamePush)?  $default,) {final _that = this;
+switch (_that) {
+case _GamePushAgreementResponseModel() when $default != null:
+return $default(_that.allowGamePush);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$GamePushAgreementResponseModelImpl
-    implements _GamePushAgreementResponseModel {
-  const _$GamePushAgreementResponseModelImpl({required this.allowGamePush});
 
-  factory _$GamePushAgreementResponseModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$GamePushAgreementResponseModelImplFromJson(json);
+class _GamePushAgreementResponseModel implements GamePushAgreementResponseModel {
+  const _GamePushAgreementResponseModel({required this.allowGamePush});
+  factory _GamePushAgreementResponseModel.fromJson(Map<String, dynamic> json) => _$GamePushAgreementResponseModelFromJson(json);
 
-  @override
-  final bool allowGamePush;
+@override final  bool allowGamePush;
 
-  @override
-  String toString() {
+/// Create a copy of GamePushAgreementResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GamePushAgreementResponseModelCopyWith<_GamePushAgreementResponseModel> get copyWith => __$GamePushAgreementResponseModelCopyWithImpl<_GamePushAgreementResponseModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$GamePushAgreementResponseModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GamePushAgreementResponseModel&&(identical(other.allowGamePush, allowGamePush) || other.allowGamePush == allowGamePush));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,allowGamePush);
+}
+
+@override
+String toString() {
     return 'GamePushAgreementResponseModel(allowGamePush: $allowGamePush)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GamePushAgreementResponseModelImpl &&
-            (identical(other.allowGamePush, allowGamePush) ||
-                other.allowGamePush == allowGamePush));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, allowGamePush);
-
-  /// Create a copy of GamePushAgreementResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GamePushAgreementResponseModelImplCopyWith<
-    _$GamePushAgreementResponseModelImpl
-  >
-  get copyWith =>
-      __$$GamePushAgreementResponseModelImplCopyWithImpl<
-        _$GamePushAgreementResponseModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$GamePushAgreementResponseModelImplToJson(this);
-  }
 }
 
-abstract class _GamePushAgreementResponseModel
-    implements GamePushAgreementResponseModel {
-  const factory _GamePushAgreementResponseModel({
-    required final bool allowGamePush,
-  }) = _$GamePushAgreementResponseModelImpl;
 
-  factory _GamePushAgreementResponseModel.fromJson(Map<String, dynamic> json) =
-      _$GamePushAgreementResponseModelImpl.fromJson;
-
-  @override
-  bool get allowGamePush;
-
-  /// Create a copy of GamePushAgreementResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$GamePushAgreementResponseModelImplCopyWith<
-    _$GamePushAgreementResponseModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-GamePushAgreementRequestModel _$GamePushAgreementRequestModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _GamePushAgreementRequestModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$GamePushAgreementResponseModelCopyWith<$Res> implements $GamePushAgreementResponseModelCopyWith<$Res> {
+  factory _$GamePushAgreementResponseModelCopyWith(_GamePushAgreementResponseModel value, $Res Function(_GamePushAgreementResponseModel) _then) = __$GamePushAgreementResponseModelCopyWithImpl;
+@override @useResult
+$Res call({
+ bool allowGamePush
+});
+
+
+
+
 }
+/// @nodoc
+class __$GamePushAgreementResponseModelCopyWithImpl<$Res>
+    implements _$GamePushAgreementResponseModelCopyWith<$Res> {
+  __$GamePushAgreementResponseModelCopyWithImpl(this._self, this._then);
+
+  final _GamePushAgreementResponseModel _self;
+  final $Res Function(_GamePushAgreementResponseModel) _then;
+
+/// Create a copy of GamePushAgreementResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? allowGamePush = null,}) {
+  return _then(_GamePushAgreementResponseModel(
+allowGamePush: null == allowGamePush ? _self.allowGamePush : allowGamePush // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$GamePushAgreementRequestModel {
-  bool get allowGamePush => throw _privateConstructorUsedError;
+
+ bool get allowGamePush;
+/// Create a copy of GamePushAgreementRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GamePushAgreementRequestModelCopyWith<GamePushAgreementRequestModel> get copyWith => _$GamePushAgreementRequestModelCopyWithImpl<GamePushAgreementRequestModel>(this as GamePushAgreementRequestModel, _$identity);
 
   /// Serializes this GamePushAgreementRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of GamePushAgreementRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $GamePushAgreementRequestModelCopyWith<GamePushAgreementRequestModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as GamePushAgreementRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GamePushAgreementRequestModel&&(identical(other.allowGamePush, _this.allowGamePush) || other.allowGamePush == _this.allowGamePush));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as GamePushAgreementRequestModel;
+  return Object.hash(runtimeType,_this.allowGamePush);
+}
+
+@override
+String toString() {
+  final _this = this as GamePushAgreementRequestModel;
+  return 'GamePushAgreementRequestModel(allowGamePush: ${_this.allowGamePush})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $GamePushAgreementRequestModelCopyWith<$Res> {
-  factory $GamePushAgreementRequestModelCopyWith(
-    GamePushAgreementRequestModel value,
-    $Res Function(GamePushAgreementRequestModel) then,
-  ) =
-      _$GamePushAgreementRequestModelCopyWithImpl<
-        $Res,
-        GamePushAgreementRequestModel
-      >;
-  @useResult
-  $Res call({bool allowGamePush});
-}
+abstract mixin class $GamePushAgreementRequestModelCopyWith<$Res>  {
+  factory $GamePushAgreementRequestModelCopyWith(GamePushAgreementRequestModel value, $Res Function(GamePushAgreementRequestModel) _then) = _$GamePushAgreementRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ bool allowGamePush
+});
 
+
+
+
+}
 /// @nodoc
-class _$GamePushAgreementRequestModelCopyWithImpl<
-  $Res,
-  $Val extends GamePushAgreementRequestModel
->
+class _$GamePushAgreementRequestModelCopyWithImpl<$Res>
     implements $GamePushAgreementRequestModelCopyWith<$Res> {
-  _$GamePushAgreementRequestModelCopyWithImpl(this._value, this._then);
+  _$GamePushAgreementRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final GamePushAgreementRequestModel _self;
+  final $Res Function(GamePushAgreementRequestModel) _then;
 
-  /// Create a copy of GamePushAgreementRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? allowGamePush = null}) {
-    return _then(
-      _value.copyWith(
-            allowGamePush: null == allowGamePush
-                ? _value.allowGamePush
-                : allowGamePush // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of GamePushAgreementRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? allowGamePush = null,}) {
+  return _then(GamePushAgreementRequestModel(
+allowGamePush: null == allowGamePush ? _self.allowGamePush : allowGamePush // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
 }
 
-/// @nodoc
-abstract class _$$GamePushAgreementRequestModelImplCopyWith<$Res>
-    implements $GamePushAgreementRequestModelCopyWith<$Res> {
-  factory _$$GamePushAgreementRequestModelImplCopyWith(
-    _$GamePushAgreementRequestModelImpl value,
-    $Res Function(_$GamePushAgreementRequestModelImpl) then,
-  ) = __$$GamePushAgreementRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({bool allowGamePush});
 }
 
-/// @nodoc
-class __$$GamePushAgreementRequestModelImplCopyWithImpl<$Res>
-    extends
-        _$GamePushAgreementRequestModelCopyWithImpl<
-          $Res,
-          _$GamePushAgreementRequestModelImpl
-        >
-    implements _$$GamePushAgreementRequestModelImplCopyWith<$Res> {
-  __$$GamePushAgreementRequestModelImplCopyWithImpl(
-    _$GamePushAgreementRequestModelImpl _value,
-    $Res Function(_$GamePushAgreementRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of GamePushAgreementRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? allowGamePush = null}) {
-    return _then(
-      _$GamePushAgreementRequestModelImpl(
-        allowGamePush: null == allowGamePush
-            ? _value.allowGamePush
-            : allowGamePush // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [GamePushAgreementRequestModel].
+extension GamePushAgreementRequestModelPatterns on GamePushAgreementRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _GamePushAgreementRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _GamePushAgreementRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _GamePushAgreementRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _GamePushAgreementRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _GamePushAgreementRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _GamePushAgreementRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool allowGamePush)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _GamePushAgreementRequestModel() when $default != null:
+return $default(_that.allowGamePush);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool allowGamePush)  $default,) {final _that = this;
+switch (_that) {
+case _GamePushAgreementRequestModel():
+return $default(_that.allowGamePush);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool allowGamePush)?  $default,) {final _that = this;
+switch (_that) {
+case _GamePushAgreementRequestModel() when $default != null:
+return $default(_that.allowGamePush);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$GamePushAgreementRequestModelImpl
-    implements _GamePushAgreementRequestModel {
-  const _$GamePushAgreementRequestModelImpl({required this.allowGamePush});
 
-  factory _$GamePushAgreementRequestModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$GamePushAgreementRequestModelImplFromJson(json);
+class _GamePushAgreementRequestModel implements GamePushAgreementRequestModel {
+  const _GamePushAgreementRequestModel({required this.allowGamePush});
+  factory _GamePushAgreementRequestModel.fromJson(Map<String, dynamic> json) => _$GamePushAgreementRequestModelFromJson(json);
 
-  @override
-  final bool allowGamePush;
+@override final  bool allowGamePush;
 
-  @override
-  String toString() {
+/// Create a copy of GamePushAgreementRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GamePushAgreementRequestModelCopyWith<_GamePushAgreementRequestModel> get copyWith => __$GamePushAgreementRequestModelCopyWithImpl<_GamePushAgreementRequestModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$GamePushAgreementRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GamePushAgreementRequestModel&&(identical(other.allowGamePush, allowGamePush) || other.allowGamePush == allowGamePush));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,allowGamePush);
+}
+
+@override
+String toString() {
     return 'GamePushAgreementRequestModel(allowGamePush: $allowGamePush)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GamePushAgreementRequestModelImpl &&
-            (identical(other.allowGamePush, allowGamePush) ||
-                other.allowGamePush == allowGamePush));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, allowGamePush);
-
-  /// Create a copy of GamePushAgreementRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GamePushAgreementRequestModelImplCopyWith<
-    _$GamePushAgreementRequestModelImpl
-  >
-  get copyWith =>
-      __$$GamePushAgreementRequestModelImplCopyWithImpl<
-        _$GamePushAgreementRequestModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$GamePushAgreementRequestModelImplToJson(this);
-  }
 }
 
-abstract class _GamePushAgreementRequestModel
-    implements GamePushAgreementRequestModel {
-  const factory _GamePushAgreementRequestModel({
-    required final bool allowGamePush,
-  }) = _$GamePushAgreementRequestModelImpl;
 
-  factory _GamePushAgreementRequestModel.fromJson(Map<String, dynamic> json) =
-      _$GamePushAgreementRequestModelImpl.fromJson;
-
-  @override
-  bool get allowGamePush;
-
-  /// Create a copy of GamePushAgreementRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$GamePushAgreementRequestModelImplCopyWith<
-    _$GamePushAgreementRequestModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$GamePushAgreementRequestModelCopyWith<$Res> implements $GamePushAgreementRequestModelCopyWith<$Res> {
+  factory _$GamePushAgreementRequestModelCopyWith(_GamePushAgreementRequestModel value, $Res Function(_GamePushAgreementRequestModel) _then) = __$GamePushAgreementRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ bool allowGamePush
+});
+
+
+
+
+}
+/// @nodoc
+class __$GamePushAgreementRequestModelCopyWithImpl<$Res>
+    implements _$GamePushAgreementRequestModelCopyWith<$Res> {
+  __$GamePushAgreementRequestModelCopyWithImpl(this._self, this._then);
+
+  final _GamePushAgreementRequestModel _self;
+  final $Res Function(_GamePushAgreementRequestModel) _then;
+
+/// Create a copy of GamePushAgreementRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? allowGamePush = null,}) {
+  return _then(_GamePushAgreementRequestModel(
+allowGamePush: null == allowGamePush ? _self.allowGamePush : allowGamePush // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+// dart format on

@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'community_post_model.dart';
@@ -9,3141 +9,3498 @@ part of 'community_post_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-CommunityLocationModel _$CommunityLocationModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityLocationModel.fromJson(json);
-}
 
 /// @nodoc
 mixin _$CommunityLocationModel {
-  double get latitude => throw _privateConstructorUsedError;
-  double get longitude => throw _privateConstructorUsedError;
 
-  /// 동 단위 지역 — `서울특별시 광진구 군자동`. 역지오코딩 실패 시 null.
-  String? get region => throw _privateConstructorUsedError;
-
-  /// 번지까지 붙은 지번 주소 — `서울특별시 광진구 화양동 164-2`.
-  ///
-  /// 화면에는 안 쓰고 복사에만 쓴다 — 지도 앱에 붙여넣어야 핀이 찍히는데
-  /// [region]의 동까지로는 안 된다. 역지오코딩이 실패한 글은 null이다.
-  String? get address => throw _privateConstructorUsedError;
-
-  /// 작성자가 입력한 만나는 곳 — `어린이대공원 정문`.
-  ///
-  /// 스키마상 non-null이지만 nullable로 받는다: v2.17.0 이전에 쓰인 글까지
-  /// 서버가 채웠다는 보장이 없고, 응답 한 건 때문에 목록 전체가 파싱 실패로
-  /// 날아가는 편이 장소 한 줄이 비는 것보다 나쁘다.
-  String? get placeName => throw _privateConstructorUsedError;
-
-  /// 국가 코드(ISO 3166-1 alpha-2). 역지오코딩 실패 시 null.
-  String? get countryCode => throw _privateConstructorUsedError;
+ double get latitude; double get longitude;/// 동 단위 지역 — `서울특별시 광진구 군자동`. 역지오코딩 실패 시 null.
+ String? get region;/// 번지까지 붙은 지번 주소 — `서울특별시 광진구 화양동 164-2`.
+///
+/// 화면에는 안 쓰고 복사에만 쓴다 — 지도 앱에 붙여넣어야 핀이 찍히는데
+/// [region]의 동까지로는 안 된다. 역지오코딩이 실패한 글은 null이다.
+ String? get address;/// 작성자가 입력한 만나는 곳 — `어린이대공원 정문`.
+///
+/// 스키마상 non-null이지만 nullable로 받는다: v2.17.0 이전에 쓰인 글까지
+/// 서버가 채웠다는 보장이 없고, 응답 한 건 때문에 목록 전체가 파싱 실패로
+/// 날아가는 편이 장소 한 줄이 비는 것보다 나쁘다.
+ String? get placeName;/// 국가 코드(ISO 3166-1 alpha-2). 역지오코딩 실패 시 null.
+ String? get countryCode;
+/// Create a copy of CommunityLocationModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityLocationModelCopyWith<CommunityLocationModel> get copyWith => _$CommunityLocationModelCopyWithImpl<CommunityLocationModel>(this as CommunityLocationModel, _$identity);
 
   /// Serializes this CommunityLocationModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityLocationModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityLocationModelCopyWith<CommunityLocationModel> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityLocationModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityLocationModel&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.region, _this.region) || other.region == _this.region)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.placeName, _this.placeName) || other.placeName == _this.placeName)&&(identical(other.countryCode, _this.countryCode) || other.countryCode == _this.countryCode));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityLocationModel;
+  return Object.hash(runtimeType,_this.latitude,_this.longitude,_this.region,_this.address,_this.placeName,_this.countryCode);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityLocationModel;
+  return 'CommunityLocationModel(latitude: ${_this.latitude}, longitude: ${_this.longitude}, region: ${_this.region}, address: ${_this.address}, placeName: ${_this.placeName}, countryCode: ${_this.countryCode})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityLocationModelCopyWith<$Res> {
-  factory $CommunityLocationModelCopyWith(
-    CommunityLocationModel value,
-    $Res Function(CommunityLocationModel) then,
-  ) = _$CommunityLocationModelCopyWithImpl<$Res, CommunityLocationModel>;
-  @useResult
-  $Res call({
-    double latitude,
-    double longitude,
-    String? region,
-    String? address,
-    String? placeName,
-    String? countryCode,
-  });
-}
+abstract mixin class $CommunityLocationModelCopyWith<$Res>  {
+  factory $CommunityLocationModelCopyWith(CommunityLocationModel value, $Res Function(CommunityLocationModel) _then) = _$CommunityLocationModelCopyWithImpl;
+@useResult
+$Res call({
+ double latitude, double longitude, String? region, String? address, String? placeName, String? countryCode
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityLocationModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityLocationModel
->
+class _$CommunityLocationModelCopyWithImpl<$Res>
     implements $CommunityLocationModelCopyWith<$Res> {
-  _$CommunityLocationModelCopyWithImpl(this._value, this._then);
+  _$CommunityLocationModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityLocationModel _self;
+  final $Res Function(CommunityLocationModel) _then;
 
-  /// Create a copy of CommunityLocationModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? latitude = null,
-    Object? longitude = null,
-    Object? region = freezed,
-    Object? address = freezed,
-    Object? placeName = freezed,
-    Object? countryCode = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            latitude: null == latitude
-                ? _value.latitude
-                : latitude // ignore: cast_nullable_to_non_nullable
-                      as double,
-            longitude: null == longitude
-                ? _value.longitude
-                : longitude // ignore: cast_nullable_to_non_nullable
-                      as double,
-            region: freezed == region
-                ? _value.region
-                : region // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            address: freezed == address
-                ? _value.address
-                : address // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            placeName: freezed == placeName
-                ? _value.placeName
-                : placeName // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            countryCode: freezed == countryCode
-                ? _value.countryCode
-                : countryCode // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityLocationModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? latitude = null,Object? longitude = null,Object? region = freezed,Object? address = freezed,Object? placeName = freezed,Object? countryCode = freezed,}) {
+  return _then(CommunityLocationModel(
+latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,region: freezed == region ? _self.region : region // ignore: cast_nullable_to_non_nullable
+as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String?,placeName: freezed == placeName ? _self.placeName : placeName // ignore: cast_nullable_to_non_nullable
+as String?,countryCode: freezed == countryCode ? _self.countryCode : countryCode // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityLocationModelImplCopyWith<$Res>
-    implements $CommunityLocationModelCopyWith<$Res> {
-  factory _$$CommunityLocationModelImplCopyWith(
-    _$CommunityLocationModelImpl value,
-    $Res Function(_$CommunityLocationModelImpl) then,
-  ) = __$$CommunityLocationModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    double latitude,
-    double longitude,
-    String? region,
-    String? address,
-    String? placeName,
-    String? countryCode,
-  });
 }
 
-/// @nodoc
-class __$$CommunityLocationModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityLocationModelCopyWithImpl<$Res, _$CommunityLocationModelImpl>
-    implements _$$CommunityLocationModelImplCopyWith<$Res> {
-  __$$CommunityLocationModelImplCopyWithImpl(
-    _$CommunityLocationModelImpl _value,
-    $Res Function(_$CommunityLocationModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityLocationModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? latitude = null,
-    Object? longitude = null,
-    Object? region = freezed,
-    Object? address = freezed,
-    Object? placeName = freezed,
-    Object? countryCode = freezed,
-  }) {
-    return _then(
-      _$CommunityLocationModelImpl(
-        latitude: null == latitude
-            ? _value.latitude
-            : latitude // ignore: cast_nullable_to_non_nullable
-                  as double,
-        longitude: null == longitude
-            ? _value.longitude
-            : longitude // ignore: cast_nullable_to_non_nullable
-                  as double,
-        region: freezed == region
-            ? _value.region
-            : region // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        address: freezed == address
-            ? _value.address
-            : address // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        placeName: freezed == placeName
-            ? _value.placeName
-            : placeName // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        countryCode: freezed == countryCode
-            ? _value.countryCode
-            : countryCode // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityLocationModel].
+extension CommunityLocationModelPatterns on CommunityLocationModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityLocationModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityLocationModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityLocationModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityLocationModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityLocationModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityLocationModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double latitude,  double longitude,  String? region,  String? address,  String? placeName,  String? countryCode)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityLocationModel() when $default != null:
+return $default(_that.latitude,_that.longitude,_that.region,_that.address,_that.placeName,_that.countryCode);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double latitude,  double longitude,  String? region,  String? address,  String? placeName,  String? countryCode)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityLocationModel():
+return $default(_that.latitude,_that.longitude,_that.region,_that.address,_that.placeName,_that.countryCode);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double latitude,  double longitude,  String? region,  String? address,  String? placeName,  String? countryCode)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityLocationModel() when $default != null:
+return $default(_that.latitude,_that.longitude,_that.region,_that.address,_that.placeName,_that.countryCode);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityLocationModelImpl implements _CommunityLocationModel {
-  const _$CommunityLocationModelImpl({
-    required this.latitude,
-    required this.longitude,
-    this.region,
-    this.address,
-    this.placeName,
-    this.countryCode,
-  });
 
-  factory _$CommunityLocationModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$CommunityLocationModelImplFromJson(json);
+class _CommunityLocationModel implements CommunityLocationModel {
+  const _CommunityLocationModel({required this.latitude, required this.longitude, this.region, this.address, this.placeName, this.countryCode});
+  factory _CommunityLocationModel.fromJson(Map<String, dynamic> json) => _$CommunityLocationModelFromJson(json);
 
-  @override
-  final double latitude;
-  @override
-  final double longitude;
+@override final  double latitude;
+@override final  double longitude;
+/// 동 단위 지역 — `서울특별시 광진구 군자동`. 역지오코딩 실패 시 null.
+@override final  String? region;
+/// 번지까지 붙은 지번 주소 — `서울특별시 광진구 화양동 164-2`.
+///
+/// 화면에는 안 쓰고 복사에만 쓴다 — 지도 앱에 붙여넣어야 핀이 찍히는데
+/// [region]의 동까지로는 안 된다. 역지오코딩이 실패한 글은 null이다.
+@override final  String? address;
+/// 작성자가 입력한 만나는 곳 — `어린이대공원 정문`.
+///
+/// 스키마상 non-null이지만 nullable로 받는다: v2.17.0 이전에 쓰인 글까지
+/// 서버가 채웠다는 보장이 없고, 응답 한 건 때문에 목록 전체가 파싱 실패로
+/// 날아가는 편이 장소 한 줄이 비는 것보다 나쁘다.
+@override final  String? placeName;
+/// 국가 코드(ISO 3166-1 alpha-2). 역지오코딩 실패 시 null.
+@override final  String? countryCode;
 
-  /// 동 단위 지역 — `서울특별시 광진구 군자동`. 역지오코딩 실패 시 null.
-  @override
-  final String? region;
+/// Create a copy of CommunityLocationModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityLocationModelCopyWith<_CommunityLocationModel> get copyWith => __$CommunityLocationModelCopyWithImpl<_CommunityLocationModel>(this, _$identity);
 
-  /// 번지까지 붙은 지번 주소 — `서울특별시 광진구 화양동 164-2`.
-  ///
-  /// 화면에는 안 쓰고 복사에만 쓴다 — 지도 앱에 붙여넣어야 핀이 찍히는데
-  /// [region]의 동까지로는 안 된다. 역지오코딩이 실패한 글은 null이다.
-  @override
-  final String? address;
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityLocationModelToJson(this, );
+}
 
-  /// 작성자가 입력한 만나는 곳 — `어린이대공원 정문`.
-  ///
-  /// 스키마상 non-null이지만 nullable로 받는다: v2.17.0 이전에 쓰인 글까지
-  /// 서버가 채웠다는 보장이 없고, 응답 한 건 때문에 목록 전체가 파싱 실패로
-  /// 날아가는 편이 장소 한 줄이 비는 것보다 나쁘다.
-  @override
-  final String? placeName;
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityLocationModel&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.region, region) || other.region == region)&&(identical(other.address, address) || other.address == address)&&(identical(other.placeName, placeName) || other.placeName == placeName)&&(identical(other.countryCode, countryCode) || other.countryCode == countryCode));
+}
 
-  /// 국가 코드(ISO 3166-1 alpha-2). 역지오코딩 실패 시 null.
-  @override
-  final String? countryCode;
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,latitude,longitude,region,address,placeName,countryCode);
+}
 
-  @override
-  String toString() {
+@override
+String toString() {
     return 'CommunityLocationModel(latitude: $latitude, longitude: $longitude, region: $region, address: $address, placeName: $placeName, countryCode: $countryCode)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityLocationModelImpl &&
-            (identical(other.latitude, latitude) ||
-                other.latitude == latitude) &&
-            (identical(other.longitude, longitude) ||
-                other.longitude == longitude) &&
-            (identical(other.region, region) || other.region == region) &&
-            (identical(other.address, address) || other.address == address) &&
-            (identical(other.placeName, placeName) ||
-                other.placeName == placeName) &&
-            (identical(other.countryCode, countryCode) ||
-                other.countryCode == countryCode));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    latitude,
-    longitude,
-    region,
-    address,
-    placeName,
-    countryCode,
-  );
-
-  /// Create a copy of CommunityLocationModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityLocationModelImplCopyWith<_$CommunityLocationModelImpl>
-  get copyWith =>
-      __$$CommunityLocationModelImplCopyWithImpl<_$CommunityLocationModelImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityLocationModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityLocationModel implements CommunityLocationModel {
-  const factory _CommunityLocationModel({
-    required final double latitude,
-    required final double longitude,
-    final String? region,
-    final String? address,
-    final String? placeName,
-    final String? countryCode,
-  }) = _$CommunityLocationModelImpl;
 
-  factory _CommunityLocationModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityLocationModelImpl.fromJson;
-
-  @override
-  double get latitude;
-  @override
-  double get longitude;
-
-  /// 동 단위 지역 — `서울특별시 광진구 군자동`. 역지오코딩 실패 시 null.
-  @override
-  String? get region;
-
-  /// 번지까지 붙은 지번 주소 — `서울특별시 광진구 화양동 164-2`.
-  ///
-  /// 화면에는 안 쓰고 복사에만 쓴다 — 지도 앱에 붙여넣어야 핀이 찍히는데
-  /// [region]의 동까지로는 안 된다. 역지오코딩이 실패한 글은 null이다.
-  @override
-  String? get address;
-
-  /// 작성자가 입력한 만나는 곳 — `어린이대공원 정문`.
-  ///
-  /// 스키마상 non-null이지만 nullable로 받는다: v2.17.0 이전에 쓰인 글까지
-  /// 서버가 채웠다는 보장이 없고, 응답 한 건 때문에 목록 전체가 파싱 실패로
-  /// 날아가는 편이 장소 한 줄이 비는 것보다 나쁘다.
-  @override
-  String? get placeName;
-
-  /// 국가 코드(ISO 3166-1 alpha-2). 역지오코딩 실패 시 null.
-  @override
-  String? get countryCode;
-
-  /// Create a copy of CommunityLocationModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityLocationModelImplCopyWith<_$CommunityLocationModelImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityAddressResponseModel _$CommunityAddressResponseModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityAddressResponseModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityLocationModelCopyWith<$Res> implements $CommunityLocationModelCopyWith<$Res> {
+  factory _$CommunityLocationModelCopyWith(_CommunityLocationModel value, $Res Function(_CommunityLocationModel) _then) = __$CommunityLocationModelCopyWithImpl;
+@override @useResult
+$Res call({
+ double latitude, double longitude, String? region, String? address, String? placeName, String? countryCode
+});
+
+
+
+
 }
+/// @nodoc
+class __$CommunityLocationModelCopyWithImpl<$Res>
+    implements _$CommunityLocationModelCopyWith<$Res> {
+  __$CommunityLocationModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityLocationModel _self;
+  final $Res Function(_CommunityLocationModel) _then;
+
+/// Create a copy of CommunityLocationModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? latitude = null,Object? longitude = null,Object? region = freezed,Object? address = freezed,Object? placeName = freezed,Object? countryCode = freezed,}) {
+  return _then(_CommunityLocationModel(
+latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,region: freezed == region ? _self.region : region // ignore: cast_nullable_to_non_nullable
+as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String?,placeName: freezed == placeName ? _self.placeName : placeName // ignore: cast_nullable_to_non_nullable
+as String?,countryCode: freezed == countryCode ? _self.countryCode : countryCode // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityAddressResponseModel {
-  String? get region => throw _privateConstructorUsedError;
-  String? get address => throw _privateConstructorUsedError;
-  String? get countryCode => throw _privateConstructorUsedError;
+
+ String? get region; String? get address; String? get countryCode;
+/// Create a copy of CommunityAddressResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityAddressResponseModelCopyWith<CommunityAddressResponseModel> get copyWith => _$CommunityAddressResponseModelCopyWithImpl<CommunityAddressResponseModel>(this as CommunityAddressResponseModel, _$identity);
 
   /// Serializes this CommunityAddressResponseModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityAddressResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityAddressResponseModelCopyWith<CommunityAddressResponseModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityAddressResponseModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityAddressResponseModel&&(identical(other.region, _this.region) || other.region == _this.region)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.countryCode, _this.countryCode) || other.countryCode == _this.countryCode));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityAddressResponseModel;
+  return Object.hash(runtimeType,_this.region,_this.address,_this.countryCode);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityAddressResponseModel;
+  return 'CommunityAddressResponseModel(region: ${_this.region}, address: ${_this.address}, countryCode: ${_this.countryCode})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityAddressResponseModelCopyWith<$Res> {
-  factory $CommunityAddressResponseModelCopyWith(
-    CommunityAddressResponseModel value,
-    $Res Function(CommunityAddressResponseModel) then,
-  ) =
-      _$CommunityAddressResponseModelCopyWithImpl<
-        $Res,
-        CommunityAddressResponseModel
-      >;
-  @useResult
-  $Res call({String? region, String? address, String? countryCode});
-}
+abstract mixin class $CommunityAddressResponseModelCopyWith<$Res>  {
+  factory $CommunityAddressResponseModelCopyWith(CommunityAddressResponseModel value, $Res Function(CommunityAddressResponseModel) _then) = _$CommunityAddressResponseModelCopyWithImpl;
+@useResult
+$Res call({
+ String? region, String? address, String? countryCode
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityAddressResponseModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityAddressResponseModel
->
+class _$CommunityAddressResponseModelCopyWithImpl<$Res>
     implements $CommunityAddressResponseModelCopyWith<$Res> {
-  _$CommunityAddressResponseModelCopyWithImpl(this._value, this._then);
+  _$CommunityAddressResponseModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityAddressResponseModel _self;
+  final $Res Function(CommunityAddressResponseModel) _then;
 
-  /// Create a copy of CommunityAddressResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? region = freezed,
-    Object? address = freezed,
-    Object? countryCode = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            region: freezed == region
-                ? _value.region
-                : region // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            address: freezed == address
-                ? _value.address
-                : address // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            countryCode: freezed == countryCode
-                ? _value.countryCode
-                : countryCode // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityAddressResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? region = freezed,Object? address = freezed,Object? countryCode = freezed,}) {
+  return _then(CommunityAddressResponseModel(
+region: freezed == region ? _self.region : region // ignore: cast_nullable_to_non_nullable
+as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String?,countryCode: freezed == countryCode ? _self.countryCode : countryCode // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityAddressResponseModelImplCopyWith<$Res>
-    implements $CommunityAddressResponseModelCopyWith<$Res> {
-  factory _$$CommunityAddressResponseModelImplCopyWith(
-    _$CommunityAddressResponseModelImpl value,
-    $Res Function(_$CommunityAddressResponseModelImpl) then,
-  ) = __$$CommunityAddressResponseModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String? region, String? address, String? countryCode});
 }
 
-/// @nodoc
-class __$$CommunityAddressResponseModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityAddressResponseModelCopyWithImpl<
-          $Res,
-          _$CommunityAddressResponseModelImpl
-        >
-    implements _$$CommunityAddressResponseModelImplCopyWith<$Res> {
-  __$$CommunityAddressResponseModelImplCopyWithImpl(
-    _$CommunityAddressResponseModelImpl _value,
-    $Res Function(_$CommunityAddressResponseModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityAddressResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? region = freezed,
-    Object? address = freezed,
-    Object? countryCode = freezed,
-  }) {
-    return _then(
-      _$CommunityAddressResponseModelImpl(
-        region: freezed == region
-            ? _value.region
-            : region // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        address: freezed == address
-            ? _value.address
-            : address // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        countryCode: freezed == countryCode
-            ? _value.countryCode
-            : countryCode // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityAddressResponseModel].
+extension CommunityAddressResponseModelPatterns on CommunityAddressResponseModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityAddressResponseModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityAddressResponseModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityAddressResponseModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityAddressResponseModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityAddressResponseModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityAddressResponseModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? region,  String? address,  String? countryCode)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityAddressResponseModel() when $default != null:
+return $default(_that.region,_that.address,_that.countryCode);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? region,  String? address,  String? countryCode)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityAddressResponseModel():
+return $default(_that.region,_that.address,_that.countryCode);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? region,  String? address,  String? countryCode)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityAddressResponseModel() when $default != null:
+return $default(_that.region,_that.address,_that.countryCode);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityAddressResponseModelImpl
-    implements _CommunityAddressResponseModel {
-  const _$CommunityAddressResponseModelImpl({
-    this.region,
-    this.address,
-    this.countryCode,
-  });
 
-  factory _$CommunityAddressResponseModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityAddressResponseModelImplFromJson(json);
+class _CommunityAddressResponseModel implements CommunityAddressResponseModel {
+  const _CommunityAddressResponseModel({this.region, this.address, this.countryCode});
+  factory _CommunityAddressResponseModel.fromJson(Map<String, dynamic> json) => _$CommunityAddressResponseModelFromJson(json);
 
-  @override
-  final String? region;
-  @override
-  final String? address;
-  @override
-  final String? countryCode;
+@override final  String? region;
+@override final  String? address;
+@override final  String? countryCode;
 
-  @override
-  String toString() {
+/// Create a copy of CommunityAddressResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityAddressResponseModelCopyWith<_CommunityAddressResponseModel> get copyWith => __$CommunityAddressResponseModelCopyWithImpl<_CommunityAddressResponseModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityAddressResponseModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityAddressResponseModel&&(identical(other.region, region) || other.region == region)&&(identical(other.address, address) || other.address == address)&&(identical(other.countryCode, countryCode) || other.countryCode == countryCode));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,region,address,countryCode);
+}
+
+@override
+String toString() {
     return 'CommunityAddressResponseModel(region: $region, address: $address, countryCode: $countryCode)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityAddressResponseModelImpl &&
-            (identical(other.region, region) || other.region == region) &&
-            (identical(other.address, address) || other.address == address) &&
-            (identical(other.countryCode, countryCode) ||
-                other.countryCode == countryCode));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, region, address, countryCode);
-
-  /// Create a copy of CommunityAddressResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityAddressResponseModelImplCopyWith<
-    _$CommunityAddressResponseModelImpl
-  >
-  get copyWith =>
-      __$$CommunityAddressResponseModelImplCopyWithImpl<
-        _$CommunityAddressResponseModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityAddressResponseModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityAddressResponseModel
-    implements CommunityAddressResponseModel {
-  const factory _CommunityAddressResponseModel({
-    final String? region,
-    final String? address,
-    final String? countryCode,
-  }) = _$CommunityAddressResponseModelImpl;
 
-  factory _CommunityAddressResponseModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityAddressResponseModelImpl.fromJson;
-
-  @override
-  String? get region;
-  @override
-  String? get address;
-  @override
-  String? get countryCode;
-
-  /// Create a copy of CommunityAddressResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityAddressResponseModelImplCopyWith<
-    _$CommunityAddressResponseModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CursorInfoModel _$CursorInfoModelFromJson(Map<String, dynamic> json) {
-  return _CursorInfoModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityAddressResponseModelCopyWith<$Res> implements $CommunityAddressResponseModelCopyWith<$Res> {
+  factory _$CommunityAddressResponseModelCopyWith(_CommunityAddressResponseModel value, $Res Function(_CommunityAddressResponseModel) _then) = __$CommunityAddressResponseModelCopyWithImpl;
+@override @useResult
+$Res call({
+ String? region, String? address, String? countryCode
+});
+
+
+
+
 }
+/// @nodoc
+class __$CommunityAddressResponseModelCopyWithImpl<$Res>
+    implements _$CommunityAddressResponseModelCopyWith<$Res> {
+  __$CommunityAddressResponseModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityAddressResponseModel _self;
+  final $Res Function(_CommunityAddressResponseModel) _then;
+
+/// Create a copy of CommunityAddressResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? region = freezed,Object? address = freezed,Object? countryCode = freezed,}) {
+  return _then(_CommunityAddressResponseModel(
+region: freezed == region ? _self.region : region // ignore: cast_nullable_to_non_nullable
+as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String?,countryCode: freezed == countryCode ? _self.countryCode : countryCode // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CursorInfoModel {
-  String? get nextCursor => throw _privateConstructorUsedError;
-  bool get hasNext => throw _privateConstructorUsedError;
+
+ String? get nextCursor; bool get hasNext;
+/// Create a copy of CursorInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CursorInfoModelCopyWith<CursorInfoModel> get copyWith => _$CursorInfoModelCopyWithImpl<CursorInfoModel>(this as CursorInfoModel, _$identity);
 
   /// Serializes this CursorInfoModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CursorInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CursorInfoModelCopyWith<CursorInfoModel> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CursorInfoModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CursorInfoModel&&(identical(other.nextCursor, _this.nextCursor) || other.nextCursor == _this.nextCursor)&&(identical(other.hasNext, _this.hasNext) || other.hasNext == _this.hasNext));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CursorInfoModel;
+  return Object.hash(runtimeType,_this.nextCursor,_this.hasNext);
+}
+
+@override
+String toString() {
+  final _this = this as CursorInfoModel;
+  return 'CursorInfoModel(nextCursor: ${_this.nextCursor}, hasNext: ${_this.hasNext})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CursorInfoModelCopyWith<$Res> {
-  factory $CursorInfoModelCopyWith(
-    CursorInfoModel value,
-    $Res Function(CursorInfoModel) then,
-  ) = _$CursorInfoModelCopyWithImpl<$Res, CursorInfoModel>;
-  @useResult
-  $Res call({String? nextCursor, bool hasNext});
-}
+abstract mixin class $CursorInfoModelCopyWith<$Res>  {
+  factory $CursorInfoModelCopyWith(CursorInfoModel value, $Res Function(CursorInfoModel) _then) = _$CursorInfoModelCopyWithImpl;
+@useResult
+$Res call({
+ String? nextCursor, bool hasNext
+});
 
+
+
+
+}
 /// @nodoc
-class _$CursorInfoModelCopyWithImpl<$Res, $Val extends CursorInfoModel>
+class _$CursorInfoModelCopyWithImpl<$Res>
     implements $CursorInfoModelCopyWith<$Res> {
-  _$CursorInfoModelCopyWithImpl(this._value, this._then);
+  _$CursorInfoModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CursorInfoModel _self;
+  final $Res Function(CursorInfoModel) _then;
 
-  /// Create a copy of CursorInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? nextCursor = freezed, Object? hasNext = null}) {
-    return _then(
-      _value.copyWith(
-            nextCursor: freezed == nextCursor
-                ? _value.nextCursor
-                : nextCursor // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            hasNext: null == hasNext
-                ? _value.hasNext
-                : hasNext // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CursorInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? nextCursor = freezed,Object? hasNext = null,}) {
+  return _then(CursorInfoModel(
+nextCursor: freezed == nextCursor ? _self.nextCursor : nextCursor // ignore: cast_nullable_to_non_nullable
+as String?,hasNext: null == hasNext ? _self.hasNext : hasNext // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CursorInfoModelImplCopyWith<$Res>
-    implements $CursorInfoModelCopyWith<$Res> {
-  factory _$$CursorInfoModelImplCopyWith(
-    _$CursorInfoModelImpl value,
-    $Res Function(_$CursorInfoModelImpl) then,
-  ) = __$$CursorInfoModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String? nextCursor, bool hasNext});
 }
 
-/// @nodoc
-class __$$CursorInfoModelImplCopyWithImpl<$Res>
-    extends _$CursorInfoModelCopyWithImpl<$Res, _$CursorInfoModelImpl>
-    implements _$$CursorInfoModelImplCopyWith<$Res> {
-  __$$CursorInfoModelImplCopyWithImpl(
-    _$CursorInfoModelImpl _value,
-    $Res Function(_$CursorInfoModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CursorInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? nextCursor = freezed, Object? hasNext = null}) {
-    return _then(
-      _$CursorInfoModelImpl(
-        nextCursor: freezed == nextCursor
-            ? _value.nextCursor
-            : nextCursor // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        hasNext: null == hasNext
-            ? _value.hasNext
-            : hasNext // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CursorInfoModel].
+extension CursorInfoModelPatterns on CursorInfoModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CursorInfoModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CursorInfoModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CursorInfoModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CursorInfoModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CursorInfoModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CursorInfoModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? nextCursor,  bool hasNext)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CursorInfoModel() when $default != null:
+return $default(_that.nextCursor,_that.hasNext);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? nextCursor,  bool hasNext)  $default,) {final _that = this;
+switch (_that) {
+case _CursorInfoModel():
+return $default(_that.nextCursor,_that.hasNext);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? nextCursor,  bool hasNext)?  $default,) {final _that = this;
+switch (_that) {
+case _CursorInfoModel() when $default != null:
+return $default(_that.nextCursor,_that.hasNext);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CursorInfoModelImpl implements _CursorInfoModel {
-  const _$CursorInfoModelImpl({
-    required this.nextCursor,
-    required this.hasNext,
-  });
 
-  factory _$CursorInfoModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$CursorInfoModelImplFromJson(json);
+class _CursorInfoModel implements CursorInfoModel {
+  const _CursorInfoModel({required this.nextCursor, required this.hasNext});
+  factory _CursorInfoModel.fromJson(Map<String, dynamic> json) => _$CursorInfoModelFromJson(json);
 
-  @override
-  final String? nextCursor;
-  @override
-  final bool hasNext;
+@override final  String? nextCursor;
+@override final  bool hasNext;
 
-  @override
-  String toString() {
+/// Create a copy of CursorInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CursorInfoModelCopyWith<_CursorInfoModel> get copyWith => __$CursorInfoModelCopyWithImpl<_CursorInfoModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CursorInfoModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CursorInfoModel&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor)&&(identical(other.hasNext, hasNext) || other.hasNext == hasNext));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,nextCursor,hasNext);
+}
+
+@override
+String toString() {
     return 'CursorInfoModel(nextCursor: $nextCursor, hasNext: $hasNext)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CursorInfoModelImpl &&
-            (identical(other.nextCursor, nextCursor) ||
-                other.nextCursor == nextCursor) &&
-            (identical(other.hasNext, hasNext) || other.hasNext == hasNext));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, nextCursor, hasNext);
-
-  /// Create a copy of CursorInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CursorInfoModelImplCopyWith<_$CursorInfoModelImpl> get copyWith =>
-      __$$CursorInfoModelImplCopyWithImpl<_$CursorInfoModelImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CursorInfoModelImplToJson(this);
-  }
 }
 
-abstract class _CursorInfoModel implements CursorInfoModel {
-  const factory _CursorInfoModel({
-    required final String? nextCursor,
-    required final bool hasNext,
-  }) = _$CursorInfoModelImpl;
 
-  factory _CursorInfoModel.fromJson(Map<String, dynamic> json) =
-      _$CursorInfoModelImpl.fromJson;
-
-  @override
-  String? get nextCursor;
-  @override
-  bool get hasNext;
-
-  /// Create a copy of CursorInfoModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CursorInfoModelImplCopyWith<_$CursorInfoModelImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-CommunityPostNotificationSettingModel
-_$CommunityPostNotificationSettingModelFromJson(Map<String, dynamic> json) {
-  return _CommunityPostNotificationSettingModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CursorInfoModelCopyWith<$Res> implements $CursorInfoModelCopyWith<$Res> {
+  factory _$CursorInfoModelCopyWith(_CursorInfoModel value, $Res Function(_CursorInfoModel) _then) = __$CursorInfoModelCopyWithImpl;
+@override @useResult
+$Res call({
+ String? nextCursor, bool hasNext
+});
+
+
+
+
 }
+/// @nodoc
+class __$CursorInfoModelCopyWithImpl<$Res>
+    implements _$CursorInfoModelCopyWith<$Res> {
+  __$CursorInfoModelCopyWithImpl(this._self, this._then);
+
+  final _CursorInfoModel _self;
+  final $Res Function(_CursorInfoModel) _then;
+
+/// Create a copy of CursorInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? nextCursor = freezed,Object? hasNext = null,}) {
+  return _then(_CursorInfoModel(
+nextCursor: freezed == nextCursor ? _self.nextCursor : nextCursor // ignore: cast_nullable_to_non_nullable
+as String?,hasNext: null == hasNext ? _self.hasNext : hasNext // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityPostNotificationSettingModel {
-  bool get commentNotificationsEnabled => throw _privateConstructorUsedError;
-  bool get replyNotificationsEnabled => throw _privateConstructorUsedError;
+
+ bool get commentNotificationsEnabled; bool get replyNotificationsEnabled;
+/// Create a copy of CommunityPostNotificationSettingModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityPostNotificationSettingModelCopyWith<CommunityPostNotificationSettingModel> get copyWith => _$CommunityPostNotificationSettingModelCopyWithImpl<CommunityPostNotificationSettingModel>(this as CommunityPostNotificationSettingModel, _$identity);
 
   /// Serializes this CommunityPostNotificationSettingModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityPostNotificationSettingModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityPostNotificationSettingModelCopyWith<
-    CommunityPostNotificationSettingModel
-  >
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityPostNotificationSettingModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityPostNotificationSettingModel&&(identical(other.commentNotificationsEnabled, _this.commentNotificationsEnabled) || other.commentNotificationsEnabled == _this.commentNotificationsEnabled)&&(identical(other.replyNotificationsEnabled, _this.replyNotificationsEnabled) || other.replyNotificationsEnabled == _this.replyNotificationsEnabled));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityPostNotificationSettingModel;
+  return Object.hash(runtimeType,_this.commentNotificationsEnabled,_this.replyNotificationsEnabled);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityPostNotificationSettingModel;
+  return 'CommunityPostNotificationSettingModel(commentNotificationsEnabled: ${_this.commentNotificationsEnabled}, replyNotificationsEnabled: ${_this.replyNotificationsEnabled})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityPostNotificationSettingModelCopyWith<$Res> {
-  factory $CommunityPostNotificationSettingModelCopyWith(
-    CommunityPostNotificationSettingModel value,
-    $Res Function(CommunityPostNotificationSettingModel) then,
-  ) =
-      _$CommunityPostNotificationSettingModelCopyWithImpl<
-        $Res,
-        CommunityPostNotificationSettingModel
-      >;
-  @useResult
-  $Res call({bool commentNotificationsEnabled, bool replyNotificationsEnabled});
-}
+abstract mixin class $CommunityPostNotificationSettingModelCopyWith<$Res>  {
+  factory $CommunityPostNotificationSettingModelCopyWith(CommunityPostNotificationSettingModel value, $Res Function(CommunityPostNotificationSettingModel) _then) = _$CommunityPostNotificationSettingModelCopyWithImpl;
+@useResult
+$Res call({
+ bool commentNotificationsEnabled, bool replyNotificationsEnabled
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityPostNotificationSettingModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityPostNotificationSettingModel
->
+class _$CommunityPostNotificationSettingModelCopyWithImpl<$Res>
     implements $CommunityPostNotificationSettingModelCopyWith<$Res> {
-  _$CommunityPostNotificationSettingModelCopyWithImpl(this._value, this._then);
+  _$CommunityPostNotificationSettingModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityPostNotificationSettingModel _self;
+  final $Res Function(CommunityPostNotificationSettingModel) _then;
 
-  /// Create a copy of CommunityPostNotificationSettingModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? commentNotificationsEnabled = null,
-    Object? replyNotificationsEnabled = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            commentNotificationsEnabled: null == commentNotificationsEnabled
-                ? _value.commentNotificationsEnabled
-                : commentNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            replyNotificationsEnabled: null == replyNotificationsEnabled
-                ? _value.replyNotificationsEnabled
-                : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityPostNotificationSettingModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? commentNotificationsEnabled = null,Object? replyNotificationsEnabled = null,}) {
+  return _then(CommunityPostNotificationSettingModel(
+commentNotificationsEnabled: null == commentNotificationsEnabled ? _self.commentNotificationsEnabled : commentNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,replyNotificationsEnabled: null == replyNotificationsEnabled ? _self.replyNotificationsEnabled : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityPostNotificationSettingModelImplCopyWith<$Res>
-    implements $CommunityPostNotificationSettingModelCopyWith<$Res> {
-  factory _$$CommunityPostNotificationSettingModelImplCopyWith(
-    _$CommunityPostNotificationSettingModelImpl value,
-    $Res Function(_$CommunityPostNotificationSettingModelImpl) then,
-  ) = __$$CommunityPostNotificationSettingModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({bool commentNotificationsEnabled, bool replyNotificationsEnabled});
 }
 
-/// @nodoc
-class __$$CommunityPostNotificationSettingModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityPostNotificationSettingModelCopyWithImpl<
-          $Res,
-          _$CommunityPostNotificationSettingModelImpl
-        >
-    implements _$$CommunityPostNotificationSettingModelImplCopyWith<$Res> {
-  __$$CommunityPostNotificationSettingModelImplCopyWithImpl(
-    _$CommunityPostNotificationSettingModelImpl _value,
-    $Res Function(_$CommunityPostNotificationSettingModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityPostNotificationSettingModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? commentNotificationsEnabled = null,
-    Object? replyNotificationsEnabled = null,
-  }) {
-    return _then(
-      _$CommunityPostNotificationSettingModelImpl(
-        commentNotificationsEnabled: null == commentNotificationsEnabled
-            ? _value.commentNotificationsEnabled
-            : commentNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        replyNotificationsEnabled: null == replyNotificationsEnabled
-            ? _value.replyNotificationsEnabled
-            : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityPostNotificationSettingModel].
+extension CommunityPostNotificationSettingModelPatterns on CommunityPostNotificationSettingModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityPostNotificationSettingModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityPostNotificationSettingModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityPostNotificationSettingModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool commentNotificationsEnabled,  bool replyNotificationsEnabled)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingModel() when $default != null:
+return $default(_that.commentNotificationsEnabled,_that.replyNotificationsEnabled);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool commentNotificationsEnabled,  bool replyNotificationsEnabled)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingModel():
+return $default(_that.commentNotificationsEnabled,_that.replyNotificationsEnabled);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool commentNotificationsEnabled,  bool replyNotificationsEnabled)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingModel() when $default != null:
+return $default(_that.commentNotificationsEnabled,_that.replyNotificationsEnabled);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityPostNotificationSettingModelImpl
-    implements _CommunityPostNotificationSettingModel {
-  const _$CommunityPostNotificationSettingModelImpl({
-    required this.commentNotificationsEnabled,
-    required this.replyNotificationsEnabled,
-  });
 
-  factory _$CommunityPostNotificationSettingModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityPostNotificationSettingModelImplFromJson(json);
+class _CommunityPostNotificationSettingModel implements CommunityPostNotificationSettingModel {
+  const _CommunityPostNotificationSettingModel({required this.commentNotificationsEnabled, required this.replyNotificationsEnabled});
+  factory _CommunityPostNotificationSettingModel.fromJson(Map<String, dynamic> json) => _$CommunityPostNotificationSettingModelFromJson(json);
 
-  @override
-  final bool commentNotificationsEnabled;
-  @override
-  final bool replyNotificationsEnabled;
+@override final  bool commentNotificationsEnabled;
+@override final  bool replyNotificationsEnabled;
 
-  @override
-  String toString() {
+/// Create a copy of CommunityPostNotificationSettingModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityPostNotificationSettingModelCopyWith<_CommunityPostNotificationSettingModel> get copyWith => __$CommunityPostNotificationSettingModelCopyWithImpl<_CommunityPostNotificationSettingModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityPostNotificationSettingModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityPostNotificationSettingModel&&(identical(other.commentNotificationsEnabled, commentNotificationsEnabled) || other.commentNotificationsEnabled == commentNotificationsEnabled)&&(identical(other.replyNotificationsEnabled, replyNotificationsEnabled) || other.replyNotificationsEnabled == replyNotificationsEnabled));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,commentNotificationsEnabled,replyNotificationsEnabled);
+}
+
+@override
+String toString() {
     return 'CommunityPostNotificationSettingModel(commentNotificationsEnabled: $commentNotificationsEnabled, replyNotificationsEnabled: $replyNotificationsEnabled)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityPostNotificationSettingModelImpl &&
-            (identical(
-                  other.commentNotificationsEnabled,
-                  commentNotificationsEnabled,
-                ) ||
-                other.commentNotificationsEnabled ==
-                    commentNotificationsEnabled) &&
-            (identical(
-                  other.replyNotificationsEnabled,
-                  replyNotificationsEnabled,
-                ) ||
-                other.replyNotificationsEnabled == replyNotificationsEnabled));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    commentNotificationsEnabled,
-    replyNotificationsEnabled,
-  );
-
-  /// Create a copy of CommunityPostNotificationSettingModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityPostNotificationSettingModelImplCopyWith<
-    _$CommunityPostNotificationSettingModelImpl
-  >
-  get copyWith =>
-      __$$CommunityPostNotificationSettingModelImplCopyWithImpl<
-        _$CommunityPostNotificationSettingModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityPostNotificationSettingModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityPostNotificationSettingModel
-    implements CommunityPostNotificationSettingModel {
-  const factory _CommunityPostNotificationSettingModel({
-    required final bool commentNotificationsEnabled,
-    required final bool replyNotificationsEnabled,
-  }) = _$CommunityPostNotificationSettingModelImpl;
 
-  factory _CommunityPostNotificationSettingModel.fromJson(
-    Map<String, dynamic> json,
-  ) = _$CommunityPostNotificationSettingModelImpl.fromJson;
-
-  @override
-  bool get commentNotificationsEnabled;
-  @override
-  bool get replyNotificationsEnabled;
-
-  /// Create a copy of CommunityPostNotificationSettingModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityPostNotificationSettingModelImplCopyWith<
-    _$CommunityPostNotificationSettingModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityPostNotificationSettingRequestModel
-_$CommunityPostNotificationSettingRequestModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityPostNotificationSettingRequestModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityPostNotificationSettingModelCopyWith<$Res> implements $CommunityPostNotificationSettingModelCopyWith<$Res> {
+  factory _$CommunityPostNotificationSettingModelCopyWith(_CommunityPostNotificationSettingModel value, $Res Function(_CommunityPostNotificationSettingModel) _then) = __$CommunityPostNotificationSettingModelCopyWithImpl;
+@override @useResult
+$Res call({
+ bool commentNotificationsEnabled, bool replyNotificationsEnabled
+});
+
+
+
+
 }
+/// @nodoc
+class __$CommunityPostNotificationSettingModelCopyWithImpl<$Res>
+    implements _$CommunityPostNotificationSettingModelCopyWith<$Res> {
+  __$CommunityPostNotificationSettingModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityPostNotificationSettingModel _self;
+  final $Res Function(_CommunityPostNotificationSettingModel) _then;
+
+/// Create a copy of CommunityPostNotificationSettingModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? commentNotificationsEnabled = null,Object? replyNotificationsEnabled = null,}) {
+  return _then(_CommunityPostNotificationSettingModel(
+commentNotificationsEnabled: null == commentNotificationsEnabled ? _self.commentNotificationsEnabled : commentNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,replyNotificationsEnabled: null == replyNotificationsEnabled ? _self.replyNotificationsEnabled : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityPostNotificationSettingRequestModel {
-  bool get commentNotificationsEnabled => throw _privateConstructorUsedError;
-  bool get replyNotificationsEnabled => throw _privateConstructorUsedError;
+
+ bool get commentNotificationsEnabled; bool get replyNotificationsEnabled;
+/// Create a copy of CommunityPostNotificationSettingRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityPostNotificationSettingRequestModelCopyWith<CommunityPostNotificationSettingRequestModel> get copyWith => _$CommunityPostNotificationSettingRequestModelCopyWithImpl<CommunityPostNotificationSettingRequestModel>(this as CommunityPostNotificationSettingRequestModel, _$identity);
 
   /// Serializes this CommunityPostNotificationSettingRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityPostNotificationSettingRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityPostNotificationSettingRequestModelCopyWith<
-    CommunityPostNotificationSettingRequestModel
-  >
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityPostNotificationSettingRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityPostNotificationSettingRequestModel&&(identical(other.commentNotificationsEnabled, _this.commentNotificationsEnabled) || other.commentNotificationsEnabled == _this.commentNotificationsEnabled)&&(identical(other.replyNotificationsEnabled, _this.replyNotificationsEnabled) || other.replyNotificationsEnabled == _this.replyNotificationsEnabled));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityPostNotificationSettingRequestModel;
+  return Object.hash(runtimeType,_this.commentNotificationsEnabled,_this.replyNotificationsEnabled);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityPostNotificationSettingRequestModel;
+  return 'CommunityPostNotificationSettingRequestModel(commentNotificationsEnabled: ${_this.commentNotificationsEnabled}, replyNotificationsEnabled: ${_this.replyNotificationsEnabled})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityPostNotificationSettingRequestModelCopyWith<$Res> {
-  factory $CommunityPostNotificationSettingRequestModelCopyWith(
-    CommunityPostNotificationSettingRequestModel value,
-    $Res Function(CommunityPostNotificationSettingRequestModel) then,
-  ) =
-      _$CommunityPostNotificationSettingRequestModelCopyWithImpl<
-        $Res,
-        CommunityPostNotificationSettingRequestModel
-      >;
-  @useResult
-  $Res call({bool commentNotificationsEnabled, bool replyNotificationsEnabled});
-}
+abstract mixin class $CommunityPostNotificationSettingRequestModelCopyWith<$Res>  {
+  factory $CommunityPostNotificationSettingRequestModelCopyWith(CommunityPostNotificationSettingRequestModel value, $Res Function(CommunityPostNotificationSettingRequestModel) _then) = _$CommunityPostNotificationSettingRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ bool commentNotificationsEnabled, bool replyNotificationsEnabled
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityPostNotificationSettingRequestModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityPostNotificationSettingRequestModel
->
+class _$CommunityPostNotificationSettingRequestModelCopyWithImpl<$Res>
     implements $CommunityPostNotificationSettingRequestModelCopyWith<$Res> {
-  _$CommunityPostNotificationSettingRequestModelCopyWithImpl(
-    this._value,
-    this._then,
-  );
+  _$CommunityPostNotificationSettingRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityPostNotificationSettingRequestModel _self;
+  final $Res Function(CommunityPostNotificationSettingRequestModel) _then;
 
-  /// Create a copy of CommunityPostNotificationSettingRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? commentNotificationsEnabled = null,
-    Object? replyNotificationsEnabled = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            commentNotificationsEnabled: null == commentNotificationsEnabled
-                ? _value.commentNotificationsEnabled
-                : commentNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            replyNotificationsEnabled: null == replyNotificationsEnabled
-                ? _value.replyNotificationsEnabled
-                : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityPostNotificationSettingRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? commentNotificationsEnabled = null,Object? replyNotificationsEnabled = null,}) {
+  return _then(CommunityPostNotificationSettingRequestModel(
+commentNotificationsEnabled: null == commentNotificationsEnabled ? _self.commentNotificationsEnabled : commentNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,replyNotificationsEnabled: null == replyNotificationsEnabled ? _self.replyNotificationsEnabled : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityPostNotificationSettingRequestModelImplCopyWith<$Res>
-    implements $CommunityPostNotificationSettingRequestModelCopyWith<$Res> {
-  factory _$$CommunityPostNotificationSettingRequestModelImplCopyWith(
-    _$CommunityPostNotificationSettingRequestModelImpl value,
-    $Res Function(_$CommunityPostNotificationSettingRequestModelImpl) then,
-  ) = __$$CommunityPostNotificationSettingRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({bool commentNotificationsEnabled, bool replyNotificationsEnabled});
 }
 
-/// @nodoc
-class __$$CommunityPostNotificationSettingRequestModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityPostNotificationSettingRequestModelCopyWithImpl<
-          $Res,
-          _$CommunityPostNotificationSettingRequestModelImpl
-        >
-    implements
-        _$$CommunityPostNotificationSettingRequestModelImplCopyWith<$Res> {
-  __$$CommunityPostNotificationSettingRequestModelImplCopyWithImpl(
-    _$CommunityPostNotificationSettingRequestModelImpl _value,
-    $Res Function(_$CommunityPostNotificationSettingRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityPostNotificationSettingRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? commentNotificationsEnabled = null,
-    Object? replyNotificationsEnabled = null,
-  }) {
-    return _then(
-      _$CommunityPostNotificationSettingRequestModelImpl(
-        commentNotificationsEnabled: null == commentNotificationsEnabled
-            ? _value.commentNotificationsEnabled
-            : commentNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        replyNotificationsEnabled: null == replyNotificationsEnabled
-            ? _value.replyNotificationsEnabled
-            : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityPostNotificationSettingRequestModel].
+extension CommunityPostNotificationSettingRequestModelPatterns on CommunityPostNotificationSettingRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityPostNotificationSettingRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityPostNotificationSettingRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityPostNotificationSettingRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool commentNotificationsEnabled,  bool replyNotificationsEnabled)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingRequestModel() when $default != null:
+return $default(_that.commentNotificationsEnabled,_that.replyNotificationsEnabled);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool commentNotificationsEnabled,  bool replyNotificationsEnabled)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingRequestModel():
+return $default(_that.commentNotificationsEnabled,_that.replyNotificationsEnabled);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool commentNotificationsEnabled,  bool replyNotificationsEnabled)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostNotificationSettingRequestModel() when $default != null:
+return $default(_that.commentNotificationsEnabled,_that.replyNotificationsEnabled);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityPostNotificationSettingRequestModelImpl
-    implements _CommunityPostNotificationSettingRequestModel {
-  const _$CommunityPostNotificationSettingRequestModelImpl({
-    required this.commentNotificationsEnabled,
-    required this.replyNotificationsEnabled,
-  });
 
-  factory _$CommunityPostNotificationSettingRequestModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityPostNotificationSettingRequestModelImplFromJson(json);
+class _CommunityPostNotificationSettingRequestModel implements CommunityPostNotificationSettingRequestModel {
+  const _CommunityPostNotificationSettingRequestModel({required this.commentNotificationsEnabled, required this.replyNotificationsEnabled});
+  factory _CommunityPostNotificationSettingRequestModel.fromJson(Map<String, dynamic> json) => _$CommunityPostNotificationSettingRequestModelFromJson(json);
 
-  @override
-  final bool commentNotificationsEnabled;
-  @override
-  final bool replyNotificationsEnabled;
+@override final  bool commentNotificationsEnabled;
+@override final  bool replyNotificationsEnabled;
 
-  @override
-  String toString() {
+/// Create a copy of CommunityPostNotificationSettingRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityPostNotificationSettingRequestModelCopyWith<_CommunityPostNotificationSettingRequestModel> get copyWith => __$CommunityPostNotificationSettingRequestModelCopyWithImpl<_CommunityPostNotificationSettingRequestModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityPostNotificationSettingRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityPostNotificationSettingRequestModel&&(identical(other.commentNotificationsEnabled, commentNotificationsEnabled) || other.commentNotificationsEnabled == commentNotificationsEnabled)&&(identical(other.replyNotificationsEnabled, replyNotificationsEnabled) || other.replyNotificationsEnabled == replyNotificationsEnabled));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,commentNotificationsEnabled,replyNotificationsEnabled);
+}
+
+@override
+String toString() {
     return 'CommunityPostNotificationSettingRequestModel(commentNotificationsEnabled: $commentNotificationsEnabled, replyNotificationsEnabled: $replyNotificationsEnabled)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityPostNotificationSettingRequestModelImpl &&
-            (identical(
-                  other.commentNotificationsEnabled,
-                  commentNotificationsEnabled,
-                ) ||
-                other.commentNotificationsEnabled ==
-                    commentNotificationsEnabled) &&
-            (identical(
-                  other.replyNotificationsEnabled,
-                  replyNotificationsEnabled,
-                ) ||
-                other.replyNotificationsEnabled == replyNotificationsEnabled));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    commentNotificationsEnabled,
-    replyNotificationsEnabled,
-  );
-
-  /// Create a copy of CommunityPostNotificationSettingRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityPostNotificationSettingRequestModelImplCopyWith<
-    _$CommunityPostNotificationSettingRequestModelImpl
-  >
-  get copyWith =>
-      __$$CommunityPostNotificationSettingRequestModelImplCopyWithImpl<
-        _$CommunityPostNotificationSettingRequestModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityPostNotificationSettingRequestModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityPostNotificationSettingRequestModel
-    implements CommunityPostNotificationSettingRequestModel {
-  const factory _CommunityPostNotificationSettingRequestModel({
-    required final bool commentNotificationsEnabled,
-    required final bool replyNotificationsEnabled,
-  }) = _$CommunityPostNotificationSettingRequestModelImpl;
 
-  factory _CommunityPostNotificationSettingRequestModel.fromJson(
-    Map<String, dynamic> json,
-  ) = _$CommunityPostNotificationSettingRequestModelImpl.fromJson;
-
-  @override
-  bool get commentNotificationsEnabled;
-  @override
-  bool get replyNotificationsEnabled;
-
-  /// Create a copy of CommunityPostNotificationSettingRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityPostNotificationSettingRequestModelImplCopyWith<
-    _$CommunityPostNotificationSettingRequestModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityPostResponseModel _$CommunityPostResponseModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityPostResponseModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityPostNotificationSettingRequestModelCopyWith<$Res> implements $CommunityPostNotificationSettingRequestModelCopyWith<$Res> {
+  factory _$CommunityPostNotificationSettingRequestModelCopyWith(_CommunityPostNotificationSettingRequestModel value, $Res Function(_CommunityPostNotificationSettingRequestModel) _then) = __$CommunityPostNotificationSettingRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ bool commentNotificationsEnabled, bool replyNotificationsEnabled
+});
+
+
+
+
 }
+/// @nodoc
+class __$CommunityPostNotificationSettingRequestModelCopyWithImpl<$Res>
+    implements _$CommunityPostNotificationSettingRequestModelCopyWith<$Res> {
+  __$CommunityPostNotificationSettingRequestModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityPostNotificationSettingRequestModel _self;
+  final $Res Function(_CommunityPostNotificationSettingRequestModel) _then;
+
+/// Create a copy of CommunityPostNotificationSettingRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? commentNotificationsEnabled = null,Object? replyNotificationsEnabled = null,}) {
+  return _then(_CommunityPostNotificationSettingRequestModel(
+commentNotificationsEnabled: null == commentNotificationsEnabled ? _self.commentNotificationsEnabled : commentNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,replyNotificationsEnabled: null == replyNotificationsEnabled ? _self.replyNotificationsEnabled : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityPostResponseModel {
-  int get id => throw _privateConstructorUsedError;
-  int get writerId => throw _privateConstructorUsedError;
-  String get title => throw _privateConstructorUsedError;
-  String get content => throw _privateConstructorUsedError;
-  DateTime get meetingAt => throw _privateConstructorUsedError;
-  CommunityLocationModel get location => throw _privateConstructorUsedError;
-  int get maxParticipants => throw _privateConstructorUsedError;
-  String get status => throw _privateConstructorUsedError;
-  DateTime get createdAt => throw _privateConstructorUsedError;
 
-  /// 작성자 닉네임. 탈퇴한 작성자면 null.
-  String? get writerNickname => throw _privateConstructorUsedError;
-
-  /// 좋아요·스크랩 수와 내 반응.
-  ///
-  /// 백엔드 스키마: api-docs.json#CommunityPostResponse (v2.27.0, BE #187)
-  ///
-  /// non-null로 받는다 — 목록·단건·내 스크랩 목록·생성·수정·상태변경 전부 이
-  /// 4필드를 항상 채운다(DEC-0048). 서버가 빠뜨리면 여기서 파싱이 멈춘다.
-  /// [liked]·[scrapped]는 와이어 키가 `isLikedByRequester`·`isScrappedByRequester`다.
-  int get likeCount => throw _privateConstructorUsedError;
-  int get scrapCount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'isLikedByRequester')
-  bool get liked => throw _privateConstructorUsedError;
-  @JsonKey(name: 'isScrappedByRequester')
-  bool get scrapped => throw _privateConstructorUsedError;
-
-  /// 이 글의 댓글·답글 알림 수신 설정. **단건 조회에서만 실린다.**
-  ///
-  /// null인 경우가 둘이다 — 목록 응답은 이 키를 아예 싣지 않고(서버가 단건에서만
-  /// 채운다), 비로그인 단건 조회는 보여줄 설정이 없어 명시적 null이 온다.
-  /// 그래서 [likeCount]처럼 non-null로 받으면 목록 파싱이 통째로 멈춘다.
-  CommunityPostNotificationSettingModel? get notificationSettings =>
-      throw _privateConstructorUsedError; // ── 백엔드 추가 예정 ──
-  int? get currentParticipants => throw _privateConstructorUsedError;
-  bool? get chatJoined => throw _privateConstructorUsedError;
+ int get id; int get writerId; String get title; String get content; DateTime get meetingAt; CommunityLocationModel get location; int get maxParticipants; String get status; DateTime get createdAt;/// 작성자 닉네임. 탈퇴한 작성자면 null.
+ String? get writerNickname;/// 좋아요·스크랩 수와 내 반응.
+///
+/// 백엔드 스키마: api-docs.json#CommunityPostResponse (v2.27.0, BE #187)
+///
+/// non-null로 받는다 — 목록·단건·내 스크랩 목록·생성·수정·상태변경 전부 이
+/// 4필드를 항상 채운다(DEC-0048). 서버가 빠뜨리면 여기서 파싱이 멈춘다.
+/// [liked]·[scrapped]는 와이어 키가 `isLikedByRequester`·`isScrappedByRequester`다.
+ int get likeCount; int get scrapCount;@JsonKey(name: 'isLikedByRequester') bool get liked;@JsonKey(name: 'isScrappedByRequester') bool get scrapped;/// 이 글의 댓글·답글 알림 수신 설정. **단건 조회에서만 실린다.**
+///
+/// null인 경우가 둘이다 — 목록 응답은 이 키를 아예 싣지 않고(서버가 단건에서만
+/// 채운다), 비로그인 단건 조회는 보여줄 설정이 없어 명시적 null이 온다.
+/// 그래서 [likeCount]처럼 non-null로 받으면 목록 파싱이 통째로 멈춘다.
+ CommunityPostNotificationSettingModel? get notificationSettings; int? get currentParticipants; bool? get chatJoined;
+/// Create a copy of CommunityPostResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityPostResponseModelCopyWith<CommunityPostResponseModel> get copyWith => _$CommunityPostResponseModelCopyWithImpl<CommunityPostResponseModel>(this as CommunityPostResponseModel, _$identity);
 
   /// Serializes this CommunityPostResponseModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityPostResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityPostResponseModelCopyWith<CommunityPostResponseModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityPostResponseModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityPostResponseModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.writerId, _this.writerId) || other.writerId == _this.writerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.meetingAt, _this.meetingAt) || other.meetingAt == _this.meetingAt)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.maxParticipants, _this.maxParticipants) || other.maxParticipants == _this.maxParticipants)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.writerNickname, _this.writerNickname) || other.writerNickname == _this.writerNickname)&&(identical(other.likeCount, _this.likeCount) || other.likeCount == _this.likeCount)&&(identical(other.scrapCount, _this.scrapCount) || other.scrapCount == _this.scrapCount)&&(identical(other.liked, _this.liked) || other.liked == _this.liked)&&(identical(other.scrapped, _this.scrapped) || other.scrapped == _this.scrapped)&&(identical(other.notificationSettings, _this.notificationSettings) || other.notificationSettings == _this.notificationSettings)&&(identical(other.currentParticipants, _this.currentParticipants) || other.currentParticipants == _this.currentParticipants)&&(identical(other.chatJoined, _this.chatJoined) || other.chatJoined == _this.chatJoined));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityPostResponseModel;
+  return Object.hash(runtimeType,_this.id,_this.writerId,_this.title,_this.content,_this.meetingAt,_this.location,_this.maxParticipants,_this.status,_this.createdAt,_this.writerNickname,_this.likeCount,_this.scrapCount,_this.liked,_this.scrapped,_this.notificationSettings,_this.currentParticipants,_this.chatJoined);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityPostResponseModel;
+  return 'CommunityPostResponseModel(id: ${_this.id}, writerId: ${_this.writerId}, title: ${_this.title}, content: ${_this.content}, meetingAt: ${_this.meetingAt}, location: ${_this.location}, maxParticipants: ${_this.maxParticipants}, status: ${_this.status}, createdAt: ${_this.createdAt}, writerNickname: ${_this.writerNickname}, likeCount: ${_this.likeCount}, scrapCount: ${_this.scrapCount}, liked: ${_this.liked}, scrapped: ${_this.scrapped}, notificationSettings: ${_this.notificationSettings}, currentParticipants: ${_this.currentParticipants}, chatJoined: ${_this.chatJoined})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityPostResponseModelCopyWith<$Res> {
-  factory $CommunityPostResponseModelCopyWith(
-    CommunityPostResponseModel value,
-    $Res Function(CommunityPostResponseModel) then,
-  ) =
-      _$CommunityPostResponseModelCopyWithImpl<
-        $Res,
-        CommunityPostResponseModel
-      >;
-  @useResult
-  $Res call({
-    int id,
-    int writerId,
-    String title,
-    String content,
-    DateTime meetingAt,
-    CommunityLocationModel location,
-    int maxParticipants,
-    String status,
-    DateTime createdAt,
-    String? writerNickname,
-    int likeCount,
-    int scrapCount,
-    @JsonKey(name: 'isLikedByRequester') bool liked,
-    @JsonKey(name: 'isScrappedByRequester') bool scrapped,
-    CommunityPostNotificationSettingModel? notificationSettings,
-    int? currentParticipants,
-    bool? chatJoined,
-  });
+abstract mixin class $CommunityPostResponseModelCopyWith<$Res>  {
+  factory $CommunityPostResponseModelCopyWith(CommunityPostResponseModel value, $Res Function(CommunityPostResponseModel) _then) = _$CommunityPostResponseModelCopyWithImpl;
+@useResult
+$Res call({
+ int id, int writerId, String title, String content, DateTime meetingAt, CommunityLocationModel location, int maxParticipants, String status, DateTime createdAt, String? writerNickname, int likeCount, int scrapCount,@JsonKey(name: 'isLikedByRequester') bool liked,@JsonKey(name: 'isScrappedByRequester') bool scrapped, CommunityPostNotificationSettingModel? notificationSettings, int? currentParticipants, bool? chatJoined
+});
 
-  $CommunityLocationModelCopyWith<$Res> get location;
-  $CommunityPostNotificationSettingModelCopyWith<$Res>?
-  get notificationSettings;
+
+$CommunityLocationModelCopyWith<$Res> get location;$CommunityPostNotificationSettingModelCopyWith<$Res>? get notificationSettings;
+
 }
-
 /// @nodoc
-class _$CommunityPostResponseModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityPostResponseModel
->
+class _$CommunityPostResponseModelCopyWithImpl<$Res>
     implements $CommunityPostResponseModelCopyWith<$Res> {
-  _$CommunityPostResponseModelCopyWithImpl(this._value, this._then);
+  _$CommunityPostResponseModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityPostResponseModel _self;
+  final $Res Function(CommunityPostResponseModel) _then;
 
-  /// Create a copy of CommunityPostResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? writerId = null,
-    Object? title = null,
-    Object? content = null,
-    Object? meetingAt = null,
-    Object? location = null,
-    Object? maxParticipants = null,
-    Object? status = null,
-    Object? createdAt = null,
-    Object? writerNickname = freezed,
-    Object? likeCount = null,
-    Object? scrapCount = null,
-    Object? liked = null,
-    Object? scrapped = null,
-    Object? notificationSettings = freezed,
-    Object? currentParticipants = freezed,
-    Object? chatJoined = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as int,
-            writerId: null == writerId
-                ? _value.writerId
-                : writerId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            title: null == title
-                ? _value.title
-                : title // ignore: cast_nullable_to_non_nullable
-                      as String,
-            content: null == content
-                ? _value.content
-                : content // ignore: cast_nullable_to_non_nullable
-                      as String,
-            meetingAt: null == meetingAt
-                ? _value.meetingAt
-                : meetingAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime,
-            location: null == location
-                ? _value.location
-                : location // ignore: cast_nullable_to_non_nullable
-                      as CommunityLocationModel,
-            maxParticipants: null == maxParticipants
-                ? _value.maxParticipants
-                : maxParticipants // ignore: cast_nullable_to_non_nullable
-                      as int,
-            status: null == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                      as String,
-            createdAt: null == createdAt
-                ? _value.createdAt
-                : createdAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime,
-            writerNickname: freezed == writerNickname
-                ? _value.writerNickname
-                : writerNickname // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            likeCount: null == likeCount
-                ? _value.likeCount
-                : likeCount // ignore: cast_nullable_to_non_nullable
-                      as int,
-            scrapCount: null == scrapCount
-                ? _value.scrapCount
-                : scrapCount // ignore: cast_nullable_to_non_nullable
-                      as int,
-            liked: null == liked
-                ? _value.liked
-                : liked // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            scrapped: null == scrapped
-                ? _value.scrapped
-                : scrapped // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            notificationSettings: freezed == notificationSettings
-                ? _value.notificationSettings
-                : notificationSettings // ignore: cast_nullable_to_non_nullable
-                      as CommunityPostNotificationSettingModel?,
-            currentParticipants: freezed == currentParticipants
-                ? _value.currentParticipants
-                : currentParticipants // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            chatJoined: freezed == chatJoined
-                ? _value.chatJoined
-                : chatJoined // ignore: cast_nullable_to_non_nullable
-                      as bool?,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of CommunityPostResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $CommunityLocationModelCopyWith<$Res> get location {
-    return $CommunityLocationModelCopyWith<$Res>(_value.location, (value) {
-      return _then(_value.copyWith(location: value) as $Val);
-    });
-  }
-
-  /// Create a copy of CommunityPostResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $CommunityPostNotificationSettingModelCopyWith<$Res>?
-  get notificationSettings {
-    if (_value.notificationSettings == null) {
-      return null;
-    }
-
-    return $CommunityPostNotificationSettingModelCopyWith<$Res>(
-      _value.notificationSettings!,
-      (value) {
-        return _then(_value.copyWith(notificationSettings: value) as $Val);
-      },
-    );
-  }
+/// Create a copy of CommunityPostResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? writerId = null,Object? title = null,Object? content = null,Object? meetingAt = null,Object? location = null,Object? maxParticipants = null,Object? status = null,Object? createdAt = null,Object? writerNickname = freezed,Object? likeCount = null,Object? scrapCount = null,Object? liked = null,Object? scrapped = null,Object? notificationSettings = freezed,Object? currentParticipants = freezed,Object? chatJoined = freezed,}) {
+  return _then(CommunityPostResponseModel(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,writerId: null == writerId ? _self.writerId : writerId // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String,meetingAt: null == meetingAt ? _self.meetingAt : meetingAt // ignore: cast_nullable_to_non_nullable
+as DateTime,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as CommunityLocationModel,maxParticipants: null == maxParticipants ? _self.maxParticipants : maxParticipants // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,writerNickname: freezed == writerNickname ? _self.writerNickname : writerNickname // ignore: cast_nullable_to_non_nullable
+as String?,likeCount: null == likeCount ? _self.likeCount : likeCount // ignore: cast_nullable_to_non_nullable
+as int,scrapCount: null == scrapCount ? _self.scrapCount : scrapCount // ignore: cast_nullable_to_non_nullable
+as int,liked: null == liked ? _self.liked : liked // ignore: cast_nullable_to_non_nullable
+as bool,scrapped: null == scrapped ? _self.scrapped : scrapped // ignore: cast_nullable_to_non_nullable
+as bool,notificationSettings: freezed == notificationSettings ? _self.notificationSettings : notificationSettings // ignore: cast_nullable_to_non_nullable
+as CommunityPostNotificationSettingModel?,currentParticipants: freezed == currentParticipants ? _self.currentParticipants : currentParticipants // ignore: cast_nullable_to_non_nullable
+as int?,chatJoined: freezed == chatJoined ? _self.chatJoined : chatJoined // ignore: cast_nullable_to_non_nullable
+as bool?,
+  ));
 }
-
-/// @nodoc
-abstract class _$$CommunityPostResponseModelImplCopyWith<$Res>
-    implements $CommunityPostResponseModelCopyWith<$Res> {
-  factory _$$CommunityPostResponseModelImplCopyWith(
-    _$CommunityPostResponseModelImpl value,
-    $Res Function(_$CommunityPostResponseModelImpl) then,
-  ) = __$$CommunityPostResponseModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    int id,
-    int writerId,
-    String title,
-    String content,
-    DateTime meetingAt,
-    CommunityLocationModel location,
-    int maxParticipants,
-    String status,
-    DateTime createdAt,
-    String? writerNickname,
-    int likeCount,
-    int scrapCount,
-    @JsonKey(name: 'isLikedByRequester') bool liked,
-    @JsonKey(name: 'isScrappedByRequester') bool scrapped,
-    CommunityPostNotificationSettingModel? notificationSettings,
-    int? currentParticipants,
-    bool? chatJoined,
+/// Create a copy of CommunityPostResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CommunityLocationModelCopyWith<$Res> get location {
+  
+  return $CommunityLocationModelCopyWith<$Res>(_self.location, (value) {
+    return _then(_self.copyWith(location: value));
   });
+}/// Create a copy of CommunityPostResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CommunityPostNotificationSettingModelCopyWith<$Res>? get notificationSettings {
+    if (_self.notificationSettings == null) {
+    return null;
+  }
 
-  @override
-  $CommunityLocationModelCopyWith<$Res> get location;
-  @override
-  $CommunityPostNotificationSettingModelCopyWith<$Res>?
-  get notificationSettings;
+  return $CommunityPostNotificationSettingModelCopyWith<$Res>(_self.notificationSettings!, (value) {
+    return _then(_self.copyWith(notificationSettings: value));
+  });
+}
 }
 
-/// @nodoc
-class __$$CommunityPostResponseModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityPostResponseModelCopyWithImpl<
-          $Res,
-          _$CommunityPostResponseModelImpl
-        >
-    implements _$$CommunityPostResponseModelImplCopyWith<$Res> {
-  __$$CommunityPostResponseModelImplCopyWithImpl(
-    _$CommunityPostResponseModelImpl _value,
-    $Res Function(_$CommunityPostResponseModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityPostResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? writerId = null,
-    Object? title = null,
-    Object? content = null,
-    Object? meetingAt = null,
-    Object? location = null,
-    Object? maxParticipants = null,
-    Object? status = null,
-    Object? createdAt = null,
-    Object? writerNickname = freezed,
-    Object? likeCount = null,
-    Object? scrapCount = null,
-    Object? liked = null,
-    Object? scrapped = null,
-    Object? notificationSettings = freezed,
-    Object? currentParticipants = freezed,
-    Object? chatJoined = freezed,
-  }) {
-    return _then(
-      _$CommunityPostResponseModelImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-        writerId: null == writerId
-            ? _value.writerId
-            : writerId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        title: null == title
-            ? _value.title
-            : title // ignore: cast_nullable_to_non_nullable
-                  as String,
-        content: null == content
-            ? _value.content
-            : content // ignore: cast_nullable_to_non_nullable
-                  as String,
-        meetingAt: null == meetingAt
-            ? _value.meetingAt
-            : meetingAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        location: null == location
-            ? _value.location
-            : location // ignore: cast_nullable_to_non_nullable
-                  as CommunityLocationModel,
-        maxParticipants: null == maxParticipants
-            ? _value.maxParticipants
-            : maxParticipants // ignore: cast_nullable_to_non_nullable
-                  as int,
-        status: null == status
-            ? _value.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as String,
-        createdAt: null == createdAt
-            ? _value.createdAt
-            : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        writerNickname: freezed == writerNickname
-            ? _value.writerNickname
-            : writerNickname // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        likeCount: null == likeCount
-            ? _value.likeCount
-            : likeCount // ignore: cast_nullable_to_non_nullable
-                  as int,
-        scrapCount: null == scrapCount
-            ? _value.scrapCount
-            : scrapCount // ignore: cast_nullable_to_non_nullable
-                  as int,
-        liked: null == liked
-            ? _value.liked
-            : liked // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        scrapped: null == scrapped
-            ? _value.scrapped
-            : scrapped // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        notificationSettings: freezed == notificationSettings
-            ? _value.notificationSettings
-            : notificationSettings // ignore: cast_nullable_to_non_nullable
-                  as CommunityPostNotificationSettingModel?,
-        currentParticipants: freezed == currentParticipants
-            ? _value.currentParticipants
-            : currentParticipants // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        chatJoined: freezed == chatJoined
-            ? _value.chatJoined
-            : chatJoined // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityPostResponseModel].
+extension CommunityPostResponseModelPatterns on CommunityPostResponseModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityPostResponseModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityPostResponseModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityPostResponseModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostResponseModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityPostResponseModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostResponseModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int writerId,  String title,  String content,  DateTime meetingAt,  CommunityLocationModel location,  int maxParticipants,  String status,  DateTime createdAt,  String? writerNickname,  int likeCount,  int scrapCount, @JsonKey(name: 'isLikedByRequester')  bool liked, @JsonKey(name: 'isScrappedByRequester')  bool scrapped,  CommunityPostNotificationSettingModel? notificationSettings,  int? currentParticipants,  bool? chatJoined)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityPostResponseModel() when $default != null:
+return $default(_that.id,_that.writerId,_that.title,_that.content,_that.meetingAt,_that.location,_that.maxParticipants,_that.status,_that.createdAt,_that.writerNickname,_that.likeCount,_that.scrapCount,_that.liked,_that.scrapped,_that.notificationSettings,_that.currentParticipants,_that.chatJoined);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int writerId,  String title,  String content,  DateTime meetingAt,  CommunityLocationModel location,  int maxParticipants,  String status,  DateTime createdAt,  String? writerNickname,  int likeCount,  int scrapCount, @JsonKey(name: 'isLikedByRequester')  bool liked, @JsonKey(name: 'isScrappedByRequester')  bool scrapped,  CommunityPostNotificationSettingModel? notificationSettings,  int? currentParticipants,  bool? chatJoined)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostResponseModel():
+return $default(_that.id,_that.writerId,_that.title,_that.content,_that.meetingAt,_that.location,_that.maxParticipants,_that.status,_that.createdAt,_that.writerNickname,_that.likeCount,_that.scrapCount,_that.liked,_that.scrapped,_that.notificationSettings,_that.currentParticipants,_that.chatJoined);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int writerId,  String title,  String content,  DateTime meetingAt,  CommunityLocationModel location,  int maxParticipants,  String status,  DateTime createdAt,  String? writerNickname,  int likeCount,  int scrapCount, @JsonKey(name: 'isLikedByRequester')  bool liked, @JsonKey(name: 'isScrappedByRequester')  bool scrapped,  CommunityPostNotificationSettingModel? notificationSettings,  int? currentParticipants,  bool? chatJoined)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostResponseModel() when $default != null:
+return $default(_that.id,_that.writerId,_that.title,_that.content,_that.meetingAt,_that.location,_that.maxParticipants,_that.status,_that.createdAt,_that.writerNickname,_that.likeCount,_that.scrapCount,_that.liked,_that.scrapped,_that.notificationSettings,_that.currentParticipants,_that.chatJoined);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityPostResponseModelImpl implements _CommunityPostResponseModel {
-  const _$CommunityPostResponseModelImpl({
-    required this.id,
-    required this.writerId,
-    required this.title,
-    required this.content,
-    required this.meetingAt,
-    required this.location,
-    required this.maxParticipants,
-    required this.status,
-    required this.createdAt,
-    this.writerNickname,
-    required this.likeCount,
-    required this.scrapCount,
-    @JsonKey(name: 'isLikedByRequester') required this.liked,
-    @JsonKey(name: 'isScrappedByRequester') required this.scrapped,
-    this.notificationSettings,
-    this.currentParticipants,
-    this.chatJoined,
-  });
 
-  factory _$CommunityPostResponseModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityPostResponseModelImplFromJson(json);
+class _CommunityPostResponseModel implements CommunityPostResponseModel {
+  const _CommunityPostResponseModel({required this.id, required this.writerId, required this.title, required this.content, required this.meetingAt, required this.location, required this.maxParticipants, required this.status, required this.createdAt, this.writerNickname, required this.likeCount, required this.scrapCount, @JsonKey(name: 'isLikedByRequester') required this.liked, @JsonKey(name: 'isScrappedByRequester') required this.scrapped, this.notificationSettings, this.currentParticipants, this.chatJoined});
+  factory _CommunityPostResponseModel.fromJson(Map<String, dynamic> json) => _$CommunityPostResponseModelFromJson(json);
 
-  @override
-  final int id;
-  @override
-  final int writerId;
-  @override
-  final String title;
-  @override
-  final String content;
-  @override
-  final DateTime meetingAt;
-  @override
-  final CommunityLocationModel location;
-  @override
-  final int maxParticipants;
-  @override
-  final String status;
-  @override
-  final DateTime createdAt;
+@override final  int id;
+@override final  int writerId;
+@override final  String title;
+@override final  String content;
+@override final  DateTime meetingAt;
+@override final  CommunityLocationModel location;
+@override final  int maxParticipants;
+@override final  String status;
+@override final  DateTime createdAt;
+/// 작성자 닉네임. 탈퇴한 작성자면 null.
+@override final  String? writerNickname;
+/// 좋아요·스크랩 수와 내 반응.
+///
+/// 백엔드 스키마: api-docs.json#CommunityPostResponse (v2.27.0, BE #187)
+///
+/// non-null로 받는다 — 목록·단건·내 스크랩 목록·생성·수정·상태변경 전부 이
+/// 4필드를 항상 채운다(DEC-0048). 서버가 빠뜨리면 여기서 파싱이 멈춘다.
+/// [liked]·[scrapped]는 와이어 키가 `isLikedByRequester`·`isScrappedByRequester`다.
+@override final  int likeCount;
+@override final  int scrapCount;
+@override@JsonKey(name: 'isLikedByRequester') final  bool liked;
+@override@JsonKey(name: 'isScrappedByRequester') final  bool scrapped;
+/// 이 글의 댓글·답글 알림 수신 설정. **단건 조회에서만 실린다.**
+///
+/// null인 경우가 둘이다 — 목록 응답은 이 키를 아예 싣지 않고(서버가 단건에서만
+/// 채운다), 비로그인 단건 조회는 보여줄 설정이 없어 명시적 null이 온다.
+/// 그래서 [likeCount]처럼 non-null로 받으면 목록 파싱이 통째로 멈춘다.
+@override final  CommunityPostNotificationSettingModel? notificationSettings;
+@override final  int? currentParticipants;
+@override final  bool? chatJoined;
 
-  /// 작성자 닉네임. 탈퇴한 작성자면 null.
-  @override
-  final String? writerNickname;
+/// Create a copy of CommunityPostResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityPostResponseModelCopyWith<_CommunityPostResponseModel> get copyWith => __$CommunityPostResponseModelCopyWithImpl<_CommunityPostResponseModel>(this, _$identity);
 
-  /// 좋아요·스크랩 수와 내 반응.
-  ///
-  /// 백엔드 스키마: api-docs.json#CommunityPostResponse (v2.27.0, BE #187)
-  ///
-  /// non-null로 받는다 — 목록·단건·내 스크랩 목록·생성·수정·상태변경 전부 이
-  /// 4필드를 항상 채운다(DEC-0048). 서버가 빠뜨리면 여기서 파싱이 멈춘다.
-  /// [liked]·[scrapped]는 와이어 키가 `isLikedByRequester`·`isScrappedByRequester`다.
-  @override
-  final int likeCount;
-  @override
-  final int scrapCount;
-  @override
-  @JsonKey(name: 'isLikedByRequester')
-  final bool liked;
-  @override
-  @JsonKey(name: 'isScrappedByRequester')
-  final bool scrapped;
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityPostResponseModelToJson(this, );
+}
 
-  /// 이 글의 댓글·답글 알림 수신 설정. **단건 조회에서만 실린다.**
-  ///
-  /// null인 경우가 둘이다 — 목록 응답은 이 키를 아예 싣지 않고(서버가 단건에서만
-  /// 채운다), 비로그인 단건 조회는 보여줄 설정이 없어 명시적 null이 온다.
-  /// 그래서 [likeCount]처럼 non-null로 받으면 목록 파싱이 통째로 멈춘다.
-  @override
-  final CommunityPostNotificationSettingModel? notificationSettings;
-  // ── 백엔드 추가 예정 ──
-  @override
-  final int? currentParticipants;
-  @override
-  final bool? chatJoined;
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityPostResponseModel&&(identical(other.id, id) || other.id == id)&&(identical(other.writerId, writerId) || other.writerId == writerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.meetingAt, meetingAt) || other.meetingAt == meetingAt)&&(identical(other.location, location) || other.location == location)&&(identical(other.maxParticipants, maxParticipants) || other.maxParticipants == maxParticipants)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.writerNickname, writerNickname) || other.writerNickname == writerNickname)&&(identical(other.likeCount, likeCount) || other.likeCount == likeCount)&&(identical(other.scrapCount, scrapCount) || other.scrapCount == scrapCount)&&(identical(other.liked, liked) || other.liked == liked)&&(identical(other.scrapped, scrapped) || other.scrapped == scrapped)&&(identical(other.notificationSettings, notificationSettings) || other.notificationSettings == notificationSettings)&&(identical(other.currentParticipants, currentParticipants) || other.currentParticipants == currentParticipants)&&(identical(other.chatJoined, chatJoined) || other.chatJoined == chatJoined));
+}
 
-  @override
-  String toString() {
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,writerId,title,content,meetingAt,location,maxParticipants,status,createdAt,writerNickname,likeCount,scrapCount,liked,scrapped,notificationSettings,currentParticipants,chatJoined);
+}
+
+@override
+String toString() {
     return 'CommunityPostResponseModel(id: $id, writerId: $writerId, title: $title, content: $content, meetingAt: $meetingAt, location: $location, maxParticipants: $maxParticipants, status: $status, createdAt: $createdAt, writerNickname: $writerNickname, likeCount: $likeCount, scrapCount: $scrapCount, liked: $liked, scrapped: $scrapped, notificationSettings: $notificationSettings, currentParticipants: $currentParticipants, chatJoined: $chatJoined)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityPostResponseModelImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.writerId, writerId) ||
-                other.writerId == writerId) &&
-            (identical(other.title, title) || other.title == title) &&
-            (identical(other.content, content) || other.content == content) &&
-            (identical(other.meetingAt, meetingAt) ||
-                other.meetingAt == meetingAt) &&
-            (identical(other.location, location) ||
-                other.location == location) &&
-            (identical(other.maxParticipants, maxParticipants) ||
-                other.maxParticipants == maxParticipants) &&
-            (identical(other.status, status) || other.status == status) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.writerNickname, writerNickname) ||
-                other.writerNickname == writerNickname) &&
-            (identical(other.likeCount, likeCount) ||
-                other.likeCount == likeCount) &&
-            (identical(other.scrapCount, scrapCount) ||
-                other.scrapCount == scrapCount) &&
-            (identical(other.liked, liked) || other.liked == liked) &&
-            (identical(other.scrapped, scrapped) ||
-                other.scrapped == scrapped) &&
-            (identical(other.notificationSettings, notificationSettings) ||
-                other.notificationSettings == notificationSettings) &&
-            (identical(other.currentParticipants, currentParticipants) ||
-                other.currentParticipants == currentParticipants) &&
-            (identical(other.chatJoined, chatJoined) ||
-                other.chatJoined == chatJoined));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    writerId,
-    title,
-    content,
-    meetingAt,
-    location,
-    maxParticipants,
-    status,
-    createdAt,
-    writerNickname,
-    likeCount,
-    scrapCount,
-    liked,
-    scrapped,
-    notificationSettings,
-    currentParticipants,
-    chatJoined,
-  );
-
-  /// Create a copy of CommunityPostResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityPostResponseModelImplCopyWith<_$CommunityPostResponseModelImpl>
-  get copyWith =>
-      __$$CommunityPostResponseModelImplCopyWithImpl<
-        _$CommunityPostResponseModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityPostResponseModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityPostResponseModel
-    implements CommunityPostResponseModel {
-  const factory _CommunityPostResponseModel({
-    required final int id,
-    required final int writerId,
-    required final String title,
-    required final String content,
-    required final DateTime meetingAt,
-    required final CommunityLocationModel location,
-    required final int maxParticipants,
-    required final String status,
-    required final DateTime createdAt,
-    final String? writerNickname,
-    required final int likeCount,
-    required final int scrapCount,
-    @JsonKey(name: 'isLikedByRequester') required final bool liked,
-    @JsonKey(name: 'isScrappedByRequester') required final bool scrapped,
-    final CommunityPostNotificationSettingModel? notificationSettings,
-    final int? currentParticipants,
-    final bool? chatJoined,
-  }) = _$CommunityPostResponseModelImpl;
 
-  factory _CommunityPostResponseModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityPostResponseModelImpl.fromJson;
-
-  @override
-  int get id;
-  @override
-  int get writerId;
-  @override
-  String get title;
-  @override
-  String get content;
-  @override
-  DateTime get meetingAt;
-  @override
-  CommunityLocationModel get location;
-  @override
-  int get maxParticipants;
-  @override
-  String get status;
-  @override
-  DateTime get createdAt;
-
-  /// 작성자 닉네임. 탈퇴한 작성자면 null.
-  @override
-  String? get writerNickname;
-
-  /// 좋아요·스크랩 수와 내 반응.
-  ///
-  /// 백엔드 스키마: api-docs.json#CommunityPostResponse (v2.27.0, BE #187)
-  ///
-  /// non-null로 받는다 — 목록·단건·내 스크랩 목록·생성·수정·상태변경 전부 이
-  /// 4필드를 항상 채운다(DEC-0048). 서버가 빠뜨리면 여기서 파싱이 멈춘다.
-  /// [liked]·[scrapped]는 와이어 키가 `isLikedByRequester`·`isScrappedByRequester`다.
-  @override
-  int get likeCount;
-  @override
-  int get scrapCount;
-  @override
-  @JsonKey(name: 'isLikedByRequester')
-  bool get liked;
-  @override
-  @JsonKey(name: 'isScrappedByRequester')
-  bool get scrapped;
-
-  /// 이 글의 댓글·답글 알림 수신 설정. **단건 조회에서만 실린다.**
-  ///
-  /// null인 경우가 둘이다 — 목록 응답은 이 키를 아예 싣지 않고(서버가 단건에서만
-  /// 채운다), 비로그인 단건 조회는 보여줄 설정이 없어 명시적 null이 온다.
-  /// 그래서 [likeCount]처럼 non-null로 받으면 목록 파싱이 통째로 멈춘다.
-  @override
-  CommunityPostNotificationSettingModel? get notificationSettings; // ── 백엔드 추가 예정 ──
-  @override
-  int? get currentParticipants;
-  @override
-  bool? get chatJoined;
-
-  /// Create a copy of CommunityPostResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityPostResponseModelImplCopyWith<_$CommunityPostResponseModelImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityPostListResponseModel _$CommunityPostListResponseModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityPostListResponseModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityPostResponseModelCopyWith<$Res> implements $CommunityPostResponseModelCopyWith<$Res> {
+  factory _$CommunityPostResponseModelCopyWith(_CommunityPostResponseModel value, $Res Function(_CommunityPostResponseModel) _then) = __$CommunityPostResponseModelCopyWithImpl;
+@override @useResult
+$Res call({
+ int id, int writerId, String title, String content, DateTime meetingAt, CommunityLocationModel location, int maxParticipants, String status, DateTime createdAt, String? writerNickname, int likeCount, int scrapCount,@JsonKey(name: 'isLikedByRequester') bool liked,@JsonKey(name: 'isScrappedByRequester') bool scrapped, CommunityPostNotificationSettingModel? notificationSettings, int? currentParticipants, bool? chatJoined
+});
+
+
+@override $CommunityLocationModelCopyWith<$Res> get location;@override $CommunityPostNotificationSettingModelCopyWith<$Res>? get notificationSettings;
+
 }
+/// @nodoc
+class __$CommunityPostResponseModelCopyWithImpl<$Res>
+    implements _$CommunityPostResponseModelCopyWith<$Res> {
+  __$CommunityPostResponseModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityPostResponseModel _self;
+  final $Res Function(_CommunityPostResponseModel) _then;
+
+/// Create a copy of CommunityPostResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? writerId = null,Object? title = null,Object? content = null,Object? meetingAt = null,Object? location = null,Object? maxParticipants = null,Object? status = null,Object? createdAt = null,Object? writerNickname = freezed,Object? likeCount = null,Object? scrapCount = null,Object? liked = null,Object? scrapped = null,Object? notificationSettings = freezed,Object? currentParticipants = freezed,Object? chatJoined = freezed,}) {
+  return _then(_CommunityPostResponseModel(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,writerId: null == writerId ? _self.writerId : writerId // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String,meetingAt: null == meetingAt ? _self.meetingAt : meetingAt // ignore: cast_nullable_to_non_nullable
+as DateTime,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as CommunityLocationModel,maxParticipants: null == maxParticipants ? _self.maxParticipants : maxParticipants // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,writerNickname: freezed == writerNickname ? _self.writerNickname : writerNickname // ignore: cast_nullable_to_non_nullable
+as String?,likeCount: null == likeCount ? _self.likeCount : likeCount // ignore: cast_nullable_to_non_nullable
+as int,scrapCount: null == scrapCount ? _self.scrapCount : scrapCount // ignore: cast_nullable_to_non_nullable
+as int,liked: null == liked ? _self.liked : liked // ignore: cast_nullable_to_non_nullable
+as bool,scrapped: null == scrapped ? _self.scrapped : scrapped // ignore: cast_nullable_to_non_nullable
+as bool,notificationSettings: freezed == notificationSettings ? _self.notificationSettings : notificationSettings // ignore: cast_nullable_to_non_nullable
+as CommunityPostNotificationSettingModel?,currentParticipants: freezed == currentParticipants ? _self.currentParticipants : currentParticipants // ignore: cast_nullable_to_non_nullable
+as int?,chatJoined: freezed == chatJoined ? _self.chatJoined : chatJoined // ignore: cast_nullable_to_non_nullable
+as bool?,
+  ));
+}
+
+/// Create a copy of CommunityPostResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CommunityLocationModelCopyWith<$Res> get location {
+  
+  return $CommunityLocationModelCopyWith<$Res>(_self.location, (value) {
+    return _then(_self.copyWith(location: value));
+  });
+}/// Create a copy of CommunityPostResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CommunityPostNotificationSettingModelCopyWith<$Res>? get notificationSettings {
+    if (_self.notificationSettings == null) {
+    return null;
+  }
+
+  return $CommunityPostNotificationSettingModelCopyWith<$Res>(_self.notificationSettings!, (value) {
+    return _then(_self.copyWith(notificationSettings: value));
+  });
+}
+}
+
 
 /// @nodoc
 mixin _$CommunityPostListResponseModel {
-  List<CommunityPostResponseModel> get content =>
-      throw _privateConstructorUsedError;
-  CursorInfoModel get cursor => throw _privateConstructorUsedError;
+
+ List<CommunityPostResponseModel> get content; CursorInfoModel get cursor;
+/// Create a copy of CommunityPostListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityPostListResponseModelCopyWith<CommunityPostListResponseModel> get copyWith => _$CommunityPostListResponseModelCopyWithImpl<CommunityPostListResponseModel>(this as CommunityPostListResponseModel, _$identity);
 
   /// Serializes this CommunityPostListResponseModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityPostListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityPostListResponseModelCopyWith<CommunityPostListResponseModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityPostListResponseModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityPostListResponseModel&&const DeepCollectionEquality().equals(other.content, _this.content)&&(identical(other.cursor, _this.cursor) || other.cursor == _this.cursor));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityPostListResponseModel;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.content),_this.cursor);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityPostListResponseModel;
+  return 'CommunityPostListResponseModel(content: ${_this.content}, cursor: ${_this.cursor})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityPostListResponseModelCopyWith<$Res> {
-  factory $CommunityPostListResponseModelCopyWith(
-    CommunityPostListResponseModel value,
-    $Res Function(CommunityPostListResponseModel) then,
-  ) =
-      _$CommunityPostListResponseModelCopyWithImpl<
-        $Res,
-        CommunityPostListResponseModel
-      >;
-  @useResult
-  $Res call({List<CommunityPostResponseModel> content, CursorInfoModel cursor});
+abstract mixin class $CommunityPostListResponseModelCopyWith<$Res>  {
+  factory $CommunityPostListResponseModelCopyWith(CommunityPostListResponseModel value, $Res Function(CommunityPostListResponseModel) _then) = _$CommunityPostListResponseModelCopyWithImpl;
+@useResult
+$Res call({
+ List<CommunityPostResponseModel> content, CursorInfoModel cursor
+});
 
-  $CursorInfoModelCopyWith<$Res> get cursor;
+
+$CursorInfoModelCopyWith<$Res> get cursor;
+
 }
-
 /// @nodoc
-class _$CommunityPostListResponseModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityPostListResponseModel
->
+class _$CommunityPostListResponseModelCopyWithImpl<$Res>
     implements $CommunityPostListResponseModelCopyWith<$Res> {
-  _$CommunityPostListResponseModelCopyWithImpl(this._value, this._then);
+  _$CommunityPostListResponseModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityPostListResponseModel _self;
+  final $Res Function(CommunityPostListResponseModel) _then;
 
-  /// Create a copy of CommunityPostListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? content = null, Object? cursor = null}) {
-    return _then(
-      _value.copyWith(
-            content: null == content
-                ? _value.content
-                : content // ignore: cast_nullable_to_non_nullable
-                      as List<CommunityPostResponseModel>,
-            cursor: null == cursor
-                ? _value.cursor
-                : cursor // ignore: cast_nullable_to_non_nullable
-                      as CursorInfoModel,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of CommunityPostListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $CursorInfoModelCopyWith<$Res> get cursor {
-    return $CursorInfoModelCopyWith<$Res>(_value.cursor, (value) {
-      return _then(_value.copyWith(cursor: value) as $Val);
-    });
-  }
+/// Create a copy of CommunityPostListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? content = null,Object? cursor = null,}) {
+  return _then(CommunityPostListResponseModel(
+content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as List<CommunityPostResponseModel>,cursor: null == cursor ? _self.cursor : cursor // ignore: cast_nullable_to_non_nullable
+as CursorInfoModel,
+  ));
+}
+/// Create a copy of CommunityPostListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CursorInfoModelCopyWith<$Res> get cursor {
+  
+  return $CursorInfoModelCopyWith<$Res>(_self.cursor, (value) {
+    return _then(_self.copyWith(cursor: value));
+  });
+}
 }
 
-/// @nodoc
-abstract class _$$CommunityPostListResponseModelImplCopyWith<$Res>
-    implements $CommunityPostListResponseModelCopyWith<$Res> {
-  factory _$$CommunityPostListResponseModelImplCopyWith(
-    _$CommunityPostListResponseModelImpl value,
-    $Res Function(_$CommunityPostListResponseModelImpl) then,
-  ) = __$$CommunityPostListResponseModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({List<CommunityPostResponseModel> content, CursorInfoModel cursor});
 
-  @override
-  $CursorInfoModelCopyWith<$Res> get cursor;
+/// Adds pattern-matching-related methods to [CommunityPostListResponseModel].
+extension CommunityPostListResponseModelPatterns on CommunityPostListResponseModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityPostListResponseModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityPostListResponseModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityPostListResponseModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostListResponseModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityPostListResponseModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostListResponseModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CommunityPostResponseModel> content,  CursorInfoModel cursor)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityPostListResponseModel() when $default != null:
+return $default(_that.content,_that.cursor);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CommunityPostResponseModel> content,  CursorInfoModel cursor)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostListResponseModel():
+return $default(_that.content,_that.cursor);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CommunityPostResponseModel> content,  CursorInfoModel cursor)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostListResponseModel() when $default != null:
+return $default(_that.content,_that.cursor);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-class __$$CommunityPostListResponseModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityPostListResponseModelCopyWithImpl<
-          $Res,
-          _$CommunityPostListResponseModelImpl
-        >
-    implements _$$CommunityPostListResponseModelImplCopyWith<$Res> {
-  __$$CommunityPostListResponseModelImplCopyWithImpl(
-    _$CommunityPostListResponseModelImpl _value,
-    $Res Function(_$CommunityPostListResponseModelImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of CommunityPostListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? content = null, Object? cursor = null}) {
-    return _then(
-      _$CommunityPostListResponseModelImpl(
-        content: null == content
-            ? _value._content
-            : content // ignore: cast_nullable_to_non_nullable
-                  as List<CommunityPostResponseModel>,
-        cursor: null == cursor
-            ? _value.cursor
-            : cursor // ignore: cast_nullable_to_non_nullable
-                  as CursorInfoModel,
-      ),
-    );
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityPostListResponseModelImpl
-    implements _CommunityPostListResponseModel {
-  const _$CommunityPostListResponseModelImpl({
-    required final List<CommunityPostResponseModel> content,
-    required this.cursor,
-  }) : _content = content;
 
-  factory _$CommunityPostListResponseModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityPostListResponseModelImplFromJson(json);
+class _CommunityPostListResponseModel implements CommunityPostListResponseModel {
+  const _CommunityPostListResponseModel({required  List<CommunityPostResponseModel> content, required this.cursor}): _content = content;
+  factory _CommunityPostListResponseModel.fromJson(Map<String, dynamic> json) => _$CommunityPostListResponseModelFromJson(json);
 
-  final List<CommunityPostResponseModel> _content;
-  @override
-  List<CommunityPostResponseModel> get content {
-    if (_content is EqualUnmodifiableListView) return _content;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_content);
-  }
+ final  List<CommunityPostResponseModel> _content;
+@override List<CommunityPostResponseModel> get content {
+  if (_content is EqualUnmodifiableListView) return _content;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_content);
+}
 
-  @override
-  final CursorInfoModel cursor;
+@override final  CursorInfoModel cursor;
 
-  @override
-  String toString() {
+/// Create a copy of CommunityPostListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityPostListResponseModelCopyWith<_CommunityPostListResponseModel> get copyWith => __$CommunityPostListResponseModelCopyWithImpl<_CommunityPostListResponseModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityPostListResponseModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityPostListResponseModel&&const DeepCollectionEquality().equals(other.content, _content)&&(identical(other.cursor, cursor) || other.cursor == cursor));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_content),cursor);
+}
+
+@override
+String toString() {
     return 'CommunityPostListResponseModel(content: $content, cursor: $cursor)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityPostListResponseModelImpl &&
-            const DeepCollectionEquality().equals(other._content, _content) &&
-            (identical(other.cursor, cursor) || other.cursor == cursor));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    const DeepCollectionEquality().hash(_content),
-    cursor,
-  );
-
-  /// Create a copy of CommunityPostListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityPostListResponseModelImplCopyWith<
-    _$CommunityPostListResponseModelImpl
-  >
-  get copyWith =>
-      __$$CommunityPostListResponseModelImplCopyWithImpl<
-        _$CommunityPostListResponseModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityPostListResponseModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityPostListResponseModel
-    implements CommunityPostListResponseModel {
-  const factory _CommunityPostListResponseModel({
-    required final List<CommunityPostResponseModel> content,
-    required final CursorInfoModel cursor,
-  }) = _$CommunityPostListResponseModelImpl;
 
-  factory _CommunityPostListResponseModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityPostListResponseModelImpl.fromJson;
-
-  @override
-  List<CommunityPostResponseModel> get content;
-  @override
-  CursorInfoModel get cursor;
-
-  /// Create a copy of CommunityPostListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityPostListResponseModelImplCopyWith<
-    _$CommunityPostListResponseModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityScrapListResponseModel _$CommunityScrapListResponseModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityScrapListResponseModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityPostListResponseModelCopyWith<$Res> implements $CommunityPostListResponseModelCopyWith<$Res> {
+  factory _$CommunityPostListResponseModelCopyWith(_CommunityPostListResponseModel value, $Res Function(_CommunityPostListResponseModel) _then) = __$CommunityPostListResponseModelCopyWithImpl;
+@override @useResult
+$Res call({
+ List<CommunityPostResponseModel> content, CursorInfoModel cursor
+});
+
+
+@override $CursorInfoModelCopyWith<$Res> get cursor;
+
 }
+/// @nodoc
+class __$CommunityPostListResponseModelCopyWithImpl<$Res>
+    implements _$CommunityPostListResponseModelCopyWith<$Res> {
+  __$CommunityPostListResponseModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityPostListResponseModel _self;
+  final $Res Function(_CommunityPostListResponseModel) _then;
+
+/// Create a copy of CommunityPostListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? content = null,Object? cursor = null,}) {
+  return _then(_CommunityPostListResponseModel(
+content: null == content ? _self._content : content // ignore: cast_nullable_to_non_nullable
+as List<CommunityPostResponseModel>,cursor: null == cursor ? _self.cursor : cursor // ignore: cast_nullable_to_non_nullable
+as CursorInfoModel,
+  ));
+}
+
+/// Create a copy of CommunityPostListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CursorInfoModelCopyWith<$Res> get cursor {
+  
+  return $CursorInfoModelCopyWith<$Res>(_self.cursor, (value) {
+    return _then(_self.copyWith(cursor: value));
+  });
+}
+}
+
 
 /// @nodoc
 mixin _$CommunityScrapListResponseModel {
-  List<CommunityPostResponseModel> get content =>
-      throw _privateConstructorUsedError;
-  bool get hasNext => throw _privateConstructorUsedError;
-  int? get nextCursor => throw _privateConstructorUsedError;
+
+ List<CommunityPostResponseModel> get content; bool get hasNext; int? get nextCursor;
+/// Create a copy of CommunityScrapListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityScrapListResponseModelCopyWith<CommunityScrapListResponseModel> get copyWith => _$CommunityScrapListResponseModelCopyWithImpl<CommunityScrapListResponseModel>(this as CommunityScrapListResponseModel, _$identity);
 
   /// Serializes this CommunityScrapListResponseModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityScrapListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityScrapListResponseModelCopyWith<CommunityScrapListResponseModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityScrapListResponseModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityScrapListResponseModel&&const DeepCollectionEquality().equals(other.content, _this.content)&&(identical(other.hasNext, _this.hasNext) || other.hasNext == _this.hasNext)&&(identical(other.nextCursor, _this.nextCursor) || other.nextCursor == _this.nextCursor));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityScrapListResponseModel;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.content),_this.hasNext,_this.nextCursor);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityScrapListResponseModel;
+  return 'CommunityScrapListResponseModel(content: ${_this.content}, hasNext: ${_this.hasNext}, nextCursor: ${_this.nextCursor})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityScrapListResponseModelCopyWith<$Res> {
-  factory $CommunityScrapListResponseModelCopyWith(
-    CommunityScrapListResponseModel value,
-    $Res Function(CommunityScrapListResponseModel) then,
-  ) =
-      _$CommunityScrapListResponseModelCopyWithImpl<
-        $Res,
-        CommunityScrapListResponseModel
-      >;
-  @useResult
-  $Res call({
-    List<CommunityPostResponseModel> content,
-    bool hasNext,
-    int? nextCursor,
-  });
-}
+abstract mixin class $CommunityScrapListResponseModelCopyWith<$Res>  {
+  factory $CommunityScrapListResponseModelCopyWith(CommunityScrapListResponseModel value, $Res Function(CommunityScrapListResponseModel) _then) = _$CommunityScrapListResponseModelCopyWithImpl;
+@useResult
+$Res call({
+ List<CommunityPostResponseModel> content, bool hasNext, int? nextCursor
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityScrapListResponseModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityScrapListResponseModel
->
+class _$CommunityScrapListResponseModelCopyWithImpl<$Res>
     implements $CommunityScrapListResponseModelCopyWith<$Res> {
-  _$CommunityScrapListResponseModelCopyWithImpl(this._value, this._then);
+  _$CommunityScrapListResponseModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityScrapListResponseModel _self;
+  final $Res Function(CommunityScrapListResponseModel) _then;
 
-  /// Create a copy of CommunityScrapListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? content = null,
-    Object? hasNext = null,
-    Object? nextCursor = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            content: null == content
-                ? _value.content
-                : content // ignore: cast_nullable_to_non_nullable
-                      as List<CommunityPostResponseModel>,
-            hasNext: null == hasNext
-                ? _value.hasNext
-                : hasNext // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            nextCursor: freezed == nextCursor
-                ? _value.nextCursor
-                : nextCursor // ignore: cast_nullable_to_non_nullable
-                      as int?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityScrapListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? content = null,Object? hasNext = null,Object? nextCursor = freezed,}) {
+  return _then(CommunityScrapListResponseModel(
+content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as List<CommunityPostResponseModel>,hasNext: null == hasNext ? _self.hasNext : hasNext // ignore: cast_nullable_to_non_nullable
+as bool,nextCursor: freezed == nextCursor ? _self.nextCursor : nextCursor // ignore: cast_nullable_to_non_nullable
+as int?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityScrapListResponseModelImplCopyWith<$Res>
-    implements $CommunityScrapListResponseModelCopyWith<$Res> {
-  factory _$$CommunityScrapListResponseModelImplCopyWith(
-    _$CommunityScrapListResponseModelImpl value,
-    $Res Function(_$CommunityScrapListResponseModelImpl) then,
-  ) = __$$CommunityScrapListResponseModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    List<CommunityPostResponseModel> content,
-    bool hasNext,
-    int? nextCursor,
-  });
 }
 
-/// @nodoc
-class __$$CommunityScrapListResponseModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityScrapListResponseModelCopyWithImpl<
-          $Res,
-          _$CommunityScrapListResponseModelImpl
-        >
-    implements _$$CommunityScrapListResponseModelImplCopyWith<$Res> {
-  __$$CommunityScrapListResponseModelImplCopyWithImpl(
-    _$CommunityScrapListResponseModelImpl _value,
-    $Res Function(_$CommunityScrapListResponseModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityScrapListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? content = null,
-    Object? hasNext = null,
-    Object? nextCursor = freezed,
-  }) {
-    return _then(
-      _$CommunityScrapListResponseModelImpl(
-        content: null == content
-            ? _value._content
-            : content // ignore: cast_nullable_to_non_nullable
-                  as List<CommunityPostResponseModel>,
-        hasNext: null == hasNext
-            ? _value.hasNext
-            : hasNext // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        nextCursor: freezed == nextCursor
-            ? _value.nextCursor
-            : nextCursor // ignore: cast_nullable_to_non_nullable
-                  as int?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityScrapListResponseModel].
+extension CommunityScrapListResponseModelPatterns on CommunityScrapListResponseModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityScrapListResponseModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityScrapListResponseModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityScrapListResponseModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityScrapListResponseModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityScrapListResponseModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityScrapListResponseModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CommunityPostResponseModel> content,  bool hasNext,  int? nextCursor)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityScrapListResponseModel() when $default != null:
+return $default(_that.content,_that.hasNext,_that.nextCursor);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CommunityPostResponseModel> content,  bool hasNext,  int? nextCursor)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityScrapListResponseModel():
+return $default(_that.content,_that.hasNext,_that.nextCursor);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CommunityPostResponseModel> content,  bool hasNext,  int? nextCursor)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityScrapListResponseModel() when $default != null:
+return $default(_that.content,_that.hasNext,_that.nextCursor);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityScrapListResponseModelImpl
-    implements _CommunityScrapListResponseModel {
-  const _$CommunityScrapListResponseModelImpl({
-    required final List<CommunityPostResponseModel> content,
-    required this.hasNext,
-    this.nextCursor,
-  }) : _content = content;
 
-  factory _$CommunityScrapListResponseModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityScrapListResponseModelImplFromJson(json);
+class _CommunityScrapListResponseModel implements CommunityScrapListResponseModel {
+  const _CommunityScrapListResponseModel({required  List<CommunityPostResponseModel> content, required this.hasNext, this.nextCursor}): _content = content;
+  factory _CommunityScrapListResponseModel.fromJson(Map<String, dynamic> json) => _$CommunityScrapListResponseModelFromJson(json);
 
-  final List<CommunityPostResponseModel> _content;
-  @override
-  List<CommunityPostResponseModel> get content {
-    if (_content is EqualUnmodifiableListView) return _content;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_content);
-  }
+ final  List<CommunityPostResponseModel> _content;
+@override List<CommunityPostResponseModel> get content {
+  if (_content is EqualUnmodifiableListView) return _content;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_content);
+}
 
-  @override
-  final bool hasNext;
-  @override
-  final int? nextCursor;
+@override final  bool hasNext;
+@override final  int? nextCursor;
 
-  @override
-  String toString() {
+/// Create a copy of CommunityScrapListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityScrapListResponseModelCopyWith<_CommunityScrapListResponseModel> get copyWith => __$CommunityScrapListResponseModelCopyWithImpl<_CommunityScrapListResponseModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityScrapListResponseModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityScrapListResponseModel&&const DeepCollectionEquality().equals(other.content, _content)&&(identical(other.hasNext, hasNext) || other.hasNext == hasNext)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_content),hasNext,nextCursor);
+}
+
+@override
+String toString() {
     return 'CommunityScrapListResponseModel(content: $content, hasNext: $hasNext, nextCursor: $nextCursor)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityScrapListResponseModelImpl &&
-            const DeepCollectionEquality().equals(other._content, _content) &&
-            (identical(other.hasNext, hasNext) || other.hasNext == hasNext) &&
-            (identical(other.nextCursor, nextCursor) ||
-                other.nextCursor == nextCursor));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    const DeepCollectionEquality().hash(_content),
-    hasNext,
-    nextCursor,
-  );
-
-  /// Create a copy of CommunityScrapListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityScrapListResponseModelImplCopyWith<
-    _$CommunityScrapListResponseModelImpl
-  >
-  get copyWith =>
-      __$$CommunityScrapListResponseModelImplCopyWithImpl<
-        _$CommunityScrapListResponseModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityScrapListResponseModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityScrapListResponseModel
-    implements CommunityScrapListResponseModel {
-  const factory _CommunityScrapListResponseModel({
-    required final List<CommunityPostResponseModel> content,
-    required final bool hasNext,
-    final int? nextCursor,
-  }) = _$CommunityScrapListResponseModelImpl;
 
-  factory _CommunityScrapListResponseModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityScrapListResponseModelImpl.fromJson;
-
-  @override
-  List<CommunityPostResponseModel> get content;
-  @override
-  bool get hasNext;
-  @override
-  int? get nextCursor;
-
-  /// Create a copy of CommunityScrapListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityScrapListResponseModelImplCopyWith<
-    _$CommunityScrapListResponseModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityCountryResponseModel _$CommunityCountryResponseModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityCountryResponseModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityScrapListResponseModelCopyWith<$Res> implements $CommunityScrapListResponseModelCopyWith<$Res> {
+  factory _$CommunityScrapListResponseModelCopyWith(_CommunityScrapListResponseModel value, $Res Function(_CommunityScrapListResponseModel) _then) = __$CommunityScrapListResponseModelCopyWithImpl;
+@override @useResult
+$Res call({
+ List<CommunityPostResponseModel> content, bool hasNext, int? nextCursor
+});
+
+
+
+
 }
+/// @nodoc
+class __$CommunityScrapListResponseModelCopyWithImpl<$Res>
+    implements _$CommunityScrapListResponseModelCopyWith<$Res> {
+  __$CommunityScrapListResponseModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityScrapListResponseModel _self;
+  final $Res Function(_CommunityScrapListResponseModel) _then;
+
+/// Create a copy of CommunityScrapListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? content = null,Object? hasNext = null,Object? nextCursor = freezed,}) {
+  return _then(_CommunityScrapListResponseModel(
+content: null == content ? _self._content : content // ignore: cast_nullable_to_non_nullable
+as List<CommunityPostResponseModel>,hasNext: null == hasNext ? _self.hasNext : hasNext // ignore: cast_nullable_to_non_nullable
+as bool,nextCursor: freezed == nextCursor ? _self.nextCursor : nextCursor // ignore: cast_nullable_to_non_nullable
+as int?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityCountryResponseModel {
-  String? get countryCode => throw _privateConstructorUsedError;
+
+ String? get countryCode;
+/// Create a copy of CommunityCountryResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityCountryResponseModelCopyWith<CommunityCountryResponseModel> get copyWith => _$CommunityCountryResponseModelCopyWithImpl<CommunityCountryResponseModel>(this as CommunityCountryResponseModel, _$identity);
 
   /// Serializes this CommunityCountryResponseModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityCountryResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityCountryResponseModelCopyWith<CommunityCountryResponseModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityCountryResponseModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityCountryResponseModel&&(identical(other.countryCode, _this.countryCode) || other.countryCode == _this.countryCode));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityCountryResponseModel;
+  return Object.hash(runtimeType,_this.countryCode);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityCountryResponseModel;
+  return 'CommunityCountryResponseModel(countryCode: ${_this.countryCode})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityCountryResponseModelCopyWith<$Res> {
-  factory $CommunityCountryResponseModelCopyWith(
-    CommunityCountryResponseModel value,
-    $Res Function(CommunityCountryResponseModel) then,
-  ) =
-      _$CommunityCountryResponseModelCopyWithImpl<
-        $Res,
-        CommunityCountryResponseModel
-      >;
-  @useResult
-  $Res call({String? countryCode});
-}
+abstract mixin class $CommunityCountryResponseModelCopyWith<$Res>  {
+  factory $CommunityCountryResponseModelCopyWith(CommunityCountryResponseModel value, $Res Function(CommunityCountryResponseModel) _then) = _$CommunityCountryResponseModelCopyWithImpl;
+@useResult
+$Res call({
+ String? countryCode
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityCountryResponseModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityCountryResponseModel
->
+class _$CommunityCountryResponseModelCopyWithImpl<$Res>
     implements $CommunityCountryResponseModelCopyWith<$Res> {
-  _$CommunityCountryResponseModelCopyWithImpl(this._value, this._then);
+  _$CommunityCountryResponseModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityCountryResponseModel _self;
+  final $Res Function(CommunityCountryResponseModel) _then;
 
-  /// Create a copy of CommunityCountryResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? countryCode = freezed}) {
-    return _then(
-      _value.copyWith(
-            countryCode: freezed == countryCode
-                ? _value.countryCode
-                : countryCode // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityCountryResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? countryCode = freezed,}) {
+  return _then(CommunityCountryResponseModel(
+countryCode: freezed == countryCode ? _self.countryCode : countryCode // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityCountryResponseModelImplCopyWith<$Res>
-    implements $CommunityCountryResponseModelCopyWith<$Res> {
-  factory _$$CommunityCountryResponseModelImplCopyWith(
-    _$CommunityCountryResponseModelImpl value,
-    $Res Function(_$CommunityCountryResponseModelImpl) then,
-  ) = __$$CommunityCountryResponseModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String? countryCode});
 }
 
-/// @nodoc
-class __$$CommunityCountryResponseModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityCountryResponseModelCopyWithImpl<
-          $Res,
-          _$CommunityCountryResponseModelImpl
-        >
-    implements _$$CommunityCountryResponseModelImplCopyWith<$Res> {
-  __$$CommunityCountryResponseModelImplCopyWithImpl(
-    _$CommunityCountryResponseModelImpl _value,
-    $Res Function(_$CommunityCountryResponseModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityCountryResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? countryCode = freezed}) {
-    return _then(
-      _$CommunityCountryResponseModelImpl(
-        countryCode: freezed == countryCode
-            ? _value.countryCode
-            : countryCode // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityCountryResponseModel].
+extension CommunityCountryResponseModelPatterns on CommunityCountryResponseModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityCountryResponseModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityCountryResponseModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityCountryResponseModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCountryResponseModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityCountryResponseModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCountryResponseModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? countryCode)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityCountryResponseModel() when $default != null:
+return $default(_that.countryCode);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? countryCode)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCountryResponseModel():
+return $default(_that.countryCode);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? countryCode)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCountryResponseModel() when $default != null:
+return $default(_that.countryCode);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityCountryResponseModelImpl
-    implements _CommunityCountryResponseModel {
-  const _$CommunityCountryResponseModelImpl({this.countryCode});
 
-  factory _$CommunityCountryResponseModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityCountryResponseModelImplFromJson(json);
+class _CommunityCountryResponseModel implements CommunityCountryResponseModel {
+  const _CommunityCountryResponseModel({this.countryCode});
+  factory _CommunityCountryResponseModel.fromJson(Map<String, dynamic> json) => _$CommunityCountryResponseModelFromJson(json);
 
-  @override
-  final String? countryCode;
+@override final  String? countryCode;
 
-  @override
-  String toString() {
+/// Create a copy of CommunityCountryResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityCountryResponseModelCopyWith<_CommunityCountryResponseModel> get copyWith => __$CommunityCountryResponseModelCopyWithImpl<_CommunityCountryResponseModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityCountryResponseModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityCountryResponseModel&&(identical(other.countryCode, countryCode) || other.countryCode == countryCode));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,countryCode);
+}
+
+@override
+String toString() {
     return 'CommunityCountryResponseModel(countryCode: $countryCode)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityCountryResponseModelImpl &&
-            (identical(other.countryCode, countryCode) ||
-                other.countryCode == countryCode));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, countryCode);
-
-  /// Create a copy of CommunityCountryResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityCountryResponseModelImplCopyWith<
-    _$CommunityCountryResponseModelImpl
-  >
-  get copyWith =>
-      __$$CommunityCountryResponseModelImplCopyWithImpl<
-        _$CommunityCountryResponseModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityCountryResponseModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityCountryResponseModel
-    implements CommunityCountryResponseModel {
-  const factory _CommunityCountryResponseModel({final String? countryCode}) =
-      _$CommunityCountryResponseModelImpl;
 
-  factory _CommunityCountryResponseModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityCountryResponseModelImpl.fromJson;
-
-  @override
-  String? get countryCode;
-
-  /// Create a copy of CommunityCountryResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityCountryResponseModelImplCopyWith<
-    _$CommunityCountryResponseModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityLocationRequestModel _$CommunityLocationRequestModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityLocationRequestModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityCountryResponseModelCopyWith<$Res> implements $CommunityCountryResponseModelCopyWith<$Res> {
+  factory _$CommunityCountryResponseModelCopyWith(_CommunityCountryResponseModel value, $Res Function(_CommunityCountryResponseModel) _then) = __$CommunityCountryResponseModelCopyWithImpl;
+@override @useResult
+$Res call({
+ String? countryCode
+});
+
+
+
+
 }
+/// @nodoc
+class __$CommunityCountryResponseModelCopyWithImpl<$Res>
+    implements _$CommunityCountryResponseModelCopyWith<$Res> {
+  __$CommunityCountryResponseModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityCountryResponseModel _self;
+  final $Res Function(_CommunityCountryResponseModel) _then;
+
+/// Create a copy of CommunityCountryResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? countryCode = freezed,}) {
+  return _then(_CommunityCountryResponseModel(
+countryCode: freezed == countryCode ? _self.countryCode : countryCode // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityLocationRequestModel {
-  double get latitude => throw _privateConstructorUsedError;
-  double get longitude => throw _privateConstructorUsedError;
 
-  /// 만나는 곳 — 최대 50자. 예: `어린이대공원 정문`
-  String get placeName => throw _privateConstructorUsedError;
+ double get latitude; double get longitude;/// 만나는 곳 — 최대 50자. 예: `어린이대공원 정문`
+ String get placeName;
+/// Create a copy of CommunityLocationRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityLocationRequestModelCopyWith<CommunityLocationRequestModel> get copyWith => _$CommunityLocationRequestModelCopyWithImpl<CommunityLocationRequestModel>(this as CommunityLocationRequestModel, _$identity);
 
   /// Serializes this CommunityLocationRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityLocationRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityLocationRequestModelCopyWith<CommunityLocationRequestModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityLocationRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityLocationRequestModel&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.placeName, _this.placeName) || other.placeName == _this.placeName));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityLocationRequestModel;
+  return Object.hash(runtimeType,_this.latitude,_this.longitude,_this.placeName);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityLocationRequestModel;
+  return 'CommunityLocationRequestModel(latitude: ${_this.latitude}, longitude: ${_this.longitude}, placeName: ${_this.placeName})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityLocationRequestModelCopyWith<$Res> {
-  factory $CommunityLocationRequestModelCopyWith(
-    CommunityLocationRequestModel value,
-    $Res Function(CommunityLocationRequestModel) then,
-  ) =
-      _$CommunityLocationRequestModelCopyWithImpl<
-        $Res,
-        CommunityLocationRequestModel
-      >;
-  @useResult
-  $Res call({double latitude, double longitude, String placeName});
-}
+abstract mixin class $CommunityLocationRequestModelCopyWith<$Res>  {
+  factory $CommunityLocationRequestModelCopyWith(CommunityLocationRequestModel value, $Res Function(CommunityLocationRequestModel) _then) = _$CommunityLocationRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ double latitude, double longitude, String placeName
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityLocationRequestModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityLocationRequestModel
->
+class _$CommunityLocationRequestModelCopyWithImpl<$Res>
     implements $CommunityLocationRequestModelCopyWith<$Res> {
-  _$CommunityLocationRequestModelCopyWithImpl(this._value, this._then);
+  _$CommunityLocationRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityLocationRequestModel _self;
+  final $Res Function(CommunityLocationRequestModel) _then;
 
-  /// Create a copy of CommunityLocationRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? latitude = null,
-    Object? longitude = null,
-    Object? placeName = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            latitude: null == latitude
-                ? _value.latitude
-                : latitude // ignore: cast_nullable_to_non_nullable
-                      as double,
-            longitude: null == longitude
-                ? _value.longitude
-                : longitude // ignore: cast_nullable_to_non_nullable
-                      as double,
-            placeName: null == placeName
-                ? _value.placeName
-                : placeName // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityLocationRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? latitude = null,Object? longitude = null,Object? placeName = null,}) {
+  return _then(CommunityLocationRequestModel(
+latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,placeName: null == placeName ? _self.placeName : placeName // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityLocationRequestModelImplCopyWith<$Res>
-    implements $CommunityLocationRequestModelCopyWith<$Res> {
-  factory _$$CommunityLocationRequestModelImplCopyWith(
-    _$CommunityLocationRequestModelImpl value,
-    $Res Function(_$CommunityLocationRequestModelImpl) then,
-  ) = __$$CommunityLocationRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({double latitude, double longitude, String placeName});
 }
 
-/// @nodoc
-class __$$CommunityLocationRequestModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityLocationRequestModelCopyWithImpl<
-          $Res,
-          _$CommunityLocationRequestModelImpl
-        >
-    implements _$$CommunityLocationRequestModelImplCopyWith<$Res> {
-  __$$CommunityLocationRequestModelImplCopyWithImpl(
-    _$CommunityLocationRequestModelImpl _value,
-    $Res Function(_$CommunityLocationRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityLocationRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? latitude = null,
-    Object? longitude = null,
-    Object? placeName = null,
-  }) {
-    return _then(
-      _$CommunityLocationRequestModelImpl(
-        latitude: null == latitude
-            ? _value.latitude
-            : latitude // ignore: cast_nullable_to_non_nullable
-                  as double,
-        longitude: null == longitude
-            ? _value.longitude
-            : longitude // ignore: cast_nullable_to_non_nullable
-                  as double,
-        placeName: null == placeName
-            ? _value.placeName
-            : placeName // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityLocationRequestModel].
+extension CommunityLocationRequestModelPatterns on CommunityLocationRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityLocationRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityLocationRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityLocationRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityLocationRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityLocationRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityLocationRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double latitude,  double longitude,  String placeName)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityLocationRequestModel() when $default != null:
+return $default(_that.latitude,_that.longitude,_that.placeName);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double latitude,  double longitude,  String placeName)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityLocationRequestModel():
+return $default(_that.latitude,_that.longitude,_that.placeName);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double latitude,  double longitude,  String placeName)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityLocationRequestModel() when $default != null:
+return $default(_that.latitude,_that.longitude,_that.placeName);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityLocationRequestModelImpl
-    implements _CommunityLocationRequestModel {
-  const _$CommunityLocationRequestModelImpl({
-    required this.latitude,
-    required this.longitude,
-    required this.placeName,
-  });
 
-  factory _$CommunityLocationRequestModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityLocationRequestModelImplFromJson(json);
+class _CommunityLocationRequestModel implements CommunityLocationRequestModel {
+  const _CommunityLocationRequestModel({required this.latitude, required this.longitude, required this.placeName});
+  factory _CommunityLocationRequestModel.fromJson(Map<String, dynamic> json) => _$CommunityLocationRequestModelFromJson(json);
 
-  @override
-  final double latitude;
-  @override
-  final double longitude;
+@override final  double latitude;
+@override final  double longitude;
+/// 만나는 곳 — 최대 50자. 예: `어린이대공원 정문`
+@override final  String placeName;
 
-  /// 만나는 곳 — 최대 50자. 예: `어린이대공원 정문`
-  @override
-  final String placeName;
+/// Create a copy of CommunityLocationRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityLocationRequestModelCopyWith<_CommunityLocationRequestModel> get copyWith => __$CommunityLocationRequestModelCopyWithImpl<_CommunityLocationRequestModel>(this, _$identity);
 
-  @override
-  String toString() {
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityLocationRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityLocationRequestModel&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.placeName, placeName) || other.placeName == placeName));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,latitude,longitude,placeName);
+}
+
+@override
+String toString() {
     return 'CommunityLocationRequestModel(latitude: $latitude, longitude: $longitude, placeName: $placeName)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityLocationRequestModelImpl &&
-            (identical(other.latitude, latitude) ||
-                other.latitude == latitude) &&
-            (identical(other.longitude, longitude) ||
-                other.longitude == longitude) &&
-            (identical(other.placeName, placeName) ||
-                other.placeName == placeName));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, latitude, longitude, placeName);
-
-  /// Create a copy of CommunityLocationRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityLocationRequestModelImplCopyWith<
-    _$CommunityLocationRequestModelImpl
-  >
-  get copyWith =>
-      __$$CommunityLocationRequestModelImplCopyWithImpl<
-        _$CommunityLocationRequestModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityLocationRequestModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityLocationRequestModel
-    implements CommunityLocationRequestModel {
-  const factory _CommunityLocationRequestModel({
-    required final double latitude,
-    required final double longitude,
-    required final String placeName,
-  }) = _$CommunityLocationRequestModelImpl;
 
-  factory _CommunityLocationRequestModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityLocationRequestModelImpl.fromJson;
-
-  @override
-  double get latitude;
-  @override
-  double get longitude;
-
-  /// 만나는 곳 — 최대 50자. 예: `어린이대공원 정문`
-  @override
-  String get placeName;
-
-  /// Create a copy of CommunityLocationRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityLocationRequestModelImplCopyWith<
-    _$CommunityLocationRequestModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityPostWriteRequestModel _$CommunityPostWriteRequestModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityPostWriteRequestModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityLocationRequestModelCopyWith<$Res> implements $CommunityLocationRequestModelCopyWith<$Res> {
+  factory _$CommunityLocationRequestModelCopyWith(_CommunityLocationRequestModel value, $Res Function(_CommunityLocationRequestModel) _then) = __$CommunityLocationRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ double latitude, double longitude, String placeName
+});
+
+
+
+
 }
+/// @nodoc
+class __$CommunityLocationRequestModelCopyWithImpl<$Res>
+    implements _$CommunityLocationRequestModelCopyWith<$Res> {
+  __$CommunityLocationRequestModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityLocationRequestModel _self;
+  final $Res Function(_CommunityLocationRequestModel) _then;
+
+/// Create a copy of CommunityLocationRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? latitude = null,Object? longitude = null,Object? placeName = null,}) {
+  return _then(_CommunityLocationRequestModel(
+latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,placeName: null == placeName ? _self.placeName : placeName // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityPostWriteRequestModel {
-  String get title => throw _privateConstructorUsedError;
-  String get content => throw _privateConstructorUsedError;
 
-  /// 서버는 timezone suffix가 붙은 ISO 8601을 기대한다. 로컬 DateTime을 그냥
-  /// 직렬화하면 suffix가 빠져 서버 로컬 시각으로 읽히므로 UTC로 정규화한다
-  /// (`create_session_response.dart`와 같은 판단).
-  @JsonKey(toJson: _dateTimeToIso)
-  DateTime get meetingAt => throw _privateConstructorUsedError;
-  CommunityLocationRequestModel get location =>
-      throw _privateConstructorUsedError;
-  int get maxParticipants => throw _privateConstructorUsedError;
+ String get title; String get content;/// 서버는 timezone suffix가 붙은 ISO 8601을 기대한다. 로컬 DateTime을 그냥
+/// 직렬화하면 suffix가 빠져 서버 로컬 시각으로 읽히므로 UTC로 정규화한다
+/// (`create_session_response.dart`와 같은 판단).
+@JsonKey(toJson: _dateTimeToIso) DateTime get meetingAt; CommunityLocationRequestModel get location; int get maxParticipants;
+/// Create a copy of CommunityPostWriteRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityPostWriteRequestModelCopyWith<CommunityPostWriteRequestModel> get copyWith => _$CommunityPostWriteRequestModelCopyWithImpl<CommunityPostWriteRequestModel>(this as CommunityPostWriteRequestModel, _$identity);
 
   /// Serializes this CommunityPostWriteRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityPostWriteRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityPostWriteRequestModelCopyWith<CommunityPostWriteRequestModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityPostWriteRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityPostWriteRequestModel&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.meetingAt, _this.meetingAt) || other.meetingAt == _this.meetingAt)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.maxParticipants, _this.maxParticipants) || other.maxParticipants == _this.maxParticipants));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityPostWriteRequestModel;
+  return Object.hash(runtimeType,_this.title,_this.content,_this.meetingAt,_this.location,_this.maxParticipants);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityPostWriteRequestModel;
+  return 'CommunityPostWriteRequestModel(title: ${_this.title}, content: ${_this.content}, meetingAt: ${_this.meetingAt}, location: ${_this.location}, maxParticipants: ${_this.maxParticipants})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityPostWriteRequestModelCopyWith<$Res> {
-  factory $CommunityPostWriteRequestModelCopyWith(
-    CommunityPostWriteRequestModel value,
-    $Res Function(CommunityPostWriteRequestModel) then,
-  ) =
-      _$CommunityPostWriteRequestModelCopyWithImpl<
-        $Res,
-        CommunityPostWriteRequestModel
-      >;
-  @useResult
-  $Res call({
-    String title,
-    String content,
-    @JsonKey(toJson: _dateTimeToIso) DateTime meetingAt,
-    CommunityLocationRequestModel location,
-    int maxParticipants,
-  });
+abstract mixin class $CommunityPostWriteRequestModelCopyWith<$Res>  {
+  factory $CommunityPostWriteRequestModelCopyWith(CommunityPostWriteRequestModel value, $Res Function(CommunityPostWriteRequestModel) _then) = _$CommunityPostWriteRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ String title, String content,@JsonKey(toJson: _dateTimeToIso) DateTime meetingAt, CommunityLocationRequestModel location, int maxParticipants
+});
 
-  $CommunityLocationRequestModelCopyWith<$Res> get location;
+
+$CommunityLocationRequestModelCopyWith<$Res> get location;
+
 }
-
 /// @nodoc
-class _$CommunityPostWriteRequestModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityPostWriteRequestModel
->
+class _$CommunityPostWriteRequestModelCopyWithImpl<$Res>
     implements $CommunityPostWriteRequestModelCopyWith<$Res> {
-  _$CommunityPostWriteRequestModelCopyWithImpl(this._value, this._then);
+  _$CommunityPostWriteRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityPostWriteRequestModel _self;
+  final $Res Function(CommunityPostWriteRequestModel) _then;
 
-  /// Create a copy of CommunityPostWriteRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? title = null,
-    Object? content = null,
-    Object? meetingAt = null,
-    Object? location = null,
-    Object? maxParticipants = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            title: null == title
-                ? _value.title
-                : title // ignore: cast_nullable_to_non_nullable
-                      as String,
-            content: null == content
-                ? _value.content
-                : content // ignore: cast_nullable_to_non_nullable
-                      as String,
-            meetingAt: null == meetingAt
-                ? _value.meetingAt
-                : meetingAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime,
-            location: null == location
-                ? _value.location
-                : location // ignore: cast_nullable_to_non_nullable
-                      as CommunityLocationRequestModel,
-            maxParticipants: null == maxParticipants
-                ? _value.maxParticipants
-                : maxParticipants // ignore: cast_nullable_to_non_nullable
-                      as int,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of CommunityPostWriteRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $CommunityLocationRequestModelCopyWith<$Res> get location {
-    return $CommunityLocationRequestModelCopyWith<$Res>(_value.location, (
-      value,
-    ) {
-      return _then(_value.copyWith(location: value) as $Val);
-    });
-  }
+/// Create a copy of CommunityPostWriteRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? content = null,Object? meetingAt = null,Object? location = null,Object? maxParticipants = null,}) {
+  return _then(CommunityPostWriteRequestModel(
+title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String,meetingAt: null == meetingAt ? _self.meetingAt : meetingAt // ignore: cast_nullable_to_non_nullable
+as DateTime,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as CommunityLocationRequestModel,maxParticipants: null == maxParticipants ? _self.maxParticipants : maxParticipants // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
 }
-
-/// @nodoc
-abstract class _$$CommunityPostWriteRequestModelImplCopyWith<$Res>
-    implements $CommunityPostWriteRequestModelCopyWith<$Res> {
-  factory _$$CommunityPostWriteRequestModelImplCopyWith(
-    _$CommunityPostWriteRequestModelImpl value,
-    $Res Function(_$CommunityPostWriteRequestModelImpl) then,
-  ) = __$$CommunityPostWriteRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String title,
-    String content,
-    @JsonKey(toJson: _dateTimeToIso) DateTime meetingAt,
-    CommunityLocationRequestModel location,
-    int maxParticipants,
+/// Create a copy of CommunityPostWriteRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CommunityLocationRequestModelCopyWith<$Res> get location {
+  
+  return $CommunityLocationRequestModelCopyWith<$Res>(_self.location, (value) {
+    return _then(_self.copyWith(location: value));
   });
-
-  @override
-  $CommunityLocationRequestModelCopyWith<$Res> get location;
+}
 }
 
-/// @nodoc
-class __$$CommunityPostWriteRequestModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityPostWriteRequestModelCopyWithImpl<
-          $Res,
-          _$CommunityPostWriteRequestModelImpl
-        >
-    implements _$$CommunityPostWriteRequestModelImplCopyWith<$Res> {
-  __$$CommunityPostWriteRequestModelImplCopyWithImpl(
-    _$CommunityPostWriteRequestModelImpl _value,
-    $Res Function(_$CommunityPostWriteRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityPostWriteRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? title = null,
-    Object? content = null,
-    Object? meetingAt = null,
-    Object? location = null,
-    Object? maxParticipants = null,
-  }) {
-    return _then(
-      _$CommunityPostWriteRequestModelImpl(
-        title: null == title
-            ? _value.title
-            : title // ignore: cast_nullable_to_non_nullable
-                  as String,
-        content: null == content
-            ? _value.content
-            : content // ignore: cast_nullable_to_non_nullable
-                  as String,
-        meetingAt: null == meetingAt
-            ? _value.meetingAt
-            : meetingAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        location: null == location
-            ? _value.location
-            : location // ignore: cast_nullable_to_non_nullable
-                  as CommunityLocationRequestModel,
-        maxParticipants: null == maxParticipants
-            ? _value.maxParticipants
-            : maxParticipants // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityPostWriteRequestModel].
+extension CommunityPostWriteRequestModelPatterns on CommunityPostWriteRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityPostWriteRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityPostWriteRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityPostWriteRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostWriteRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityPostWriteRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostWriteRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String content, @JsonKey(toJson: _dateTimeToIso)  DateTime meetingAt,  CommunityLocationRequestModel location,  int maxParticipants)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityPostWriteRequestModel() when $default != null:
+return $default(_that.title,_that.content,_that.meetingAt,_that.location,_that.maxParticipants);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String content, @JsonKey(toJson: _dateTimeToIso)  DateTime meetingAt,  CommunityLocationRequestModel location,  int maxParticipants)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostWriteRequestModel():
+return $default(_that.title,_that.content,_that.meetingAt,_that.location,_that.maxParticipants);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String content, @JsonKey(toJson: _dateTimeToIso)  DateTime meetingAt,  CommunityLocationRequestModel location,  int maxParticipants)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostWriteRequestModel() when $default != null:
+return $default(_that.title,_that.content,_that.meetingAt,_that.location,_that.maxParticipants);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityPostWriteRequestModelImpl
-    implements _CommunityPostWriteRequestModel {
-  const _$CommunityPostWriteRequestModelImpl({
-    required this.title,
-    required this.content,
-    @JsonKey(toJson: _dateTimeToIso) required this.meetingAt,
-    required this.location,
-    required this.maxParticipants,
-  });
 
-  factory _$CommunityPostWriteRequestModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityPostWriteRequestModelImplFromJson(json);
+class _CommunityPostWriteRequestModel implements CommunityPostWriteRequestModel {
+  const _CommunityPostWriteRequestModel({required this.title, required this.content, @JsonKey(toJson: _dateTimeToIso) required this.meetingAt, required this.location, required this.maxParticipants});
+  factory _CommunityPostWriteRequestModel.fromJson(Map<String, dynamic> json) => _$CommunityPostWriteRequestModelFromJson(json);
 
-  @override
-  final String title;
-  @override
-  final String content;
+@override final  String title;
+@override final  String content;
+/// 서버는 timezone suffix가 붙은 ISO 8601을 기대한다. 로컬 DateTime을 그냥
+/// 직렬화하면 suffix가 빠져 서버 로컬 시각으로 읽히므로 UTC로 정규화한다
+/// (`create_session_response.dart`와 같은 판단).
+@override@JsonKey(toJson: _dateTimeToIso) final  DateTime meetingAt;
+@override final  CommunityLocationRequestModel location;
+@override final  int maxParticipants;
 
-  /// 서버는 timezone suffix가 붙은 ISO 8601을 기대한다. 로컬 DateTime을 그냥
-  /// 직렬화하면 suffix가 빠져 서버 로컬 시각으로 읽히므로 UTC로 정규화한다
-  /// (`create_session_response.dart`와 같은 판단).
-  @override
-  @JsonKey(toJson: _dateTimeToIso)
-  final DateTime meetingAt;
-  @override
-  final CommunityLocationRequestModel location;
-  @override
-  final int maxParticipants;
+/// Create a copy of CommunityPostWriteRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityPostWriteRequestModelCopyWith<_CommunityPostWriteRequestModel> get copyWith => __$CommunityPostWriteRequestModelCopyWithImpl<_CommunityPostWriteRequestModel>(this, _$identity);
 
-  @override
-  String toString() {
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityPostWriteRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityPostWriteRequestModel&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.meetingAt, meetingAt) || other.meetingAt == meetingAt)&&(identical(other.location, location) || other.location == location)&&(identical(other.maxParticipants, maxParticipants) || other.maxParticipants == maxParticipants));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,title,content,meetingAt,location,maxParticipants);
+}
+
+@override
+String toString() {
     return 'CommunityPostWriteRequestModel(title: $title, content: $content, meetingAt: $meetingAt, location: $location, maxParticipants: $maxParticipants)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityPostWriteRequestModelImpl &&
-            (identical(other.title, title) || other.title == title) &&
-            (identical(other.content, content) || other.content == content) &&
-            (identical(other.meetingAt, meetingAt) ||
-                other.meetingAt == meetingAt) &&
-            (identical(other.location, location) ||
-                other.location == location) &&
-            (identical(other.maxParticipants, maxParticipants) ||
-                other.maxParticipants == maxParticipants));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    title,
-    content,
-    meetingAt,
-    location,
-    maxParticipants,
-  );
-
-  /// Create a copy of CommunityPostWriteRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityPostWriteRequestModelImplCopyWith<
-    _$CommunityPostWriteRequestModelImpl
-  >
-  get copyWith =>
-      __$$CommunityPostWriteRequestModelImplCopyWithImpl<
-        _$CommunityPostWriteRequestModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityPostWriteRequestModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityPostWriteRequestModel
-    implements CommunityPostWriteRequestModel {
-  const factory _CommunityPostWriteRequestModel({
-    required final String title,
-    required final String content,
-    @JsonKey(toJson: _dateTimeToIso) required final DateTime meetingAt,
-    required final CommunityLocationRequestModel location,
-    required final int maxParticipants,
-  }) = _$CommunityPostWriteRequestModelImpl;
 
-  factory _CommunityPostWriteRequestModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityPostWriteRequestModelImpl.fromJson;
-
-  @override
-  String get title;
-  @override
-  String get content;
-
-  /// 서버는 timezone suffix가 붙은 ISO 8601을 기대한다. 로컬 DateTime을 그냥
-  /// 직렬화하면 suffix가 빠져 서버 로컬 시각으로 읽히므로 UTC로 정규화한다
-  /// (`create_session_response.dart`와 같은 판단).
-  @override
-  @JsonKey(toJson: _dateTimeToIso)
-  DateTime get meetingAt;
-  @override
-  CommunityLocationRequestModel get location;
-  @override
-  int get maxParticipants;
-
-  /// Create a copy of CommunityPostWriteRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityPostWriteRequestModelImplCopyWith<
-    _$CommunityPostWriteRequestModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityPostStatusRequestModel _$CommunityPostStatusRequestModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityPostStatusRequestModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityPostWriteRequestModelCopyWith<$Res> implements $CommunityPostWriteRequestModelCopyWith<$Res> {
+  factory _$CommunityPostWriteRequestModelCopyWith(_CommunityPostWriteRequestModel value, $Res Function(_CommunityPostWriteRequestModel) _then) = __$CommunityPostWriteRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ String title, String content,@JsonKey(toJson: _dateTimeToIso) DateTime meetingAt, CommunityLocationRequestModel location, int maxParticipants
+});
+
+
+@override $CommunityLocationRequestModelCopyWith<$Res> get location;
+
 }
+/// @nodoc
+class __$CommunityPostWriteRequestModelCopyWithImpl<$Res>
+    implements _$CommunityPostWriteRequestModelCopyWith<$Res> {
+  __$CommunityPostWriteRequestModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityPostWriteRequestModel _self;
+  final $Res Function(_CommunityPostWriteRequestModel) _then;
+
+/// Create a copy of CommunityPostWriteRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? content = null,Object? meetingAt = null,Object? location = null,Object? maxParticipants = null,}) {
+  return _then(_CommunityPostWriteRequestModel(
+title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String,meetingAt: null == meetingAt ? _self.meetingAt : meetingAt // ignore: cast_nullable_to_non_nullable
+as DateTime,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as CommunityLocationRequestModel,maxParticipants: null == maxParticipants ? _self.maxParticipants : maxParticipants // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+/// Create a copy of CommunityPostWriteRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CommunityLocationRequestModelCopyWith<$Res> get location {
+  
+  return $CommunityLocationRequestModelCopyWith<$Res>(_self.location, (value) {
+    return _then(_self.copyWith(location: value));
+  });
+}
+}
+
 
 /// @nodoc
 mixin _$CommunityPostStatusRequestModel {
-  String get status => throw _privateConstructorUsedError;
+
+ String get status;
+/// Create a copy of CommunityPostStatusRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityPostStatusRequestModelCopyWith<CommunityPostStatusRequestModel> get copyWith => _$CommunityPostStatusRequestModelCopyWithImpl<CommunityPostStatusRequestModel>(this as CommunityPostStatusRequestModel, _$identity);
 
   /// Serializes this CommunityPostStatusRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityPostStatusRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityPostStatusRequestModelCopyWith<CommunityPostStatusRequestModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityPostStatusRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityPostStatusRequestModel&&(identical(other.status, _this.status) || other.status == _this.status));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityPostStatusRequestModel;
+  return Object.hash(runtimeType,_this.status);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityPostStatusRequestModel;
+  return 'CommunityPostStatusRequestModel(status: ${_this.status})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityPostStatusRequestModelCopyWith<$Res> {
-  factory $CommunityPostStatusRequestModelCopyWith(
-    CommunityPostStatusRequestModel value,
-    $Res Function(CommunityPostStatusRequestModel) then,
-  ) =
-      _$CommunityPostStatusRequestModelCopyWithImpl<
-        $Res,
-        CommunityPostStatusRequestModel
-      >;
-  @useResult
-  $Res call({String status});
-}
+abstract mixin class $CommunityPostStatusRequestModelCopyWith<$Res>  {
+  factory $CommunityPostStatusRequestModelCopyWith(CommunityPostStatusRequestModel value, $Res Function(CommunityPostStatusRequestModel) _then) = _$CommunityPostStatusRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ String status
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityPostStatusRequestModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityPostStatusRequestModel
->
+class _$CommunityPostStatusRequestModelCopyWithImpl<$Res>
     implements $CommunityPostStatusRequestModelCopyWith<$Res> {
-  _$CommunityPostStatusRequestModelCopyWithImpl(this._value, this._then);
+  _$CommunityPostStatusRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityPostStatusRequestModel _self;
+  final $Res Function(CommunityPostStatusRequestModel) _then;
 
-  /// Create a copy of CommunityPostStatusRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? status = null}) {
-    return _then(
-      _value.copyWith(
-            status: null == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityPostStatusRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,}) {
+  return _then(CommunityPostStatusRequestModel(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityPostStatusRequestModelImplCopyWith<$Res>
-    implements $CommunityPostStatusRequestModelCopyWith<$Res> {
-  factory _$$CommunityPostStatusRequestModelImplCopyWith(
-    _$CommunityPostStatusRequestModelImpl value,
-    $Res Function(_$CommunityPostStatusRequestModelImpl) then,
-  ) = __$$CommunityPostStatusRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String status});
 }
 
-/// @nodoc
-class __$$CommunityPostStatusRequestModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityPostStatusRequestModelCopyWithImpl<
-          $Res,
-          _$CommunityPostStatusRequestModelImpl
-        >
-    implements _$$CommunityPostStatusRequestModelImplCopyWith<$Res> {
-  __$$CommunityPostStatusRequestModelImplCopyWithImpl(
-    _$CommunityPostStatusRequestModelImpl _value,
-    $Res Function(_$CommunityPostStatusRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityPostStatusRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? status = null}) {
-    return _then(
-      _$CommunityPostStatusRequestModelImpl(
-        status: null == status
-            ? _value.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityPostStatusRequestModel].
+extension CommunityPostStatusRequestModelPatterns on CommunityPostStatusRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityPostStatusRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityPostStatusRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityPostStatusRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostStatusRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityPostStatusRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostStatusRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String status)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityPostStatusRequestModel() when $default != null:
+return $default(_that.status);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String status)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostStatusRequestModel():
+return $default(_that.status);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String status)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostStatusRequestModel() when $default != null:
+return $default(_that.status);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityPostStatusRequestModelImpl
-    implements _CommunityPostStatusRequestModel {
-  const _$CommunityPostStatusRequestModelImpl({required this.status});
 
-  factory _$CommunityPostStatusRequestModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityPostStatusRequestModelImplFromJson(json);
+class _CommunityPostStatusRequestModel implements CommunityPostStatusRequestModel {
+  const _CommunityPostStatusRequestModel({required this.status});
+  factory _CommunityPostStatusRequestModel.fromJson(Map<String, dynamic> json) => _$CommunityPostStatusRequestModelFromJson(json);
 
-  @override
-  final String status;
+@override final  String status;
 
-  @override
-  String toString() {
+/// Create a copy of CommunityPostStatusRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityPostStatusRequestModelCopyWith<_CommunityPostStatusRequestModel> get copyWith => __$CommunityPostStatusRequestModelCopyWithImpl<_CommunityPostStatusRequestModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityPostStatusRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityPostStatusRequestModel&&(identical(other.status, status) || other.status == status));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,status);
+}
+
+@override
+String toString() {
     return 'CommunityPostStatusRequestModel(status: $status)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityPostStatusRequestModelImpl &&
-            (identical(other.status, status) || other.status == status));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, status);
-
-  /// Create a copy of CommunityPostStatusRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityPostStatusRequestModelImplCopyWith<
-    _$CommunityPostStatusRequestModelImpl
-  >
-  get copyWith =>
-      __$$CommunityPostStatusRequestModelImplCopyWithImpl<
-        _$CommunityPostStatusRequestModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityPostStatusRequestModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityPostStatusRequestModel
-    implements CommunityPostStatusRequestModel {
-  const factory _CommunityPostStatusRequestModel({
-    required final String status,
-  }) = _$CommunityPostStatusRequestModelImpl;
 
-  factory _CommunityPostStatusRequestModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityPostStatusRequestModelImpl.fromJson;
-
-  @override
-  String get status;
-
-  /// Create a copy of CommunityPostStatusRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityPostStatusRequestModelImplCopyWith<
-    _$CommunityPostStatusRequestModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$CommunityPostStatusRequestModelCopyWith<$Res> implements $CommunityPostStatusRequestModelCopyWith<$Res> {
+  factory _$CommunityPostStatusRequestModelCopyWith(_CommunityPostStatusRequestModel value, $Res Function(_CommunityPostStatusRequestModel) _then) = __$CommunityPostStatusRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ String status
+});
+
+
+
+
+}
+/// @nodoc
+class __$CommunityPostStatusRequestModelCopyWithImpl<$Res>
+    implements _$CommunityPostStatusRequestModelCopyWith<$Res> {
+  __$CommunityPostStatusRequestModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityPostStatusRequestModel _self;
+  final $Res Function(_CommunityPostStatusRequestModel) _then;
+
+/// Create a copy of CommunityPostStatusRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,}) {
+  return _then(_CommunityPostStatusRequestModel(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on
