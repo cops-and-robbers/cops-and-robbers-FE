@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 **경찰과 도둑 (Cops and Robbers)**: 위치 기반 실시간 멀티플레이어 모바일 게임
-Flutter 3.9.2+ / Feature-First + Clean Architecture / Riverpod·Freezed·Retrofit / WebSocket STOMP
+Flutter 3.47.9 / Feature-First + Clean Architecture / Riverpod·Freezed·Retrofit / WebSocket STOMP
 
 ---
 
@@ -72,7 +72,6 @@ flutter test && flutter analyze                                  # 테스트 / �
 - **에러 처리**: try-catch + Custom Exception (Either 패턴 금지)
 - **컬러/타이포**: `AppColors`·`AppTextStyles` 직접 참조, `Theme.of(context)` 미사용 — `ui-design-system` 스킬
 - **팀 테마**: `roleThemeProvider` + `isDarkMode` prop 전파 (시스템 다크모드 아님)
-- **Retrofit 버전 고정**: `retrofit: 4.7.3` (4.9.x는 `ParseErrorLogger` 시그니처 충돌)
 - **i18n**: 지원 로케일 `ko/en/ja` (ISO 639-1). ARB 정본 (`lib/l10n/app_*.arb`), 코드 자동 생성. Widget은 `AppLocalizations.of(context).key`, Notifier·Exception은 `messageKey` + `lookupAppLocalizations(locale)` 패턴. 용어 번역은 [docs/i18n/glossary.md](docs/i18n/glossary.md) 준수
 
 ---
