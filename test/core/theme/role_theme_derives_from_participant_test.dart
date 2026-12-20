@@ -18,7 +18,7 @@ void main() {
   tearDown(() => container.dispose());
 
   GameParticipantNotifier participant() =>
-      container.read(gameParticipantNotifierProvider.notifier);
+      container.read(gameParticipantProvider.notifier);
 
   test('참가 정보 없음 → 라이트', () {
     expect(container.read(roleThemeProvider), isFalse);

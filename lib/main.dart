@@ -31,7 +31,19 @@ import 'package:cops_and_robbers/features/game/presentation/widgets/game_chat_pu
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:cops_and_robbers/router/push_tap_action.dart';
 import 'package:cops_and_robbers/router/app_router.dart';
+import 'package:cops_and_robbers/core/utils/provider_gone.dart';
 import 'package:cops_and_robbers/router/route_paths.dart';
+
+/// 화면을 떠난 뒤 늦게 끝난 작업이 폐기된 provider를 건드린 경우.
+/// 크래시가 아니므로 fatal로 올리지 않는다. 다만 ref를 잘못 쓴 진짜 버그도
+/// 같은 예외로 나오므로 버리지 않고 non-fatal로 남겨 빈도를 볼 수 있게 한다.
+void _reportProviderGone(Object error, StackTrace? stack) {
+  if (kDebugMode) {
+    debugPrint('ℹ️ 폐기된 provider에 늦게 도착한 작업: $error');
+  } else {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: false);
+  }
+}
 
 void main() async {
   // Flutter 엔진 초기화 보장
@@ -101,6 +113,10 @@ void main() async {
       // Flutter 프레임워크 에러 캡처 (위젯 빌드 에러 등)
       // Capture Flutter framework errors (widget build errors, etc.)
       FlutterError.onError = (errorDetails) {
+        if (isProviderGoneError(errorDetails.exception)) {
+          _reportProviderGone(errorDetails.exception, errorDetails.stack);
+          return;
+        }
         // 개발 모드: 콘솔에만 출력
         // Debug mode: Output to console only
         if (kDebugMode) {
@@ -116,6 +132,10 @@ void main() async {
       // 비동기 에러 캡처 (Future, Stream 에러 등)
       // Capture asynchronous errors (Future, Stream errors, etc.)
       PlatformDispatcher.instance.onError = (error, stack) {
+        if (isProviderGoneError(error)) {
+          _reportProviderGone(error, stack);
+          return true;
+        }
         // 개발 모드: 콘솔에만 출력
         // Debug mode: Output to console only
         if (kDebugMode) {
@@ -178,7 +198,12 @@ void main() async {
   }
 
   runApp(
-    ProviderScope(child: MyApp(isFirebaseInitialized: isFirebaseInitialized)),
+    ProviderScope(
+      // riverpod 3은 실패한 provider를 기본으로 최대 10번 자동 재시도한다. 화면마다
+      // 오류 처리를 직접 하므로 2.x처럼 재시도하지 않는다 (재시도 중엔 .future가 안 끝난다)
+      retry: (_, _) => null,
+      child: MyApp(isFirebaseInitialized: isFirebaseInitialized),
+    ),
   );
 
   // 로케일 기반 앱 아이콘은 lifecycle 옵저버로만 적용한다.
@@ -230,7 +255,7 @@ class _LocalizedApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(appLocaleProvider).locale;
-    final auth = ref.watch(authNotifierProvider);
+    final auth = ref.watch(authProvider);
 
     // 커뮤니티 소켓은 화면이 아니라 로그인 수명이다(DEC-0045) — keepAlive
     // Notifier를 여기서 한 번 살려 두면 로그인·로그아웃을 스스로 따라간다.
@@ -249,7 +274,7 @@ class _LocalizedApp extends ConsumerWidget {
           case CommunityPostEvent(:final postId):
             // 웜 전용 — 콜드 스타트 모집글은 SplashPage 가 단독 처리한다
             // (deeplink_service 의 emit 제외 참조).
-            final user = ref.read(authNotifierProvider).valueOrNull;
+            final user = ref.read(authProvider).value;
             if (user == null || user.isNewUser || user.requiresAgreement) {
               // 진입 절차가 남았으면 보존 — 아래 auth listener 가 완료 시점에 소비
               unawaited(
@@ -297,9 +322,8 @@ class _LocalizedApp extends ConsumerWidget {
             if (navigatorContext != null && overlay != null) {
               AppSnackbar.show(
                 navigatorContext,
-                message: AppLocalizations.of(
-                  navigatorContext,
-                ).communityPushUnavailableInGame,
+                message: AppLocalizations.of(navigatorContext)
+                    .communityPushUnavailableInGame,
                 overlay: overlay,
               );
             }
@@ -318,11 +342,8 @@ class _LocalizedApp extends ConsumerWidget {
     //
     // 본 listener 는 auth state 가 변할 때마다 발화되므로,
     // 약관 동의 → 닉네임 설정 → 최종 완료 순서로 자연스럽게 마지막 발화에서만 consume 된다.
-    ref.listen<AsyncValue<AuthResultEntity?>>(authNotifierProvider, (
-      prev,
-      next,
-    ) {
-      final user = next.valueOrNull;
+    ref.listen<AsyncValue<AuthResultEntity?>>(authProvider, (prev, next) {
+      final user = next.value;
       if (user == null) return;
       // 진입 절차가 남아 있으면 invite 보존 (다음 발화에서 다시 평가)
       if (user.isNewUser || user.requiresAgreement) return;

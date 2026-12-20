@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../config/env_config.dart';
@@ -43,11 +44,6 @@ class ForceLogoutCallbackNotifier extends _$ForceLogoutCallbackNotifier {
   void register(ForceLogoutFn callback) {
     state = callback;
   }
-
-  /// 강제 로그아웃 콜백 해제
-  void unregister() {
-    state = null;
-  }
 }
 
 /// 필수 약관 미동의 감지 콜백 Provider
@@ -62,11 +58,6 @@ class RequiredTermsCallbackNotifier extends _$RequiredTermsCallbackNotifier {
   /// 필수 약관 미동의 콜백 등록
   void register(VoidCallback callback) {
     state = callback;
-  }
-
-  /// 필수 약관 미동의 콜백 해제
-  void unregister() {
-    state = null;
   }
 }
 
@@ -83,7 +74,7 @@ Dio dio(Ref ref) {
     // 언어는 설정에서 언제든 바뀔 수 있으므로 요청 시점마다 현재 로캘을 읽는다
     currentLanguageCode: () => ref.read(appLocaleProvider).locale.languageCode,
     onForceLogout: ({String? messageKey}) async {
-      final callback = ref.read(forceLogoutCallbackNotifierProvider);
+      final callback = ref.read(forceLogoutCallbackProvider);
       if (callback != null) {
         await callback(messageKey: messageKey);
       } else {
@@ -104,7 +95,7 @@ Dio dio(Ref ref) {
 /// 그 true가 소비되지 않고 남아, 나중에 같은 앱 세션에서 신규 가입자가 약관
 /// 화면에 들어왔을 때 엉뚱한 에러 안내를 띄운다.
 void notifyRequiredTermsNotAgreed(Ref ref) {
-  final callback = ref.read(requiredTermsCallbackNotifierProvider);
+  final callback = ref.read(requiredTermsCallbackProvider);
   if (callback == null) {
     debugPrint('🚨 requiredTermsCallback 미등록 — /agreement 리디렉트 불가');
     return;
