@@ -102,7 +102,7 @@ ProviderContainer _container({required _FakeGameSystemApi api}) {
     ],
   );
   // autoDispose 생존 유지 (notifier가 테스트 중 dispose되지 않도록)
-  c.listen(gameEventNotifierProvider, (_, _) {}, fireImmediately: true);
+  c.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
   addTearDown(c.dispose);
   return c;
 }
@@ -233,9 +233,9 @@ ProviderContainer _eventContainer({
         eventArrestStorageProvider.overrideWithValue(storage),
     ],
   );
-  c.listen(gameEventNotifierProvider, (_, _) {}, fireImmediately: true);
+  c.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
   c
-      .read(gameParticipantNotifierProvider.notifier)
+      .read(gameParticipantProvider.notifier)
       .setGameInfo(
         gameId: 1,
         nickname: '경찰',
@@ -314,11 +314,11 @@ void main() {
     test('overwrites_arrested_and_updates_remaining_thieves', () {
       final api = _FakeGameSystemApi();
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
 
       notifier.syncFromParticipants(arrestedIds: {2, 3}, remainingThieves: 1);
 
-      final state = c.read(gameEventNotifierProvider);
+      final state = c.read(gameEventProvider);
       expect(state.arrestedParticipantIds, {2, 3});
       expect(state.remainingThieves, 1);
     });
@@ -326,20 +326,17 @@ void main() {
     test('removes_rearrested_id_from_escaped_set', () async {
       final api = _FakeGameSystemApi();
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
 
       // 5번 탈옥 상태 시드 (escaped={5})
       notifier.syncFromParticipants(arrestedIds: {5}, remainingThieves: 1);
       await notifier.escape(1, 5);
-      expect(
-        c.read(gameEventNotifierProvider).escapedParticipantIds,
-        contains(5),
-      );
+      expect(c.read(gameEventProvider).escapedParticipantIds, contains(5));
 
       // 서버 동기화: 5번이 재체포됨 → escaped에서 제거되어야 함
       notifier.syncFromParticipants(arrestedIds: {5, 6}, remainingThieves: 2);
 
-      final state = c.read(gameEventNotifierProvider);
+      final state = c.read(gameEventProvider);
       expect(state.arrestedParticipantIds, {5, 6});
       expect(state.escapedParticipantIds, isEmpty);
     });
@@ -349,11 +346,11 @@ void main() {
     test('adds_robber_to_arrested_when_api_succeeds', () async {
       final api = _FakeGameSystemApi();
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
 
       await notifier.arrestRobber(1, 5);
 
-      final state = c.read(gameEventNotifierProvider);
+      final state = c.read(gameEventProvider);
       expect(state.arrestedParticipantIds, contains(5));
       expect(state.isApiLoading, isFalse);
     });
@@ -361,11 +358,11 @@ void main() {
     test('rolls_back_arrested_and_sets_error_when_api_fails', () async {
       final api = _FakeGameSystemApi()..arrestError = Exception('boom');
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
 
       await notifier.arrestRobber(1, 5);
 
-      final state = c.read(gameEventNotifierProvider);
+      final state = c.read(gameEventProvider);
       expect(state.arrestedParticipantIds, isNot(contains(5)));
       expect(state.errorMessage, isNotNull);
       expect(state.isApiLoading, isFalse);
@@ -374,12 +371,12 @@ void main() {
     test('ignores_second_call_while_first_is_in_flight', () async {
       final api = _FakeGameSystemApi()..arrestGate = Completer<void>();
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
 
       final first = notifier.arrestRobber(1, 5); // gate에서 대기
       await notifier.arrestRobber(1, 6); // _pendingArrestId != null → 즉시 무시
 
-      final mid = c.read(gameEventNotifierProvider);
+      final mid = c.read(gameEventProvider);
       expect(mid.arrestedParticipantIds, contains(5));
       expect(mid.arrestedParticipantIds, isNot(contains(6)));
       expect(api.arrestCount, 1); // 두 번째는 API 호출 자체가 차단됨
@@ -387,6 +384,38 @@ void main() {
       api.arrestGate!.complete();
       await first;
     });
+
+    // 경찰이 마지막 도둑의 QR을 찍은 직후 게임이 끝나 결과 화면으로 넘어간 경우 —
+    // 체포 응답은 게임 화면이 사라진 뒤에 도착한다. 반영할 화면이 없으니 조용히 끝나야
+    // 한다 (riverpod 3은 폐기된 Notifier의 state를 건드리면 던진다).
+    test('finishes_quietly_when_arrest_response_arrives_after_the_game_screen_is_gone', () async {
+      final api = _FakeGameSystemApi()..arrestGate = Completer<void>();
+      final c = _container(api: api);
+      final pending = c.read(gameEventProvider.notifier).arrestRobber(1, 5);
+
+      c.dispose();
+      api.arrestGate!.complete();
+
+      await expectLater(pending, completes);
+      expect(api.arrestCount, 1); // 요청 자체는 서버에 갔다
+    });
+
+    // 같은 순간에 신호가 약해 체포 요청이 실패로 돌아온 경우 — 되돌릴 화면도 없다.
+    test(
+      'finishes_quietly_when_arrest_fails_after_the_game_screen_is_gone',
+      () async {
+        final api = _FakeGameSystemApi()
+          ..arrestGate = Completer<void>()
+          ..arrestError = Exception('connection timed out');
+        final c = _container(api: api);
+        final pending = c.read(gameEventProvider.notifier).arrestRobber(1, 5);
+
+        c.dispose();
+        api.arrestGate!.complete();
+
+        await expectLater(pending, completes);
+      },
+    );
   });
 
   group('GameEventState.leftParticipantIds', () {
@@ -424,18 +453,16 @@ void main() {
               tokenProviderProvider.overrideWithValue(_FakeTokenProvider()),
             ],
           );
-          c.listen(gameEventNotifierProvider, (_, _) {}, fireImmediately: true);
+          c.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
           addTearDown(c.dispose);
           addTearDown(datasource.dispose);
-          final notifier = c.read(gameEventNotifierProvider.notifier)
+          final notifier = c.read(gameEventProvider.notifier)
             ..setLocalParticipantId(5)
             ..syncFromParticipants(arrestedIds: {5}, remainingThieves: 1);
           await notifier.connectAndSubscribe(1, team: 'robber');
           datasource.connections.add(StompConnectionState.connected);
           await Future<void>.delayed(Duration.zero);
-          final revision = c
-              .read(gameEventNotifierProvider)
-              .localArrestRevision;
+          final revision = c.read(gameEventProvider).localArrestRevision;
           final oldRequest = notifier.escape(1, 5);
 
           if (loss == 'intentional') {
@@ -458,7 +485,7 @@ void main() {
             );
           }
           await Future<void>.delayed(Duration.zero);
-          expect(c.read(gameEventNotifierProvider).isEscapeInFlight, isFalse);
+          expect(c.read(gameEventProvider).isEscapeInFlight, isFalse);
           datasource.connections.add(StompConnectionState.connected);
           await Future<void>.delayed(Duration.zero);
           // 끊김 중 탈옥→재체포를 놓쳐도 최종 JAILED 집합은 동일하다.
@@ -473,12 +500,9 @@ void main() {
           final newRequest = notifier.escape(1, 5);
           oldGate.complete();
           expect(await oldRequest, EscapeRequestResult.stale);
-          expect(c.read(gameEventNotifierProvider).arrestedParticipantIds, {5});
-          expect(
-            c.read(gameEventNotifierProvider).escapedParticipantIds,
-            isEmpty,
-          );
-          expect(c.read(gameEventNotifierProvider).isEscapeInFlight, isTrue);
+          expect(c.read(gameEventProvider).arrestedParticipantIds, {5});
+          expect(c.read(gameEventProvider).escapedParticipantIds, isEmpty);
+          expect(c.read(gameEventProvider).isEscapeInFlight, isTrue);
           newGate.complete();
           expect(await newRequest, EscapeRequestResult.success);
           expect(api.escapeCount, 2);
@@ -489,12 +513,12 @@ void main() {
     test('moves_from_arrested_to_escaped_when_api_succeeds', () async {
       final api = _FakeGameSystemApi();
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
 
       notifier.syncFromParticipants(arrestedIds: {5}, remainingThieves: 1);
       final result = await notifier.escape(1, 5);
 
-      final state = c.read(gameEventNotifierProvider);
+      final state = c.read(gameEventProvider);
       expect(result, EscapeRequestResult.success);
       expect(state.arrestedParticipantIds, isNot(contains(5)));
       expect(state.escapedParticipantIds, contains(5));
@@ -504,12 +528,12 @@ void main() {
     test('restores_arrested_and_sets_error_when_api_fails', () async {
       final api = _FakeGameSystemApi()..escapeError = Exception('boom');
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
 
       notifier.syncFromParticipants(arrestedIds: {5}, remainingThieves: 1);
       final result = await notifier.escape(1, 5);
 
-      final state = c.read(gameEventNotifierProvider);
+      final state = c.read(gameEventProvider);
       expect(result, EscapeRequestResult.failure);
       expect(state.arrestedParticipantIds, contains(5));
       expect(state.escapedParticipantIds, isNot(contains(5)));
@@ -520,7 +544,7 @@ void main() {
       final gate = Completer<void>();
       final api = _FakeGameSystemApi()..escapeGate = gate;
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
       notifier.syncFromParticipants(arrestedIds: {5}, remainingThieves: 1);
 
       final firstRequest = notifier.escape(1, 5);
@@ -529,11 +553,11 @@ void main() {
 
       expect(duplicateRequest, EscapeRequestResult.ignored);
       expect(api.escapeCount, 1);
-      expect(c.read(gameEventNotifierProvider).isEscapeInFlight, isTrue);
+      expect(c.read(gameEventProvider).isEscapeInFlight, isTrue);
 
       gate.complete();
       expect(await firstRequest, EscapeRequestResult.success);
-      expect(c.read(gameEventNotifierProvider).isEscapeInFlight, isFalse);
+      expect(c.read(gameEventProvider).isEscapeInFlight, isFalse);
     });
 
     test('late_failure_does_not_overwrite_a_new_arrest_cycle', () async {
@@ -542,7 +566,7 @@ void main() {
         ..escapeGate = gate
         ..escapeError = Exception('boom');
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
       notifier.setLocalParticipantId(5);
       notifier.syncFromParticipants(arrestedIds: {5}, remainingThieves: 1);
 
@@ -553,7 +577,7 @@ void main() {
       gate.complete();
 
       expect(await oldRequest, EscapeRequestResult.stale);
-      final state = c.read(gameEventNotifierProvider);
+      final state = c.read(gameEventProvider);
       expect(state.arrestedParticipantIds, contains(5));
       expect(state.escapedParticipantIds, isNot(contains(5)));
       expect(state.errorMessage, isNull);
@@ -572,9 +596,9 @@ void main() {
           tokenProviderProvider.overrideWithValue(_FakeTokenProvider()),
         ],
       );
-      c.listen(gameEventNotifierProvider, (_, _) {}, fireImmediately: true);
+      c.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
       addTearDown(c.dispose);
-      final notifier = c.read(gameEventNotifierProvider.notifier)
+      final notifier = c.read(gameEventProvider.notifier)
         ..setLocalParticipantId(5)
         ..syncFromParticipants(arrestedIds: {5}, remainingThieves: 1);
       await notifier.connectAndSubscribe(1, team: 'robber');
@@ -586,7 +610,7 @@ void main() {
       gate.complete();
       expect(await escape, EscapeRequestResult.stale);
 
-      final state = c.read(gameEventNotifierProvider);
+      final state = c.read(gameEventProvider);
       expect(state.arrestedParticipantIds, contains(5));
       expect(state.escapedParticipantIds, isNot(contains(5)));
       expect(state.isEscapeInFlight, isFalse);
@@ -595,12 +619,10 @@ void main() {
     test('ignores_confirmation_opened_in_a_previous_arrest_cycle', () async {
       final api = _FakeGameSystemApi();
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
       notifier.setLocalParticipantId(5);
       notifier.syncFromParticipants(arrestedIds: {5}, remainingThieves: 1);
-      final previousRevision = c
-          .read(gameEventNotifierProvider)
-          .localArrestRevision;
+      final previousRevision = c.read(gameEventProvider).localArrestRevision;
 
       notifier.syncFromParticipants(arrestedIds: {}, remainingThieves: 2);
       notifier.syncFromParticipants(arrestedIds: {5}, remainingThieves: 1);
@@ -612,10 +634,7 @@ void main() {
 
       expect(result, EscapeRequestResult.ignored);
       expect(api.escapeCount, 0);
-      expect(
-        c.read(gameEventNotifierProvider).arrestedParticipantIds,
-        contains(5),
-      );
+      expect(c.read(gameEventProvider).arrestedParticipantIds, contains(5));
     });
   });
 
@@ -625,13 +644,13 @@ void main() {
       () async {
         final api = _FakeGameSystemApi();
         final c = _container(api: api);
-        final notifier = c.read(gameEventNotifierProvider.notifier);
+        final notifier = c.read(gameEventProvider.notifier);
 
         final ok = await notifier.requestEventArrest(1, 7);
 
         expect(ok, isTrue);
         expect(api.lastArrest, (1, 7));
-        final s = c.read(gameEventNotifierProvider);
+        final s = c.read(gameEventProvider);
         // 카운트·집합은 STOMP ARREST 수신이 담당 — 트리거만으로는 비어 있어야 함
         expect(s.myArrestedRobberIds, isEmpty);
         expect(s.arrestedParticipantIds, isEmpty);
@@ -642,12 +661,12 @@ void main() {
     test('returns_false_and_keeps_set_empty_when_api_fails', () async {
       final api = _FakeGameSystemApi()..arrestError = Exception('boom');
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
 
       final ok = await notifier.requestEventArrest(1, 7);
 
       expect(ok, isFalse);
-      final s = c.read(gameEventNotifierProvider);
+      final s = c.read(gameEventProvider);
       expect(s.myArrestedRobberIds, isEmpty);
       expect(s.isApiLoading, isFalse);
     });
@@ -655,7 +674,7 @@ void main() {
     test('ignores_second_request_while_first_in_flight', () async {
       final api = _FakeGameSystemApi()..arrestGate = Completer<void>();
       final c = _container(api: api);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
 
       final first = notifier.requestEventArrest(1, 7); // gate에서 대기
       final second = await notifier.requestEventArrest(1, 8); // pending → false
@@ -675,13 +694,13 @@ void main() {
     test('arrest_event_increments_local_count_when_police_is_me', () async {
       final ds = _EventInjectableDatasource();
       final c = _eventContainer(datasource: ds, myParticipantId: 100);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
       await notifier.connectAndSubscribe(1, team: 'police'); // _eventSub 배선
 
       ds.emitArrest(policeId: 100, robberId: 7, robberNickname: '운영진A');
       await Future<void>.delayed(Duration.zero); // broadcast 전달 대기
 
-      final s = c.read(gameEventNotifierProvider);
+      final s = c.read(gameEventProvider);
       expect(s.myArrestedRobberIds, {7});
       expect(s.myArrestSeq, 1); // 증거 다이얼로그 트리거 신호
       expect(s.lastMyArrestNickname, '운영진A');
@@ -691,13 +710,13 @@ void main() {
     test('arrest_event_ignored_when_police_is_other', () async {
       final ds = _EventInjectableDatasource();
       final c = _eventContainer(datasource: ds, myParticipantId: 100);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
       await notifier.connectAndSubscribe(1, team: 'police');
 
       ds.emitArrest(policeId: 999, robberId: 7); // 다른 경찰의 체포
       await Future<void>.delayed(Duration.zero);
 
-      final s = c.read(gameEventNotifierProvider);
+      final s = c.read(gameEventProvider);
       expect(s.myArrestedRobberIds, isEmpty);
       expect(s.myArrestSeq, 0);
     });
@@ -705,7 +724,7 @@ void main() {
     test('duplicate_arrest_event_does_not_double_count', () async {
       final ds = _EventInjectableDatasource();
       final c = _eventContainer(datasource: ds, myParticipantId: 100);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
       await notifier.connectAndSubscribe(1, team: 'police');
 
       ds.emitArrest(policeId: 100, robberId: 7);
@@ -713,7 +732,7 @@ void main() {
       ds.emitArrest(policeId: 100, robberId: 7); // 같은 도둑 중복 수신
       await Future<void>.delayed(Duration.zero);
 
-      final s = c.read(gameEventNotifierProvider);
+      final s = c.read(gameEventProvider);
       expect(s.myArrestedRobberIds, {7});
       expect(s.myArrestSeq, 1); // 중복은 카운트/신호 미증가
     });
@@ -725,7 +744,7 @@ void main() {
       });
       final ds = _EventInjectableDatasource();
       final c = _eventContainer(datasource: ds, myParticipantId: 100);
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
       await notifier.connectAndSubscribe(1, team: 'police');
 
       await notifier.loadMyArrests(1); // 입장 복원
@@ -733,7 +752,7 @@ void main() {
       // 영속화는 fire-and-forget — load 전에 settle 시간을 준다.
       await Future<void>.delayed(const Duration(milliseconds: 20));
 
-      final s = c.read(gameEventNotifierProvider);
+      final s = c.read(gameEventProvider);
       expect(s.myArrestedRobberIds, {7, 8});
       expect(await c.read(eventArrestStorageProvider).load(1), {7, 8});
     });
@@ -743,11 +762,11 @@ void main() {
         'event_game_arrest': '{"gameId":1,"arrestedRobberIds":[7,8]}',
       });
       final c = _container(api: _FakeGameSystemApi());
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
 
       await notifier.loadMyArrests(1);
 
-      expect(c.read(gameEventNotifierProvider).myArrestedRobberIds, {7, 8});
+      expect(c.read(gameEventProvider).myArrestedRobberIds, {7, 8});
     });
 
     test('arrest_event_still_counts_when_persistence_throws', () async {
@@ -757,13 +776,13 @@ void main() {
         myParticipantId: 100,
         storage: _ThrowingArrestStorage(),
       );
-      final notifier = c.read(gameEventNotifierProvider.notifier);
+      final notifier = c.read(gameEventProvider.notifier);
       await notifier.connectAndSubscribe(1, team: 'police');
 
       ds.emitArrest(policeId: 100, robberId: 7, robberNickname: '운영진A');
       await Future<void>.delayed(Duration.zero);
 
-      final s = c.read(gameEventNotifierProvider);
+      final s = c.read(gameEventProvider);
       // 영속화 실패해도 인메모리 집계·신호는 유지된다.
       expect(s.myArrestedRobberIds, contains(7));
       expect(s.myArrestSeq, 1);
@@ -785,7 +804,7 @@ void main() {
         isEventGame: isEventGame,
       );
       await c
-          .read(gameEventNotifierProvider.notifier)
+          .read(gameEventProvider.notifier)
           .connectAndSubscribe(1, team: 'police');
       return c;
     }
@@ -795,7 +814,7 @@ void main() {
       final c = await connected(ds, isEventGame: false);
       ds.emitPoliceMoveStart();
       await Future<void>.delayed(Duration.zero);
-      final s = c.read(gameEventNotifierProvider);
+      final s = c.read(gameEventProvider);
       expect(s.isPoliceMoving, isTrue);
       expect(s.policeMoveStartTime, isNotNull);
       expect(s.bannerMessage, isNull);
@@ -806,7 +825,7 @@ void main() {
       final c = await connected(ds, isEventGame: true);
       ds.emitPoliceMoveStart();
       await Future<void>.delayed(Duration.zero);
-      expect(c.read(gameEventNotifierProvider).bannerMessage, isNotNull);
+      expect(c.read(gameEventProvider).bannerMessage, isNotNull);
     });
 
     test('game_start_event_leaves_top_banner_empty_when_normal_game', () async {
@@ -814,7 +833,7 @@ void main() {
       final c = await connected(ds, isEventGame: false);
       ds.emitStart();
       await Future<void>.delayed(Duration.zero);
-      final s = c.read(gameEventNotifierProvider);
+      final s = c.read(gameEventProvider);
       expect(s.gameStartTime, isNotNull);
       expect(s.bannerMessage, isNull);
     });
@@ -831,10 +850,10 @@ void main() {
           tokenProviderProvider.overrideWithValue(_FakeTokenProvider()),
         ],
       );
-      c.listen(gameEventNotifierProvider, (_, _) {}, fireImmediately: true);
+      c.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
       addTearDown(c.dispose);
       await c
-          .read(gameEventNotifierProvider.notifier)
+          .read(gameEventProvider.notifier)
           .connectAndSubscribe(1, team: 'police');
       return c;
     }
@@ -848,7 +867,7 @@ void main() {
         ds.emitArrest(policeId: null, robberId: 7, robberNickname: '번개도둑');
         await Future<void>.delayed(Duration.zero);
 
-        final s = c.read(gameEventNotifierProvider);
+        final s = c.read(gameEventProvider);
         // 테스트 기본 언어는 기기 설정을 따르므로 현재 언어의 전용 문구와 비교한다
         final l10n = lookupAppLocalizations(c.read(appLocaleProvider).locale);
         expect(s.lastArrestForced, isTrue);
@@ -860,12 +879,12 @@ void main() {
     test('forced_arrest_still_counts_for_system_chat', () async {
       final ds = _EventInjectableDatasource();
       final c = await connected(ds);
-      final before = c.read(gameEventNotifierProvider).arrestEventCount;
+      final before = c.read(gameEventProvider).arrestEventCount;
 
       ds.emitArrest(policeId: null, robberId: 7, robberNickname: '번개도둑');
       await Future<void>.delayed(Duration.zero);
 
-      expect(c.read(gameEventNotifierProvider).arrestEventCount, before + 1);
+      expect(c.read(gameEventProvider).arrestEventCount, before + 1);
     });
 
     test('police_arrest_keeps_police_wording', () async {
@@ -875,7 +894,7 @@ void main() {
       ds.emitArrest(policeId: 2, robberId: 7, robberNickname: '번개도둑');
       await Future<void>.delayed(Duration.zero);
 
-      final s = c.read(gameEventNotifierProvider);
+      final s = c.read(gameEventProvider);
       expect(s.lastArrestForced, isFalse);
       expect(s.bannerMessage, contains('경찰'));
     });
@@ -904,7 +923,7 @@ void main() {
       final api = _FakeGameSystemApi();
       final c = _container(api: api);
       expect(
-        await c.read(gameEventNotifierProvider.notifier).forceArrest(1),
+        await c.read(gameEventProvider.notifier).forceArrest(1),
         ForceArrestResult.success,
       );
       expect(api.forceArrestCount, 1);
@@ -915,7 +934,7 @@ void main() {
         ..forceArrestError = rejected('ALREADY_ARRESTED');
       final c = _container(api: api);
       expect(
-        await c.read(gameEventNotifierProvider.notifier).forceArrest(1),
+        await c.read(gameEventProvider.notifier).forceArrest(1),
         ForceArrestResult.terminal,
       );
     });
@@ -925,7 +944,7 @@ void main() {
         ..forceArrestError = rejected('GAME_NOT_IN_PROGRESS');
       final c = _container(api: api);
       expect(
-        await c.read(gameEventNotifierProvider.notifier).forceArrest(1),
+        await c.read(gameEventProvider.notifier).forceArrest(1),
         ForceArrestResult.terminal,
       );
     });
@@ -938,7 +957,7 @@ void main() {
         );
       final c = _container(api: api);
       expect(
-        await c.read(gameEventNotifierProvider.notifier).forceArrest(1),
+        await c.read(gameEventProvider.notifier).forceArrest(1),
         ForceArrestResult.retry,
       );
     });
@@ -956,7 +975,7 @@ void main() {
         isEventGame: false,
       );
       await c
-          .read(gameEventNotifierProvider.notifier)
+          .read(gameEventProvider.notifier)
           .connectAndSubscribe(1, team: 'police');
       return (c, ds);
     }
@@ -971,24 +990,21 @@ void main() {
     Future<void> tick() => Future<void>.delayed(Duration.zero);
 
     // 구역 반경 500m, 생존자 8명 중 2명 감염 → 서버가 양쪽 300m를 보낸다
-    test(
-      'reveal_stores_each_side_and_both_radii_when_zombie_room_reveals_locations',
-      () async {
-        final (c, ds) = await connected();
-        ds.emitReveal(
-          locations: [at(11, 'POLICE', 37.55), at(22, 'ROBBER', 37.551)],
-          chaser: 300,
-          runner: 300,
-        );
-        await tick();
-        final s = c.read(gameEventNotifierProvider);
-        expect(s.revealedTeams, {11: 'POLICE', 22: 'ROBBER'});
-        expect(
-          (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
-          (300, 300),
-        );
-      },
-    );
+    test('reveal_stores_each_side_and_both_radii_when_zombie_room_reveals_locations', () async {
+      final (c, ds) = await connected();
+      ds.emitReveal(
+        locations: [at(11, 'POLICE', 37.55), at(22, 'ROBBER', 37.551)],
+        chaser: 300,
+        runner: 300,
+      );
+      await tick();
+      final s = c.read(gameEventProvider);
+      expect(s.revealedTeams, {11: 'POLICE', 22: 'ROBBER'});
+      expect(
+        (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
+        (300, 300),
+      );
+    });
 
     // 절반(4명)이 감염되면 생존자 시야가 구역 전체(null)로 풀린다
     test(
@@ -1000,7 +1016,7 @@ void main() {
         await tick();
         ds.emitReveal(locations: locs, chaser: 100, runner: null);
         await tick();
-        final s = c.read(gameEventNotifierProvider);
+        final s = c.read(gameEventProvider);
         expect(
           (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
           (100, null),
@@ -1014,7 +1030,7 @@ void main() {
         final (c, ds) = await connected();
         ds.emitReveal(locations: [at(22, null, 37.55)]);
         await tick();
-        final s = c.read(gameEventNotifierProvider);
+        final s = c.read(gameEventProvider);
         expect(s.revealedTeams, {22: 'ROBBER'});
         expect(
           (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
@@ -1045,9 +1061,9 @@ void main() {
           tokenProviderProvider.overrideWithValue(_FakeTokenProvider()),
         ],
       );
-      c.listen(gameEventNotifierProvider, (_, _) {}, fireImmediately: true);
+      c.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
       addTearDown(c.dispose);
-      final info = c.read(gameParticipantNotifierProvider.notifier);
+      final info = c.read(gameParticipantProvider.notifier);
       info.setGameInfo(
         gameId: 1,
         nickname: '민수',
@@ -1063,7 +1079,7 @@ void main() {
         DateTime.now().subtract(startedAgo).toUtc().toIso8601String(),
       );
       await c
-          .read(gameEventNotifierProvider.notifier)
+          .read(gameEventProvider.notifier)
           .connectAndSubscribe(1, team: 'police');
       await beforeConnected?.call(ds);
       ds.emitConnected();
@@ -1074,49 +1090,43 @@ void main() {
 
     // 좀비 방이 막 시작됐다. 좀비는 3분 대기 중이고 아직 공개가 한 번도 없다.
     // 서버 /state: 위치 목록은 비어 있고 생존자 시야는 구역 반경의 20%인 100m.
-    test(
-      'survivor_sight_is_100m_when_zombie_game_connects_before_the_first_reveal',
-      () async {
-        final c = await connectAs(
-          startedAgo: const Duration(seconds: 10),
-          policeWaitMinutes: 3,
-        );
-        final s = c.read(gameEventNotifierProvider);
-        expect(
-          (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
-          (null, 100),
-        );
-        expect(s.robberLocations, isEmpty);
-      },
-    );
+    test('survivor_sight_is_100m_when_zombie_game_connects_before_the_first_reveal', () async {
+      final c = await connectAs(
+        startedAgo: const Duration(seconds: 10),
+        policeWaitMinutes: 3,
+      );
+      final s = c.read(gameEventProvider);
+      expect(
+        (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
+        (null, 100),
+      );
+      expect(s.robberLocations, isEmpty);
+    });
 
     // 구역 500m, 생존자 8명 — 첫 감염 전 생존자 시야 100m. 한 명이 감염되면 서버 계산이
     // 좀비 400m·생존자 200m로 바뀐다. 다음 위치 공개(수 분 뒤)까지 기다리지 않고 바로 반영돼야 한다
-    test(
-      'both_sights_follow_server_right_after_infection_without_waiting_for_next_reveal',
-      () async {
-        final c = await connectAs(
-          startedAgo: const Duration(minutes: 5),
-          policeWaitMinutes: 3,
-          beforeConnected: (ds) async {},
-        );
-        final ds =
-            c.read(gameEventStompDatasourceProvider)
-                as _EventInjectableDatasource;
-        lastApi.gameState = const GameStateModel(
-          chaserVisionRadiusInMeters: 400,
-          runnerVisionRadiusInMeters: 200,
-        );
-        ds.emitArrest(policeId: 11, robberId: 22, robberNickname: '하늘');
-        await tick();
-        await tick();
-        final s = c.read(gameEventNotifierProvider);
-        expect(
-          (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
-          (400, 200),
-        );
-      },
-    );
+    test('both_sights_follow_server_right_after_infection_without_waiting_for_next_reveal', () async {
+      final c = await connectAs(
+        startedAgo: const Duration(minutes: 5),
+        policeWaitMinutes: 3,
+        beforeConnected: (ds) async {},
+      );
+      final ds = c.read(
+        gameEventStompDatasourceProvider,
+      ) as _EventInjectableDatasource;
+      lastApi.gameState = const GameStateModel(
+        chaserVisionRadiusInMeters: 400,
+        runnerVisionRadiusInMeters: 200,
+      );
+      ds.emitArrest(policeId: 11, robberId: 22, robberNickname: '하늘');
+      await tick();
+      await tick();
+      final s = c.read(gameEventProvider);
+      expect(
+        (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
+        (400, 200),
+      );
+    });
 
     // 방장이 위치 공유 간격을 0(공유 안 함)으로 둔 방 — 공개 이벤트가 오지 않아도 시야는 있어야 한다
     test(
@@ -1127,44 +1137,38 @@ void main() {
           policeWaitMinutes: 3,
           locationRevealIntervalMinutes: 0,
         );
-        expect(c.read(gameEventNotifierProvider).runnerVisionRadiusMeters, 100);
+        expect(c.read(gameEventProvider).runnerVisionRadiusMeters, 100);
       },
     );
 
     // 경찰과 도둑 방: 내 경찰 출발 대기(3분) 중에 소켓이 붙는다 — 기존대로 조회 자체를 안 한다
-    test(
-      'recovery_does_not_ask_server_when_cops_and_robbers_police_is_still_waiting',
-      () async {
-        final c = await connectAs(
-          mode: GameMode.copsAndRobbers,
-          startedAgo: const Duration(seconds: 10),
-          policeWaitMinutes: 3,
-        );
-        final s = c.read(gameEventNotifierProvider);
-        expect(lastApi.gameStateCalls, 0);
-        expect(s.runnerVisionRadiusMeters, isNull);
-        expect(s.robberLocations, isEmpty);
-      },
-    );
+    test('recovery_does_not_ask_server_when_cops_and_robbers_police_is_still_waiting', () async {
+      final c = await connectAs(
+        mode: GameMode.copsAndRobbers,
+        startedAgo: const Duration(seconds: 10),
+        policeWaitMinutes: 3,
+      );
+      final s = c.read(gameEventProvider);
+      expect(lastApi.gameStateCalls, 0);
+      expect(s.runnerVisionRadiusMeters, isNull);
+      expect(s.robberLocations, isEmpty);
+    });
 
     // 경찰과 도둑 방: 이미 지도에 찍힌 도둑이 재연결 때 빈 목록 응답으로 지워지면 안 된다
-    test(
-      'shown_robber_stays_when_cops_and_robbers_server_returns_empty_list_on_reconnect',
-      () async {
-        final c = await connectAs(
-          mode: GameMode.copsAndRobbers,
-          state: const GameStateModel(),
-          startedAgo: const Duration(minutes: 10),
-          policeWaitMinutes: 3,
-          beforeConnected: (ds) async {
-            ds.emitReveal(locations: [at(22, null, 37.55)]);
-            await tick();
-          },
-        );
-        expect(lastApi.gameStateCalls, 1);
-        expect(c.read(gameEventNotifierProvider).robberLocations.keys, [22]);
-      },
-    );
+    test('shown_robber_stays_when_cops_and_robbers_server_returns_empty_list_on_reconnect', () async {
+      final c = await connectAs(
+        mode: GameMode.copsAndRobbers,
+        state: const GameStateModel(),
+        startedAgo: const Duration(minutes: 10),
+        policeWaitMinutes: 3,
+        beforeConnected: (ds) async {
+          ds.emitReveal(locations: [at(22, null, 37.55)]);
+          await tick();
+        },
+      );
+      expect(lastApi.gameStateCalls, 1);
+      expect(c.read(gameEventProvider).robberLocations.keys, [22]);
+    });
 
     // 술래잡기 방: 서버가 반경을 줘도(원래는 항상 null) 이 모드는 시야 반경을 상태에 넣지 않는다
     test(
@@ -1175,7 +1179,7 @@ void main() {
           startedAgo: const Duration(minutes: 10),
           policeWaitMinutes: 3,
         );
-        final s = c.read(gameEventNotifierProvider);
+        final s = c.read(gameEventProvider);
         expect(lastApi.gameStateCalls, 1);
         expect(
           (s.chaserVisionRadiusMeters, s.runnerVisionRadiusMeters),
@@ -1209,17 +1213,13 @@ void main() {
           tokenProviderProvider.overrideWithValue(_FakeTokenProvider()),
         ],
       );
-      container.listen(
-        gameEventNotifierProvider,
-        (_, _) {},
-        fireImmediately: true,
-      );
+      container.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
       addTearDown(container.dispose);
       // 배너 문구를 한국어로 고정한다(기본값은 기기 언어를 따른다)
       await container
           .read(appLocaleProvider.notifier)
           .setLocale(const Locale('ko'));
-      container.read(gameParticipantNotifierProvider.notifier)
+      container.read(gameParticipantProvider.notifier)
         ..setGameInfo(
           gameId: 1,
           nickname: '지우',
@@ -1228,7 +1228,7 @@ void main() {
           gameMode: mode,
         )
         ..setGameStartTime(DateTime.now().toUtc().toIso8601String());
-      notifier = container.read(gameEventNotifierProvider.notifier)
+      notifier = container.read(gameEventProvider.notifier)
         ..setLocalParticipantId(myParticipantId);
       await notifier.connectAndSubscribe(1, team: team.toLowerCase());
       if (connected) datasource.simulateConnected();
@@ -1284,7 +1284,7 @@ void main() {
       () async {
         await enter(myParticipantId: 33, team: GameTeam.robber);
         await emit(arrestEvent(infection()));
-        final s = container.read(gameEventNotifierProvider);
+        final s = container.read(gameEventProvider);
         expect(s.arrestedParticipantIds, isEmpty);
         expect(s.remainingThieves, 7);
         expect(s.arrestEventCount, 1);
@@ -1297,62 +1297,47 @@ void main() {
       () async {
         await startAsSurvivor(myParticipantId: 22);
         await emit(arrestEvent(infection(runnerId: 22)));
-        expect(
-          container.read(gameParticipantNotifierProvider)!.team,
-          GameTeam.police,
-        );
+        expect(container.read(gameParticipantProvider)!.team, GameTeam.police);
         expect(container.read(roleThemeProvider), isTrue);
         expect(datasource.pingTeam, 'police');
       },
     );
 
     // 마지막 생존자인 내가 감염되면 바로 뒤에 GAME_OVER가 온다. 시스템 채널을 끊었다 다시 걸면 그것을 놓친다.
-    test(
-      'system_channel_stays_subscribed_and_game_over_arrives_when_i_am_the_last_one_infected',
-      () async {
-        await startAsSurvivor(myParticipantId: 22);
-        final before = datasource.systemSubscribeCount; // 처음 연결 때의 1번
-        await emit(arrestEvent(infection(runnerId: 22)));
-        await emit(gameOverEvent(winnerTeam: 'POLICE', reason: 'ALL_ARRESTED'));
-        expect(datasource.systemSubscribeCount, before); // 다시 구독하지 않았다
-        expect(datasource.pingTeam, 'police'); // 핑만 좀비 쪽으로 바뀌었다
-        expect(container.read(gameEventNotifierProvider).isGameOver, isTrue);
-      },
-    );
+    test('system_channel_stays_subscribed_and_game_over_arrives_when_i_am_the_last_one_infected', () async {
+      await startAsSurvivor(myParticipantId: 22);
+      final before = datasource.systemSubscribeCount; // 처음 연결 때의 1번
+      await emit(arrestEvent(infection(runnerId: 22)));
+      await emit(gameOverEvent(winnerTeam: 'POLICE', reason: 'ALL_ARRESTED'));
+      expect(datasource.systemSubscribeCount, before); // 다시 구독하지 않았다
+      expect(datasource.pingTeam, 'police'); // 핑만 좀비 쪽으로 바뀌었다
+      expect(container.read(gameEventProvider).isGameOver, isTrue);
+    });
 
     test('my_team_stays_survivor_when_someone_else_is_infected', () async {
       await startAsSurvivor(myParticipantId: 33);
       await emit(arrestEvent(infection(runnerId: 22)));
-      expect(
-        container.read(gameParticipantNotifierProvider)!.team,
-        GameTeam.robber,
-      );
+      expect(container.read(gameParticipantProvider)!.team, GameTeam.robber);
       expect(datasource.pingTeam, 'robber');
     });
 
-    test(
-      'infected_player_moves_to_zombie_side_on_map_when_last_reveal_showed_them_as_survivor',
-      () async {
-        await enter(myParticipantId: 11, team: GameTeam.police);
-        await emit(
-          revealEvent(
-            locations: [
-              {
-                'participantId': 22,
-                'team': 'ROBBER',
-                'latitude': 37.55,
-                'longitude': 127.07,
-              },
-            ],
-          ),
-        );
-        await emit(arrestEvent(infection()));
-        expect(
-          container.read(gameEventNotifierProvider).revealedTeams[22],
-          'POLICE',
-        );
-      },
-    );
+    test('infected_player_moves_to_zombie_side_on_map_when_last_reveal_showed_them_as_survivor', () async {
+      await enter(myParticipantId: 11, team: GameTeam.police);
+      await emit(
+        revealEvent(
+          locations: [
+            {
+              'participantId': 22,
+              'team': 'ROBBER',
+              'latitude': 37.55,
+              'longitude': 127.07,
+            },
+          ],
+        ),
+      );
+      await emit(arrestEvent(infection()));
+      expect(container.read(gameEventProvider).revealedTeams[22], 'POLICE');
+    });
 
     test(
       'banner_names_only_the_infected_when_survivor_stayed_outside_the_zone',
@@ -1362,7 +1347,7 @@ void main() {
           arrestEvent(infection(chaserId: null)),
         ); // 강제 체포는 chaser가 null
         expect(
-          container.read(gameEventNotifierProvider).bannerMessage,
+          container.read(gameEventProvider).bannerMessage,
           '[지우]님이 구역 밖에 오래 있어서 감염됐어요!',
         );
       },
@@ -1374,7 +1359,7 @@ void main() {
         await enter(myParticipantId: 11, team: GameTeam.police);
         await notifier.arrestRobber(1, 22);
         expect(
-          container.read(gameEventNotifierProvider).arrestedParticipantIds,
+          container.read(gameEventProvider).arrestedParticipantIds,
           isEmpty,
         );
       },
@@ -1383,7 +1368,7 @@ void main() {
     // 쫓는 쪽 인원 — 혼자면 무전을 쓸 상대가 없다 (#741)
     test('chaser_count_is_unknown_before_the_first_roster_arrives', () async {
       await enter(myParticipantId: 11, team: GameTeam.police);
-      expect(container.read(gameEventNotifierProvider).policeCount, isNull);
+      expect(container.read(gameEventProvider).policeCount, isNull);
     });
 
     // 4명 방, 시작 좀비는 민수(11) 혼자다. 첫 생존자 지우(22)를 잡으면 좀비가 둘이 된다.
@@ -1397,38 +1382,35 @@ void main() {
           robberIds: {22, 33, 44},
           policeIds: {11},
         );
-        expect(container.read(gameEventNotifierProvider).policeCount, 1);
+        expect(container.read(gameEventProvider).policeCount, 1);
 
         await emit(arrestEvent(infection()));
 
-        expect(container.read(gameEventNotifierProvider).policeCount, 2);
+        expect(container.read(gameEventProvider).policeCount, 2);
       },
     );
 
     // 재접속 명단을 받는 사이 민수(11)가 지우(22)를 감염시켰다 — 응답은 감염 전 명단이라 11만 실려 온다.
     // 감염은 되돌아가지 않으니 이미 센 좀비를 응답 때문에 빼면 안 된다.
-    test(
-      'chaser_count_stays_two_when_roster_fetched_before_infection_arrives_after_it',
-      () async {
-        await enter(myParticipantId: 11, team: GameTeam.police);
-        notifier.syncFromParticipants(
-          arrestedIds: {},
-          remainingThieves: 3,
-          robberIds: {22, 33, 44},
-          policeIds: {11},
-        );
-        await emit(arrestEvent(infection()));
+    test('chaser_count_stays_two_when_roster_fetched_before_infection_arrives_after_it', () async {
+      await enter(myParticipantId: 11, team: GameTeam.police);
+      notifier.syncFromParticipants(
+        arrestedIds: {},
+        remainingThieves: 3,
+        robberIds: {22, 33, 44},
+        policeIds: {11},
+      );
+      await emit(arrestEvent(infection()));
 
-        notifier.syncFromParticipants(
-          arrestedIds: {},
-          remainingThieves: 3,
-          robberIds: {22, 33, 44},
-          policeIds: {11},
-        );
+      notifier.syncFromParticipants(
+        arrestedIds: {},
+        remainingThieves: 3,
+        robberIds: {22, 33, 44},
+        policeIds: {11},
+      );
 
-        expect(container.read(gameEventNotifierProvider).policeCount, 2);
-      },
-    );
+      expect(container.read(gameEventProvider).policeCount, 2);
+    });
 
     // 경찰 둘이던 판에서 동료 경찰(12)이 게임을 나갔다 — 남은 경찰은 혼자다.
     // 나간 사람이 다음 명단에 그대로 실려 와도 다시 세지 않는다.
@@ -1445,16 +1427,16 @@ void main() {
         policeIds: {11, 12},
       );
       roster();
-      expect(container.read(gameEventNotifierProvider).policeCount, 2);
+      expect(container.read(gameEventProvider).policeCount, 2);
 
       await emit({
         'type': 'PLAYER_LEFT',
         'data': {'participantId': 12, 'nickname': '서연', 'team': 'POLICE'},
       });
-      expect(container.read(gameEventNotifierProvider).policeCount, 1);
+      expect(container.read(gameEventProvider).policeCount, 1);
 
       roster();
-      expect(container.read(gameEventNotifierProvider).policeCount, 1);
+      expect(container.read(gameEventProvider).policeCount, 1);
     });
 
     test(
@@ -1462,10 +1444,7 @@ void main() {
       () async {
         await startAsSurvivor(myParticipantId: 22);
         notifier.adoptTeam(GameTeam.police);
-        expect(
-          container.read(gameParticipantNotifierProvider)!.team,
-          GameTeam.police,
-        );
+        expect(container.read(gameParticipantProvider)!.team, GameTeam.police);
         expect(datasource.pingTeam, 'police');
       },
     );
@@ -1477,30 +1456,20 @@ void main() {
         await startAsSurvivor(myParticipantId: 22);
         await emit(arrestEvent(infection(runnerId: 22)));
         notifier.adoptTeam(GameTeam.robber);
-        expect(
-          container.read(gameParticipantNotifierProvider)!.team,
-          GameTeam.police,
-        );
+        expect(container.read(gameParticipantProvider)!.team, GameTeam.police);
         expect(datasource.pingTeam, 'police');
       },
     );
 
     // 연결이 서기 전에 재연결 명단이 나를 좀비로 적어 왔다 — 연결되면 처음부터 좀비 핑을 듣는다
-    test(
-      'first_connection_listens_on_zombie_ping_when_team_was_adopted_before_connecting',
-      () async {
-        await enter(
-          myParticipantId: 22,
-          team: GameTeam.robber,
-          connected: false,
-        );
-        notifier.adoptTeam(GameTeam.police);
-        expect(datasource.systemSubscribeCount, 0); // 연결 전에는 아무것도 구독하지 않는다
-        datasource.simulateConnected();
-        expect(datasource.pingTeam, 'police');
-        expect(datasource.systemSubscribeCount, 1);
-      },
-    );
+    test('first_connection_listens_on_zombie_ping_when_team_was_adopted_before_connecting', () async {
+      await enter(myParticipantId: 22, team: GameTeam.robber, connected: false);
+      notifier.adoptTeam(GameTeam.police);
+      expect(datasource.systemSubscribeCount, 0); // 연결 전에는 아무것도 구독하지 않는다
+      datasource.simulateConnected();
+      expect(datasource.pingTeam, 'police');
+      expect(datasource.systemSubscribeCount, 1);
+    });
 
     // 회귀: 기존 두 모드에서 내가 잡히면 수감되고, 팀·핑 채널은 그대로다
     for (final mode in [GameMode.copsAndRobbers, GameMode.hideAndSeek]) {
@@ -1509,11 +1478,11 @@ void main() {
         () async {
           await enter(myParticipantId: 22, team: GameTeam.robber, mode: mode);
           await emit(arrestEvent(infection(runnerId: 22)));
-          final s = container.read(gameEventNotifierProvider);
+          final s = container.read(gameEventProvider);
           expect(s.arrestedParticipantIds, {22});
           expect(s.arrestEventCount, 1);
           expect(
-            container.read(gameParticipantNotifierProvider)!.team,
+            container.read(gameParticipantProvider)!.team,
             GameTeam.robber,
           );
           expect(datasource.pingTeam, 'robber');

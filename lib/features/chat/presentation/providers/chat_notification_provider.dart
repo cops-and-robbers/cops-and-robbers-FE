@@ -1,4 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
 /// 채팅 알림 on/off — 게임당 1회성 인메모리 상태
 ///

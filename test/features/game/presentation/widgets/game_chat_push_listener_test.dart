@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 
 import 'package:cops_and_robbers/core/constants/game_mode.dart';
@@ -108,6 +109,7 @@ void main() {
     final dio = Dio(BaseOptions(baseUrl: 'https://example.test'))
       ..httpClientAdapter = api;
     container = ProviderContainer(
+      retry: (_, _) => null, // 앱(main.dart)과 같이 자동 재시도를 끈다
       overrides: [
         dioProvider.overrideWithValue(dio),
         pendingGameChatPushProvider.overrideWith((ref) => initial),
@@ -157,6 +159,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  // dio 5.10부터 응답 처리 중간에 Future(...)(0초 타이머)를 거친다. pumpAndSettle은
+  // 프레임만 기다리므로 가짜 시계를 조금 흘려 응답이 도착하게 한 뒤 정착시킨다.
+  Future<void> settle(WidgetTester tester) async {
+    await tester.pump(const Duration(milliseconds: 1));
+    await tester.pumpAndSettle();
+  }
+
   void send(GameChatPushEvent event) =>
       container.read(pendingGameChatPushProvider.notifier).state = event;
 
@@ -165,7 +174,7 @@ void main() {
   ) async {
     await pump(tester);
     send(_push);
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(router.routerDelegate.currentConfiguration.uri.path, '/game/42');
     expect(
       tester
@@ -177,7 +186,7 @@ void main() {
     await tester.tap(find.text('close chat'));
     await tester.pumpAndSettle();
     send(const GameChatPushEvent(gameId: 42, scope: 'TEAM'));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(tester.state(find.byType(ChatOverlay)), same(panel));
     expect(
       tester
@@ -188,7 +197,7 @@ void main() {
     expect(container.read(pendingGameChatPushProvider), isNull);
     expect(container.read(openGameChatPushProvider), isNull);
     send(const GameChatPushEvent(gameId: 42, scope: 'TEAM'));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(tester.state(find.byType(ChatOverlay)), same(panel));
     expect(container.read(openGameChatPushProvider), isNull);
   });
@@ -219,7 +228,7 @@ void main() {
     await pump(tester);
     api.respond = () async => _game(99);
     send(_push);
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(router.routerDelegate.currentConfiguration.uri.path, '/home');
     expect(
       find.text("You can't open this game's chat right now"),
@@ -239,7 +248,7 @@ void main() {
     await tester.pump();
     api.respond = () async => _game(42);
     send(const GameChatPushEvent(gameId: 42, scope: 'TEAM'));
-    await tester.pumpAndSettle();
+    await settle(tester);
     first.complete(_game(42));
     await tester.pumpAndSettle();
     expect(

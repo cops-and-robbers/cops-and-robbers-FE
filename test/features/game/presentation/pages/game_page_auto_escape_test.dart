@@ -368,7 +368,7 @@ void main() {
         gameRecordDirProvider.overrideWith((ref) async => recordDir),
       ],
     );
-    container.read(gameParticipantNotifierProvider.notifier)
+    container.read(gameParticipantProvider.notifier)
       ..setGameInfo(gameId: 1, participantId: 5, nickname: '도둑', team: 'ROBBER')
       // 방장이 무전을 켠 방 — 경찰 화면에 무전 버튼이 있는 테스트들의 전제다 (#723)
       ..initFromLobby(
@@ -421,9 +421,8 @@ void main() {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(textScale)),
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(textScale)),
               child: child!,
             ),
             home: GamePage(sessionId: '1', team: team, participantId: 5),
@@ -618,7 +617,7 @@ void main() {
     bool radioEnabled = false,
   }) {
     container
-        .read(gameParticipantNotifierProvider.notifier)
+        .read(gameParticipantProvider.notifier)
         .setGameInfo(gameId: 1, participantId: 5, nickname: '참가자', team: team);
     session.settings = GameSettingsResponse(
       roundDurationMinutes: 30,
@@ -991,9 +990,8 @@ void main() {
       // 대기 없는 방 — 역할 배너가 끝나면 안내할 때가 된다
       setFreshGame(team: 'ROBBER', policeWaitMinutes: 0);
       await mount(tester, size: const Size(393, 852));
-      final hint = AppLocalizations.of(
-        tester.element(find.byType(GamePage)),
-      ).startRulesHint;
+      final hint = AppLocalizations.of(tester.element(find.byType(GamePage)))
+          .startRulesHint;
       expect(
         await bannerShows(tester, hint, const Duration(seconds: 50)),
         isTrue,
@@ -1009,9 +1007,8 @@ void main() {
       await GameRulesHintPrefs.markSeen(); // 지난 게임에서 이미 봤다
       setFreshGame(team: 'ROBBER', policeWaitMinutes: 0);
       await mount(tester, size: const Size(393, 852));
-      final hint = AppLocalizations.of(
-        tester.element(find.byType(GamePage)),
-      ).startRulesHint;
+      final hint = AppLocalizations.of(tester.element(find.byType(GamePage)))
+          .startRulesHint;
       expect(
         await bannerShows(tester, hint, const Duration(seconds: 40)),
         isFalse,
@@ -1195,7 +1192,7 @@ void main() {
     'police_sees_chat_button_instead_of_radio_when_host_left_radio_off',
     (tester) async {
       container
-          .read(gameParticipantNotifierProvider.notifier)
+          .read(gameParticipantProvider.notifier)
           .initFromLobby(participantId: 5, radioEnabled: false);
       await mount(tester, team: 'POLICE');
 
@@ -1325,14 +1322,14 @@ void main() {
           find.descendant(of: preview, matching: find.text('+1')),
           findsNothing,
         );
-        expect(container.read(chatNotifierProvider).unreadAllCount, 1);
+        expect(container.read(chatProvider).unreadAllCount, 1);
         expect(tester.takeException(), isNull);
 
         await tester.pump(const Duration(seconds: 3));
         await tester.pump(const Duration(milliseconds: 250));
         await tester.pump();
         expect(preview, findsNothing);
-        expect(container.read(chatNotifierProvider).unreadAllCount, 1);
+        expect(container.read(chatProvider).unreadAllCount, 1);
 
         chat.messages.add(message.copyWith(id: 'preview-2'));
         await tester.pump();
@@ -1350,7 +1347,7 @@ void main() {
           findsOneWidget,
         );
         expect(find.byType(CommunityMessageInput), findsOneWidget);
-        expect(container.read(chatNotifierProvider).unreadAllCount, 0);
+        expect(container.read(chatProvider).unreadAllCount, 0);
         expect(preview, findsNothing);
         await tester.tap(find.byTooltip(l10n.gameChatBackToMap));
         await tester.pump();
@@ -1361,7 +1358,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 350));
         await tester.tap(preview);
         await tester.pump();
-        expect(container.read(chatNotifierProvider).unreadTeamCount, 0);
+        expect(container.read(chatProvider).unreadTeamCount, 0);
         expect(
           find.byWidgetPredicate(
             (w) =>
@@ -1378,7 +1375,7 @@ void main() {
         chat.messages.add(message.copyWith(id: 'preview-muted'));
         await tester.pump();
         expect(preview, findsNothing);
-        expect(container.read(chatNotifierProvider).unreadAllCount, 1);
+        expect(container.read(chatProvider).unreadAllCount, 1);
         expect(tester.takeException(), isNull);
       },
     );
@@ -1389,7 +1386,7 @@ void main() {
     tester,
   ) async {
     final start = DateTime.now().subtract(const Duration(seconds: 64));
-    container.read(gameParticipantNotifierProvider.notifier)
+    container.read(gameParticipantProvider.notifier)
       ..setGameStartTime(start.toUtc().toIso8601String())
       ..updateSettings(policeWaitMinutes: 1, locationRevealIntervalMinutes: 3);
     await mount(tester, size: const Size(393, 852));
@@ -1417,7 +1414,7 @@ void main() {
   ) async {
     var now = DateTime.now();
     final start = now.subtract(const Duration(seconds: 64, milliseconds: 500));
-    container.read(gameParticipantNotifierProvider.notifier)
+    container.read(gameParticipantProvider.notifier)
       ..setGameStartTime(start.toUtc().toIso8601String())
       ..updateSettings(policeWaitMinutes: 1, locationRevealIntervalMinutes: 3);
     await withClock(Clock(() => now), () async {
@@ -1441,7 +1438,7 @@ void main() {
       now = now.add(const Duration(seconds: 1));
       await tester.tap(chatButton);
       container
-          .read(chatNotifierProvider.notifier)
+          .read(chatProvider.notifier)
           .enableDummyMode(participantId: 5, team: 'ROBBER');
       await tester.pump();
       expect(find.byTooltip(l10n.buttonLeave), findsNothing);
@@ -1471,7 +1468,7 @@ void main() {
       await tester.tap(find.byTooltip(l10n.communityMenuNotificationOff));
       await tester.pump();
       expect(container.read(chatNotificationEnabledProvider), isFalse);
-      expect(container.read(chatNotifierProvider).lastPreviewMessage, isNull);
+      expect(container.read(chatProvider).lastPreviewMessage, isNull);
       expect(find.byTooltip(l10n.communityMenuNotificationOn), findsOneWidget);
 
       await tester.enterText(find.byType(TextField), '작성 중인 초안');
@@ -1527,7 +1524,7 @@ void main() {
     );
     await tester.tap(chatButton);
     container
-        .read(chatNotifierProvider.notifier)
+        .read(chatProvider.notifier)
         .enableDummyMode(participantId: 5, team: 'ROBBER');
     await tester.pump();
     final l10n = AppLocalizations.of(
@@ -1562,10 +1559,7 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(
-      container.read(chatNotifierProvider).teamScopeMessages.last.message,
-      '팀 초안',
-    );
+    expect(container.read(chatProvider).teamScopeMessages.last.message, '팀 초안');
     await tester.drag(find.byType(PageView), const Offset(-350, 0));
     await tester.pump(const Duration(milliseconds: 350));
     expect(
@@ -1593,7 +1587,7 @@ void main() {
         (w) => w is SvgIconButton && w.assetPath == AppIcons.comment,
       ),
     );
-    final notifier = container.read(chatNotifierProvider.notifier);
+    final notifier = container.read(chatProvider.notifier);
     notifier.enableDummyMode(participantId: 5, team: 'ROBBER');
     for (final scope in ['TEAM', 'ALL']) {
       for (var i = 0; i < 60; i++) {
@@ -1665,9 +1659,8 @@ void main() {
         // 무전 켜진 경찰은 채팅이 + 메뉴 맨 끝에 있다 (#697)
         await tapFloatingMenuItem(
           tester,
-          AppLocalizations.of(
-            tester.element(find.byType(GamePage)),
-          ).gameChatTitle,
+          AppLocalizations.of(tester.element(find.byType(GamePage)))
+              .gameChatTitle,
         );
       } else {
         await tester.tap(
@@ -1685,7 +1678,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 350));
       expect(find.text(l10n.gameChatAllHint), findsOneWidget);
       container
-          .read(chatNotifierProvider.notifier)
+          .read(chatProvider.notifier)
           .enableDummyMode(participantId: 5, team: variant.team);
       await tester.pump();
       await tester.enterText(find.byType(TextField), '여기서 만나요');
@@ -1700,7 +1693,7 @@ void main() {
       );
       await tester.pump();
       expect(
-        container.read(chatNotifierProvider).allScopeMessages.last.message,
+        container.read(chatProvider).allScopeMessages.last.message,
         '여기서 만나요',
       );
       expect(
@@ -1771,7 +1764,7 @@ void main() {
         await tester.pump();
 
         container
-            .read(chatNotifierProvider.notifier)
+            .read(chatProvider.notifier)
             .enableDummyMode(participantId: 5, team: 'ROBBER');
         await tester.pump();
         await tester.tap(
@@ -1787,7 +1780,7 @@ void main() {
         expect(find.byType(CommunityMessageInput), findsNothing);
         // 닫힌 동안 미리보기가 추가·제거되어도 작성 중 입력은 보존한다.
         container
-            .read(chatNotifierProvider.notifier)
+            .read(chatProvider.notifier)
             .enableDummyMode(participantId: 5, team: 'ROBBER');
         await tester.pump();
         await tester.tap(
@@ -1799,7 +1792,7 @@ void main() {
         expect(find.text('작성 중인 메시지'), findsOneWidget);
         await tester.tap(find.textContaining('전체 채팅').first);
         await tester.pump();
-        expect(container.read(chatNotifierProvider).unreadAllCount, 0);
+        expect(container.read(chatProvider).unreadAllCount, 0);
         tester.view.viewInsets = const FakeViewPadding(bottom: 260);
         addTearDown(tester.view.resetViewInsets);
         await tester.pump();
@@ -1862,7 +1855,7 @@ void main() {
   testWidgets('police_keeps_qr_scanner_button_when_a_robber_is_jailed', (
     tester,
   ) async {
-    container.read(gameParticipantNotifierProvider.notifier)
+    container.read(gameParticipantProvider.notifier)
       ..setGameInfo(gameId: 1, participantId: 5, nickname: '경찰', team: 'POLICE')
       ..initFromLobby(participantId: 5, roundTimeMinutes: 30)
       ..setGameStartTime(
@@ -2038,7 +2031,7 @@ void main() {
   testWidgets('jail_bars_disappear_when_robber_escapes', (tester) async {
     await mount(tester, size: const Size(393, 852));
     expect(find.byType(JailBarsOverlay), findsOneWidget);
-    await container.read(gameEventNotifierProvider.notifier).escape(1, 5);
+    await container.read(gameEventProvider.notifier).escape(1, 5);
     await tester.pump();
     expect(find.byType(JailBarsOverlay), findsNothing);
   });
@@ -2074,7 +2067,7 @@ void main() {
         after.circles.singleWhere((c) => c.circleId.value == 'jail').center,
         before.circles.singleWhere((c) => c.circleId.value == 'jail').center,
       );
-      await container.read(gameEventNotifierProvider.notifier).escape(1, 5);
+      await container.read(gameEventProvider.notifier).escape(1, 5);
       await tester.pump();
       final restored = tester.widget<GoogleMap>(find.byType(GoogleMap));
       expect(restored.style, MapStyles.dark);
@@ -2109,10 +2102,7 @@ void main() {
         await sendPosition(tester, inside: false);
         await tester.pump(const Duration(milliseconds: 300));
         expect(game.escapes, 1);
-        expect(
-          container.read(gameEventNotifierProvider).escapedParticipantIds,
-          {5},
-        );
+        expect(container.read(gameEventProvider).escapedParticipantIds, {5});
         expect(find.byType(JailBarsOverlay), findsNothing);
 
         // 풀린 뒤에는 밖 위치가 계속 와도 다시 요청하지 않는다.
@@ -2163,9 +2153,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(socket.connection, StompConnectionState.disconnected);
       expect(game.escapes, 1);
-      expect(container.read(gameEventNotifierProvider).escapedParticipantIds, {
-        5,
-      });
+      expect(container.read(gameEventProvider).escapedParticipantIds, {5});
     });
   });
 
@@ -2183,9 +2171,7 @@ void main() {
       await sendPosition(tester, inside: false); // 요청 1 — 실패
       await tester.pump(const Duration(milliseconds: 300));
       expect(game.escapes, 1);
-      expect(container.read(gameEventNotifierProvider).arrestedParticipantIds, {
-        5,
-      });
+      expect(container.read(gameEventProvider).arrestedParticipantIds, {5});
       expect(session.requests, syncsBefore + 1); // 실패 뒤 상태 동기화
 
       await tester.pump(const Duration(seconds: 2));
@@ -2196,9 +2182,7 @@ void main() {
       await sendPosition(tester, inside: false); // 요청 후 5초 이상 — 다시 요청
       await tester.pump(const Duration(milliseconds: 300));
       expect(game.escapes, 2);
-      expect(container.read(gameEventNotifierProvider).escapedParticipantIds, {
-        5,
-      });
+      expect(container.read(gameEventProvider).escapedParticipantIds, {5});
     });
   });
 
@@ -2214,10 +2198,7 @@ void main() {
         await tester.pump(const Duration(seconds: 3));
         await sendPosition(tester, inside: false);
         expect(game.escapes, 1);
-        expect(
-          container.read(gameEventNotifierProvider).isEscapeInFlight,
-          isTrue,
-        );
+        expect(container.read(gameEventProvider).isEscapeInFlight, isTrue);
         expect(find.byType(JailBarsOverlay), findsOneWidget);
 
         // 요청 중 연결 단절로 이전 성공 응답은 stale이 된다.
@@ -2226,12 +2207,9 @@ void main() {
         await tester.pump();
         pendingEscape.complete();
         await tester.pump();
+        expect(container.read(gameEventProvider).arrestedParticipantIds, {5});
         expect(
-          container.read(gameEventNotifierProvider).arrestedParticipantIds,
-          {5},
-        );
-        expect(
-          container.read(gameEventNotifierProvider).escapedParticipantIds,
+          container.read(gameEventProvider).escapedParticipantIds,
           isEmpty,
         );
         expect(find.byType(JailBarsOverlay), findsOneWidget);
@@ -2246,10 +2224,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
         expect(socket.connection, StompConnectionState.disconnected);
         expect(game.escapes, 2);
-        expect(
-          container.read(gameEventNotifierProvider).escapedParticipantIds,
-          {5},
-        );
+        expect(container.read(gameEventProvider).escapedParticipantIds, {5});
         expect(find.byType(JailBarsOverlay), findsNothing);
         expect(tester.takeException(), isNull);
       });
@@ -2283,9 +2258,7 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(container.read(gameEventNotifierProvider).arrestedParticipantIds, {
-        5,
-      });
+      expect(container.read(gameEventProvider).arrestedParticipantIds, {5});
 
       // 이전 수감의 "들어감"은 이어지지 않는다 — 밖에 계속 있어도 요청하지 않는다.
       await sendPosition(tester, inside: false);
@@ -2302,9 +2275,7 @@ void main() {
       await sendPosition(tester, inside: false);
       await tester.pump(const Duration(milliseconds: 300));
       expect(game.escapes, 2);
-      expect(container.read(gameEventNotifierProvider).escapedParticipantIds, {
-        5,
-      });
+      expect(container.read(gameEventProvider).escapedParticipantIds, {5});
       expect(find.byType(JailBarsOverlay), findsNothing);
       expect(tester.takeException(), isNull);
       // 체포 이벤트가 켠 알림 배너 타이머(8.8초)를 끝내 종료 시 남는 타이머를 없앤다.
@@ -2343,9 +2314,7 @@ void main() {
 
       expect(frames, 0);
       expect(game.escapes, 1);
-      expect(container.read(gameEventNotifierProvider).escapedParticipantIds, {
-        5,
-      });
+      expect(container.read(gameEventProvider).escapedParticipantIds, {5});
     });
   });
 
@@ -2357,7 +2326,7 @@ void main() {
       'auto_escape_never_requests_when_player_is_not_a_jailed_robber_$variant',
       (tester) async {
         await withClock(gameClock(tester), () async {
-          container.read(gameParticipantNotifierProvider.notifier)
+          container.read(gameParticipantProvider.notifier)
             ..setGameInfo(
               gameId: 1,
               participantId: 5,
@@ -2400,7 +2369,7 @@ void main() {
     (tester) async {
       await withClock(gameClock(tester), () async {
         // 술래잡기 방: 잡힘(JAILED) 상태지만 감옥 구역이 없다
-        container.read(gameParticipantNotifierProvider.notifier)
+        container.read(gameParticipantProvider.notifier)
           ..setGameInfo(
             gameId: 1,
             participantId: 5,
@@ -2475,13 +2444,8 @@ void main() {
       }
       expect(frames, 0);
       expect(game.escapes, 0);
-      expect(container.read(gameEventNotifierProvider).arrestedParticipantIds, {
-        5,
-      });
-      expect(
-        container.read(gameEventNotifierProvider).escapedParticipantIds,
-        isEmpty,
-      );
+      expect(container.read(gameEventProvider).arrestedParticipantIds, {5});
+      expect(container.read(gameEventProvider).escapedParticipantIds, isEmpty);
     },
   );
 
@@ -2504,9 +2468,7 @@ void main() {
     );
     await tester.pump();
     expect(session.requests, 4);
-    expect(container.read(gameEventNotifierProvider).arrestedParticipantIds, {
-      5,
-    });
+    expect(container.read(gameEventProvider).arrestedParticipantIds, {5});
     await tester.pumpWidget(const SizedBox());
     await tester.pump();
   });
@@ -2523,7 +2485,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byType(ReconnectModal), findsOneWidget);
-    container.read(gameEventNotifierProvider.notifier).disconnect();
+    container.read(gameEventProvider.notifier).disconnect();
   });
 
   testWidgets('pending_sync_retry_stops_on_disconnect_and_dispose', (
@@ -2532,7 +2494,7 @@ void main() {
     session.failures = 10;
     await mount(tester);
     expect(session.requests, 1);
-    final notifier = container.read(gameEventNotifierProvider.notifier);
+    final notifier = container.read(gameEventProvider.notifier);
     notifier.disconnect();
     await tester.pump();
     await tester.pump(const Duration(seconds: 10));
@@ -2703,7 +2665,7 @@ void main() {
     int? policeWaitMinutes,
     bool radioEnabled = false,
   }) {
-    container.read(gameParticipantNotifierProvider.notifier)
+    container.read(gameParticipantProvider.notifier)
       ..setGameInfo(
         gameId: 1,
         participantId: 5,
@@ -2748,10 +2710,7 @@ void main() {
       await mount(tester, team: 'ROBBER', size: const Size(393, 852));
       await tester.pump();
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
-      expect(
-        container.read(gameParticipantNotifierProvider)!.team,
-        GameTeam.robber,
-      );
+      expect(container.read(gameParticipantProvider)!.team, GameTeam.robber);
       await openFloatingMenu(tester);
       expect(find.text(l10n.gameMenuMyQr), findsOneWidget); // 생존자는 내 QR
       expect(find.text(l10n.gameMenuParticipants), findsOneWidget);
@@ -2807,10 +2766,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
 
-      expect(
-        container.read(gameParticipantNotifierProvider)!.team,
-        GameTeam.police,
-      );
+      expect(container.read(gameParticipantProvider)!.team, GameTeam.police);
       // 재연결 안내가 아직 화면을 덮고 있을 수 있어 메뉴 항목만 확인한다
       final labels = tester
           .widget<GameFabMenu>(find.byType(GameFabMenu))
@@ -2870,10 +2826,7 @@ void main() {
       await mount(tester, team: 'POLICE', size: const Size(393, 852));
       await tester.pump();
 
-      expect(
-        container.read(gameParticipantNotifierProvider)!.team,
-        GameTeam.police,
-      );
+      expect(container.read(gameParticipantProvider)!.team, GameTeam.police);
       expect(find.byType(RoleBanner), findsOneWidget);
       // 역할 배너·시작 시스템 메시지(10초 간격)·공지 배너 타이머를 끝내 종료 시 남는 타이머를 없앤다
       await advance(tester, const Duration(seconds: 6));
@@ -2910,7 +2863,7 @@ void main() {
         isTrue,
       );
 
-      container.read(gameParticipantNotifierProvider.notifier).clear();
+      container.read(gameParticipantProvider.notifier).clear();
       await tester.pump();
 
       expect(

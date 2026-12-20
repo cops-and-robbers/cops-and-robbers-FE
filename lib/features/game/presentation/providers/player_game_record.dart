@@ -10,7 +10,7 @@ part 'player_game_record.freezed.dart';
 /// (`GameRecordLocalDatasource`), 다른 게임 시작 시 초기화된다.
 /// 경로는 `LatLngModel`(data 모델)을 재사용한다(좌표 전용, 신규 모델 미생성).
 @freezed
-class PlayerGameRecord with _$PlayerGameRecord {
+abstract class PlayerGameRecord with _$PlayerGameRecord {
   const factory PlayerGameRecord({
     /// 누적 이동 경로 (2m 미만 이동은 노이즈로 제외)
     @Default(<LatLngModel>[]) List<LatLngModel> route,

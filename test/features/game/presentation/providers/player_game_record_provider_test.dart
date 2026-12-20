@@ -36,7 +36,7 @@ void main() {
   final round2 = round1.add(const Duration(minutes: 25));
 
   PlayerGameRecordNotifier notifier() =>
-      container.read(playerGameRecordNotifierProvider.notifier);
+      container.read(playerGameRecordProvider.notifier);
 
   group('PlayerGameRecordNotifier', () {
     const a = LatLngModel(latitude: 37.5665, longitude: 126.9780);
@@ -64,7 +64,7 @@ void main() {
         b.latitude,
         b.longitude,
       );
-      final state = container.read(playerGameRecordNotifierProvider);
+      final state = container.read(playerGameRecordProvider);
       expect(state.route.length, 2);
       expect(state.distanceMeters, closeTo(expected, 0.001));
     });
@@ -78,33 +78,30 @@ void main() {
         ..addPoint(a)
         ..addPoint(near);
 
-      final state = container.read(playerGameRecordNotifierProvider);
+      final state = container.read(playerGameRecordProvider);
       expect(state.route.length, 1); // near는 2m 미만 → 제외
       expect(state.distanceMeters, 0.0);
     });
 
-    test(
-      'restores_route_distance_and_markers_when_reentering_same_game_after_restart',
-      () async {
-        await notifier().begin(7, startedAt: round1);
-        notifier()
-          ..addPoint(a)
-          ..addPoint(b)
-          ..recordArrest();
+    test('restores_route_distance_and_markers_when_reentering_same_game_after_restart', () async {
+      await notifier().begin(7, startedAt: round1);
+      notifier()
+        ..addPoint(a)
+        ..addPoint(b)
+        ..recordArrest();
 
-        restartApp();
-        await notifier().begin(7, startedAt: round1);
+      restartApp();
+      await notifier().begin(7, startedAt: round1);
 
-        expect(
-          container.read(playerGameRecordNotifierProvider),
-          PlayerGameRecord(
-            route: const [a, b],
-            distanceMeters: distance(a, b),
-            arrestLocations: const [b],
-          ),
-        );
-      },
-    );
+      expect(
+        container.read(playerGameRecordProvider),
+        PlayerGameRecord(
+          route: const [a, b],
+          distanceMeters: distance(a, b),
+          arrestLocations: const [b],
+        ),
+      );
+    });
 
     test('discards_previous_record_when_entering_different_game', () async {
       await notifier().begin(7, startedAt: round1);
@@ -113,11 +110,11 @@ void main() {
         ..addPoint(b);
 
       await notifier().begin(8, startedAt: round1);
-      expect(container.read(playerGameRecordNotifierProvider).route, isEmpty);
+      expect(container.read(playerGameRecordProvider).route, isEmpty);
 
       restartApp();
       await notifier().begin(7, startedAt: round1);
-      expect(container.read(playerGameRecordNotifierProvider).route, isEmpty);
+      expect(container.read(playerGameRecordProvider).route, isEmpty);
     });
 
     test(
@@ -132,7 +129,7 @@ void main() {
         await notifier().begin(7, startedAt: round1);
         notifier().addPoint(c);
 
-        final state = container.read(playerGameRecordNotifierProvider);
+        final state = container.read(playerGameRecordProvider);
         expect(state.route, const [a, b, c]);
         expect(state.segmentStarts, const [2]);
         // 앱이 꺼져 있던 b→c 구간은 모르는 이동이라 거리에 넣지 않는다.
@@ -154,31 +151,28 @@ void main() {
         restartApp();
         await notifier().begin(7, startedAt: round1);
 
-        final state = container.read(playerGameRecordNotifierProvider);
+        final state = container.read(playerGameRecordProvider);
         expect(state.route, const [a, b, c]);
         expect(state.segmentStarts, const [2]);
       },
     );
 
-    test(
-      'starts_next_round_from_zero_when_previous_round_ended_while_app_was_dead',
-      () async {
-        await notifier().begin(7, startedAt: round1);
-        notifier()
-          ..addPoint(a)
-          ..addPoint(b);
+    test('starts_next_round_from_zero_when_previous_round_ended_while_app_was_dead', () async {
+      await notifier().begin(7, startedAt: round1);
+      notifier()
+        ..addPoint(a)
+        ..addPoint(b);
 
-        // 1라운드 중 앱이 죽고 그대로 판이 끝남 — markEnd가 실행되지 않았다.
-        restartApp();
-        await notifier().begin(7, startedAt: round2);
+      // 1라운드 중 앱이 죽고 그대로 판이 끝남 — markEnd가 실행되지 않았다.
+      restartApp();
+      await notifier().begin(7, startedAt: round2);
 
-        // 이전 라운드 거리가 남으면 30초 전송으로 서버 MVP 동점 판정에 들어간다.
-        expect(
-          container.read(playerGameRecordNotifierProvider),
-          const PlayerGameRecord(),
-        );
-      },
-    );
+      // 이전 라운드 거리가 남으면 30초 전송으로 서버 MVP 동점 판정에 들어간다.
+      expect(
+        container.read(playerGameRecordProvider),
+        const PlayerGameRecord(),
+      );
+    });
 
     test('discards_saved_record_when_game_ends', () async {
       await notifier().begin(7, startedAt: round1);
@@ -190,7 +184,7 @@ void main() {
       restartApp();
       await notifier().begin(7, startedAt: round1);
 
-      expect(container.read(playerGameRecordNotifierProvider).route, isEmpty);
+      expect(container.read(playerGameRecordProvider).route, isEmpty);
     });
   });
 }

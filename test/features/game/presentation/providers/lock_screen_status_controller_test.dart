@@ -122,7 +122,7 @@ class _Harness {
 
   /// 게임 화면의 참가자 동기화(_syncGameStateOnReconnect)가 하는 호출을 흉내 낸다.
   void sync({required Set<int> arrested, Set<int>? robbers}) => container
-      .read(gameEventNotifierProvider.notifier)
+      .read(gameEventProvider.notifier)
       .syncFromParticipants(
         arrestedIds: arrested,
         remainingThieves: (robbers?.length ?? 0) - arrested.length,
@@ -137,7 +137,7 @@ void _fillGameInfo(
   String team = 'police',
   GameMode gameMode = GameMode.copsAndRobbers,
 }) {
-  c.read(gameParticipantNotifierProvider.notifier)
+  c.read(gameParticipantProvider.notifier)
     ..setGameInfo(
       gameId: _gameId,
       nickname: '경찰',
@@ -186,7 +186,7 @@ _Harness _harness({
     ],
   );
   addTearDown(c.dispose);
-  c.listen(gameEventNotifierProvider, (_, _) {}, fireImmediately: true);
+  c.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
   if (fillGameInfo) {
     _fillGameInfo(c, isEventGame: isEventGame, gameMode: gameMode);
   }
@@ -297,7 +297,7 @@ void main() {
       h.service.start(gameId: _gameId);
       _listenController(h);
       h.container
-          .read(gameEventNotifierProvider.notifier)
+          .read(gameEventProvider.notifier)
           .connectAndSubscribe(_gameId, team: 'police');
       h.sync(arrested: {5}, robbers: fiveRobbers);
       async.flushMicrotasks();
@@ -322,7 +322,7 @@ void main() {
         h.service.start(gameId: _gameId);
         _listenController(h);
         h.container
-            .read(gameEventNotifierProvider.notifier)
+            .read(gameEventProvider.notifier)
             .connectAndSubscribe(_gameId, team: 'police');
         h.sync(arrested: {}, robbers: {1, 2, 3, 4, 5, 6, 7, 8});
         async.flushMicrotasks();
@@ -409,7 +409,7 @@ void main() {
       h.service.start(gameId: _gameId);
       _listenController(h);
       h.container
-          .read(gameEventNotifierProvider.notifier)
+          .read(gameEventProvider.notifier)
           .connectAndSubscribe(_gameId, team: 'police');
       async.flushMicrotasks();
 
@@ -447,7 +447,7 @@ void main() {
     await h.service.start(gameId: _gameId);
     _listenController(h);
     await h.container
-        .read(gameEventNotifierProvider.notifier)
+        .read(gameEventProvider.notifier)
         .connectAndSubscribe(_gameId, team: 'police');
     h.sync(arrested: {5}, robbers: fiveRobbers);
     await pumpEventQueue();
@@ -470,7 +470,7 @@ void main() {
         final h = _harness();
         // 게임 화면이 축소 시계를 만들면 참가자 상태에 "축소 켬"을 남긴다
         h.container
-            .read(gameParticipantNotifierProvider.notifier)
+            .read(gameParticipantProvider.notifier)
             .setShrinkEnabled(true);
         h.service.start(gameId: _gameId);
         _listenController(h);
@@ -487,7 +487,7 @@ void main() {
       fakeAsync((async) {
         final h = _harness();
         h.container
-            .read(gameParticipantNotifierProvider.notifier)
+            .read(gameParticipantProvider.notifier)
             .setShrinkEnabled(true);
         h.service.start(gameId: _gameId);
         _listenController(h);

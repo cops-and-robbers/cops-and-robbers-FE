@@ -6,27 +6,109 @@ part of 'chat_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// ChatStompDatasource Provider (싱글톤)
+
+@ProviderFor(chatStompDatasource)
+final chatStompDatasourceProvider = ChatStompDatasourceProvider._();
+
+/// ChatStompDatasource Provider (싱글톤)
+
+final class ChatStompDatasourceProvider
+    extends
+        $FunctionalProvider<
+          ChatStompDatasource,
+          ChatStompDatasource,
+          ChatStompDatasource
+        >
+    with $Provider<ChatStompDatasource> {
+  /// ChatStompDatasource Provider (싱글톤)
+  ChatStompDatasourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'chatStompDatasourceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$chatStompDatasourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<ChatStompDatasource> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ChatStompDatasource create(Ref ref) {
+    return chatStompDatasource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ChatStompDatasource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ChatStompDatasource>(value),
+    );
+  }
+}
+
 String _$chatStompDatasourceHash() =>
     r'86264d738ae93310d0d14f3470deb7e113e83ae3';
 
-/// ChatStompDatasource Provider (싱글톤)
+/// 채팅 상태 관리 Notifier
 ///
-/// Copied from [chatStompDatasource].
-@ProviderFor(chatStompDatasource)
-final chatStompDatasourceProvider =
-    AutoDisposeProvider<ChatStompDatasource>.internal(
-      chatStompDatasource,
-      name: r'chatStompDatasourceProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$chatStompDatasourceHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+/// STOMP 연결/구독/발행/에러 처리를 관리합니다.
+/// GamePage 진입 시 [connectAndSubscribe]를 호출하고,
+/// 이탈 시 [disconnectChat]을 호출합니다.
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef ChatStompDatasourceRef = AutoDisposeProviderRef<ChatStompDatasource>;
+@ProviderFor(ChatNotifier)
+final chatProvider = ChatNotifierProvider._();
+
+/// 채팅 상태 관리 Notifier
+///
+/// STOMP 연결/구독/발행/에러 처리를 관리합니다.
+/// GamePage 진입 시 [connectAndSubscribe]를 호출하고,
+/// 이탈 시 [disconnectChat]을 호출합니다.
+final class ChatNotifierProvider
+    extends $NotifierProvider<ChatNotifier, ChatState> {
+  /// 채팅 상태 관리 Notifier
+  ///
+  /// STOMP 연결/구독/발행/에러 처리를 관리합니다.
+  /// GamePage 진입 시 [connectAndSubscribe]를 호출하고,
+  /// 이탈 시 [disconnectChat]을 호출합니다.
+  ChatNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'chatProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$chatNotifierHash();
+
+  @$internal
+  @override
+  ChatNotifier create() => ChatNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ChatState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ChatState>(value),
+    );
+  }
+}
+
 String _$chatNotifierHash() => r'876d08698d631bfccead015ebcac1da33adddc93';
 
 /// 채팅 상태 관리 Notifier
@@ -34,20 +116,21 @@ String _$chatNotifierHash() => r'876d08698d631bfccead015ebcac1da33adddc93';
 /// STOMP 연결/구독/발행/에러 처리를 관리합니다.
 /// GamePage 진입 시 [connectAndSubscribe]를 호출하고,
 /// 이탈 시 [disconnectChat]을 호출합니다.
-///
-/// Copied from [ChatNotifier].
-@ProviderFor(ChatNotifier)
-final chatNotifierProvider =
-    AutoDisposeNotifierProvider<ChatNotifier, ChatState>.internal(
-      ChatNotifier.new,
-      name: r'chatNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$chatNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-typedef _$ChatNotifier = AutoDisposeNotifier<ChatState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$ChatNotifier extends $Notifier<ChatState> {
+  ChatState build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<ChatState, ChatState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<ChatState, ChatState>,
+              ChatState,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

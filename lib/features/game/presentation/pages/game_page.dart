@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:cops_and_robbers/core/utils/read_future.dart';
+
 import 'package:app_settings/app_settings.dart';
 import 'package:clock/clock.dart';
 import 'package:dio/dio.dart';
@@ -65,7 +67,9 @@ import '../../domain/shrink_animation_policy.dart';
 import '../widgets/shrink_pulse_rings.dart';
 import '../../domain/zone_warning_flow.dart';
 import '../../data/datasources/zone_warning_local_datasource.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../../../core/services/fcm/local_notifications_service.dart';
 import '../../domain/ping_chat_policy.dart';
 import '../../domain/game_menu_entries.dart';
@@ -114,6 +118,7 @@ import '../widgets/start/start_banners.dart';
 import '../widgets/infection_alarm.dart';
 import '../widgets/infection_glitch.dart';
 import '../widgets/vision_shade.dart';
+
 import 'package:cops_and_robbers/core/constants/game_config.dart';
 import 'package:cops_and_robbers/core/constants/game_event_messages.dart';
 import 'package:cops_and_robbers/core/constants/game_mode.dart';
@@ -121,6 +126,7 @@ import 'package:cops_and_robbers/core/constants/game_status.dart';
 import 'package:cops_and_robbers/core/constants/game_team.dart';
 import 'package:cops_and_robbers/core/i18n/role_names.dart';
 import 'package:cops_and_robbers/core/constants/participant_status.dart';
+
 import '../../../../core/constants/dev_flags.dart';
 import '../../../../core/constants/game_result_reason.dart';
 import '../widgets/event_arrest_success_dialog.dart';
@@ -369,7 +375,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 내 팀. 좀비 모드는 게임 중 팀이 바뀌므로(감염) 맞춘 뒤에는 참가 정보를 따른다.
   String get _team => _teamSynced
-      ? (ref.read(gameParticipantNotifierProvider)?.team ??
+      ? (ref.read(gameParticipantProvider)?.team ??
             _lastSeen?.team ??
             widget.team)
       : widget.team;
@@ -380,12 +386,12 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 방장이 무전을 켠 일반 게임의 경찰만 오른쪽 아래 채팅 자리에 무전 버튼을 둔다 (#697, #723)
   bool get _hasRadio {
     if (widget.isDummy) return false;
-    final info = ref.read(gameParticipantNotifierProvider);
+    final info = ref.read(gameParticipantProvider);
     return radioAvailable(
       isPolice: GameTeam.isPolice(_team),
       isEventGame: info?.isEventGame ?? false,
       isRadioEnabled: info?.radioEnabled ?? false,
-      policeCount: ref.read(gameEventNotifierProvider).policeCount,
+      policeCount: ref.read(gameEventProvider).policeCount,
     );
   }
 
@@ -393,7 +399,7 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 좀비 모드는 첫 감염으로 좀비가 둘이 되는 순간 여기서 무전이 열린다.
   void _onPoliceCountChanged() {
     if (!mounted || _isLeaving) return;
-    if (ref.read(gameEventNotifierProvider).isGameOver) return;
+    if (ref.read(gameEventProvider).isGameOver) return;
     final releaseAt = _policeReleaseAt;
     if (_hasRadio) {
       if (releaseAt != null) _startRadioIfAllowed(releaseAt);
@@ -415,14 +421,14 @@ class _GamePageState extends ConsumerState<GamePage>
     // keepAlive 서비스 — 동기 할당해서 첫 프레임 전 dispose에도 안전.
     // ref.read는 initState에서 합법 (ref.watch만 금지).
     _backgroundService = ref.read(backgroundServiceProvider);
-    _recordNotifier = ref.read(playerGameRecordNotifierProvider.notifier);
+    _recordNotifier = ref.read(playerGameRecordProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // 진입 경로 여러 곳이 서버 팀을 라우트에만 싣는다(대기방 복귀·스플래시·홈·딥링크).
       // 좀비 방은 참가 정보에 로비 팀이 남아 있으므로 여기서 한 번 라우트 값으로 맞춘다.
       if (!mounted) return;
-      final participant = ref.read(gameParticipantNotifierProvider);
+      final participant = ref.read(gameParticipantProvider);
       if (participant != null && participant.team != widget.team) {
-        ref.read(gameParticipantNotifierProvider.notifier).setTeam(widget.team);
+        ref.read(gameParticipantProvider.notifier).setTeam(widget.team);
       }
       // 맞출 것이 없어도 true로 둔다 — false로 남으면 감염돼도 라우트 팀에 고정된다
       setState(() => _teamSynced = true);
@@ -438,7 +444,7 @@ class _GamePageState extends ConsumerState<GamePage>
         await _recordNotifier.begin(
           _gameId,
           startedAt: IsoTimestampParser.parse(
-            ref.read(gameParticipantNotifierProvider)?.gameStartTime,
+            ref.read(gameParticipantProvider)?.gameStartTime,
           ),
         );
       }
@@ -548,11 +554,11 @@ class _GamePageState extends ConsumerState<GamePage>
     // (loadMyArrests는 union 병합이라 만약의 겹침에도 신규 검거를 잃지 않는다.)
     // 복원 실패(저장소 I/O 예외)가 게임 초기화 전체를 막지 않도록 비치명 처리한다.
     // 빈 집합으로 시작 — _persistMyArrests의 영속화 실패 비치명 처리와 동일 철학.
-    if (ref.read(gameParticipantNotifierProvider)?.isEventGame ?? false) {
+    if (ref.read(gameParticipantProvider)?.isEventGame ?? false) {
       // 체포 순간에 받으면 사진이 늦게 뜬다. 입장 때 미리 받고, 기다리지는 않는다 (#657)
       unawaited(
         ref
-            .read(eventEvidenceNotifierProvider.notifier)
+            .read(eventEvidenceProvider.notifier)
             .prepare(
               _gameId,
               eventEvidenceUrlsFrom(
@@ -561,9 +567,7 @@ class _GamePageState extends ConsumerState<GamePage>
             ),
       );
       try {
-        await ref
-            .read(gameEventNotifierProvider.notifier)
-            .loadMyArrests(_gameId);
+        await ref.read(gameEventProvider.notifier).loadMyArrests(_gameId);
         if (!mounted) return;
       } catch (e) {
         debugPrint('[GamePage] ⚠️ 이벤트 검거 복원 실패(무시): $e');
@@ -608,13 +612,13 @@ class _GamePageState extends ConsumerState<GamePage>
   /// gameStartTime은 영원히 null이므로 participantInfo로 폴백 판단.
   void _ensureBackgroundInfrastructureForOngoingGame() {
     if (!mounted) return;
-    final gameEvent = ref.read(gameEventNotifierProvider);
+    final gameEvent = ref.read(gameEventProvider);
     if (gameEvent.isGameOver) return;
 
     // gameStartTime 우선순위:
     //   1) GameEventNotifier.gameStartTime (GAME_START 수신 시 세팅)
     //   2) participantInfo.gameStartTime (lobby/API 응답에 포함된 ISO 문자열)
-    final participantInfo = ref.read(gameParticipantNotifierProvider);
+    final participantInfo = ref.read(gameParticipantProvider);
     final participantStartTimeStr = participantInfo?.gameStartTime;
     final effectiveStartTime =
         gameEvent.gameStartTime ??
@@ -673,7 +677,7 @@ class _GamePageState extends ConsumerState<GamePage>
   void _startIntro({bool withRoleBanner = true}) {
     // 위치 권한을 다시 허용하면 _initGameConnections가 한 번 더 돈다 — 흐름은 한 번만 만든다
     if (widget.isDummy || _intro != null) return;
-    final info = ref.read(gameParticipantNotifierProvider);
+    final info = ref.read(gameParticipantProvider);
     final start = IsoTimestampParser.parse(info?.gameStartTime);
     if (start == null) return;
     final wait = info?.policeWaitMinutes ?? 0;
@@ -792,7 +796,7 @@ class _GamePageState extends ConsumerState<GamePage>
     final open =
         intro != null && (intro.showPoliceWait || intro.showRobberExplainer);
     if (open && !_sceneWasOpen) {
-      final message = ref.read(gameEventNotifierProvider).bannerMessage;
+      final message = ref.read(gameEventProvider).bannerMessage;
       if (message != null) _gameEventNotifier?.setBannerMessage(message);
     }
     _sceneWasOpen = open;
@@ -860,17 +864,17 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 게임 설정 API 보완 초기화
   ///
-  /// splash 재접속 등으로 [gameParticipantNotifierProvider] 상태가 없거나
+  /// splash 재접속 등으로 [gameParticipantProvider] 상태가 없거나
   /// 설정값이 누락된 경우 `GET /api/games/{gameId}` API로 보완합니다.
   /// 로비를 거친 정상 진입 경로에서는 이미 설정값이 있으므로 early return됩니다.
   Future<void> _initSettingsFromApiIfNeeded() async {
     if (widget.isDummy) return;
 
-    final info = ref.read(gameParticipantNotifierProvider);
+    final info = ref.read(gameParticipantProvider);
     if (info?.roundTimeMinutes != null) return; // 이미 초기화됨
 
     try {
-      final settings = await ref.read(
+      final settings = await ref.readFuture(
         fetchGameSettingsProvider(_gameId).future,
       );
       if (!mounted) return;
@@ -878,9 +882,9 @@ class _GamePageState extends ConsumerState<GamePage>
       final isEvent = settings.isEventGame || kEventGameDevOverride;
 
       // state가 null이면 (splash 재접속) 기본값으로 초기화
-      if (ref.read(gameParticipantNotifierProvider) == null) {
+      if (ref.read(gameParticipantProvider) == null) {
         ref
-            .read(gameParticipantNotifierProvider.notifier)
+            .read(gameParticipantProvider.notifier)
             .setGameInfo(
               gameId: _gameId,
               nickname: '',
@@ -892,7 +896,7 @@ class _GamePageState extends ConsumerState<GamePage>
       }
 
       ref
-          .read(gameParticipantNotifierProvider.notifier)
+          .read(gameParticipantProvider.notifier)
           .initFromLobby(
             participantId: widget.participantId,
             maxParticipants: settings.maxParticipants,
@@ -909,7 +913,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
       if (settings.gameStartTime != null) {
         ref
-            .read(gameParticipantNotifierProvider.notifier)
+            .read(gameParticipantProvider.notifier)
             .setGameStartTime(settings.gameStartTime!);
       }
     } catch (_) {
@@ -923,7 +927,7 @@ class _GamePageState extends ConsumerState<GamePage>
   DateTime? _computePoliceStartTime() {
     if (!GameTeam.isRobber(_team)) return null;
 
-    final info = ref.read(gameParticipantNotifierProvider);
+    final info = ref.read(gameParticipantProvider);
     final waitMinutes = info?.policeWaitMinutes;
     if (waitMinutes == null || waitMinutes <= 0) return null;
 
@@ -941,7 +945,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // 좀비 방은 서버가 채팅을 막는다 — 연결하지 않는다
     if (!_gameMode.allowsChat) return;
     final team = GameTeam.toLowerKey(_team);
-    _chatNotifier = ref.read(chatNotifierProvider.notifier);
+    _chatNotifier = ref.read(chatProvider.notifier);
 
     if (widget.isDummy) {
       _chatNotifier!.enableDummyMode(
@@ -956,7 +960,7 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 게임 이벤트 STOMP 연결
   void _connectGameEvents() {
     if (widget.isDummy) return;
-    _gameEventNotifier = ref.read(gameEventNotifierProvider.notifier);
+    _gameEventNotifier = ref.read(gameEventProvider.notifier);
     _gameEventNotifier!.setLocalParticipantId(widget.participantId);
     _gameEventDatasource = ref.read(gameEventStompDatasourceProvider);
     _gameEventNotifier!.connectAndSubscribe(
@@ -982,7 +986,7 @@ class _GamePageState extends ConsumerState<GamePage>
   void _sendGameStartSystemMessages() {
     // 재입장 감지: 게임 시작 후 20초 이상 경과했으면 스킵
     // (앱 재시작 시 인메모리 채팅 state가 초기화되므로 경과 시간으로 판단)
-    final participantInfo = ref.read(gameParticipantNotifierProvider);
+    final participantInfo = ref.read(gameParticipantProvider);
     final startTimeStr = participantInfo?.gameStartTime;
     if (startTimeStr != null) {
       final startTime = IsoTimestampParser.parse(startTimeStr);
@@ -1013,7 +1017,7 @@ class _GamePageState extends ConsumerState<GamePage>
       final message = messages[i];
       void send() {
         ref
-            .read(chatNotifierProvider.notifier)
+            .read(chatProvider.notifier)
             .addSystemMessage(gameId: _gameId, message: message);
         _gameEventNotifier?.setBannerMessage(message);
       }
@@ -1043,7 +1047,7 @@ class _GamePageState extends ConsumerState<GamePage>
   Future<void> _syncGameStateOnReconnect({int retryAttempt = 0}) async {
     _gameStateSyncRetryTimer?.cancel();
     if (widget.isDummy || !mounted || _isLeaving) return;
-    final eventState = ref.read(gameEventNotifierProvider);
+    final eventState = ref.read(gameEventProvider);
     if (eventState.isGameOver ||
         eventState.connectionState != StompConnectionState.connected) {
       return;
@@ -1062,7 +1066,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
     try {
       // sync 요청 직전 상태 snapshot — sync 창에 STOMP가 추가한 변화 추적용
-      final before = ref.read(gameEventNotifierProvider);
+      final before = ref.read(gameEventProvider);
       final arrestedBefore = before.arrestedParticipantIds;
       final escapedBefore = before.escapedParticipantIds;
 
@@ -1078,14 +1082,14 @@ class _GamePageState extends ConsumerState<GamePage>
       if (_gameMode.assignsTeamsAtStart) {
         final team = result.teamOf(widget.participantId);
         if (team != null) {
-          ref.read(gameEventNotifierProvider.notifier).adoptTeam(team);
+          ref.read(gameEventProvider.notifier).adoptTeam(team);
         }
       }
 
       // sync 요청~응답 사이에 STOMP가 반영한 ID delta 계산
       // HTTP 응답(서버 snapshot)은 요청 시점 기준이라, 그 동안 STOMP로 들어온
       // 신규 체포/탈옥을 덮어쓰지 않도록 delta를 별도로 추출해 layer한다.
-      final after = ref.read(gameEventNotifierProvider);
+      final after = ref.read(gameEventProvider);
       final stompNewArrests = after.arrestedParticipantIds.difference(
         arrestedBefore,
       );
@@ -1127,7 +1131,7 @@ class _GamePageState extends ConsumerState<GamePage>
           );
 
       ref
-          .read(gameEventNotifierProvider.notifier)
+          .read(gameEventProvider.notifier)
           .syncFromParticipants(
             arrestedIds: finalArrested,
             remainingThieves: remainingThieves,
@@ -1156,7 +1160,7 @@ class _GamePageState extends ConsumerState<GamePage>
       if (mounted && syncGeneration == _gameStateSyncGeneration) {
         _isGameStateSyncing = false;
         // 소켓이 살아 있어도 HTTP 조회만 일시 실패할 수 있다. 총 3회로 제한한다.
-        final latest = ref.read(gameEventNotifierProvider);
+        final latest = ref.read(gameEventProvider);
         if (!_isGameStateSynchronized &&
             retryAttempt < 2 &&
             !_isLeaving &&
@@ -1195,7 +1199,7 @@ class _GamePageState extends ConsumerState<GamePage>
     const maxWait = Duration(seconds: 15);
     final deadline = DateTime.now().add(maxWait);
     while (mounted && DateTime.now().isBefore(deadline)) {
-      final connState = ref.read(gameEventNotifierProvider).connectionState;
+      final connState = ref.read(gameEventProvider).connectionState;
       if (connState == StompConnectionState.connected) break;
       if (connState == StompConnectionState.error) return;
       await Future.delayed(const Duration(milliseconds: 300));
@@ -1219,13 +1223,13 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 서버는 게임 종료 순간 이미 받은 값으로 즉시 판정하므로 끝날 때가 아니라 게임 중에 보낸다.
   /// 이벤트 게임은 서버가 MVP를 판정하지 않으므로 보내지 않는다.
   void _maybePublishDistance() {
-    if (ref.read(gameParticipantNotifierProvider)?.isEventGame ?? false) return;
-    if (ref.read(gameEventNotifierProvider).connectionState !=
+    if (ref.read(gameParticipantProvider)?.isEventGame ?? false) return;
+    if (ref.read(gameEventProvider).connectionState !=
         StompConnectionState.connected) {
       return;
     }
     final now = DateTime.now();
-    final meters = ref.read(playerGameRecordNotifierProvider).distanceMeters;
+    final meters = ref.read(playerGameRecordProvider).distanceMeters;
     if (!shouldSendDistance(
       lastSentTime: _lastDistanceSentTime,
       now: now,
@@ -1275,7 +1279,7 @@ class _GamePageState extends ConsumerState<GamePage>
             )) {
               return;
             }
-            final gameState = ref.read(gameEventNotifierProvider);
+            final gameState = ref.read(gameEventProvider);
             if (gameState.connectionState != StompConnectionState.connected) {
               return;
             }
@@ -1328,16 +1332,15 @@ class _GamePageState extends ConsumerState<GamePage>
     _trackZoneWarning(pos);
     // 게임 종료 또는 체포 상태에서는 불필요
     if (_gameOverDialogShown) return;
-    final gameState = ref.read(gameEventNotifierProvider);
+    final gameState = ref.read(gameEventProvider);
     if (gameState.arrestedParticipantIds.contains(widget.participantId)) return;
 
-    final area = ref.read(gameAreaProvider(_gameId)).valueOrNull;
+    final area = ref.read(gameAreaProvider(_gameId)).value;
     if (area == null) return;
 
     // 원형/폴리곤 무관하게 shape.contains로 판정 (분기는 AreaShape 내부에 은닉)
-    final isOutside = !_judgedPlayground(
-      area,
-    ).contains(GeoPoint(latitude: pos.latitude, longitude: pos.longitude));
+    final isOutside = !_judgedPlayground(area)
+        .contains(GeoPoint(latitude: pos.latitude, longitude: pos.longitude));
     _zoneExitDetector.update(isOutside: isOutside);
   }
 
@@ -1349,13 +1352,12 @@ class _GamePageState extends ConsumerState<GamePage>
     if (!GameTeam.isRobber(_team) || _gameOverDialogShown || _isLeaving) {
       return;
     }
-    final eventState = ref.read(gameEventNotifierProvider);
+    final eventState = ref.read(gameEventProvider);
     final isJailed =
         !eventState.isGameOver &&
         shouldShowArrestLock(
           isRobber: true,
-          isEventGame:
-              ref.read(gameParticipantNotifierProvider)?.isEventGame ?? false,
+          isEventGame: ref.read(gameParticipantProvider)?.isEventGame ?? false,
           isArrested: eventState.arrestedParticipantIds.contains(
             widget.participantId,
           ),
@@ -1364,7 +1366,7 @@ class _GamePageState extends ConsumerState<GamePage>
           ),
         );
     if (!isJailed) return;
-    final area = ref.read(gameAreaProvider(_gameId)).valueOrNull;
+    final area = ref.read(gameAreaProvider(_gameId)).value;
     // 감옥 없는 방(술래잡기)은 자동 탈옥 판정 대상이 아니다
     final jail = area?.jail;
     if (area == null || jail == null) return;
@@ -1381,7 +1383,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
   Future<void> _requestAutoEscape() async {
     final result = await ref
-        .read(gameEventNotifierProvider.notifier)
+        .read(gameEventProvider.notifier)
         .escape(_gameId, widget.participantId);
     debugPrint('[자동탈옥] 요청 결과: ${result.name}');
     // 실패해도 입장 기록은 유지한다. 서버가 이미 풀었는지는 기존 동기화로 확인하고
@@ -1439,7 +1441,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // 체포 중에는 구역 이탈 경고를 켜지 않는다(_checkZoneExit와 같은 규칙).
     // 켜면 오른쪽 버튼 줄이 숨어 그 자리의 수감 버튼까지 사라진다.
     if (ref
-        .read(gameEventNotifierProvider)
+        .read(gameEventProvider)
         .arrestedParticipantIds
         .contains(widget.participantId)) {
       return;
@@ -1462,7 +1464,7 @@ class _GamePageState extends ConsumerState<GamePage>
       return;
     }
 
-    final currentState = ref.read(gameEventNotifierProvider);
+    final currentState = ref.read(gameEventProvider);
     if (currentState.isGameOver ||
         (currentState.connectionState != StompConnectionState.disconnected &&
             currentState.connectionState != StompConnectionState.error)) {
@@ -1493,10 +1495,10 @@ class _GamePageState extends ConsumerState<GamePage>
       onReconnect: () {
         // dispose 후 모달이 화면에 남은 경우 ref 접근 크래시 방지
         if (!mounted) return;
-        ref.read(gameEventNotifierProvider.notifier).manualReconnect();
+        ref.read(gameEventProvider.notifier).manualReconnect();
         // 두 채널 모두 사용자 한 번 탭으로 복구되도록 Chat도 같이 재연결
         if (_gameMode.allowsChat) {
-          ref.read(chatNotifierProvider.notifier).manualReconnect();
+          ref.read(chatProvider.notifier).manualReconnect();
         }
       },
     ).then((_) {
@@ -1510,7 +1512,7 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 현재 위치를 거리 무관하게 즉시 1회 전송
   Future<void> _sendPositionNow() async {
     if (ref
-        .read(gameEventNotifierProvider)
+        .read(gameEventProvider)
         .arrestedParticipantIds
         .contains(widget.participantId)) {
       return;
@@ -1559,7 +1561,7 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 맵 롱프레스 → 화면 좌표 변환 후 선택 카드 표시
   Future<void> _onMapLongPress(LatLng latLng) async {
     // 서버는 원래 구역 기준이라 줄어든 구역 밖 핑을 말없이 버린다 — 앱이 먼저 막는다 (#668)
-    final area = ref.read(gameAreaProvider(_gameId)).valueOrNull;
+    final area = ref.read(gameAreaProvider(_gameId)).value;
     if (_shrinkAt != null &&
         area != null &&
         !_judgedPlayground(area).contains(
@@ -1605,7 +1607,7 @@ class _GamePageState extends ConsumerState<GamePage>
     final latLng = _pendingPingLatLng;
     if (latLng == null) return;
     final ok = ref
-        .read(pingNotifierProvider.notifier)
+        .read(pingProvider.notifier)
         .addPing(
           type: type,
           latitude: latLng.latitude,
@@ -1678,7 +1680,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // 다이얼로그 열기 전 포커스 해제 — 다이얼로그 닫힘 시
     // 채팅 입력 TextField로 포커스가 복원되어 시트가 올라오는 현상 방지
     FocusScope.of(context).unfocus();
-    final info = ref.read(gameParticipantNotifierProvider);
+    final info = ref.read(gameParticipantProvider);
     final start =
         _introStartTime ?? IsoTimestampParser.parse(info?.gameStartTime);
     if (start == null) {
@@ -1884,9 +1886,9 @@ class _GamePageState extends ConsumerState<GamePage>
     }
     if (!mounted || gen != _shrinkGen) return;
     // 참가자 상태는 조회 뒤에 읽고, 앱을 다시 켜 아직 비어 있으면 조회값으로 채운다
-    final info = ref.read(gameParticipantNotifierProvider);
+    final info = ref.read(gameParticipantProvider);
     final inputs = resolveShrinkInputs(
-      eventStart: ref.read(gameEventNotifierProvider).gameStartTime,
+      eventStart: ref.read(gameEventProvider).gameStartTime,
       participantStart: info?.gameStartTime,
       participantRound: info?.roundTimeMinutes,
       participantWait: info?.policeWaitMinutes,
@@ -1918,9 +1920,7 @@ class _GamePageState extends ConsumerState<GamePage>
         ? null
         : Timer.periodic(const Duration(seconds: 1), (_) => _tickZoneWarning());
     // 잠금 화면 현황이 네트워크 없이 축소 여부를 알게 남긴다
-    ref
-        .read(gameParticipantNotifierProvider.notifier)
-        .setShrinkEnabled(at != null);
+    ref.read(gameParticipantProvider.notifier).setShrinkEnabled(at != null);
     if (at == null) {
       _drawArea(area);
       // 축소는 켜졌는데 시작 시각을 아직 못 받았다 — 원래 구역으로 판정하며 다시 조회한다 (DEC-0149)
@@ -1964,8 +1964,7 @@ class _GamePageState extends ConsumerState<GamePage>
     required bool enabled,
     required DateTime? start,
   }) async {
-    final isEvent =
-        ref.read(gameParticipantNotifierProvider)?.isEventGame ?? false;
+    final isEvent = ref.read(gameParticipantProvider)?.isEventGame ?? false;
     if (!enabled || isEvent || !GameTeam.isRobber(_team)) return null;
     final current = _warningFlow;
     final prevStart = _shrinkStart;
@@ -1988,7 +1987,7 @@ class _GamePageState extends ConsumerState<GamePage>
     _lastZonePosition = pos;
     final flow = _warningFlow;
     if (flow == null) return;
-    final area = ref.read(gameAreaProvider(_gameId)).valueOrNull;
+    final area = ref.read(gameAreaProvider(_gameId)).value;
     final eligible = _zoneWarningEligible(area);
     // "플레이그라운드를 벗어났어요" 배너(_checkZoneExit)와 같은 판정 — 배너가 떠 있는데 숫자가
     // 멈춰 있으면 이상하다(실기기). GPS 오차로 경계에서 잠깐 쌓이는 시간은 60초·3분 누적에 비해 작다.
@@ -2008,7 +2007,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 수감·종료 동안은 세지 않는다 — 탈옥 직후 수감 시간이 한꺼번에 더해지지 않게
   bool _zoneWarningEligible(GameAreaEntity? area) {
-    final gameState = ref.read(gameEventNotifierProvider);
+    final gameState = ref.read(gameEventProvider);
     return area != null &&
         !_gameOverDialogShown &&
         !gameState.isGameOver &&
@@ -2019,7 +2018,7 @@ class _GamePageState extends ConsumerState<GamePage>
   void _tickZoneWarning() {
     final flow = _warningFlow;
     if (!mounted || flow == null) return;
-    final area = ref.read(gameAreaProvider(_gameId)).valueOrNull;
+    final area = ref.read(gameAreaProvider(_gameId)).value;
     final now = clock.now();
     _afterZoneWarningStep(
       flow,
@@ -2050,7 +2049,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
   Future<void> _requestForceArrest(ZoneWarningFlow flow) async {
     final result = await ref
-        .read(gameEventNotifierProvider.notifier)
+        .read(gameEventProvider.notifier)
         .forceArrest(_gameId);
     flow.onForceArrestResult(result);
     if (result == ForceArrestResult.retry) return;
@@ -2162,9 +2161,9 @@ class _GamePageState extends ConsumerState<GamePage>
         ? l10n.gameShrinkFinalNotice
         : l10n.gameShrinkNotice(state.stage);
     ref
-        .read(chatNotifierProvider.notifier)
+        .read(chatProvider.notifier)
         .addSystemMessage(gameId: _gameId, message: message);
-    ref.read(gameEventNotifierProvider.notifier).setBannerMessage(message);
+    ref.read(gameEventProvider.notifier).setBannerMessage(message);
     if (!_appVisible) {
       unawaited(
         LocalNotificationsService.instance().showNotification(
@@ -2197,9 +2196,9 @@ class _GamePageState extends ConsumerState<GamePage>
         LatLng(center.latitude, center.longitude),
         radius,
       ).reversed.toList(),
-      polygon: (points) => [
-        for (final p in points) LatLng(p.latitude, p.longitude),
-      ].reversed.toList(),
+      polygon: (points) =>
+          [for (final p in points) LatLng(p.latitude, p.longitude)].reversed
+              .toList(),
     );
 
     return {
@@ -2234,7 +2233,7 @@ class _GamePageState extends ConsumerState<GamePage>
     if (!_gameMode.revealsBothTeams) return;
     final map = _googleMapKey.currentState;
     if (map == null) return;
-    final state = ref.read(gameEventNotifierProvider);
+    final state = ref.read(gameEventProvider);
     final myTeam = _team;
     final isPolice = GameTeam.isPolice(myTeam);
     final serverRadius = visionRadiusFor(
@@ -2310,7 +2309,7 @@ class _GamePageState extends ConsumerState<GamePage>
       // 안개는 지금 그려진(줄어드는 중인) 구역 안에만 깐다(#759)
       zone:
           _drawnShrinkCircle ??
-          ref.read(gameAreaProvider(_gameId)).valueOrNull?.playground,
+          ref.read(gameAreaProvider(_gameId)).value?.playground,
       opacity: frame?.opacity ?? 1,
     );
     if (!_visionAnimator.isAnimatingAt(now)) {
@@ -2327,7 +2326,7 @@ class _GamePageState extends ConsumerState<GamePage>
   /// [drawn]이면 지도에 그려진(줄어드는 중인) 원, 아니면 지금 시각의 판정 원.
   /// 축소가 없거나 원이 아니면 1.
   double _zoneRatio({required bool drawn}) {
-    final area = ref.read(gameAreaProvider(_gameId)).valueOrNull;
+    final area = ref.read(gameAreaProvider(_gameId)).value;
     if (area?.playground case final CircleShape start?) {
       final current = drawn ? _drawnShrinkCircle : _judgedPlayground(area!);
       if (current case final CircleShape now? when start.radiusInMeters > 0) {
@@ -2361,8 +2360,8 @@ class _GamePageState extends ConsumerState<GamePage>
     // STOMP 구독 즉시 해제 (늦게 도달하는 이벤트 차단).
     // disconnect()는 시각 상태(arrestedParticipantIds 등)를 보존하므로,
     // 참가자 목록 오버레이는 마지막 체포 스냅샷을 유지한다.
-    ref.read(chatNotifierProvider.notifier).disconnectChat();
-    ref.read(gameEventNotifierProvider.notifier).disconnect();
+    ref.read(chatProvider.notifier).disconnectChat();
+    ref.read(gameEventProvider.notifier).disconnect();
     // 혹시 열려있는 다른 팝업/다이얼로그 모두 닫기
     if (mounted) {
       Navigator.of(context).popUntil((route) => route is! PopupRoute);
@@ -2451,7 +2450,7 @@ class _GamePageState extends ConsumerState<GamePage>
     final l10n = AppLocalizations.of(context);
     try {
       // ① 서버 퇴장 먼저 await
-      await ref.read(leaveGameProvider(_gameId).future);
+      await ref.readFuture(leaveGameProvider(_gameId).future);
     } catch (e) {
       debugPrint('[GamePage] ⚠️ 퇴장 API 실패: $e');
       _isLeaving = false;
@@ -2459,7 +2458,7 @@ class _GamePageState extends ConsumerState<GamePage>
       // 클라이언트 실패 사이 서버가 (마지막 플레이어 몰수 등으로) 게임을 종료했을 수 있다.
       // await 창에서 도착한 GAME_OVER를 _isLeaving 가드가 한 번 삼켰으므로,
       // 이미 종료 상태면 정상 결과창으로 복구한다(소켓 정리는 _showGameOverDialog가 수행).
-      final eventState = ref.read(gameEventNotifierProvider);
+      final eventState = ref.read(gameEventProvider);
       if (eventState.isGameOver) {
         _showGameOverDialog(eventState.winnerTeam, eventState.gameOverReason);
         return;
@@ -2477,7 +2476,7 @@ class _GamePageState extends ConsumerState<GamePage>
     if (!mounted) return;
 
     // ② 로컬 참가자 상태 clear (게임 종료 홈경로와 동일)
-    ref.read(gameParticipantNotifierProvider.notifier).clear();
+    ref.read(gameParticipantProvider.notifier).clear();
 
     // ③ 소켓/위치/채팅 정리 — 게임 종료와 동일 cleanup 재사용
     _prepareGameOverPresentation();
@@ -2493,7 +2492,7 @@ class _GamePageState extends ConsumerState<GamePage>
   void _requestLeaveGameSilently(int gameId) {
     unawaited(
       ref
-          .read(leaveGameProvider(gameId).future)
+          .readFuture(leaveGameProvider(gameId).future)
           .then<void>(
             (_) => debugPrint('[GamePage] ✅ 게임 종료 후 퇴장 완료'),
             onError: (Object e, StackTrace st) {
@@ -2517,8 +2516,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // await 뒤에는 GamePage가 dispose됐을 수 있어 ref를 미리 확보한다
     final adService = ref.read(adServiceProvider);
     final reviewService = ref.read(reviewPromptServiceProvider);
-    final isEventGame =
-        ref.read(gameParticipantNotifierProvider)?.isEventGame ?? false;
+    final isEventGame = ref.read(gameParticipantProvider)?.isEventGame ?? false;
 
     final isForfeit =
         reason == GameResultReason.policeForfeited ||
@@ -2592,7 +2590,7 @@ class _GamePageState extends ConsumerState<GamePage>
     _gameOverDialogShown = true;
 
     // GAME_OVER 이벤트 state에서 gameResultId 캡처.
-    final gameResultId = ref.read(gameEventNotifierProvider).gameResultId;
+    final gameResultId = ref.read(gameEventProvider).gameResultId;
 
     _prepareGameOverPresentation();
 
@@ -2604,7 +2602,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
     // game_over 퍼널 이벤트 (_gameOverDialogShown 가드 직후라 게임당 1회 보장)
     // winnerTeam이 null이면 승패 미상이므로 lose로 오기록하지 않고 unknown으로 분류
-    final gameStartTime = ref.read(gameEventNotifierProvider).gameStartTime;
+    final gameStartTime = ref.read(gameEventProvider).gameStartTime;
     final gameOverResult = winnerTeam == null
         ? 'unknown'
         : (winnerTeam == _team ? 'win' : 'lose');
@@ -2653,8 +2651,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // 1단계: 게임 종료 알림 + 팀 MVP 공개 (DEC-0093 ⑤).
     // MVP가 없으면(이전 서버·이벤트 게임·조회 실패) 예전 팝업처럼 3초 뒤 닫힌다.
     // 결과는 위에서 사전 트리거한 같은 provider Future를 넘긴다(keepAlive 캐시).
-    final isEventGame =
-        ref.read(gameParticipantNotifierProvider)?.isEventGame ?? false;
+    final isEventGame = ref.read(gameParticipantProvider)?.isEventGame ?? false;
     await GameOverIntroModal.show(
       context: context,
       isDarkMode: _isDarkMode,
@@ -2671,15 +2668,15 @@ class _GamePageState extends ConsumerState<GamePage>
     final gameId = int.tryParse(widget.sessionId);
 
     // 이벤트 모드: 서버 통계 대신 로컬 검거 카운트 + 증거 보드.
-    if (ref.read(gameParticipantNotifierProvider)?.isEventGame ?? false) {
+    if (ref.read(gameParticipantProvider)?.isEventGame ?? false) {
       final arrestCount = ref
-          .read(gameEventNotifierProvider)
+          .read(gameEventProvider)
           .myArrestedRobberIds
           .length;
       await EventResultBoard.show(
         context: context,
         arrestCount: arrestCount,
-        evidence: ref.read(eventEvidenceNotifierProvider),
+        evidence: ref.read(eventEvidenceProvider),
         onGoHome: () {
           if (GameOverGuard.shouldSkipDialogCallback(isMounted: mounted)) {
             return;
@@ -2688,7 +2685,7 @@ class _GamePageState extends ConsumerState<GamePage>
               gameId != null) {
             _requestLeaveGameSilently(gameId);
           }
-          ref.read(gameParticipantNotifierProvider.notifier).clear();
+          ref.read(gameParticipantProvider.notifier).clear();
           _exitGameAfterAd(choice: 'home', destination: _homeAfterGameExit);
         },
       );
@@ -2716,12 +2713,12 @@ class _GamePageState extends ConsumerState<GamePage>
             gameId != null) {
           _requestLeaveGameSilently(gameId);
         }
-        ref.read(gameParticipantNotifierProvider.notifier).clear();
+        ref.read(gameParticipantProvider.notifier).clear();
         _exitGameAfterAd(choice: 'home', destination: _homeAfterGameExit);
       },
       onRematch: () {
         if (GameOverGuard.shouldSkipDialogCallback(isMounted: mounted)) return;
-        ref.read(gameParticipantNotifierProvider.notifier).clear();
+        ref.read(gameParticipantProvider.notifier).clear();
         _exitGameAfterAd(
           choice: 'rematch',
           destination: RoutePaths.waitingRoomWithId(widget.sessionId),
@@ -2732,7 +2729,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 이 게임의 모드 — 역할 표기 단일 소스(GameParticipantInfo)
   GameMode get _gameMode =>
-      ref.read(gameParticipantNotifierProvider)?.gameMode ??
+      ref.read(gameParticipantProvider)?.gameMode ??
       _lastSeen?.mode ??
       GameMode.copsAndRobbers;
 
@@ -2784,12 +2781,12 @@ class _GamePageState extends ConsumerState<GamePage>
             gameId != null) {
           _requestLeaveGameSilently(gameId);
         }
-        ref.read(gameParticipantNotifierProvider.notifier).clear();
+        ref.read(gameParticipantProvider.notifier).clear();
         _exitGameAfterAd(choice: 'home', destination: _homeAfterGameExit);
       },
       onConfirm: () {
         if (GameOverGuard.shouldSkipDialogCallback(isMounted: mounted)) return;
-        ref.read(gameParticipantNotifierProvider.notifier).clear();
+        ref.read(gameParticipantProvider.notifier).clear();
         _exitGameAfterAd(
           choice: 'rematch',
           destination: RoutePaths.waitingRoomWithId(widget.sessionId),
@@ -2813,7 +2810,7 @@ class _GamePageState extends ConsumerState<GamePage>
       return;
     }
 
-    final chatState = ref.read(chatNotifierProvider).connectionState;
+    final chatState = ref.read(chatProvider).connectionState;
     if (_gameMode.allowsChat &&
         chatState != StompConnectionState.connected &&
         chatState != StompConnectionState.connecting) {
@@ -2821,7 +2818,7 @@ class _GamePageState extends ConsumerState<GamePage>
       _chatNotifier?.connectAndSubscribe(gameId: _gameId, team: team);
     }
 
-    final gameEventState = ref.read(gameEventNotifierProvider).connectionState;
+    final gameEventState = ref.read(gameEventProvider).connectionState;
     if (gameEventState == StompConnectionState.connected &&
         !_isGameStateSyncing &&
         !_isGameStateSynchronized) {
@@ -2894,7 +2891,7 @@ class _GamePageState extends ConsumerState<GamePage>
         debugPrint('[GamePage] WAITING 감지 → 로비 이동');
         // 다시하기와 같이 참가 정보를 비운다 — 이전 판 시작 시각이 남으면 좀비 대기방이 어둡게 뜬다.
         // 대기방은 비어 있으면 setGameInfo로 다시 채운다
-        ref.read(gameParticipantNotifierProvider.notifier).clear();
+        ref.read(gameParticipantProvider.notifier).clear();
         context.go(RoutePaths.waitingRoomWithId(info.gameId.toString()));
       } else {
         debugPrint('[GamePage] IN_PROGRESS → 현재 화면 유지');
@@ -2910,16 +2907,13 @@ class _GamePageState extends ConsumerState<GamePage>
   @override
   Widget build(BuildContext context) {
     // 내 팀이 바뀌면(진입 맞춤·감염) 다시 그린다 — 화면 곳곳이 _team을 읽는다
-    ref.watch(gameParticipantNotifierProvider.select((i) => i?.team));
-    final seen = ref.read(gameParticipantNotifierProvider);
+    ref.watch(gameParticipantProvider.select((i) => i?.team));
+    final seen = ref.read(gameParticipantProvider);
     if (seen != null) _lastSeen = (team: seen.team, mode: seen.gameMode);
 
     // 감염: 생존자 → 좀비. 진입 맞춤(setTeam(widget.team))이 끝나기 전의 변화는 감염이 아니다 —
     // 로비 팀이 남은 채 좀비로 뽑혀 들어온 사람에게 역할 공개를 지우고 지직거림을 틀게 된다.
-    ref.listen(gameParticipantNotifierProvider.select((i) => i?.team), (
-      prev,
-      next,
-    ) {
+    ref.listen(gameParticipantProvider.select((i) => i?.team), (prev, next) {
       if (!mounted) return;
       // 팀이 바뀌면 같은 편·시야 반경이 바뀐다 (좀비 모드에서만 동작)
       _refreshVision();
@@ -2929,7 +2923,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
     // resumed 복귀 시 게임 종료 여부 확인
     ref.listen(lifecycleStateProvider, (_, next) {
-      if (next.valueOrNull == AppLifecycleState.resumed) {
+      if (next.value == AppLifecycleState.resumed) {
         _checkGameStatusOnResume();
         _reconnectSocketsIfNeeded();
       }
@@ -2940,7 +2934,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // 이미 켜진 진동 타이머와 시각 신호 플래그는 ArrestLockOverlay 위에 잔존하므로
     // 여기서 명시적으로 정리한다.
     ref.listen(
-      gameEventNotifierProvider.select(
+      gameEventProvider.select(
         (s) => (
           revision: s.localArrestRevision,
           isArrested: s.arrestedParticipantIds.contains(widget.participantId),
@@ -2965,7 +2959,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // 수감이 시작되거나 풀리면 자동 탈옥 기록을 새로 시작한다(스펙 5장).
     // localArrestRevision은 연결이 끊길 때도 오르므로 기준으로 쓰지 않는다.
     ref.listen(
-      gameEventNotifierProvider.select(
+      gameEventProvider.select(
         (s) =>
             s.arrestedParticipantIds.contains(widget.participantId) &&
             !s.escapedParticipantIds.contains(widget.participantId),
@@ -2978,7 +2972,7 @@ class _GamePageState extends ConsumerState<GamePage>
     );
 
     // 게임 이벤트 감지 → 게임 종료 다이얼로그
-    ref.listen(gameEventNotifierProvider, (prev, next) {
+    ref.listen(gameEventProvider, (prev, next) {
       if (_isLeaving) return;
       if (!(prev?.isGameOver ?? false) && next.isGameOver) {
         _policeReleaseTimer?.cancel();
@@ -2991,7 +2985,7 @@ class _GamePageState extends ConsumerState<GamePage>
     });
 
     ref.listen(
-      gameEventNotifierProvider.select((s) => s.policeCount),
+      gameEventProvider.select((s) => s.policeCount),
       (_, _) => _onPoliceCountChanged(),
     );
 
@@ -3016,14 +3010,14 @@ class _GamePageState extends ConsumerState<GamePage>
     }
 
     // 게임 이벤트 → 전체채팅 시스템 메시지 주입 (chat feature와 game feature를 중재)
-    ref.listen(gameEventNotifierProvider.select((s) => s.policeMoveStartTime), (
+    ref.listen(gameEventProvider.select((s) => s.policeMoveStartTime), (
       prev,
       next,
     ) {
       if (next != null && next != _lastHandledPoliceMove) {
         _lastHandledPoliceMove = next;
         ref
-            .read(chatNotifierProvider.notifier)
+            .read(chatProvider.notifier)
             .addSystemMessage(
               gameId: _gameId,
               message: resolveGameEventMessage(
@@ -3037,29 +3031,29 @@ class _GamePageState extends ConsumerState<GamePage>
       }
     });
 
-    ref.listen(
-      gameEventNotifierProvider.select((s) => s.lastLocationRevealTime),
-      (prev, next) {
-        if (next != null && next != _lastHandledLocationReveal) {
-          _lastHandledLocationReveal = next;
-          ref
-              .read(chatNotifierProvider.notifier)
-              .addSystemMessage(
-                gameId: _gameId,
-                message: resolveGameEventMessage(
-                  AppLocalizations.of(context),
-                  GameEventMessageKey.locationReveal,
-                  null,
-                  _gameMode,
-                ),
-              );
-        }
-      },
-    );
+    ref.listen(gameEventProvider.select((s) => s.lastLocationRevealTime), (
+      prev,
+      next,
+    ) {
+      if (next != null && next != _lastHandledLocationReveal) {
+        _lastHandledLocationReveal = next;
+        ref
+            .read(chatProvider.notifier)
+            .addSystemMessage(
+              gameId: _gameId,
+              message: resolveGameEventMessage(
+                AppLocalizations.of(context),
+                GameEventMessageKey.locationReveal,
+                null,
+                _gameMode,
+              ),
+            );
+      }
+    });
 
     // 체포 이벤트 → 전체채팅 시스템 메시지 (닉네임을 selector에 포함하여 atomic 보장)
     ref.listen(
-      gameEventNotifierProvider.select(
+      gameEventProvider.select(
         (s) => (
           s.arrestEventCount,
           s.lastArrestNickname,
@@ -3075,7 +3069,7 @@ class _GamePageState extends ConsumerState<GamePage>
           final robber =
               robberNick ?? roleLabel(l10n, _gameMode, isPolice: false);
           ref
-              .read(chatNotifierProvider.notifier)
+              .read(chatProvider.notifier)
               .addSystemMessage(
                 gameId: _gameId,
                 // 구역 밖 강제 체포는 잡은 경찰이 없다 (#668)
@@ -3103,17 +3097,14 @@ class _GamePageState extends ConsumerState<GamePage>
 
     // 이벤트 모드 — 내 검거 성공(STOMP ARREST 수신, 스펙 §3) 시 증거 공개 다이얼로그.
     // HTTP 응답이 아니라 ARREST 수신을 트리거로 삼아 네트워크 불안정에도 정확히 노출.
-    ref.listen(gameEventNotifierProvider.select((s) => s.myArrestSeq), (
-      prev,
-      next,
-    ) {
+    ref.listen(gameEventProvider.select((s) => s.myArrestSeq), (prev, next) {
       if (next > _lastHandledMyArrestSeq && mounted) {
         _lastHandledMyArrestSeq = next;
-        final s = ref.read(gameEventNotifierProvider);
+        final s = ref.read(gameEventProvider);
         EventArrestSuccessDialog.show(
           context: context,
           evidenceIndex: s.myArrestedRobberIds.length,
-          evidence: ref.read(eventEvidenceNotifierProvider),
+          evidence: ref.read(eventEvidenceProvider),
           robberNickname:
               s.lastMyArrestNickname ??
               roleLabel(
@@ -3126,14 +3117,14 @@ class _GamePageState extends ConsumerState<GamePage>
     });
 
     // 탈옥 이벤트 → 전체채팅 시스템 메시지 (STOMP 확정 카운터 기반 dedup)
-    ref.listen(gameEventNotifierProvider.select((s) => s.escapeEventCount), (
+    ref.listen(gameEventProvider.select((s) => s.escapeEventCount), (
       prev,
       next,
     ) {
       if (next > _lastHandledEscapeCount) {
         _lastHandledEscapeCount = next;
         ref
-            .read(chatNotifierProvider.notifier)
+            .read(chatProvider.notifier)
             .addSystemMessage(
               gameId: _gameId,
               message: AppLocalizations.of(context).gameEventEscapeNotice,
@@ -3142,20 +3133,20 @@ class _GamePageState extends ConsumerState<GamePage>
     });
 
     final bannerMessage = ref.watch(
-      gameEventNotifierProvider.select((s) => s.bannerMessage),
+      gameEventProvider.select((s) => s.bannerMessage),
     );
 
     final isEventGame = ref.watch(
-      gameParticipantNotifierProvider.select((p) => p?.isEventGame ?? false),
+      gameParticipantProvider.select((p) => p?.isEventGame ?? false),
     );
     final l10n = AppLocalizations.of(context);
     final isArrested = ref.watch(
-      gameEventNotifierProvider.select(
+      gameEventProvider.select(
         (s) => s.arrestedParticipantIds.contains(widget.participantId),
       ),
     );
     final isEscaped = ref.watch(
-      gameEventNotifierProvider.select(
+      gameEventProvider.select(
         (s) => s.escapedParticipantIds.contains(widget.participantId),
       ),
     );
@@ -3178,7 +3169,7 @@ class _GamePageState extends ConsumerState<GamePage>
         : null;
 
     // 연결 성공 시 게임 상태 동기화 + 도둑 팀 위치 즉시 재전송 / 끊김 시 재연결 모달 처리
-    ref.listen(gameEventNotifierProvider.select((s) => s.connectionState), (
+    ref.listen(gameEventProvider.select((s) => s.connectionState), (
       prev,
       next,
     ) {
@@ -3228,7 +3219,7 @@ class _GamePageState extends ConsumerState<GamePage>
       if (didDisconnect) _showReconnectModalIfNeeded();
     });
 
-    ref.listen(gameEventNotifierProvider.select((s) => s.robberLocations), (
+    ref.listen(gameEventProvider.select((s) => s.robberLocations), (
       prev,
       next,
     ) {
@@ -3239,7 +3230,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
     // 좀비 모드: 공개 위치·팀(감염 반영)·시야 반경이 바뀌면 다시 거른다
     ref.listen(
-      gameEventNotifierProvider.select(
+      gameEventProvider.select(
         (s) => (
           s.robberLocations,
           s.revealedTeams,
@@ -3274,22 +3265,19 @@ class _GamePageState extends ConsumerState<GamePage>
     });
 
     // 시작 시각을 늦게 받았거나 방장이 다시 시작하면 축소 시계를 새 시작 시각으로 다시 만든다
-    ref.listen(gameEventNotifierProvider.select((s) => s.gameStartTime), (
-      prev,
-      next,
-    ) {
-      final area = ref.read(gameAreaProvider(_gameId)).valueOrNull;
+    ref.listen(gameEventProvider.select((s) => s.gameStartTime), (prev, next) {
+      final area = ref.read(gameAreaProvider(_gameId)).value;
       if (next != null && next != _shrinkStart && area != null) {
         unawaited(_setUpShrink(area));
       }
     });
 
     // 핑 provider 생존 유지(autoDispose) — 2.5초 타이머 도중 dispose 방지
-    ref.watch(pingNotifierProvider);
+    ref.watch(pingProvider);
     // 잠금 화면 현황 컨트롤러 생존 유지 — 게임 화면 수명 동안만 현황을 보낸다.
     // 더미 게임은 서버 게임이 아니라 보내지 않는다.
     if (!widget.isDummy) ref.watch(lockScreenStatusControllerProvider);
-    ref.listen(pingNotifierProvider, (prev, next) {
+    ref.listen(pingProvider, (prev, next) {
       _googleMapKey.currentState?.updatePingMarkers(next, isDark: _isDarkMode);
     });
 
@@ -3303,7 +3291,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
     final playgroundCenter = ref
         .watch(gameAreaProvider(_gameId))
-        .valueOrNull
+        .value
         ?.playground
         .centroid;
     final bottomInset = MediaQuery.of(context).viewPadding.bottom;
@@ -3846,9 +3834,8 @@ class _GamePageState extends ConsumerState<GamePage>
                 child: InfectionAlarmOverlay(
                   progress: _infectionAlarm,
                   tapeTop: AppLocalizations.of(context).startAlarmTapeTopZombie,
-                  tapeBottom: AppLocalizations.of(
-                    context,
-                  ).startAlarmTapeBottomZombie,
+                  tapeBottom: AppLocalizations.of(context)
+                      .startAlarmTapeBottomZombie,
                   // 게임 화면은 한 장이라 스며드는 구간이 없다
                   seepNoise: false,
                 ),
@@ -3892,7 +3879,7 @@ class _GamePageState extends ConsumerState<GamePage>
               Navigator.pop(context);
               debugPrint('[GamePage][DEBUG] ❌ 재연결 실패 시뮬레이션 (error 상태)');
               ref
-                  .read(gameEventNotifierProvider.notifier)
+                  .read(gameEventProvider.notifier)
                   .debugForceReconnectExhausted();
             },
           ),
@@ -3964,7 +3951,7 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 무전 identity(참가자 ID 문자열) → 닉네임. 목록을 못 받았으면 빈 맵(알약은 "경찰"로)
   Map<String, String> _policeNicknames() {
     final police =
-        ref.watch(fetchGameParticipantsProvider(_gameId)).valueOrNull?.police ??
+        ref.watch(fetchGameParticipantsProvider(_gameId)).value?.police ??
         const [];
     return {
       for (final participant in police)
@@ -3974,7 +3961,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
   Widget _buildChatButton() {
     final unreadCount = ref.watch(
-      chatNotifierProvider.select(
+      chatProvider.select(
         (state) => state.unreadAllCount + state.unreadTeamCount,
       ),
     );
@@ -4006,12 +3993,9 @@ class _GamePageState extends ConsumerState<GamePage>
   void _showEvidenceBoard() {
     final l10n = AppLocalizations.of(context);
     EventResultBoard.show(
-      evidence: ref.read(eventEvidenceNotifierProvider),
+      evidence: ref.read(eventEvidenceProvider),
       context: context,
-      arrestCount: ref
-          .read(gameEventNotifierProvider)
-          .myArrestedRobberIds
-          .length,
+      arrestCount: ref.read(gameEventProvider).myArrestedRobberIds.length,
       title: l10n.gameEventProgressTitle,
       buttonText: l10n.buttonClose,
       onGoHome: () => Navigator.of(context).pop(),
@@ -4112,8 +4096,8 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 경찰: QR 스캐너를 열어 도둑을 체포
   Future<void> _openQrScanner() async {
-    final gameEventState = ref.read(gameEventNotifierProvider);
-    final participantInfo = ref.read(gameParticipantNotifierProvider);
+    final gameEventState = ref.read(gameEventProvider);
+    final participantInfo = ref.read(gameParticipantProvider);
 
     // 경찰 대기 시간 가드
     if (!gameEventState.canPoliceArrest(participantInfo: participantInfo)) {
@@ -4123,9 +4107,8 @@ class _GamePageState extends ConsumerState<GamePage>
           _gameMode,
           classic: AppLocalizations.of(context).errorCannotArrestDuringWait,
           tag: AppLocalizations.of(context).errorCannotArrestDuringWaitTag,
-          zombie: AppLocalizations.of(
-            context,
-          ).errorCannotArrestDuringWaitZombie,
+          zombie: AppLocalizations.of(context)
+              .errorCannotArrestDuringWaitZombie,
         ),
       );
       return;
@@ -4143,9 +4126,8 @@ class _GamePageState extends ConsumerState<GamePage>
               _gameMode,
               classic: AppLocalizations.of(context).qrScannerWantedRobberTitle,
               tag: AppLocalizations.of(context).qrScannerWantedRobberTitleTag,
-              zombie: AppLocalizations.of(
-                context,
-              ).qrScannerWantedRobberTitleZombie,
+              zombie: AppLocalizations.of(context)
+                  .qrScannerWantedRobberTitleZombie,
             ),
             onParse: QrPayload.tryParse,
           ),
@@ -4167,12 +4149,11 @@ class _GamePageState extends ConsumerState<GamePage>
 
     final participantId = payload.participantId;
 
-    final isEvent =
-        ref.read(gameParticipantNotifierProvider)?.isEventGame ?? false;
+    final isEvent = ref.read(gameParticipantProvider)?.isEventGame ?? false;
     if (isEvent) {
       // 이벤트 모드: 내가 이미 검거한 운영진이면 차단
       if (ref
-          .read(gameEventNotifierProvider)
+          .read(gameEventProvider)
           .myArrestedRobberIds
           .contains(participantId)) {
         AppSnackbar.show(
@@ -4189,7 +4170,7 @@ class _GamePageState extends ConsumerState<GamePage>
       }
       // 체포 요청만 전송. 카운트·증거 다이얼로그는 STOMP ARREST 수신 시 처리(스펙 §3).
       final ok = await ref
-          .read(gameEventNotifierProvider.notifier)
+          .read(gameEventProvider.notifier)
           .requestEventArrest(_gameId, participantId);
       if (!ok && mounted) {
         AppSnackbar.show(
@@ -4199,9 +4180,8 @@ class _GamePageState extends ConsumerState<GamePage>
             classic: AppLocalizations.of(context).errorEventArrestRequestFailed,
             tag: AppLocalizations.of(context).errorEventArrestRequestFailedTag,
             // 좀비 모드에서는 이 화면이 없다
-            zombie: AppLocalizations.of(
-              context,
-            ).errorEventArrestRequestFailedTag,
+            zombie: AppLocalizations.of(context)
+                .errorEventArrestRequestFailedTag,
           ),
         );
       }
@@ -4211,12 +4191,8 @@ class _GamePageState extends ConsumerState<GamePage>
     // --- 이하 기존 일반 모드 로직(전역 arrestedParticipantIds 기반) ---
 
     // 이미 체포된 도둑 체크
-    final arrestedIds = ref
-        .read(gameEventNotifierProvider)
-        .arrestedParticipantIds;
-    final escapedIds = ref
-        .read(gameEventNotifierProvider)
-        .escapedParticipantIds;
+    final arrestedIds = ref.read(gameEventProvider).arrestedParticipantIds;
+    final escapedIds = ref.read(gameEventProvider).escapedParticipantIds;
     if (arrestedIds.contains(participantId) &&
         !escapedIds.contains(participantId)) {
       AppSnackbar.show(
@@ -4233,9 +4209,7 @@ class _GamePageState extends ConsumerState<GamePage>
     }
 
     // QR 스캔 = 대면 확인 완료 → 즉시 체포
-    ref
-        .read(gameEventNotifierProvider.notifier)
-        .arrestRobber(_gameId, participantId);
+    ref.read(gameEventProvider.notifier).arrestRobber(_gameId, participantId);
   }
 
   /// 도둑: 자신의 QR 코드 표시
@@ -4260,9 +4234,9 @@ class _GamePageState extends ConsumerState<GamePage>
     final notifications = ref.watch(chatNotificationEnabledProvider);
     // ref.watch는 항상 무조건 호출해야 Riverpod 구독이 올바르게 등록됨
     final stompGameStartTime = ref.watch(
-      gameEventNotifierProvider.select((s) => s.gameStartTime),
+      gameEventProvider.select((s) => s.gameStartTime),
     );
-    final participantInfo = ref.watch(gameParticipantNotifierProvider);
+    final participantInfo = ref.watch(gameParticipantProvider);
     final participantStartTime = IsoTimestampParser.parse(
       participantInfo?.gameStartTime,
     );
@@ -4284,9 +4258,7 @@ class _GamePageState extends ConsumerState<GamePage>
               child: PreviousButton(
                 onPressed: () {
                   if (_showChat) {
-                    ref
-                        .read(chatNotifierProvider.notifier)
-                        .updateSheetExpanded(false);
+                    ref.read(chatProvider.notifier).updateSheetExpanded(false);
                   }
                   setState(() {
                     _showChat = false;
@@ -4332,7 +4304,7 @@ class _GamePageState extends ConsumerState<GamePage>
               ref.read(chatNotificationEnabledProvider.notifier).state =
                   !notifications;
               if (notifications) {
-                ref.read(chatNotifierProvider.notifier).dismissPreview();
+                ref.read(chatProvider.notifier).dismissPreview();
               }
             },
             isDark: _isDarkMode,

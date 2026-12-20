@@ -218,13 +218,12 @@ Future<void> _pumpOverlay(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        gameParticipantNotifierProvider.overrideWith(
+        gameParticipantProvider.overrideWith(
           () => _TestGameParticipantNotifier(_gameInfoFor(gameMode)),
         ),
-        gameEventNotifierProvider.overrideWith(() => gameEventNotifier),
-        fetchGameParticipantsProvider(
-          _gameInfo.gameId,
-        ).overrideWith((_) => fetchParticipants()),
+        gameEventProvider.overrideWith(() => gameEventNotifier),
+        fetchGameParticipantsProvider(_gameInfo.gameId)
+            .overrideWith((_) => fetchParticipants()),
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),

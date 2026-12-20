@@ -589,7 +589,7 @@ class _GameOverCardState extends ConsumerState<_GameOverCard> {
   Widget build(BuildContext context) {
     final resultAsync = ref.watch(gameResultProvider(widget.gameResultId));
     final myRecordAsync = ref.watch(myGameRecordProvider(widget.gameResultId));
-    final record = ref.watch(playerGameRecordNotifierProvider);
+    final record = ref.watch(playerGameRecordProvider);
 
     final isWin = widget.myTeam == widget.winnerTeam;
     final isRobber = GameTeam.isRobber(widget.myTeam);
@@ -690,7 +690,7 @@ class _GameOverCardState extends ConsumerState<_GameOverCard> {
                           ],
                         ),
                       ),
-                      if (myRecordAsync.valueOrNull?.isMvp ?? false)
+                      if (myRecordAsync.value?.isMvp ?? false)
                         _MvpCrown(isDarkMode: widget.isDarkMode),
                     ],
                   ),
