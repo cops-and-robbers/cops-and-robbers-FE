@@ -81,7 +81,7 @@ ProviderContainer _makeContainer({
   // state(copyWith로 갱신한 값)가 초기화될 수 있다. 명시적 listener를 두어
   // 테스트 전반에 걸쳐 Notifier 인스턴스가 살아있도록 한다.
   // container.dispose()로 listener도 함께 정리되므로 subscription은 보관 불필요.
-  container.listen<AgreementState>(agreementNotifierProvider, (_, _) {});
+  container.listen<AgreementState>(agreementProvider, (_, _) {});
   return container;
 }
 
@@ -94,10 +94,10 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      container.read(agreementNotifierProvider);
+      container.read(agreementProvider);
       await _flushInitialLoad();
 
-      final state = container.read(agreementNotifierProvider);
+      final state = container.read(agreementProvider);
       expect(state.termsOfService, false);
       expect(state.privacyPolicy, false);
       expect(state.locationTerms, false);
@@ -123,10 +123,10 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      container.read(agreementNotifierProvider);
+      container.read(agreementProvider);
       await _flushInitialLoad();
 
-      final state = container.read(agreementNotifierProvider);
+      final state = container.read(agreementProvider);
       expect(state.termsOfService, true);
       expect(state.privacyPolicy, true);
       expect(state.locationTerms, false);
@@ -144,10 +144,10 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      container.read(agreementNotifierProvider);
+      container.read(agreementProvider);
       await _flushInitialLoad();
 
-      final state = container.read(agreementNotifierProvider);
+      final state = container.read(agreementProvider);
       expect(state.termsOfService, false);
       expect(state.privacyPolicy, false);
       expect(state.locationTerms, false);
@@ -164,11 +164,11 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      final notifier = container.read(agreementNotifierProvider.notifier);
+      final notifier = container.read(agreementProvider.notifier);
       await _flushInitialLoad();
       notifier.toggleTerms();
 
-      final state = container.read(agreementNotifierProvider);
+      final state = container.read(agreementProvider);
       expect(state.termsOfService, true);
       expect(state.privacyPolicy, false);
       expect(state.locationTerms, false);
@@ -184,11 +184,11 @@ void main() {
         );
         addTearDown(container.dispose);
 
-        final notifier = container.read(agreementNotifierProvider.notifier);
+        final notifier = container.read(agreementProvider.notifier);
         await _flushInitialLoad();
         notifier.toggleAll(true);
 
-        var state = container.read(agreementNotifierProvider);
+        var state = container.read(agreementProvider);
         expect(state.termsOfService, true);
         expect(state.privacyPolicy, true);
         expect(state.locationTerms, true);
@@ -196,7 +196,7 @@ void main() {
         expect(state.allAgreed, true);
 
         notifier.toggleAll(false);
-        state = container.read(agreementNotifierProvider);
+        state = container.read(agreementProvider);
         expect(state.termsOfService, false);
         expect(state.privacyPolicy, false);
         expect(state.locationTerms, false);
@@ -211,16 +211,16 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      final notifier = container.read(agreementNotifierProvider.notifier);
+      final notifier = container.read(agreementProvider.notifier);
       await _flushInitialLoad();
       notifier.toggleTerms();
       notifier.togglePrivacy();
 
-      var state = container.read(agreementNotifierProvider);
+      var state = container.read(agreementProvider);
       expect(state.hasAllRequired, false);
 
       notifier.toggleLocation();
-      state = container.read(agreementNotifierProvider);
+      state = container.read(agreementProvider);
       expect(state.hasAllRequired, true);
     });
 
@@ -232,11 +232,11 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      final notifier = container.read(agreementNotifierProvider.notifier);
+      final notifier = container.read(agreementProvider.notifier);
       notifier.toggleTerms();
       notifier.toggleAll(true);
 
-      final state = container.read(agreementNotifierProvider);
+      final state = container.read(agreementProvider);
       expect(state.isLoading, true);
       expect(state.termsOfService, false);
       expect(state.privacyPolicy, false);
@@ -254,7 +254,7 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      final notifier = container.read(agreementNotifierProvider.notifier);
+      final notifier = container.read(agreementProvider.notifier);
       await _flushInitialLoad();
       notifier.toggleAll(true);
 
@@ -262,7 +262,7 @@ void main() {
 
       expect(result, AgreementSubmitResult.offline);
       expect(fakeRepo.callCount, 0);
-      expect(container.read(agreementNotifierProvider).isSubmitting, false);
+      expect(container.read(agreementProvider).isSubmitting, false);
     });
 
     test('필수 미체크면 저장소 호출 없이 종료한다', () async {
@@ -273,7 +273,7 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      final notifier = container.read(agreementNotifierProvider.notifier);
+      final notifier = container.read(agreementProvider.notifier);
       await _flushInitialLoad();
       notifier.toggleTerms();
       notifier.togglePrivacy();
@@ -292,7 +292,7 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      final notifier = container.read(agreementNotifierProvider.notifier);
+      final notifier = container.read(agreementProvider.notifier);
       await _flushInitialLoad();
       notifier.toggleAll(true);
 
@@ -312,7 +312,7 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      final notifier = container.read(agreementNotifierProvider.notifier);
+      final notifier = container.read(agreementProvider.notifier);
       await _flushInitialLoad();
       notifier.toggleAll(true);
 
@@ -320,7 +320,7 @@ void main() {
 
       expect(result, AgreementSubmitResult.failure);
       expect(notifier.lastError, isA<NetworkException>());
-      expect(container.read(agreementNotifierProvider).isSubmitting, false);
+      expect(container.read(agreementProvider).isSubmitting, false);
     });
   });
 }

@@ -30,7 +30,7 @@ enum AgreementSubmitResult {
 /// [isLoading]은 진입 직후 서버 동의 상태를 가져오는 동안 true이며,
 /// 이 사이 토글/제출이 응답 값을 덮어쓰지 않도록 가드 용도로 사용된다.
 @freezed
-class AgreementState with _$AgreementState {
+abstract class AgreementState with _$AgreementState {
   const factory AgreementState({
     @Default(false) bool termsOfService,
     @Default(false) bool privacyPolicy,

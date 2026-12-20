@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:cops_and_robbers/core/utils/read_future.dart';
+
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -247,7 +249,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
       final AuthResultEntity? authUser;
       try {
         authUser = await ref
-            .read(authNotifierProvider.future)
+            .readFuture(authProvider.future)
             .timeout(const Duration(seconds: 5));
       } on TimeoutException {
         if (isRecovery) {
@@ -281,7 +283,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
       // 타임아웃이라고 버리면 사용자는 링크를 눌렀는데 홈만 보게 된다.
       // ================================================================
       if (deeplinkProbeTimedOut && coldDeeplink == null) {
-        coldDeeplink = ref.read(coldStartDeeplinkProvider).valueOrNull;
+        coldDeeplink = ref.read(coldStartDeeplinkProvider).value;
         if (coldDeeplink is InviteJoinEvent) {
           // 초대는 프로브 완료 시점에 deeplinkEvents 가 emit 해 리스너가
           // join 페이지를 이미 띄웠거나 곧 띄운다. 여기서 home 으로 가면

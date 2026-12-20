@@ -1,3 +1,4 @@
+import 'package:cops_and_robbers/core/network/dio_client.dart';
 import 'package:cops_and_robbers/core/services/background/background_service_provider.dart';
 import 'package:cops_and_robbers/core/services/background/method_channel_background_service.dart';
 import 'package:cops_and_robbers/core/storage/secure_token_storage.dart';
@@ -50,10 +51,8 @@ void main() {
         ),
       ],
     );
-    closeAuthSubscription = container
-        .listen(authNotifierProvider, (_, _) {})
-        .close;
-    await container.read(authNotifierProvider.future);
+    closeAuthSubscription = container.listen(authProvider, (_, _) {}).close;
+    await container.read(authProvider.future);
   });
 
   tearDown(() async {
@@ -64,28 +63,45 @@ void main() {
   });
 
   test('retained_card_is_removed_when_user_signs_out', () async {
-    await container.read(authNotifierProvider.notifier).signOut();
+    await container.read(authProvider.notifier).signOut();
     await container.pump();
 
     expect(cardVisible, isFalse);
-    expect(container.read(authNotifierProvider).requireValue, isNull);
+    expect(container.read(authProvider).requireValue, isNull);
   });
 
   test('retained_card_is_removed_when_session_is_revoked', () async {
-    container.read(authNotifierProvider.notifier).forceLogout();
+    container.read(authProvider.notifier).forceLogout();
     await container.pump();
 
     expect(cardVisible, isFalse);
-    expect(container.read(authNotifierProvider).requireValue, isNull);
+    expect(container.read(authProvider).requireValue, isNull);
   });
+
+  // 결과 화면을 오래 띄워 둔 사이 토큰이 만료돼 서버가 재발급을 거절한 사용자 —
+  // 이때 구글·Firebase 로그아웃까지 실패해도 앱은 로그아웃 상태로 정리돼야 한다.
+  // 정리가 중간에 끊기면 토큰은 없는데 로그인된 것처럼 남아 모든 요청이 실패한다.
+  test(
+    'session_is_cleared_when_social_sign_out_fails_during_forced_logout',
+    () async {
+      when(() => firebase.signOut()).thenThrow(Exception('Google unavailable'));
+      await container.pump(); // 콜백 등록(microtask)을 기다린다
+      final forceLogout = container.read(forceLogoutCallbackProvider)!;
+
+      await forceLogout(messageKey: 'errorAuthExpired');
+      await container.pump();
+
+      expect(cardVisible, isFalse);
+      expect(container.read(forceLogoutMessageKeyProvider), 'errorAuthExpired');
+      expect(container.read(authProvider).requireValue, isNull);
+    },
+  );
 
   test('retained_card_is_removed_when_deleted_account_cleanup_fails', () async {
     when(() => firebase.signOut()).thenThrow(Exception('Firebase unavailable'));
 
     await expectLater(
-      container
-          .read(authNotifierProvider.notifier)
-          .cleanupAfterAccountDeletion(),
+      container.read(authProvider.notifier).cleanupAfterAccountDeletion(),
       throwsException,
     );
 
