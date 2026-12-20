@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:cops_and_robbers/core/utils/read_future.dart';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -394,7 +396,9 @@ class _HomePageState extends ConsumerState<HomePage> {
 
     JoinGameResponse? response;
     try {
-      response = await ref.read(joinGameProvider(inviteCode: code).future);
+      response = await ref.readFuture(
+        joinGameProvider(inviteCode: code).future,
+      );
       await loading.close();
     } on DioException catch (e) {
       await loading.close();
@@ -437,12 +441,12 @@ class _HomePageState extends ConsumerState<HomePage> {
     if (response != null && mounted) {
       // 방 참가 퍼널 이벤트 (코드 입력/QR 스캔 공용 경로)
       unawaited(ref.read(analyticsServiceProvider).logGameJoin(method: 'code'));
-      final myNickname = ref.read(authNotifierProvider).value?.nickname ?? '';
+      final myNickname = ref.read(authProvider).value?.nickname ?? '';
       // joinGame 응답에는 gameId, participantId만 포함되며, maxParticipants /
       // locationRevealIntervalMinutes 등 나머지 정보는 대기실 진입 시
       // fetchLobbyInfoProvider + fetchGameSettingsProvider 로 보정한다.
       ref
-          .read(gameParticipantNotifierProvider.notifier)
+          .read(gameParticipantProvider.notifier)
           .setGameInfo(
             gameId: response.gameId,
             nickname: myNickname,
@@ -648,7 +652,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       ref.invalidate(hasNewNoticeProvider);
     });
     ref.listen(lifecycleStateProvider, (previous, next) {
-      if (next.valueOrNull != AppLifecycleState.resumed) return;
+      if (next.value != AppLifecycleState.resumed) return;
       // 홈이 안 보이면 다시 받지 않는다 — 홈 탭으로 돌아올 때 받는다.
       if (ref.read(currentBranchIndexProvider) != RoutePaths.homeBranchIndex) {
         return;
@@ -683,7 +687,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                 ref.invalidate(hasNewNoticeProvider);
               },
               alignment: Alignment.centerRight,
-              showBadge: ref.watch(hasNewNoticeProvider).valueOrNull == true,
+              showBadge: ref.watch(hasNewNoticeProvider).value == true,
             ),
           ),
           // 상단바 액션의 우측 여백은 본문 거터와 같은 16으로 통일돼 있다.

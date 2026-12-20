@@ -15,6 +15,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
@@ -178,6 +179,7 @@ Future<void> pumpCreationApp(WidgetTester tester, Widget app) async {
   addTearDown(tester.view.resetDevicePixelRatio);
   await tester.pumpWidget(
     ProviderScope(
+      retry: (_, _) => null, // 앱(main.dart)과 같이 자동 재시도를 끈다
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
         builder: (context, _) => app,
@@ -205,6 +207,7 @@ Future<ProviderContainer> pumpCreationFlow(
   List<Override> overrides = const [],
 }) async {
   final container = ProviderContainer(
+    retry: (_, _) => null, // 앱(main.dart)과 같이 자동 재시도를 끈다
     overrides: [
       ...overrides,
       firebaseAuthDataSourceProvider.overrideWithValue(
@@ -214,7 +217,7 @@ Future<ProviderContainer> pumpCreationFlow(
   );
   addTearDown(() {
     container.invalidate(routerProvider);
-    container.invalidate(authNotifierProvider);
+    container.invalidate(authProvider);
     container.dispose();
   });
   final appRouter = container.read(routerProvider);
@@ -251,6 +254,11 @@ Future<ProviderContainer> pumpCreationFlow(
         path: RoutePaths.sessionCreationFlow,
         pageBuilder: creationRoute.pageBuilder,
         routes: creationRoute.routes,
+      ),
+      // 생성 성공 뒤 이동하는 대기방 — 없으면 go_router 기본 오류 화면이 뜬다
+      GoRoute(
+        path: RoutePaths.waitingRoom,
+        builder: (_, _) => const Text('waiting-room'),
       ),
     ],
   );

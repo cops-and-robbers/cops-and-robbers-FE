@@ -504,7 +504,7 @@ void main() {
       final polygon = (body['area'] as Map)['polygon'] as Map;
       expect(polygon.keys, isNot(contains('jailPolygon')));
       expect(
-        container.read(gameParticipantNotifierProvider)?.gameMode,
+        container.read(gameParticipantProvider)?.gameMode,
         GameMode.hideAndSeek,
       );
     },

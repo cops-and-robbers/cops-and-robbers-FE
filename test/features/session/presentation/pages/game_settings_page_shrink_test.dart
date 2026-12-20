@@ -96,15 +96,14 @@ Future<_FakeRemote> _pump(
   final container = ProviderContainer(
     overrides: [
       sessionRemoteDataSourceProvider.overrideWithValue(remote),
-      fetchGameSettingsProvider(
-        7,
-      ).overrideWith((ref) async => _settings(shrink, radio: radio)),
+      fetchGameSettingsProvider(7)
+          .overrideWith((ref) async => _settings(shrink, radio: radio)),
       fetchGameAreaProvider(7).overrideWith((ref) async => _area),
     ],
   );
   addTearDown(container.dispose);
   container
-      .read(gameParticipantNotifierProvider.notifier)
+      .read(gameParticipantProvider.notifier)
       .setGameInfo(
         gameId: 7,
         nickname: '방장',
@@ -234,7 +233,7 @@ void main() {
   ) async {
     await _pump(tester, isHost: true);
     expect(
-      _containerOf(tester).read(gameParticipantNotifierProvider)?.radioEnabled,
+      _containerOf(tester).read(gameParticipantProvider)?.radioEnabled,
       isFalse,
     );
 
@@ -242,7 +241,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      _containerOf(tester).read(gameParticipantNotifierProvider)?.radioEnabled,
+      _containerOf(tester).read(gameParticipantProvider)?.radioEnabled,
       isTrue,
     );
   });

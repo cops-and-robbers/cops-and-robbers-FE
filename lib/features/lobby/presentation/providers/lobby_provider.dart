@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:cops_and_robbers/core/utils/read_future.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -311,10 +313,10 @@ class LobbyNotifier extends _$LobbyNotifier {
       // 최신 설정을 fetch하여 gameParticipantNotifier도 동기화
       // (모드는 늦게 도착한 GET이 MODE_UPDATED를 덮지 않도록 여기서 쓰지 않는다)
       ref
-          .read(fetchGameSettingsProvider(event.gameId).future)
+          .readFuture(fetchGameSettingsProvider(event.gameId).future)
           .then((settings) {
             ref
-                .read(gameParticipantNotifierProvider.notifier)
+                .read(gameParticipantProvider.notifier)
                 .updateSettings(
                   maxParticipants: settings.maxParticipants,
                   locationRevealIntervalMinutes:
@@ -345,7 +347,7 @@ class LobbyNotifier extends _$LobbyNotifier {
       final rawMode = event.data['gameMode'];
       if (rawMode is String) {
         ref
-            .read(gameParticipantNotifierProvider.notifier)
+            .read(gameParticipantProvider.notifier)
             .setGameMode(GameMode.fromJson(rawMode));
       }
     }
@@ -470,7 +472,7 @@ class LobbyNotifier extends _$LobbyNotifier {
             ? l10n.errorByCode(
                 errorInfo.errorCode!,
                 mode:
-                    ref.read(gameParticipantNotifierProvider)?.gameMode ??
+                    ref.read(gameParticipantProvider)?.gameMode ??
                     GameMode.copsAndRobbers,
               )
             : l10n.errorTemporaryRetry,

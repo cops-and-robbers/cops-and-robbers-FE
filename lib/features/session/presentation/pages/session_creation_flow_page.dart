@@ -9,6 +9,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/game_mode.dart';
+
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -446,7 +447,7 @@ class _SessionCreationFlowPageState
 
     try {
       await ref
-          .read(sessionCreationNotifierProvider.notifier)
+          .read(sessionCreationProvider.notifier)
           .createGame(
             gameMode: _gameMode,
             area: area,
@@ -469,7 +470,7 @@ class _SessionCreationFlowPageState
 
     if (!mounted) return;
 
-    final sessionState = ref.read(sessionCreationNotifierProvider);
+    final sessionState = ref.read(sessionCreationProvider);
 
     if (sessionState is AsyncData<CreateSessionResult?> &&
         sessionState.value != null) {
@@ -503,11 +504,11 @@ class _SessionCreationFlowPageState
       );
 
       // 게임 참가 정보 설정 (방장은 기본적으로 POLICE 팀)
-      // authNotifierProvider는 signInWithGoogle/Apple 직후 서버 닉네임으로 설정되므로
+      // authProvider는 signInWithGoogle/Apple 직후 서버 닉네임으로 설정되므로
       // 이 시점에 읽으면 정확한 게임 닉네임을 가져올 수 있음
-      final myNickname = ref.read(authNotifierProvider).value?.nickname ?? '';
+      final myNickname = ref.read(authProvider).value?.nickname ?? '';
       ref
-          .read(gameParticipantNotifierProvider.notifier)
+          .read(gameParticipantProvider.notifier)
           .setGameInfo(
             gameId: result.gameId,
             nickname: myNickname,
@@ -815,7 +816,7 @@ class _SessionCreationFlowPageState
   @override
   Widget build(BuildContext context) {
     // autoDispose provider를 유지하기 위해 watch (401 토큰 재발급 중 dispose 방지)
-    ref.watch(sessionCreationNotifierProvider);
+    ref.watch(sessionCreationProvider);
     final l10n = AppLocalizations.of(context);
 
     return PopScope(

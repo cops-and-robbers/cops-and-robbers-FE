@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:cops_and_robbers/core/utils/read_future.dart';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +11,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../core/constants/game_mode.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/i18n/role_names.dart';
@@ -231,7 +234,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     _lobbyEventSub = null;
     WidgetsBinding.instance.removeObserver(this);
     // ref.read()는 ConsumerStatefulElement.unmount() 이후 호출 불가.
-    // lobbyNotifierProvider / waitingRoomParticipantsProvider 모두 @riverpod
+    // lobbyProvider / waitingRoomParticipantsProvider 모두 @riverpod
     // (autoDispose)이므로 WaitingRoomPage가 사라지면 자동으로 정리됨.
     super.dispose();
   }
@@ -245,7 +248,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       // 앱 종료 시 best-effort로 퇴장 시도
       final gameId = int.tryParse(widget.sessionId);
       if (gameId != null) {
-        ref.read(leaveGameProvider(gameId).future);
+        ref.readFuture(leaveGameProvider(gameId).future);
       }
     }
   }
@@ -273,12 +276,12 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
         if (gameId != null) {
           try {
             ref.invalidate(fetchGameSettingsProvider(gameId));
-            final settings = await ref.read(
+            final settings = await ref.readFuture(
               fetchGameSettingsProvider(gameId).future,
             );
             if (!_isDisposed && mounted && settings.gameStartTime != null) {
               ref
-                  .read(gameParticipantNotifierProvider.notifier)
+                  .read(gameParticipantProvider.notifier)
                   .setGameStartTime(settings.gameStartTime!);
             }
           } catch (_) {
@@ -291,7 +294,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
         // 앱을 내려 둔 사이 시작돼 소켓 신호를 못 받은 경우도 게임 시작으로 센다 (#627)
         _logGameStart(gameId: info.gameId, team: team);
         // 좀비 방은 시작 때 서버가 팀을 다시 정한다 — 로비 팀이 남은 채 떠나면 테마가 어긋난다
-        ref.read(gameParticipantNotifierProvider.notifier).setTeam(team);
+        ref.read(gameParticipantProvider.notifier).setTeam(team);
         context.go(
           '${RoutePaths.gameWithId(info.gameId.toString())}?team=$team&pid=$participantId',
         );
@@ -311,11 +314,11 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final gameId = int.tryParse(widget.sessionId);
     if (gameId == null) return;
 
-    final connState = ref.read(lobbyNotifierProvider).connectionState;
+    final connState = ref.read(lobbyProvider).connectionState;
     if (connState != StompConnectionState.connected &&
         connState != StompConnectionState.connecting) {
       ref
-          .read(lobbyNotifierProvider.notifier)
+          .read(lobbyProvider.notifier)
           .connectAndSubscribe(gameId: gameId, onGameStart: _onGameStartEvent);
     }
   }
@@ -329,7 +332,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       // 더미 닉네임은 매핑된 l10n 키를 사용해 다국어 출력을 일관되게 유지한다.
       final l10n = AppLocalizations.of(context);
       ref
-          .read(gameParticipantNotifierProvider.notifier)
+          .read(gameParticipantProvider.notifier)
           .setGameInfo(
             gameId: 0,
             nickname: l10n.dummyNicknameBear,
@@ -346,7 +349,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
 
     // STOMP 연결 시작 (초기 참가자 목록은 connected 이벤트 시 로드)
     await ref
-        .read(lobbyNotifierProvider.notifier)
+        .read(lobbyProvider.notifier)
         .connectAndSubscribe(gameId: gameId, onGameStart: _onGameStartEvent);
   }
 
@@ -366,8 +369,10 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     _isFetchingParticipants = true;
     try {
       // 두 API를 병렬로 시작
-      final lobbyFuture = ref.read(fetchLobbyInfoProvider(gameId).future);
-      final settingsFuture = ref.read(fetchGameSettingsProvider(gameId).future);
+      final lobbyFuture = ref.readFuture(fetchLobbyInfoProvider(gameId).future);
+      final settingsFuture = ref.readFuture(
+        fetchGameSettingsProvider(gameId).future,
+      );
 
       // 각 API 독립 에러 처리 (한쪽 실패가 다른 쪽을 막지 않음)
       LobbyInfoResponse? lobbyInfo;
@@ -426,7 +431,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
 
       // 다시하기로 재진입 시 clear()로 state가 null이면 initFromLobby()가 early return함.
       // 먼저 setGameInfo()로 state를 초기화하여 이후 initFromLobby()가 정상 동작하도록 보장.
-      if (ref.read(gameParticipantNotifierProvider) == null) {
+      if (ref.read(gameParticipantProvider) == null) {
         final myNickname =
             lobbyInfo.participants
                 .where((p) => p.participantId == myPid)
@@ -434,7 +439,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                 .firstOrNull ??
             '';
         ref
-            .read(gameParticipantNotifierProvider.notifier)
+            .read(gameParticipantProvider.notifier)
             .setGameInfo(
               gameId: gameId,
               nickname: myNickname,
@@ -444,7 +449,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       }
 
       ref
-          .read(gameParticipantNotifierProvider.notifier)
+          .read(gameParticipantProvider.notifier)
           .initFromLobby(
             participantId: myPid,
             team: myTeam,
@@ -464,7 +469,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
           );
 
       // isHost는 initFromLobby()에서 갱신되지 않으므로 항상 서버 기준으로 명시적 설정
-      ref.read(gameParticipantNotifierProvider.notifier).setIsHost(isHost);
+      ref.read(gameParticipantProvider.notifier).setIsHost(isHost);
 
       // 방 생성 직후 초대코드 다이얼로그 표시 (팀 확정 후)
       // 다이얼로그 닫힌 후 튜토리얼 트리거 (겹침 방지)
@@ -502,7 +507,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     // STOMP 재연결 백오프 차단 (intentionalDisconnect 신호).
     // 이 호출 없으면 서버가 lobby 구독을 권한 없음으로 거절하는 동안
     // LobbyNotifier가 일반 disconnect로 인식해 무한 재시도한다.
-    ref.read(lobbyNotifierProvider.notifier).disconnectLobby();
+    ref.read(lobbyProvider.notifier).disconnectLobby();
 
     // STOMP ERROR가 HTTP 404보다 먼저 도착해 ReconnectModal이 이미 떠있을 수 있다.
     // 같이 두면 사용자가 우리 안내 다이얼로그에서 홈으로 가도 ReconnectModal이 남아
@@ -541,7 +546,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
   /// 마이페이지의 풀스크린 로딩이 검게 뜬다(#520). 나가는 경로가 넷이라 각자 비우게
   /// 두면 하나가 빠진다 — 실제로 [_handleNotParticipating]이 빠져 있었다.
   void _goHomeClearingSession() {
-    ref.read(gameParticipantNotifierProvider.notifier).clear();
+    ref.read(gameParticipantProvider.notifier).clear();
     ref.read(waitingRoomParticipantsProvider.notifier).clear();
     context.go(RoutePaths.home);
   }
@@ -603,9 +608,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
             onTap: () {
               Navigator.pop(context);
               debugPrint('[WaitingRoom][DEBUG] ❌ 재연결 실패 시뮬레이션 (error 상태)');
-              ref
-                  .read(lobbyNotifierProvider.notifier)
-                  .debugForceReconnectExhausted();
+              ref.read(lobbyProvider.notifier).debugForceReconnectExhausted();
             },
           ),
         ],
@@ -633,7 +636,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       onReconnect: () {
         // GamePage가 외부 사유로 이미 dispose된 경우 ref/context 사용 금지 (안전망)
         if (!mounted) return;
-        ref.read(lobbyNotifierProvider.notifier).manualReconnect();
+        ref.read(lobbyProvider.notifier).manualReconnect();
       },
     ).then((_) {
       if (_isDisposed) return;
@@ -644,7 +647,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       // 닫힘 애니메이션 중 새로운 끊김이 발생했을 때 재표시
       // (닫힘 ~250ms 동안 disconnected 이벤트가 소비되어 리스너가 놓치는 케이스 대응)
       if (!mounted) return;
-      _showReconnectModal(ref.read(lobbyNotifierProvider).connectionState);
+      _showReconnectModal(ref.read(lobbyProvider).connectionState);
     });
   }
 
@@ -664,11 +667,11 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     );
     if (confirmed != true || !mounted) return;
 
-    final gameId = ref.read(gameParticipantNotifierProvider)?.gameId;
+    final gameId = ref.read(gameParticipantProvider)?.gameId;
     if (gameId == null) return;
 
     try {
-      await ref.read(
+      await ref.readFuture(
         kickMemberProvider(
           gameId: gameId,
           participantId: member.participantId,
@@ -697,7 +700,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
   }
 
   void _listenLobbyEvents() {
-    _lobbyEventSub = ref.listenManual(lobbyNotifierProvider, (prev, next) {
+    _lobbyEventSub = ref.listenManual(lobbyProvider, (prev, next) {
       // dispose 후 microtask 큐에 남은 이벤트 방어
       if (_isDisposed) return;
 
@@ -727,7 +730,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       if (event != null && event != prev?.lastEvent) {
         // 방장 participantId 보완 (로비 조회 API 응답 전 STOMP 이벤트가 먼저 도착할 때 방어)
         // initFromLobby() 호출 후에는 participantId != null이므로 자동 스킵됨.
-        final pInfo = ref.read(gameParticipantNotifierProvider);
+        final pInfo = ref.read(gameParticipantProvider);
         if (pInfo?.isHost == true && pInfo?.participantId == null) {
           if (event.type == LobbyEventType.teamUpdate) {
             final participant = _extractEventParticipant(event.data);
@@ -739,7 +742,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                   .any((p) => p.participantId == eventPid);
               if (!alreadyKnown) {
                 ref
-                    .read(gameParticipantNotifierProvider.notifier)
+                    .read(gameParticipantProvider.notifier)
                     .setParticipantId(eventPid);
                 ref
                     .read(waitingRoomParticipantsProvider.notifier)
@@ -754,7 +757,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
             .read(waitingRoomParticipantsProvider.notifier)
             .handleLobbyEvent(event);
 
-        final myPid = ref.read(gameParticipantNotifierProvider)?.participantId;
+        final myPid = ref.read(gameParticipantProvider)?.participantId;
 
         // 팀 변경 이벤트 시 gameParticipantNotifier 동기화
         if (event.type == LobbyEventType.teamUpdate) {
@@ -763,9 +766,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
           if (myPid != null && myPid == changedPid) {
             final newTeam = participant['team'] as String?;
             if (newTeam != null) {
-              ref
-                  .read(gameParticipantNotifierProvider.notifier)
-                  .setTeam(newTeam);
+              ref.read(gameParticipantProvider.notifier).setTeam(newTeam);
             }
           }
         }
@@ -776,11 +777,9 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
           final newHostId = participant['participantId'] as int?;
           if (newHostId != null && myPid != null) {
             final iAmNewHost = myPid == newHostId;
+            ref.read(gameParticipantProvider.notifier).setIsHost(iAmNewHost);
             ref
-                .read(gameParticipantNotifierProvider.notifier)
-                .setIsHost(iAmNewHost);
-            ref
-                .read(gameParticipantNotifierProvider.notifier)
+                .read(gameParticipantProvider.notifier)
                 .setHostParticipantId(newHostId);
             // hostParticipantId도 동기화
             ref
@@ -861,7 +860,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
 
   /// GAME_START 이벤트 수신 시 호출
   void _onGameStartEvent(LobbyEventDto event) {
-    final participantInfo = ref.read(gameParticipantNotifierProvider);
+    final participantInfo = ref.read(gameParticipantProvider);
     if (participantInfo == null || participantInfo.participantId == null) {
       _gameStartRetryCount++;
       if (_gameStartRetryCount > _maxGameStartRetries) {
@@ -892,9 +891,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final gameId = int.tryParse(widget.sessionId);
     if (gameId != null) _logGameStart(gameId: gameId, team: team);
     if (startTimeStr != null) {
-      ref
-          .read(gameParticipantNotifierProvider.notifier)
-          .setGameStartTime(startTimeStr);
+      ref.read(gameParticipantProvider.notifier).setGameStartTime(startTimeStr);
     }
 
     final route =
@@ -912,7 +909,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     if (gameId == null || !_roomMode.assignsTeamsAtStart) return 1;
     return ref
             .watch(fetchGameSettingsProvider(gameId))
-            .valueOrNull
+            .value
             ?.startChaserCount ??
         1;
   }
@@ -937,7 +934,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       await _checkStatusOnResume();
       return;
     }
-    final notifier = ref.read(gameParticipantNotifierProvider.notifier);
+    final notifier = ref.read(gameParticipantProvider.notifier);
     notifier.setTeam(team);
     if (startTime != null) notifier.setGameStartTime(startTime);
     _logGameStart(gameId: gameId, team: team);
@@ -949,7 +946,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
   /// 팀 변경
   Future<void> _changeTeam(String targetTeam) async {
     // 이미 같은 팀이면 무시
-    final currentTeam = ref.read(gameParticipantNotifierProvider)?.team;
+    final currentTeam = ref.read(gameParticipantProvider)?.team;
     if (currentTeam == targetTeam) return;
 
     // 더미 모드
@@ -966,14 +963,16 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final loading = AppLoading.show(context, LoadingCategory.changeTeam);
 
     try {
-      await ref.read(changeTeamProvider(gameId, targetTeam: targetTeam).future);
+      await ref.readFuture(
+        changeTeamProvider(gameId, targetTeam: targetTeam).future,
+      );
       await loading.close();
       // close()의 최소 표시 대기 동안 대기실이 dispose될 수 있어(KICKED/GAME_START 등
       // 웹소켓 이벤트가 화면을 날림) ref 사용 전 mounted 확인
       if (!mounted) return;
       // 서버 TEAM_CHANGED 이벤트를 기다리지 않고 먼저 반영한다(도착 시 같은 값으로 덮음).
       // 역할 테마는 이 참가 정보에서 파생되므로 여기만 갱신하면 따라온다.
-      ref.read(gameParticipantNotifierProvider.notifier).setTeam(targetTeam);
+      ref.read(gameParticipantProvider.notifier).setTeam(targetTeam);
     } on DioException catch (e) {
       await loading.close();
       if (!mounted) return;
@@ -1004,7 +1003,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
         builder: (context, ref, _) {
           final participantsState = ref.watch(waitingRoomParticipantsProvider);
           final mode =
-              ref.read(gameParticipantNotifierProvider)?.gameMode ??
+              ref.read(gameParticipantProvider)?.gameMode ??
               GameMode.copsAndRobbers;
           if (mode.assignsTeamsAtStart) {
             // 팀은 시작할 때 뽑는다. 로비 팀 값 대신 시작 좀비 수로 나눈다.
@@ -1031,7 +1030,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     );
     // 확인창이 떠 있는 사이 방장이 넘어갔으면 시작 요청을 보내지 않는다(서버도 NOT_HOST 로 막는다)
     if (!confirmed || !mounted) return;
-    if (ref.read(gameParticipantNotifierProvider)?.isHost != true) return;
+    if (ref.read(gameParticipantProvider)?.isHost != true) return;
     await _startGame();
   }
 
@@ -1052,7 +1051,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final loading = AppLoading.show(context, LoadingCategory.startGame);
 
     try {
-      await ref.read(startGameProvider(gameId).future);
+      await ref.readFuture(startGameProvider(gameId).future);
       await loading.close();
     } on DioException catch (e) {
       await loading.close();
@@ -1088,7 +1087,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final gameId = int.tryParse(widget.sessionId);
     if (gameId != null) {
       try {
-        await ref.read(leaveGameProvider(gameId).future);
+        await ref.readFuture(leaveGameProvider(gameId).future);
       } on DioException catch (e) {
         if (!mounted) return;
         final l10n = AppLocalizations.of(context);
@@ -1107,7 +1106,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     if (!mounted) return;
     _lobbyEventSub?.close();
     _lobbyEventSub = null;
-    ref.read(lobbyNotifierProvider.notifier).disconnectLobby();
+    ref.read(lobbyProvider.notifier).disconnectLobby();
     _goHomeClearingSession();
   }
 
@@ -1118,23 +1117,20 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     _isExitingToForceUpdate = true;
     _lobbyEventSub?.close();
     _lobbyEventSub = null;
-    ref.read(lobbyNotifierProvider.notifier).disconnectLobby();
+    ref.read(lobbyProvider.notifier).disconnectLobby();
     context.go(RoutePaths.forceUpdate);
   }
 
   /// 현재 방의 모드. 서버 에러 문구의 술래·경찰 표기에 쓴다.
   GameMode get _roomMode =>
-      ref.read(gameParticipantNotifierProvider)?.gameMode ??
-      GameMode.copsAndRobbers;
+      ref.read(gameParticipantProvider)?.gameMode ?? GameMode.copsAndRobbers;
 
   /// 방에 처음 들어왔을 때 튜토리얼을 한 번 띄운다. 초대코드 창이 닫힌 뒤에 부른다.
   Future<void> _openTutorialOnce() async {
     if (_isDisposed || !mounted) return;
-    final isEventGame =
-        ref.read(gameParticipantNotifierProvider)?.isEventGame ?? false;
+    final isEventGame = ref.read(gameParticipantProvider)?.isEventGame ?? false;
     final mode =
-        ref.read(gameParticipantNotifierProvider)?.gameMode ??
-        GameMode.copsAndRobbers;
+        ref.read(gameParticipantProvider)?.gameMode ?? GameMode.copsAndRobbers;
     final shouldOpen = await _tutorialAutoOpen.shouldOpen(
       mode.tutorialMode,
       isEventGame: isEventGame,
@@ -1147,7 +1143,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
   /// 앱바 ⓘ. 일반 게임은 튜토리얼을 다시 보여 주고, 이벤트 게임은 규칙 창을 유지한다.
   /// 방 정보를 읽기 전에는 이벤트 게임인지 모르므로 규칙 창을 연다.
   void _onInfoPressed() {
-    final participant = ref.read(gameParticipantNotifierProvider);
+    final participant = ref.read(gameParticipantProvider);
     if (participant == null || participant.isEventGame) {
       _showGameRulesDialog();
       return;
@@ -1162,7 +1158,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
   /// 게임 규칙 다이얼로그
   void _showGameRulesDialog() {
     final interval = ref
-        .read(gameParticipantNotifierProvider)
+        .read(gameParticipantProvider)
         ?.locationRevealIntervalMinutes;
     final isDark = ref.read(roleThemeProvider);
     GameRulesContent.showAsDialog(
@@ -1170,7 +1166,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       isDarkMode: isDark,
       locationRevealIntervalMinutes: interval,
       gameMode:
-          ref.read(gameParticipantNotifierProvider)?.gameMode ??
+          ref.read(gameParticipantProvider)?.gameMode ??
           GameMode.copsAndRobbers,
     );
   }
@@ -1262,14 +1258,11 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
   @override
   Widget build(BuildContext context) {
     // 대기 중 방장이 이 앱이 모르는 모드로 바꾸면 규칙을 그릴 수 없다
-    ref.listen(gameParticipantNotifierProvider.select((i) => i?.gameMode), (
-      _,
-      mode,
-    ) {
+    ref.listen(gameParticipantProvider.select((i) => i?.gameMode), (_, mode) {
       if (mode != null && !mode.isSupported) _exitToForceUpdate();
     });
     final participantsState = ref.watch(waitingRoomParticipantsProvider);
-    final participantInfo = ref.watch(gameParticipantNotifierProvider);
+    final participantInfo = ref.watch(gameParticipantProvider);
     final isHost = participantInfo?.isHost ?? false;
     final isDark = ref.watch(roleThemeProvider);
     final isZombieRoom = participantInfo?.gameMode.assignsTeamsAtStart ?? false;
@@ -1481,8 +1474,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
   Widget _buildBottomButton(bool isHost, bool isDark) {
     final l10n = AppLocalizations.of(context);
     if (isHost) {
-      final isEvent =
-          ref.watch(gameParticipantNotifierProvider)?.isEventGame ?? false;
+      final isEvent = ref.watch(gameParticipantProvider)?.isEventGame ?? false;
       // 서버와 같은 시작 조건(경찰·도둑 각 1명 이상)이 아니면 꺼 둔다. 혼자일 때와
       // 모두 한 팀일 때가 여기에 걸린다. 실제 시작 가부는 서버가 다시 판단한다.
       final canStart = ref

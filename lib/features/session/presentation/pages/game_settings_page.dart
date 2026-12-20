@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:cops_and_robbers/core/utils/read_future.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/game_mode.dart';
@@ -94,8 +95,7 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
   }
 
   GameMode get _currentMode =>
-      ref.read(gameParticipantNotifierProvider)?.gameMode ??
-      GameMode.copsAndRobbers;
+      ref.read(gameParticipantProvider)?.gameMode ?? GameMode.copsAndRobbers;
 
   /// 모드 행 탭 → 모드 선택 → (경찰과 도둑이면 감옥 그리기) → 저장
   Future<void> _changeMode(GameAreaEntity currentArea) async {
@@ -143,7 +143,9 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
     final loading = AppLoading.show(context, LoadingCategory.updateArea);
 
     try {
-      final settings = await ref.read(fetchGameSettingsProvider(gameId).future);
+      final settings = await ref.readFuture(
+        fetchGameSettingsProvider(gameId).future,
+      );
       final plan = planShrinkAreaSave(
         oldArea: oldArea,
         newArea: area,
@@ -151,15 +153,15 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
       );
       await runShrinkAreaSave(
         plan,
-        putSettings: (radius) => ref.read(
+        putSettings: (radius) => ref.readFuture(
           updateGameSettingsProvider(
             gameId,
             request: settings.toRequest(shrinkFinalRadiusInMeters: radius),
           ).future,
         ),
         putArea: () => newMode == null
-            ? ref.read(updateGameAreaProvider(gameId, area: area).future)
-            : ref.read(
+            ? ref.readFuture(updateGameAreaProvider(gameId, area: area).future)
+            : ref.readFuture(
                 updateGameModeProvider(
                   gameId,
                   mode: newMode,
@@ -168,8 +170,10 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
               ),
         previousFinalRadius: settings.shrinkFinalRadiusInMeters,
         putPreviousArea: () => newMode == null
-            ? ref.read(updateGameAreaProvider(gameId, area: oldArea).future)
-            : ref.read(
+            ? ref.readFuture(
+                updateGameAreaProvider(gameId, area: oldArea).future,
+              )
+            : ref.readFuture(
                 updateGameModeProvider(
                   gameId,
                   mode: oldMode,
@@ -179,7 +183,7 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
       );
       // 로비 MODE_UPDATED 에코를 기다리지 않고 방장 화면을 바로 바꾼다
       if (newMode != null) {
-        ref.read(gameParticipantNotifierProvider.notifier).setGameMode(newMode);
+        ref.read(gameParticipantProvider.notifier).setGameMode(newMode);
       }
       await loading.close();
       debugPrint('[GameSettingsPage] ✅ 영역 수정 성공');
@@ -272,7 +276,7 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
     // 로비 SETTINGS_UPDATED 에코를 기다리지 않고 방장 폰의 인게임 값도 바로 맞춘다
     if (saved != null) {
       ref
-          .read(gameParticipantNotifierProvider.notifier)
+          .read(gameParticipantProvider.notifier)
           .updateSettings(radioEnabled: saved.radioEnabled);
     }
   }
@@ -283,7 +287,7 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
     GameSettingsRequestModel request,
   ) async {
     try {
-      return await ref.read(
+      return await ref.readFuture(
         updateGameSettingsProvider(gameId, request: request).future,
       );
     } on DioException catch (e) {
@@ -318,7 +322,7 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
       return const Scaffold(body: SizedBox.shrink());
     }
 
-    final participantInfo = ref.watch(gameParticipantNotifierProvider);
+    final participantInfo = ref.watch(gameParticipantProvider);
     final isHost = participantInfo?.isHost ?? false;
     final isDark = ref.watch(roleThemeProvider);
     final l10n = AppLocalizations.of(context);
@@ -345,7 +349,7 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
               SizedBox(height: AppSpacing.vertical20),
 
               // ── 구역 축소 (#668) — 방 생성 확인 화면과 같은 맨 위 ──
-              if ((settingsAsync.valueOrNull, areaAsync.valueOrNull) case (
+              if ((settingsAsync.value, areaAsync.value) case (
                 final settings?,
                 final area?,
               )) ...[

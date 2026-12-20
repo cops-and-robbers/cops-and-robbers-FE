@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:cops_and_robbers/core/utils/read_future.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -91,7 +93,7 @@ class _DeepLinkJoinPageState extends ConsumerState<DeepLinkJoinPage> {
     DeepLinkJoinOutcome outcome;
     try {
       outcome = await ref
-          .read(deepLinkJoinNotifierProvider.notifier)
+          .read(deepLinkJoinProvider.notifier)
           .handle(widget.inviteCode);
     } catch (e) {
       debugPrint('[DeepLinkJoinPage] handle() 예외: $e');
@@ -160,11 +162,11 @@ class _DeepLinkJoinPageState extends ConsumerState<DeepLinkJoinPage> {
 
   /// 인증 상태를 안전하게 읽는다. 실패 시 null(미로그인 취급)로 폴백한다.
   ///
-  /// handle() 도 동일하게 authNotifierProvider.future 를 읽으므로,
+  /// handle() 도 동일하게 authProvider.future 를 읽으므로,
   /// 여기서 null 로 폴백해도 handle() 단계에서 일관되게 재처리된다.
   Future<AuthResultEntity?> _readUserSafely() async {
     try {
-      return await ref.read(authNotifierProvider.future);
+      return await ref.readFuture(authProvider.future);
     } catch (e) {
       debugPrint('[DeepLinkJoinPage] 인증 상태 읽기 실패: $e');
       return null;

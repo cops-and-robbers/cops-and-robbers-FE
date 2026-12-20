@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:cops_and_robbers/core/utils/read_future.dart';
 
 import '../../../../core/errors/app_exception.dart';
 import '../../../auth/domain/entities/auth_result_entity.dart';
@@ -60,14 +61,25 @@ class DeepLinkJoinNotifier extends _$DeepLinkJoinNotifier {
   /// 1. 미로그인 → 코드를 [PendingInvite] 에 저장 후 [LoginRedirectOutcome] 반환
   /// 2. 로그인 → join API 호출 → 성공 시 [JoinedRoomOutcome], 에러 시 분류
   Future<DeepLinkJoinOutcome> handle(String inviteCode) async {
+    // riverpod 3은 리스너 없는 autoDispose provider를 await 사이에 폐기한다.
+    // 화면은 ref.read로만 부르므로 처리하는 동안 붙잡아 둔다.
+    final link = ref.keepAlive();
+    try {
+      return await _handle(inviteCode);
+    } finally {
+      link.close();
+    }
+  }
+
+  Future<DeepLinkJoinOutcome> _handle(String inviteCode) async {
     // 인증 확인 — future 로 await 하여 build() 완료 후 값을 읽음.
     // valueOrNull 은 AsyncNotifier 가 아직 loading 중일 때 null 을 반환하므로
     // 테스트/콜드스타트 타이밍에서 미로그인으로 오판할 수 있음.
-    // authNotifierProvider 자체가 throw 하는 경우(Firebase 초기화 실패 등)도
+    // authProvider 자체가 throw 하는 경우(Firebase 초기화 실패 등)도
     // Outcome 으로 감싸서 호출자에게 안정적으로 반환한다.
     AuthResultEntity? user;
     try {
-      user = await ref.read(authNotifierProvider.future);
+      user = await ref.readFuture(authProvider.future);
     } catch (e) {
       debugPrint('[DeepLinkJoinNotifier] 인증 상태 읽기 실패: $e');
       return const DeepLinkJoinOutcome.failure(
