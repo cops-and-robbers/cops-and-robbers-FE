@@ -77,7 +77,7 @@ class LocalNotificationsService {
     // Initialize plugin with settings and callback for notification taps
     // 설정과 알림 탭 콜백으로 플러그인 초기화
     await _flutterLocalNotificationsPlugin.initialize(
-      initializationSettings,
+      settings: initializationSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) {
         // Handle notification tap in foreground
         // 포그라운드에서 알림 탭 처리
@@ -139,10 +139,10 @@ class LocalNotificationsService {
     // Display the notification
     // 알림 표시
     await _flutterLocalNotificationsPlugin.show(
-      _notificationIdCounter++,
-      title,
-      body,
-      notificationDetails,
+      id: _notificationIdCounter++,
+      title: title,
+      body: body,
+      notificationDetails: notificationDetails,
       payload: payload,
     );
   }
