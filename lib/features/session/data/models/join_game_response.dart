@@ -17,7 +17,7 @@ part 'join_game_response.g.dart';
 /// }
 /// ```
 @freezed
-class JoinGameResponse with _$JoinGameResponse {
+abstract class JoinGameResponse with _$JoinGameResponse {
   const factory JoinGameResponse({
     /// 게임 ID
     required int gameId,

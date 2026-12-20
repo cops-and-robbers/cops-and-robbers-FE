@@ -6,27 +6,67 @@ part of 'deeplink_join_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$deepLinkJoinNotifierHash() =>
-    r'a782129394dc83a3d30cff4aee41622aa6c98fa6';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// 딥링크 초대 코드 수신 후 인증 확인 + join API 호출 + 에러 분기.
+///
+/// BuildContext 의존성이 없으므로 단위 테스트에서 ProviderContainer 만으로 검증 가능합니다.
+/// UI 레이어가 [DeepLinkJoinOutcome] 을 받아 라우팅/토스트를 처리합니다.
+
+@ProviderFor(DeepLinkJoinNotifier)
+final deepLinkJoinProvider = DeepLinkJoinNotifierProvider._();
 
 /// 딥링크 초대 코드 수신 후 인증 확인 + join API 호출 + 에러 분기.
 ///
 /// BuildContext 의존성이 없으므로 단위 테스트에서 ProviderContainer 만으로 검증 가능합니다.
 /// UI 레이어가 [DeepLinkJoinOutcome] 을 받아 라우팅/토스트를 처리합니다.
-///
-/// Copied from [DeepLinkJoinNotifier].
-@ProviderFor(DeepLinkJoinNotifier)
-final deepLinkJoinNotifierProvider =
-    AutoDisposeAsyncNotifierProvider<DeepLinkJoinNotifier, void>.internal(
-      DeepLinkJoinNotifier.new,
-      name: r'deepLinkJoinNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$deepLinkJoinNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class DeepLinkJoinNotifierProvider
+    extends $AsyncNotifierProvider<DeepLinkJoinNotifier, void> {
+  /// 딥링크 초대 코드 수신 후 인증 확인 + join API 호출 + 에러 분기.
+  ///
+  /// BuildContext 의존성이 없으므로 단위 테스트에서 ProviderContainer 만으로 검증 가능합니다.
+  /// UI 레이어가 [DeepLinkJoinOutcome] 을 받아 라우팅/토스트를 처리합니다.
+  DeepLinkJoinNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'deepLinkJoinProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$DeepLinkJoinNotifier = AutoDisposeAsyncNotifier<void>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$deepLinkJoinNotifierHash();
+
+  @$internal
+  @override
+  DeepLinkJoinNotifier create() => DeepLinkJoinNotifier();
+}
+
+String _$deepLinkJoinNotifierHash() =>
+    r'b2c9bcf09b4d7c937e4bddd63e9edd845ab754a7';
+
+/// 딥링크 초대 코드 수신 후 인증 확인 + join API 호출 + 에러 분기.
+///
+/// BuildContext 의존성이 없으므로 단위 테스트에서 ProviderContainer 만으로 검증 가능합니다.
+/// UI 레이어가 [DeepLinkJoinOutcome] 을 받아 라우팅/토스트를 처리합니다.
+
+abstract class _$DeepLinkJoinNotifier extends $AsyncNotifier<void> {
+  FutureOr<void> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<void>, void>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<void>, void>,
+              AsyncValue<void>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

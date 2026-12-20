@@ -6,8 +6,8 @@ part of 'game_event_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$GameEventModelImpl _$$GameEventModelImplFromJson(Map<String, dynamic> json) =>
-    _$GameEventModelImpl(
+_GameEventModel _$GameEventModelFromJson(Map<String, dynamic> json) =>
+    _GameEventModel(
       eventId: json['eventId'] as String? ?? '',
       type: $enumDecode(
         _$GameEventTypeEnumMap,
@@ -18,14 +18,13 @@ _$GameEventModelImpl _$$GameEventModelImplFromJson(Map<String, dynamic> json) =>
       data: json['data'] as Map<String, dynamic>? ?? const {},
     );
 
-Map<String, dynamic> _$$GameEventModelImplToJson(
-  _$GameEventModelImpl instance,
-) => <String, dynamic>{
-  'eventId': instance.eventId,
-  'type': _$GameEventTypeEnumMap[instance.type]!,
-  'timestamp': instance.timestamp,
-  'data': instance.data,
-};
+Map<String, dynamic> _$GameEventModelToJson(_GameEventModel instance) =>
+    <String, dynamic>{
+      'eventId': instance.eventId,
+      'type': _$GameEventTypeEnumMap[instance.type]!,
+      'timestamp': instance.timestamp,
+      'data': instance.data,
+    };
 
 const _$GameEventTypeEnumMap = {
   GameEventType.arrest: 'ARREST',

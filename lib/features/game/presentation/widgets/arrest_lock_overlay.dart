@@ -37,7 +37,7 @@ class ArrestLockOverlay extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final usesJail = gameMode.usesJail;
     final isEscapeInFlight = ref.watch(
-      gameEventNotifierProvider.select((state) => state.isEscapeInFlight),
+      gameEventProvider.select((state) => state.isEscapeInFlight),
     );
     return Positioned.fill(
       child: Stack(
@@ -116,12 +116,12 @@ class ArrestLockOverlay extends ConsumerWidget {
                               ? null
                               : () {
                                   final arrestRevision = ref
-                                      .read(gameEventNotifierProvider)
+                                      .read(gameEventProvider)
                                       .localArrestRevision;
                                   // 확인창이 열린 사이 자동 탈옥으로 이 오버레이가 사라질 수 있다.
                                   // 해제된 위젯의 ref를 쓰지 않도록 notifier를 미리 잡아 둔다.
                                   final notifier = ref.read(
-                                    gameEventNotifierProvider.notifier,
+                                    gameEventProvider.notifier,
                                   );
                                   GameActionModal.show(
                                     context: context,

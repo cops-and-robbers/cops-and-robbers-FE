@@ -11,7 +11,7 @@ part 'community_post_model.g.dart';
 /// 작성자가 직접 입력한 [placeName]. 좌표로는 건물명·장소명을 신뢰할 수준으로 얻을 수
 /// 없어 둘로 나눈 것이고, 화면은 둘을 병기한다 (DEC-0015).
 @freezed
-class CommunityLocationModel with _$CommunityLocationModel {
+abstract class CommunityLocationModel with _$CommunityLocationModel {
   const factory CommunityLocationModel({
     required double latitude,
     required double longitude,
@@ -49,7 +49,8 @@ class CommunityLocationModel with _$CommunityLocationModel {
 /// 판단하는 값이다. [countryCode]는 그 핀이 속한 나라이며, 목록 필터에는 쓰지 않는다
 /// — 목록은 보는 사람의 현재 위치가 기준이라 `/country`가 따로 담당한다.
 @freezed
-class CommunityAddressResponseModel with _$CommunityAddressResponseModel {
+abstract class CommunityAddressResponseModel
+    with _$CommunityAddressResponseModel {
   const factory CommunityAddressResponseModel({
     String? region,
     String? address,
@@ -69,7 +70,7 @@ class CommunityAddressResponseModel with _$CommunityAddressResponseModel {
 /// [nextCursor]는 서버 내부 형식이다 — 파싱하지 말고 다음 요청에 그대로 싣는다.
 /// [hasNext]가 false면 [nextCursor]는 항상 null이다.
 @freezed
-class CursorInfoModel with _$CursorInfoModel {
+abstract class CursorInfoModel with _$CursorInfoModel {
   const factory CursorInfoModel({
     required String? nextCursor,
     required bool hasNext,
@@ -96,7 +97,7 @@ class CursorInfoModel with _$CursorInfoModel {
 /// 두 값 모두 서버가 non-null로 채운다 — 설정 행이 없으면 글쓴이/그 외 역할에 따른
 /// 기본값으로 계산해 내려준다. 값을 바꾸는 것은 `PUT /{postId}/notification-settings`다.
 @freezed
-class CommunityPostNotificationSettingModel
+abstract class CommunityPostNotificationSettingModel
     with _$CommunityPostNotificationSettingModel {
   const factory CommunityPostNotificationSettingModel({
     required bool commentNotificationsEnabled,
@@ -113,7 +114,7 @@ class CommunityPostNotificationSettingModel
 /// `PUT /api/community-posts/{postId}/notification-settings` 바디. 두 필드가
 /// 모두 required라 하나만 바꿀 수 없다 — 토글 하나가 둘을 같은 값으로 보낸다.
 @freezed
-class CommunityPostNotificationSettingRequestModel
+abstract class CommunityPostNotificationSettingRequestModel
     with _$CommunityPostNotificationSettingRequestModel {
   const factory CommunityPostNotificationSettingRequestModel({
     required bool commentNotificationsEnabled,
@@ -126,7 +127,7 @@ class CommunityPostNotificationSettingRequestModel
 }
 
 @freezed
-class CommunityPostResponseModel with _$CommunityPostResponseModel {
+abstract class CommunityPostResponseModel with _$CommunityPostResponseModel {
   const factory CommunityPostResponseModel({
     required int id,
     required int writerId,
@@ -177,7 +178,8 @@ class CommunityPostResponseModel with _$CommunityPostResponseModel {
 /// v2.18.0에서 최상위 `countryCode`가 빠졌다 — 목록이 좌표를 안 받게 되면서
 /// 요청값을 그대로 되돌려주는 중복이 됐다(DEC-0021).
 @freezed
-class CommunityPostListResponseModel with _$CommunityPostListResponseModel {
+abstract class CommunityPostListResponseModel
+    with _$CommunityPostListResponseModel {
   const factory CommunityPostListResponseModel({
     required List<CommunityPostResponseModel> content,
     required CursorInfoModel cursor,
@@ -197,7 +199,8 @@ class CommunityPostListResponseModel with _$CommunityPostListResponseModel {
 ///
 /// 정렬은 스크랩한 순서(최신순) 고정이라 정렬·검색 파라미터가 없다.
 @freezed
-class CommunityScrapListResponseModel with _$CommunityScrapListResponseModel {
+abstract class CommunityScrapListResponseModel
+    with _$CommunityScrapListResponseModel {
   const factory CommunityScrapListResponseModel({
     required List<CommunityPostResponseModel> content,
     required bool hasNext,
@@ -219,7 +222,8 @@ class CommunityScrapListResponseModel with _$CommunityScrapListResponseModel {
 /// 못 박으면 서버가 값을 빠뜨리는 순간 파싱이 통째로 터지는데, 이 API는 실패해도
 /// 기기 로케일로 물러설 수 있는 자리라 그렇게까지 강하게 막을 이유가 없다.
 @freezed
-class CommunityCountryResponseModel with _$CommunityCountryResponseModel {
+abstract class CommunityCountryResponseModel
+    with _$CommunityCountryResponseModel {
   const factory CommunityCountryResponseModel({String? countryCode}) =
       _CommunityCountryResponseModel;
 
@@ -235,7 +239,8 @@ class CommunityCountryResponseModel with _$CommunityCountryResponseModel {
 /// 좌표를 역지오코딩해 채우는 값이라 클라이언트가 보내지 않는다. 반면
 /// [placeName]은 작성자 입력이라 필수다(빠지면 400).
 @freezed
-class CommunityLocationRequestModel with _$CommunityLocationRequestModel {
+abstract class CommunityLocationRequestModel
+    with _$CommunityLocationRequestModel {
   const factory CommunityLocationRequestModel({
     required double latitude,
     required double longitude,
@@ -255,7 +260,8 @@ class CommunityLocationRequestModel with _$CommunityLocationRequestModel {
 ///
 /// 수정은 전체 교체(PUT)라 바꾸지 않는 필드도 현재 값을 그대로 다시 실어야 한다.
 @freezed
-class CommunityPostWriteRequestModel with _$CommunityPostWriteRequestModel {
+abstract class CommunityPostWriteRequestModel
+    with _$CommunityPostWriteRequestModel {
   const factory CommunityPostWriteRequestModel({
     required String title,
     required String content,
@@ -279,7 +285,8 @@ class CommunityPostWriteRequestModel with _$CommunityPostWriteRequestModel {
 /// [status]는 와이어 문자열(`RECRUITING`·`COMPLETED`)이다 — 도메인 enum →
 /// 문자열 변환은 `CommunityPostStatusWire.wireValue`가 담당한다.
 @freezed
-class CommunityPostStatusRequestModel with _$CommunityPostStatusRequestModel {
+abstract class CommunityPostStatusRequestModel
+    with _$CommunityPostStatusRequestModel {
   const factory CommunityPostStatusRequestModel({required String status}) =
       _CommunityPostStatusRequestModel;
 

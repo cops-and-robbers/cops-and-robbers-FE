@@ -6,9 +6,9 @@ part of 'game_result_response_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$GameResultResponseModelImpl _$$GameResultResponseModelImplFromJson(
+_GameResultResponseModel _$GameResultResponseModelFromJson(
   Map<String, dynamic> json,
-) => _$GameResultResponseModelImpl(
+) => _GameResultResponseModel(
   winnerTeam: json['winnerTeam'] as String,
   durationSeconds: (json['durationSeconds'] as num).toInt(),
   totalArrestCount: (json['totalArrestCount'] as num).toInt(),
@@ -21,8 +21,8 @@ _$GameResultResponseModelImpl _$$GameResultResponseModelImplFromJson(
       : GameMvpModel.fromJson(json['robberMvp'] as Map<String, dynamic>),
 );
 
-Map<String, dynamic> _$$GameResultResponseModelImplToJson(
-  _$GameResultResponseModelImpl instance,
+Map<String, dynamic> _$GameResultResponseModelToJson(
+  _GameResultResponseModel instance,
 ) => <String, dynamic>{
   'winnerTeam': instance.winnerTeam,
   'durationSeconds': instance.durationSeconds,
@@ -32,8 +32,8 @@ Map<String, dynamic> _$$GameResultResponseModelImplToJson(
   'robberMvp': instance.robberMvp?.toJson(),
 };
 
-_$GameMvpModelImpl _$$GameMvpModelImplFromJson(Map<String, dynamic> json) =>
-    _$GameMvpModelImpl(nickname: json['nickname'] as String);
+_GameMvpModel _$GameMvpModelFromJson(Map<String, dynamic> json) =>
+    _GameMvpModel(nickname: json['nickname'] as String);
 
-Map<String, dynamic> _$$GameMvpModelImplToJson(_$GameMvpModelImpl instance) =>
+Map<String, dynamic> _$GameMvpModelToJson(_GameMvpModel instance) =>
     <String, dynamic>{'nickname': instance.nickname};

@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'chat_message_dto.dart';
@@ -9,488 +9,586 @@ part of 'chat_message_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-ChatMessageDto _$ChatMessageDtoFromJson(Map<String, dynamic> json) {
-  return _ChatMessageDto.fromJson(json);
-}
 
 /// @nodoc
 mixin _$ChatMessageDto {
-  String get id => throw _privateConstructorUsedError;
-  int get gameId => throw _privateConstructorUsedError;
-  ChatSenderDto get sender => throw _privateConstructorUsedError;
-  String get message => throw _privateConstructorUsedError;
-  String get timestamp => throw _privateConstructorUsedError;
-  String get scope => throw _privateConstructorUsedError;
+
+ String get id; int get gameId; ChatSenderDto get sender; String get message; String get timestamp; String get scope;
+/// Create a copy of ChatMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ChatMessageDtoCopyWith<ChatMessageDto> get copyWith => _$ChatMessageDtoCopyWithImpl<ChatMessageDto>(this as ChatMessageDto, _$identity);
 
   /// Serializes this ChatMessageDto to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of ChatMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $ChatMessageDtoCopyWith<ChatMessageDto> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ChatMessageDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatMessageDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.gameId, _this.gameId) || other.gameId == _this.gameId)&&(identical(other.sender, _this.sender) || other.sender == _this.sender)&&(identical(other.message, _this.message) || other.message == _this.message)&&(identical(other.timestamp, _this.timestamp) || other.timestamp == _this.timestamp)&&(identical(other.scope, _this.scope) || other.scope == _this.scope));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ChatMessageDto;
+  return Object.hash(runtimeType,_this.id,_this.gameId,_this.sender,_this.message,_this.timestamp,_this.scope);
+}
+
+@override
+String toString() {
+  final _this = this as ChatMessageDto;
+  return 'ChatMessageDto(id: ${_this.id}, gameId: ${_this.gameId}, sender: ${_this.sender}, message: ${_this.message}, timestamp: ${_this.timestamp}, scope: ${_this.scope})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ChatMessageDtoCopyWith<$Res> {
-  factory $ChatMessageDtoCopyWith(
-    ChatMessageDto value,
-    $Res Function(ChatMessageDto) then,
-  ) = _$ChatMessageDtoCopyWithImpl<$Res, ChatMessageDto>;
-  @useResult
-  $Res call({
-    String id,
-    int gameId,
-    ChatSenderDto sender,
-    String message,
-    String timestamp,
-    String scope,
-  });
+abstract mixin class $ChatMessageDtoCopyWith<$Res>  {
+  factory $ChatMessageDtoCopyWith(ChatMessageDto value, $Res Function(ChatMessageDto) _then) = _$ChatMessageDtoCopyWithImpl;
+@useResult
+$Res call({
+ String id, int gameId, ChatSenderDto sender, String message, String timestamp, String scope
+});
 
-  $ChatSenderDtoCopyWith<$Res> get sender;
+
+$ChatSenderDtoCopyWith<$Res> get sender;
+
 }
-
 /// @nodoc
-class _$ChatMessageDtoCopyWithImpl<$Res, $Val extends ChatMessageDto>
+class _$ChatMessageDtoCopyWithImpl<$Res>
     implements $ChatMessageDtoCopyWith<$Res> {
-  _$ChatMessageDtoCopyWithImpl(this._value, this._then);
+  _$ChatMessageDtoCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final ChatMessageDto _self;
+  final $Res Function(ChatMessageDto) _then;
 
-  /// Create a copy of ChatMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? gameId = null,
-    Object? sender = null,
-    Object? message = null,
-    Object? timestamp = null,
-    Object? scope = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            gameId: null == gameId
-                ? _value.gameId
-                : gameId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            sender: null == sender
-                ? _value.sender
-                : sender // ignore: cast_nullable_to_non_nullable
-                      as ChatSenderDto,
-            message: null == message
-                ? _value.message
-                : message // ignore: cast_nullable_to_non_nullable
-                      as String,
-            timestamp: null == timestamp
-                ? _value.timestamp
-                : timestamp // ignore: cast_nullable_to_non_nullable
-                      as String,
-            scope: null == scope
-                ? _value.scope
-                : scope // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of ChatMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $ChatSenderDtoCopyWith<$Res> get sender {
-    return $ChatSenderDtoCopyWith<$Res>(_value.sender, (value) {
-      return _then(_value.copyWith(sender: value) as $Val);
-    });
-  }
+/// Create a copy of ChatMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gameId = null,Object? sender = null,Object? message = null,Object? timestamp = null,Object? scope = null,}) {
+  return _then(ChatMessageDto(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
+as int,sender: null == sender ? _self.sender : sender // ignore: cast_nullable_to_non_nullable
+as ChatSenderDto,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
+as String,scope: null == scope ? _self.scope : scope // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
-
-/// @nodoc
-abstract class _$$ChatMessageDtoImplCopyWith<$Res>
-    implements $ChatMessageDtoCopyWith<$Res> {
-  factory _$$ChatMessageDtoImplCopyWith(
-    _$ChatMessageDtoImpl value,
-    $Res Function(_$ChatMessageDtoImpl) then,
-  ) = __$$ChatMessageDtoImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String id,
-    int gameId,
-    ChatSenderDto sender,
-    String message,
-    String timestamp,
-    String scope,
+/// Create a copy of ChatMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ChatSenderDtoCopyWith<$Res> get sender {
+  
+  return $ChatSenderDtoCopyWith<$Res>(_self.sender, (value) {
+    return _then(_self.copyWith(sender: value));
   });
-
-  @override
-  $ChatSenderDtoCopyWith<$Res> get sender;
+}
 }
 
-/// @nodoc
-class __$$ChatMessageDtoImplCopyWithImpl<$Res>
-    extends _$ChatMessageDtoCopyWithImpl<$Res, _$ChatMessageDtoImpl>
-    implements _$$ChatMessageDtoImplCopyWith<$Res> {
-  __$$ChatMessageDtoImplCopyWithImpl(
-    _$ChatMessageDtoImpl _value,
-    $Res Function(_$ChatMessageDtoImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of ChatMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? gameId = null,
-    Object? sender = null,
-    Object? message = null,
-    Object? timestamp = null,
-    Object? scope = null,
-  }) {
-    return _then(
-      _$ChatMessageDtoImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        gameId: null == gameId
-            ? _value.gameId
-            : gameId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        sender: null == sender
-            ? _value.sender
-            : sender // ignore: cast_nullable_to_non_nullable
-                  as ChatSenderDto,
-        message: null == message
-            ? _value.message
-            : message // ignore: cast_nullable_to_non_nullable
-                  as String,
-        timestamp: null == timestamp
-            ? _value.timestamp
-            : timestamp // ignore: cast_nullable_to_non_nullable
-                  as String,
-        scope: null == scope
-            ? _value.scope
-            : scope // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [ChatMessageDto].
+extension ChatMessageDtoPatterns on ChatMessageDto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ChatMessageDto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ChatMessageDto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ChatMessageDto value)  $default,){
+final _that = this;
+switch (_that) {
+case _ChatMessageDto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ChatMessageDto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ChatMessageDto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int gameId,  ChatSenderDto sender,  String message,  String timestamp,  String scope)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ChatMessageDto() when $default != null:
+return $default(_that.id,_that.gameId,_that.sender,_that.message,_that.timestamp,_that.scope);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int gameId,  ChatSenderDto sender,  String message,  String timestamp,  String scope)  $default,) {final _that = this;
+switch (_that) {
+case _ChatMessageDto():
+return $default(_that.id,_that.gameId,_that.sender,_that.message,_that.timestamp,_that.scope);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int gameId,  ChatSenderDto sender,  String message,  String timestamp,  String scope)?  $default,) {final _that = this;
+switch (_that) {
+case _ChatMessageDto() when $default != null:
+return $default(_that.id,_that.gameId,_that.sender,_that.message,_that.timestamp,_that.scope);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$ChatMessageDtoImpl implements _ChatMessageDto {
-  const _$ChatMessageDtoImpl({
-    required this.id,
-    required this.gameId,
-    required this.sender,
-    required this.message,
-    required this.timestamp,
-    required this.scope,
-  });
 
-  factory _$ChatMessageDtoImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ChatMessageDtoImplFromJson(json);
+class _ChatMessageDto implements ChatMessageDto {
+  const _ChatMessageDto({required this.id, required this.gameId, required this.sender, required this.message, required this.timestamp, required this.scope});
+  factory _ChatMessageDto.fromJson(Map<String, dynamic> json) => _$ChatMessageDtoFromJson(json);
 
-  @override
-  final String id;
-  @override
-  final int gameId;
-  @override
-  final ChatSenderDto sender;
-  @override
-  final String message;
-  @override
-  final String timestamp;
-  @override
-  final String scope;
+@override final  String id;
+@override final  int gameId;
+@override final  ChatSenderDto sender;
+@override final  String message;
+@override final  String timestamp;
+@override final  String scope;
 
-  @override
-  String toString() {
+/// Create a copy of ChatMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ChatMessageDtoCopyWith<_ChatMessageDto> get copyWith => __$ChatMessageDtoCopyWithImpl<_ChatMessageDto>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ChatMessageDtoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatMessageDto&&(identical(other.id, id) || other.id == id)&&(identical(other.gameId, gameId) || other.gameId == gameId)&&(identical(other.sender, sender) || other.sender == sender)&&(identical(other.message, message) || other.message == message)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.scope, scope) || other.scope == scope));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,gameId,sender,message,timestamp,scope);
+}
+
+@override
+String toString() {
     return 'ChatMessageDto(id: $id, gameId: $gameId, sender: $sender, message: $message, timestamp: $timestamp, scope: $scope)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ChatMessageDtoImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.gameId, gameId) || other.gameId == gameId) &&
-            (identical(other.sender, sender) || other.sender == sender) &&
-            (identical(other.message, message) || other.message == message) &&
-            (identical(other.timestamp, timestamp) ||
-                other.timestamp == timestamp) &&
-            (identical(other.scope, scope) || other.scope == scope));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, gameId, sender, message, timestamp, scope);
-
-  /// Create a copy of ChatMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ChatMessageDtoImplCopyWith<_$ChatMessageDtoImpl> get copyWith =>
-      __$$ChatMessageDtoImplCopyWithImpl<_$ChatMessageDtoImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$ChatMessageDtoImplToJson(this);
-  }
 }
 
-abstract class _ChatMessageDto implements ChatMessageDto {
-  const factory _ChatMessageDto({
-    required final String id,
-    required final int gameId,
-    required final ChatSenderDto sender,
-    required final String message,
-    required final String timestamp,
-    required final String scope,
-  }) = _$ChatMessageDtoImpl;
 
-  factory _ChatMessageDto.fromJson(Map<String, dynamic> json) =
-      _$ChatMessageDtoImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  int get gameId;
-  @override
-  ChatSenderDto get sender;
-  @override
-  String get message;
-  @override
-  String get timestamp;
-  @override
-  String get scope;
-
-  /// Create a copy of ChatMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ChatMessageDtoImplCopyWith<_$ChatMessageDtoImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-ChatSenderDto _$ChatSenderDtoFromJson(Map<String, dynamic> json) {
-  return _ChatSenderDto.fromJson(json);
+/// @nodoc
+abstract mixin class _$ChatMessageDtoCopyWith<$Res> implements $ChatMessageDtoCopyWith<$Res> {
+  factory _$ChatMessageDtoCopyWith(_ChatMessageDto value, $Res Function(_ChatMessageDto) _then) = __$ChatMessageDtoCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, int gameId, ChatSenderDto sender, String message, String timestamp, String scope
+});
+
+
+@override $ChatSenderDtoCopyWith<$Res> get sender;
+
 }
+/// @nodoc
+class __$ChatMessageDtoCopyWithImpl<$Res>
+    implements _$ChatMessageDtoCopyWith<$Res> {
+  __$ChatMessageDtoCopyWithImpl(this._self, this._then);
+
+  final _ChatMessageDto _self;
+  final $Res Function(_ChatMessageDto) _then;
+
+/// Create a copy of ChatMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gameId = null,Object? sender = null,Object? message = null,Object? timestamp = null,Object? scope = null,}) {
+  return _then(_ChatMessageDto(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
+as int,sender: null == sender ? _self.sender : sender // ignore: cast_nullable_to_non_nullable
+as ChatSenderDto,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
+as String,scope: null == scope ? _self.scope : scope // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+/// Create a copy of ChatMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ChatSenderDtoCopyWith<$Res> get sender {
+  
+  return $ChatSenderDtoCopyWith<$Res>(_self.sender, (value) {
+    return _then(_self.copyWith(sender: value));
+  });
+}
+}
+
 
 /// @nodoc
 mixin _$ChatSenderDto {
-  int get participantId => throw _privateConstructorUsedError;
-  String get nickname => throw _privateConstructorUsedError;
-  String get team => throw _privateConstructorUsedError;
+
+ int get participantId; String get nickname; String get team;
+/// Create a copy of ChatSenderDto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ChatSenderDtoCopyWith<ChatSenderDto> get copyWith => _$ChatSenderDtoCopyWithImpl<ChatSenderDto>(this as ChatSenderDto, _$identity);
 
   /// Serializes this ChatSenderDto to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of ChatSenderDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $ChatSenderDtoCopyWith<ChatSenderDto> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ChatSenderDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatSenderDto&&(identical(other.participantId, _this.participantId) || other.participantId == _this.participantId)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname)&&(identical(other.team, _this.team) || other.team == _this.team));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ChatSenderDto;
+  return Object.hash(runtimeType,_this.participantId,_this.nickname,_this.team);
+}
+
+@override
+String toString() {
+  final _this = this as ChatSenderDto;
+  return 'ChatSenderDto(participantId: ${_this.participantId}, nickname: ${_this.nickname}, team: ${_this.team})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ChatSenderDtoCopyWith<$Res> {
-  factory $ChatSenderDtoCopyWith(
-    ChatSenderDto value,
-    $Res Function(ChatSenderDto) then,
-  ) = _$ChatSenderDtoCopyWithImpl<$Res, ChatSenderDto>;
-  @useResult
-  $Res call({int participantId, String nickname, String team});
-}
+abstract mixin class $ChatSenderDtoCopyWith<$Res>  {
+  factory $ChatSenderDtoCopyWith(ChatSenderDto value, $Res Function(ChatSenderDto) _then) = _$ChatSenderDtoCopyWithImpl;
+@useResult
+$Res call({
+ int participantId, String nickname, String team
+});
 
+
+
+
+}
 /// @nodoc
-class _$ChatSenderDtoCopyWithImpl<$Res, $Val extends ChatSenderDto>
+class _$ChatSenderDtoCopyWithImpl<$Res>
     implements $ChatSenderDtoCopyWith<$Res> {
-  _$ChatSenderDtoCopyWithImpl(this._value, this._then);
+  _$ChatSenderDtoCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final ChatSenderDto _self;
+  final $Res Function(ChatSenderDto) _then;
 
-  /// Create a copy of ChatSenderDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? participantId = null,
-    Object? nickname = null,
-    Object? team = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            participantId: null == participantId
-                ? _value.participantId
-                : participantId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            nickname: null == nickname
-                ? _value.nickname
-                : nickname // ignore: cast_nullable_to_non_nullable
-                      as String,
-            team: null == team
-                ? _value.team
-                : team // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of ChatSenderDto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? participantId = null,Object? nickname = null,Object? team = null,}) {
+  return _then(ChatSenderDto(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$ChatSenderDtoImplCopyWith<$Res>
-    implements $ChatSenderDtoCopyWith<$Res> {
-  factory _$$ChatSenderDtoImplCopyWith(
-    _$ChatSenderDtoImpl value,
-    $Res Function(_$ChatSenderDtoImpl) then,
-  ) = __$$ChatSenderDtoImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int participantId, String nickname, String team});
 }
 
-/// @nodoc
-class __$$ChatSenderDtoImplCopyWithImpl<$Res>
-    extends _$ChatSenderDtoCopyWithImpl<$Res, _$ChatSenderDtoImpl>
-    implements _$$ChatSenderDtoImplCopyWith<$Res> {
-  __$$ChatSenderDtoImplCopyWithImpl(
-    _$ChatSenderDtoImpl _value,
-    $Res Function(_$ChatSenderDtoImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of ChatSenderDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? participantId = null,
-    Object? nickname = null,
-    Object? team = null,
-  }) {
-    return _then(
-      _$ChatSenderDtoImpl(
-        participantId: null == participantId
-            ? _value.participantId
-            : participantId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        nickname: null == nickname
-            ? _value.nickname
-            : nickname // ignore: cast_nullable_to_non_nullable
-                  as String,
-        team: null == team
-            ? _value.team
-            : team // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [ChatSenderDto].
+extension ChatSenderDtoPatterns on ChatSenderDto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ChatSenderDto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ChatSenderDto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ChatSenderDto value)  $default,){
+final _that = this;
+switch (_that) {
+case _ChatSenderDto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ChatSenderDto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ChatSenderDto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int participantId,  String nickname,  String team)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ChatSenderDto() when $default != null:
+return $default(_that.participantId,_that.nickname,_that.team);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int participantId,  String nickname,  String team)  $default,) {final _that = this;
+switch (_that) {
+case _ChatSenderDto():
+return $default(_that.participantId,_that.nickname,_that.team);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int participantId,  String nickname,  String team)?  $default,) {final _that = this;
+switch (_that) {
+case _ChatSenderDto() when $default != null:
+return $default(_that.participantId,_that.nickname,_that.team);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$ChatSenderDtoImpl implements _ChatSenderDto {
-  const _$ChatSenderDtoImpl({
-    required this.participantId,
-    required this.nickname,
-    required this.team,
-  });
 
-  factory _$ChatSenderDtoImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ChatSenderDtoImplFromJson(json);
+class _ChatSenderDto implements ChatSenderDto {
+  const _ChatSenderDto({required this.participantId, required this.nickname, required this.team});
+  factory _ChatSenderDto.fromJson(Map<String, dynamic> json) => _$ChatSenderDtoFromJson(json);
 
-  @override
-  final int participantId;
-  @override
-  final String nickname;
-  @override
-  final String team;
+@override final  int participantId;
+@override final  String nickname;
+@override final  String team;
 
-  @override
-  String toString() {
+/// Create a copy of ChatSenderDto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ChatSenderDtoCopyWith<_ChatSenderDto> get copyWith => __$ChatSenderDtoCopyWithImpl<_ChatSenderDto>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ChatSenderDtoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatSenderDto&&(identical(other.participantId, participantId) || other.participantId == participantId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.team, team) || other.team == team));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,participantId,nickname,team);
+}
+
+@override
+String toString() {
     return 'ChatSenderDto(participantId: $participantId, nickname: $nickname, team: $team)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ChatSenderDtoImpl &&
-            (identical(other.participantId, participantId) ||
-                other.participantId == participantId) &&
-            (identical(other.nickname, nickname) ||
-                other.nickname == nickname) &&
-            (identical(other.team, team) || other.team == team));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, participantId, nickname, team);
-
-  /// Create a copy of ChatSenderDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ChatSenderDtoImplCopyWith<_$ChatSenderDtoImpl> get copyWith =>
-      __$$ChatSenderDtoImplCopyWithImpl<_$ChatSenderDtoImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$ChatSenderDtoImplToJson(this);
-  }
 }
 
-abstract class _ChatSenderDto implements ChatSenderDto {
-  const factory _ChatSenderDto({
-    required final int participantId,
-    required final String nickname,
-    required final String team,
-  }) = _$ChatSenderDtoImpl;
 
-  factory _ChatSenderDto.fromJson(Map<String, dynamic> json) =
-      _$ChatSenderDtoImpl.fromJson;
-
-  @override
-  int get participantId;
-  @override
-  String get nickname;
-  @override
-  String get team;
-
-  /// Create a copy of ChatSenderDto
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ChatSenderDtoImplCopyWith<_$ChatSenderDtoImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$ChatSenderDtoCopyWith<$Res> implements $ChatSenderDtoCopyWith<$Res> {
+  factory _$ChatSenderDtoCopyWith(_ChatSenderDto value, $Res Function(_ChatSenderDto) _then) = __$ChatSenderDtoCopyWithImpl;
+@override @useResult
+$Res call({
+ int participantId, String nickname, String team
+});
+
+
+
+
+}
+/// @nodoc
+class __$ChatSenderDtoCopyWithImpl<$Res>
+    implements _$ChatSenderDtoCopyWith<$Res> {
+  __$ChatSenderDtoCopyWithImpl(this._self, this._then);
+
+  final _ChatSenderDto _self;
+  final $Res Function(_ChatSenderDto) _then;
+
+/// Create a copy of ChatSenderDto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? participantId = null,Object? nickname = null,Object? team = null,}) {
+  return _then(_ChatSenderDto(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

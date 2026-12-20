@@ -46,9 +46,8 @@ class _AgreementPageState extends ConsumerState<AgreementPage> {
       ref.read(requiredTermsBlockedProvider.notifier).state = false;
       AppSnackbar.show(
         context,
-        message: AppLocalizations.of(
-          context,
-        ).errorByCode(requiredTermsErrorCode),
+        message: AppLocalizations.of(context)
+            .errorByCode(requiredTermsErrorCode),
         backgroundColor: AppColors.red,
       );
     });
@@ -56,8 +55,8 @@ class _AgreementPageState extends ConsumerState<AgreementPage> {
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(agreementNotifierProvider);
-    final notifier = ref.read(agreementNotifierProvider.notifier);
+    final state = ref.watch(agreementProvider);
+    final notifier = ref.read(agreementProvider.notifier);
     final l10n = AppLocalizations.of(context);
 
     return PopScope(
@@ -168,7 +167,7 @@ class _AgreementPageState extends ConsumerState<AgreementPage> {
   }
 
   Future<void> _onSubmit(BuildContext context) async {
-    final notifier = ref.read(agreementNotifierProvider.notifier);
+    final notifier = ref.read(agreementProvider.notifier);
     final result = await notifier.submit();
 
     if (!context.mounted) return;
@@ -176,7 +175,7 @@ class _AgreementPageState extends ConsumerState<AgreementPage> {
 
     switch (result) {
       case AgreementSubmitResult.success:
-        ref.read(authNotifierProvider.notifier).markAgreementCompleted();
+        ref.read(authProvider.notifier).markAgreementCompleted();
       case AgreementSubmitResult.offline:
         AppSnackbar.show(
           context,

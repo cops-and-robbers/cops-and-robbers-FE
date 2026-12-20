@@ -6,45 +6,103 @@ part of 'bug_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// BugRemoteDataSource Provider (Retrofit)
+
+@ProviderFor(bugRemoteDataSource)
+final bugRemoteDataSourceProvider = BugRemoteDataSourceProvider._();
+
+/// BugRemoteDataSource Provider (Retrofit)
+
+final class BugRemoteDataSourceProvider
+    extends
+        $FunctionalProvider<
+          BugRemoteDataSource,
+          BugRemoteDataSource,
+          BugRemoteDataSource
+        >
+    with $Provider<BugRemoteDataSource> {
+  /// BugRemoteDataSource Provider (Retrofit)
+  BugRemoteDataSourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'bugRemoteDataSourceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$bugRemoteDataSourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<BugRemoteDataSource> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  BugRemoteDataSource create(Ref ref) {
+    return bugRemoteDataSource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BugRemoteDataSource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BugRemoteDataSource>(value),
+    );
+  }
+}
+
 String _$bugRemoteDataSourceHash() =>
     r'499550f195b3cbc23b5cb90b4983fbde989a8b7f';
 
-/// BugRemoteDataSource Provider (Retrofit)
-///
-/// Copied from [bugRemoteDataSource].
-@ProviderFor(bugRemoteDataSource)
-final bugRemoteDataSourceProvider =
-    AutoDisposeProvider<BugRemoteDataSource>.internal(
-      bugRemoteDataSource,
-      name: r'bugRemoteDataSourceProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$bugRemoteDataSourceHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+/// BugRepository Provider
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef BugRemoteDataSourceRef = AutoDisposeProviderRef<BugRemoteDataSource>;
-String _$bugRepositoryHash() => r'1c2e5da2037c09a3f339fbf6f4f5ab079a752ba9';
+@ProviderFor(bugRepository)
+final bugRepositoryProvider = BugRepositoryProvider._();
 
 /// BugRepository Provider
-///
-/// Copied from [bugRepository].
-@ProviderFor(bugRepository)
-final bugRepositoryProvider = AutoDisposeProvider<BugRepository>.internal(
-  bugRepository,
-  name: r'bugRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$bugRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef BugRepositoryRef = AutoDisposeProviderRef<BugRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class BugRepositoryProvider
+    extends $FunctionalProvider<BugRepository, BugRepository, BugRepository>
+    with $Provider<BugRepository> {
+  /// BugRepository Provider
+  BugRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'bugRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$bugRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<BugRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  BugRepository create(Ref ref) {
+    return bugRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BugRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BugRepository>(value),
+    );
+  }
+}
+
+String _$bugRepositoryHash() => r'1c2e5da2037c09a3f339fbf6f4f5ab079a752ba9';

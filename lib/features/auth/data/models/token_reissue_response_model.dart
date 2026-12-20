@@ -19,7 +19,7 @@ part 'token_reissue_response_model.g.dart';
 /// }
 /// ```
 @freezed
-class TokenReissueResponseModel with _$TokenReissueResponseModel {
+abstract class TokenReissueResponseModel with _$TokenReissueResponseModel {
   const factory TokenReissueResponseModel({
     /// JWT 토큰 (Access + Refresh)
     required TokensModel tokens,

@@ -6,25 +6,23 @@ part of 'in_game_participants_response.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$InGameParticipantImpl _$$InGameParticipantImplFromJson(
-  Map<String, dynamic> json,
-) => _$InGameParticipantImpl(
-  participantId: (json['participantId'] as num).toInt(),
-  nickname: json['nickname'] as String,
-  status: json['status'] as String,
-);
+_InGameParticipant _$InGameParticipantFromJson(Map<String, dynamic> json) =>
+    _InGameParticipant(
+      participantId: (json['participantId'] as num).toInt(),
+      nickname: json['nickname'] as String,
+      status: json['status'] as String,
+    );
 
-Map<String, dynamic> _$$InGameParticipantImplToJson(
-  _$InGameParticipantImpl instance,
-) => <String, dynamic>{
-  'participantId': instance.participantId,
-  'nickname': instance.nickname,
-  'status': instance.status,
-};
+Map<String, dynamic> _$InGameParticipantToJson(_InGameParticipant instance) =>
+    <String, dynamic>{
+      'participantId': instance.participantId,
+      'nickname': instance.nickname,
+      'status': instance.status,
+    };
 
-_$InGameParticipantsResponseImpl _$$InGameParticipantsResponseImplFromJson(
+_InGameParticipantsResponse _$InGameParticipantsResponseFromJson(
   Map<String, dynamic> json,
-) => _$InGameParticipantsResponseImpl(
+) => _InGameParticipantsResponse(
   police: (json['police'] as List<dynamic>)
       .map((e) => InGameParticipant.fromJson(e as Map<String, dynamic>))
       .toList(),
@@ -33,8 +31,8 @@ _$InGameParticipantsResponseImpl _$$InGameParticipantsResponseImplFromJson(
       .toList(),
 );
 
-Map<String, dynamic> _$$InGameParticipantsResponseImplToJson(
-  _$InGameParticipantsResponseImpl instance,
+Map<String, dynamic> _$InGameParticipantsResponseToJson(
+  _InGameParticipantsResponse instance,
 ) => <String, dynamic>{
   'police': instance.police.map((e) => e.toJson()).toList(),
   'robbers': instance.robbers.map((e) => e.toJson()).toList(),

@@ -68,12 +68,10 @@ Future<bool?> _radioAfterHostChangesSettings({
     ],
   );
   addTearDown(container.dispose);
-  container.read(gameParticipantNotifierProvider.notifier)
+  container.read(gameParticipantProvider.notifier)
     ..setGameInfo(gameId: 7, nickname: '참가자')
     ..initFromLobby(participantId: 5, radioEnabled: radioBefore);
-  await container
-      .read(lobbyNotifierProvider.notifier)
-      .connectAndSubscribe(gameId: 7);
+  await container.read(lobbyProvider.notifier).connectAndSubscribe(gameId: 7);
 
   fake.events.add(
     const LobbyEventDto(
@@ -87,7 +85,7 @@ Future<bool?> _radioAfterHostChangesSettings({
   await Future<void>.delayed(Duration.zero);
   await Future<void>.delayed(Duration.zero);
 
-  return container.read(gameParticipantNotifierProvider)?.radioEnabled;
+  return container.read(gameParticipantProvider)?.radioEnabled;
 }
 
 void main() {

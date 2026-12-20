@@ -111,7 +111,7 @@ void main() {
               _ReplayingConnectivity(initial: [ConnectivityResult.wifi]),
             ),
           ),
-          authNotifierProvider.overrideWith(() => _FakeAuthNotifier(user)),
+          authProvider.overrideWith(() => _FakeAuthNotifier(user)),
           getMyActiveGameUsecaseProvider.overrideWithValue(
             GetMyActiveGameUsecase(repository: repository),
           ),

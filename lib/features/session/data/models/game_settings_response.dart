@@ -19,7 +19,7 @@ part 'game_settings_response.g.dart';
 /// }
 /// ```
 @freezed
-class GameSettingsResponse with _$GameSettingsResponse {
+abstract class GameSettingsResponse with _$GameSettingsResponse {
   const factory GameSettingsResponse({
     /// 라운드 시간 (분)
     required int roundDurationMinutes,

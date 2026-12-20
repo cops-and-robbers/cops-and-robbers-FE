@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/errors/app_exception.dart';
@@ -106,13 +107,12 @@ Stream<User?> authState(Ref ref) {
 
 /// 현재 로그인한 사용자 id (미로그인이면 null)
 ///
-/// "내가 쓴 글인가"를 판단해야 하는 화면이 `authNotifierProvider`의
+/// "내가 쓴 글인가"를 판단해야 하는 화면이 `authProvider`의
 /// `AsyncValue` 껍데기를 매번 벗기지 않도록 한 겹 접어둔다. 로딩 중·에러도
 /// null이 된다 — 확정되기 전에는 남의 글로 취급하는 편이 안전하다
 /// (내 글이 아닌데 수정 버튼을 보여주면 403을 왕복한다).
 @riverpod
-int? currentUserId(Ref ref) =>
-    ref.watch(authNotifierProvider).valueOrNull?.userId;
+int? currentUserId(Ref ref) => ref.watch(authProvider).value?.userId;
 
 /// 인증 상태를 관리하는 Notifier
 ///
@@ -127,12 +127,23 @@ class AuthNotifier extends _$AuthNotifier {
     // 강제 로그아웃 콜백 등록 (core → auth 역전 패턴)
     // Future.microtask로 지연: build() 중 다른 provider 수정 금지 (Riverpod 제약)
     Future.microtask(() {
-      ref.read(forceLogoutCallbackNotifierProvider.notifier).register(({
+      if (!ref.mounted) return;
+      ref.read(forceLogoutCallbackProvider.notifier).register(({
         String? messageKey,
       }) async {
+        // 이 Notifier가 dispose된 뒤 남은 콜백이 불리면 아무것도 하지 않는다
+        if (!ref.mounted) return;
         final firebaseDataSource = ref.read(firebaseAuthDataSourceProvider);
-        await firebaseDataSource.signOut();
-        await ref.read(secureTokenStorageProvider).clearTokens();
+        final tokenStorage = ref.read(secureTokenStorageProvider);
+        // 소셜 로그아웃이 실패해도 앱 쪽 정리는 끝까지 간다. 여기서 끊기면 토큰은
+        // 지워졌는데 로그인 상태만 남아, 모든 요청이 401로 실패하는 화면에 갇힌다.
+        try {
+          await firebaseDataSource.signOut();
+        } catch (e) {
+          debugPrint('⚠️ 강제 로그아웃 중 소셜 로그아웃 실패(무시): $e');
+        }
+        await tokenStorage.clearTokens();
+        if (!ref.mounted) return;
         if (messageKey != null) {
           // login_page에서 errorByKey로 i18n 변환하여 스낵바로 표시
           ref.read(forceLogoutMessageKeyProvider.notifier).state = messageKey;
@@ -146,16 +157,14 @@ class AuthNotifier extends _$AuthNotifier {
 
       // 필수 약관 미동의 콜백 등록 (core → auth 역전 패턴)
       // 서버가 /api/** 어디서든 400을 내리므로 전역 Dio 인터셉터가 이걸 부른다
-      ref
-          .read(requiredTermsCallbackNotifierProvider.notifier)
-          .register(markNeedsAgreement);
+      ref.read(requiredTermsCallbackProvider.notifier).register(() {
+        if (ref.mounted) markNeedsAgreement();
+      });
     });
 
-    // auto-dispose 시 keepAlive 콜백 해제 — 죽은 ref 접근 방지
-    ref.onDispose(() {
-      ref.read(forceLogoutCallbackNotifierProvider.notifier).unregister();
-      ref.read(requiredTermsCallbackNotifierProvider.notifier).unregister();
-    });
+    // dispose 때 콜백을 해제하지 않는다. riverpod 3은 onDispose 안에서 ref를 쓰거나
+    // 다른 provider를 바꾸는 것을 막는다. 대신 콜백이 ref.mounted를 확인해 죽은 ref에
+    // 닿지 않고, 다음 AuthNotifier가 build되면 새 콜백으로 덮어쓴다.
 
     // 초기 상태: Firebase Auth + JWT 토큰 모두 존재해야 인증된 것으로 판단
     final dataSource = ref.watch(firebaseAuthDataSourceProvider);
@@ -387,7 +396,7 @@ class AuthNotifier extends _$AuthNotifier {
   /// 갱신합니다. 상태 변화가 GoRouter refreshListenable을 통해 redirect를 재실행시켜
   /// 다음 화면(닉네임 설정 또는 홈)으로 자동 이동됩니다.
   void markAgreementCompleted() {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) {
       debugPrint('⚠️ [AuthNotifier] markAgreementCompleted: 상태 없음 (무시)');
       return;
@@ -408,7 +417,7 @@ class AuthNotifier extends _$AuthNotifier {
   /// 구 버전에서 묵시적 동의만 한 기존 사용자가 방 생성/참여를 시도했을 때 등
   /// 백엔드가 400 에러로 차단한 케이스를 유저에게 안내하기 위한 경로로 사용됩니다.
   void markNeedsAgreement() {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) {
       debugPrint('⚠️ [AuthNotifier] markNeedsAgreement: 상태 없음 (무시)');
       return;

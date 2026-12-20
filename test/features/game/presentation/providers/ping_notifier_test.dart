@@ -45,13 +45,13 @@ ProviderContainer _container(_FakeDatasource fake) {
     overrides: [gameEventStompDatasourceProvider.overrideWithValue(fake)],
   );
   // autoDispose 생존 유지 (Timer 진행 중 dispose 방지)
-  c.listen(pingNotifierProvider, (prev, next) {}, fireImmediately: true);
+  c.listen(pingProvider, (prev, next) {}, fireImmediately: true);
   addTearDown(c.dispose);
   return c;
 }
 
 bool _add(ProviderContainer c) => c
-    .read(pingNotifierProvider.notifier)
+    .read(pingProvider.notifier)
     .addPing(type: PingType.found, latitude: 1, longitude: 2, gameId: 1);
 
 void main() {
@@ -63,7 +63,7 @@ void main() {
         final ok = _add(c);
         expect(ok, true);
         expect(fake.publishCount, 1);
-        expect(c.read(pingNotifierProvider), isEmpty);
+        expect(c.read(pingProvider), isEmpty);
       });
     });
 
@@ -73,8 +73,8 @@ void main() {
         final c = _container(fake);
         fake.emitPing(_dto(id: 'srv-1'));
         async.flushMicrotasks();
-        expect(c.read(pingNotifierProvider).length, 1);
-        expect(c.read(pingNotifierProvider).first.id, 'srv-1');
+        expect(c.read(pingProvider).length, 1);
+        expect(c.read(pingProvider).first.id, 'srv-1');
       });
     });
 
@@ -84,9 +84,9 @@ void main() {
         final c = _container(fake);
         fake.emitPing(_dto(id: 'srv-1'));
         async.flushMicrotasks();
-        expect(c.read(pingNotifierProvider).length, 1);
+        expect(c.read(pingProvider).length, 1);
         async.elapse(GameConfig.pingLifetime + const Duration(milliseconds: 1));
-        expect(c.read(pingNotifierProvider), isEmpty);
+        expect(c.read(pingProvider), isEmpty);
       });
     });
 
@@ -99,11 +99,11 @@ void main() {
         async.elapse(const Duration(milliseconds: 2000));
         fake.emitPing(_dto(id: 'srv-1')); // 같은 id 재수신 → 타이머 리셋
         async.flushMicrotasks();
-        expect(c.read(pingNotifierProvider).length, 1);
+        expect(c.read(pingProvider).length, 1);
         async.elapse(const Duration(milliseconds: 1000));
-        expect(c.read(pingNotifierProvider).length, 1);
+        expect(c.read(pingProvider).length, 1);
         async.elapse(const Duration(milliseconds: 1600));
-        expect(c.read(pingNotifierProvider), isEmpty);
+        expect(c.read(pingProvider), isEmpty);
       });
     });
 
@@ -113,7 +113,7 @@ void main() {
         final c = _container(fake);
         fake.emitPing(_dto(id: 'srv-1', type: 'HELP'));
         async.flushMicrotasks();
-        expect(c.read(pingNotifierProvider), isEmpty);
+        expect(c.read(pingProvider), isEmpty);
       });
     });
 

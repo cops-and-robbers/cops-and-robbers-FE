@@ -90,7 +90,7 @@ void main() {
       // 로비 팀이 POLICE로 남아 있는 내(22)가 생존자로 뽑힌 경우
       final container = ProviderContainer(
         overrides: [
-          lobbyNotifierProvider.overrideWith(() => lobby),
+          lobbyProvider.overrideWith(() => lobby),
           gameSystemApiProvider.overrideWithValue(api),
           fetchLobbyInfoProvider(7).overrideWith(
             (ref) async => const LobbyInfoResponse(
@@ -168,18 +168,12 @@ void main() {
       // 팀 조회를 기다리는 동안: 아직 대기방이고 밝다
       expect(find.byType(ZombieLobbySections), findsOneWidget);
       expect(container.read(roleThemeProvider), isFalse);
-      expect(
-        container.read(gameParticipantNotifierProvider)!.gameStartTime,
-        isNull,
-      );
+      expect(container.read(gameParticipantProvider)!.gameStartTime, isNull);
 
       api.stateCompleter.complete(_stateWith({11: 'POLICE', 22: 'ROBBER'}));
       await tester.pumpAndSettle();
 
-      expect(
-        container.read(gameParticipantNotifierProvider)!.team,
-        GameTeam.robber,
-      );
+      expect(container.read(gameParticipantProvider)!.team, GameTeam.robber);
       expect(
         router.routerDelegate.currentConfiguration.uri.toString(),
         contains('team=ROBBER'),
@@ -202,7 +196,7 @@ void main() {
       final remote = _FakeSessionRemote();
       final container = ProviderContainer(
         overrides: [
-          lobbyNotifierProvider.overrideWith(_FakeLobby.new),
+          lobbyProvider.overrideWith(_FakeLobby.new),
           sessionRemoteDataSourceProvider.overrideWithValue(remote),
           fetchLobbyInfoProvider(7).overrideWith(
             (ref) async => const LobbyInfoResponse(
@@ -268,10 +262,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 50));
       }
       expect(find.byType(ZombieLobbySections), findsOneWidget);
-      expect(
-        container.read(gameParticipantNotifierProvider)!.team,
-        GameTeam.police,
-      );
+      expect(container.read(gameParticipantProvider)!.team, GameTeam.police);
 
       // 내려 둔 사이 시작됐고 서버는 나(22)를 생존자로 뽑았다
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
@@ -283,10 +274,7 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
 
-      expect(
-        container.read(gameParticipantNotifierProvider)!.team,
-        GameTeam.robber,
-      );
+      expect(container.read(gameParticipantProvider)!.team, GameTeam.robber);
       expect(
         router.routerDelegate.currentConfiguration.uri.toString(),
         contains('team=ROBBER'),

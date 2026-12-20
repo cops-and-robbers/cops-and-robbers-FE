@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'home_event_modal.dart';
@@ -9,809 +9,967 @@ part of 'home_event_modal.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
 /// @nodoc
 mixin _$LocalizedText {
-  Map<String, String> get values => throw _privateConstructorUsedError;
 
-  /// Create a copy of LocalizedText
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $LocalizedTextCopyWith<LocalizedText> get copyWith =>
-      throw _privateConstructorUsedError;
+ Map<String, String> get values;
+/// Create a copy of LocalizedText
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<LocalizedText> get copyWith => _$LocalizedTextCopyWithImpl<LocalizedText>(this as LocalizedText, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as LocalizedText;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocalizedText&&const DeepCollectionEquality().equals(other.values, _this.values));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as LocalizedText;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.values));
+}
+
+@override
+String toString() {
+  final _this = this as LocalizedText;
+  return 'LocalizedText(values: ${_this.values})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $LocalizedTextCopyWith<$Res> {
-  factory $LocalizedTextCopyWith(
-    LocalizedText value,
-    $Res Function(LocalizedText) then,
-  ) = _$LocalizedTextCopyWithImpl<$Res, LocalizedText>;
-  @useResult
-  $Res call({Map<String, String> values});
-}
+abstract mixin class $LocalizedTextCopyWith<$Res>  {
+  factory $LocalizedTextCopyWith(LocalizedText value, $Res Function(LocalizedText) _then) = _$LocalizedTextCopyWithImpl;
+@useResult
+$Res call({
+ Map<String, String> values
+});
 
+
+
+
+}
 /// @nodoc
-class _$LocalizedTextCopyWithImpl<$Res, $Val extends LocalizedText>
+class _$LocalizedTextCopyWithImpl<$Res>
     implements $LocalizedTextCopyWith<$Res> {
-  _$LocalizedTextCopyWithImpl(this._value, this._then);
+  _$LocalizedTextCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final LocalizedText _self;
+  final $Res Function(LocalizedText) _then;
 
-  /// Create a copy of LocalizedText
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? values = null}) {
-    return _then(
-      _value.copyWith(
-            values: null == values
-                ? _value.values
-                : values // ignore: cast_nullable_to_non_nullable
-                      as Map<String, String>,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of LocalizedText
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? values = null,}) {
+  return _then(LocalizedText(
+null == values ? _self.values : values // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [LocalizedText].
+extension LocalizedTextPatterns on LocalizedText {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LocalizedText value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LocalizedText() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LocalizedText value)  $default,){
+final _that = this;
+switch (_that) {
+case _LocalizedText():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LocalizedText value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LocalizedText() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<String, String> values)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LocalizedText() when $default != null:
+return $default(_that.values);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<String, String> values)  $default,) {final _that = this;
+switch (_that) {
+case _LocalizedText():
+return $default(_that.values);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<String, String> values)?  $default,) {final _that = this;
+switch (_that) {
+case _LocalizedText() when $default != null:
+return $default(_that.values);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$LocalizedTextImplCopyWith<$Res>
-    implements $LocalizedTextCopyWith<$Res> {
-  factory _$$LocalizedTextImplCopyWith(
-    _$LocalizedTextImpl value,
-    $Res Function(_$LocalizedTextImpl) then,
-  ) = __$$LocalizedTextImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({Map<String, String> values});
+
+
+class _LocalizedText extends LocalizedText {
+  const _LocalizedText( Map<String, String> values): _values = values,super._();
+  
+
+ final  Map<String, String> _values;
+@override Map<String, String> get values {
+  if (_values is EqualUnmodifiableMapView) return _values;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_values);
 }
 
-/// @nodoc
-class __$$LocalizedTextImplCopyWithImpl<$Res>
-    extends _$LocalizedTextCopyWithImpl<$Res, _$LocalizedTextImpl>
-    implements _$$LocalizedTextImplCopyWith<$Res> {
-  __$$LocalizedTextImplCopyWithImpl(
-    _$LocalizedTextImpl _value,
-    $Res Function(_$LocalizedTextImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of LocalizedText
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? values = null}) {
-    return _then(
-      _$LocalizedTextImpl(
-        null == values
-            ? _value._values
-            : values // ignore: cast_nullable_to_non_nullable
-                  as Map<String, String>,
-      ),
-    );
-  }
+/// Create a copy of LocalizedText
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LocalizedTextCopyWith<_LocalizedText> get copyWith => __$LocalizedTextCopyWithImpl<_LocalizedText>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocalizedText&&const DeepCollectionEquality().equals(other.values, _values));
 }
 
-/// @nodoc
 
-class _$LocalizedTextImpl extends _LocalizedText {
-  const _$LocalizedTextImpl(final Map<String, String> values)
-    : _values = values,
-      super._();
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_values));
+}
 
-  final Map<String, String> _values;
-  @override
-  Map<String, String> get values {
-    if (_values is EqualUnmodifiableMapView) return _values;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(_values);
-  }
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'LocalizedText(values: $values)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LocalizedTextImpl &&
-            const DeepCollectionEquality().equals(other._values, _values));
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_values));
-
-  /// Create a copy of LocalizedText
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LocalizedTextImplCopyWith<_$LocalizedTextImpl> get copyWith =>
-      __$$LocalizedTextImplCopyWithImpl<_$LocalizedTextImpl>(this, _$identity);
 }
 
-abstract class _LocalizedText extends LocalizedText {
-  const factory _LocalizedText(final Map<String, String> values) =
-      _$LocalizedTextImpl;
-  const _LocalizedText._() : super._();
 
-  @override
-  Map<String, String> get values;
+}
 
-  /// Create a copy of LocalizedText
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$LocalizedTextImplCopyWith<_$LocalizedTextImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+/// @nodoc
+abstract mixin class _$LocalizedTextCopyWith<$Res> implements $LocalizedTextCopyWith<$Res> {
+  factory _$LocalizedTextCopyWith(_LocalizedText value, $Res Function(_LocalizedText) _then) = __$LocalizedTextCopyWithImpl;
+@override @useResult
+$Res call({
+ Map<String, String> values
+});
+
+
+
+
+}
+/// @nodoc
+class __$LocalizedTextCopyWithImpl<$Res>
+    implements _$LocalizedTextCopyWith<$Res> {
+  __$LocalizedTextCopyWithImpl(this._self, this._then);
+
+  final _LocalizedText _self;
+  final $Res Function(_LocalizedText) _then;
+
+/// Create a copy of LocalizedText
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? values = null,}) {
+  return _then(_LocalizedText(
+null == values ? _self._values : values // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,
+  ));
+}
+
+
 }
 
 /// @nodoc
 mixin _$HomeEventButton {
-  /// 버튼 글자. 그림형(poster)은 그림을 누르면 이동하므로 비어도 된다
-  LocalizedText get label => throw _privateConstructorUsedError;
 
-  /// 눌렀을 때 갈 곳
-  HomeEventLink get link => throw _privateConstructorUsedError;
+/// 버튼 글자. 그림형(poster)은 그림을 누르면 이동하므로 비어도 된다
+ LocalizedText get label;/// 눌렀을 때 갈 곳
+ HomeEventLink get link;
+/// Create a copy of HomeEventButton
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$HomeEventButtonCopyWith<HomeEventButton> get copyWith => _$HomeEventButtonCopyWithImpl<HomeEventButton>(this as HomeEventButton, _$identity);
 
-  /// Create a copy of HomeEventButton
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $HomeEventButtonCopyWith<HomeEventButton> get copyWith =>
-      throw _privateConstructorUsedError;
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as HomeEventButton;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeEventButton&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.link, _this.link) || other.link == _this.link));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as HomeEventButton;
+  return Object.hash(runtimeType,_this.label,_this.link);
+}
+
+@override
+String toString() {
+  final _this = this as HomeEventButton;
+  return 'HomeEventButton(label: ${_this.label}, link: ${_this.link})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $HomeEventButtonCopyWith<$Res> {
-  factory $HomeEventButtonCopyWith(
-    HomeEventButton value,
-    $Res Function(HomeEventButton) then,
-  ) = _$HomeEventButtonCopyWithImpl<$Res, HomeEventButton>;
-  @useResult
-  $Res call({LocalizedText label, HomeEventLink link});
+abstract mixin class $HomeEventButtonCopyWith<$Res>  {
+  factory $HomeEventButtonCopyWith(HomeEventButton value, $Res Function(HomeEventButton) _then) = _$HomeEventButtonCopyWithImpl;
+@useResult
+$Res call({
+ LocalizedText label, HomeEventLink link
+});
 
-  $LocalizedTextCopyWith<$Res> get label;
-  $HomeEventLinkCopyWith<$Res> get link;
+
+$LocalizedTextCopyWith<$Res> get label;$HomeEventLinkCopyWith<$Res> get link;
+
 }
-
 /// @nodoc
-class _$HomeEventButtonCopyWithImpl<$Res, $Val extends HomeEventButton>
+class _$HomeEventButtonCopyWithImpl<$Res>
     implements $HomeEventButtonCopyWith<$Res> {
-  _$HomeEventButtonCopyWithImpl(this._value, this._then);
+  _$HomeEventButtonCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final HomeEventButton _self;
+  final $Res Function(HomeEventButton) _then;
 
-  /// Create a copy of HomeEventButton
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? label = null, Object? link = null}) {
-    return _then(
-      _value.copyWith(
-            label: null == label
-                ? _value.label
-                : label // ignore: cast_nullable_to_non_nullable
-                      as LocalizedText,
-            link: null == link
-                ? _value.link
-                : link // ignore: cast_nullable_to_non_nullable
-                      as HomeEventLink,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of HomeEventButton
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? label = null,Object? link = null,}) {
+  return _then(HomeEventButton(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as LocalizedText,link: null == link ? _self.link : link // ignore: cast_nullable_to_non_nullable
+as HomeEventLink,
+  ));
+}
+/// Create a copy of HomeEventButton
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get label {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.label, (value) {
+    return _then(_self.copyWith(label: value));
+  });
+}/// Create a copy of HomeEventButton
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$HomeEventLinkCopyWith<$Res> get link {
+  
+  return $HomeEventLinkCopyWith<$Res>(_self.link, (value) {
+    return _then(_self.copyWith(link: value));
+  });
+}
+}
 
-  /// Create a copy of HomeEventButton
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $LocalizedTextCopyWith<$Res> get label {
-    return $LocalizedTextCopyWith<$Res>(_value.label, (value) {
-      return _then(_value.copyWith(label: value) as $Val);
-    });
-  }
 
-  /// Create a copy of HomeEventButton
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $HomeEventLinkCopyWith<$Res> get link {
-    return $HomeEventLinkCopyWith<$Res>(_value.link, (value) {
-      return _then(_value.copyWith(link: value) as $Val);
-    });
-  }
+/// Adds pattern-matching-related methods to [HomeEventButton].
+extension HomeEventButtonPatterns on HomeEventButton {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _HomeEventButton value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _HomeEventButton() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _HomeEventButton value)  $default,){
+final _that = this;
+switch (_that) {
+case _HomeEventButton():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _HomeEventButton value)?  $default,){
+final _that = this;
+switch (_that) {
+case _HomeEventButton() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LocalizedText label,  HomeEventLink link)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _HomeEventButton() when $default != null:
+return $default(_that.label,_that.link);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LocalizedText label,  HomeEventLink link)  $default,) {final _that = this;
+switch (_that) {
+case _HomeEventButton():
+return $default(_that.label,_that.link);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LocalizedText label,  HomeEventLink link)?  $default,) {final _that = this;
+switch (_that) {
+case _HomeEventButton() when $default != null:
+return $default(_that.label,_that.link);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$HomeEventButtonImplCopyWith<$Res>
-    implements $HomeEventButtonCopyWith<$Res> {
-  factory _$$HomeEventButtonImplCopyWith(
-    _$HomeEventButtonImpl value,
-    $Res Function(_$HomeEventButtonImpl) then,
-  ) = __$$HomeEventButtonImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({LocalizedText label, HomeEventLink link});
 
-  @override
-  $LocalizedTextCopyWith<$Res> get label;
-  @override
-  $HomeEventLinkCopyWith<$Res> get link;
+
+class _HomeEventButton implements HomeEventButton {
+  const _HomeEventButton({required this.label, required this.link});
+  
+
+/// 버튼 글자. 그림형(poster)은 그림을 누르면 이동하므로 비어도 된다
+@override final  LocalizedText label;
+/// 눌렀을 때 갈 곳
+@override final  HomeEventLink link;
+
+/// Create a copy of HomeEventButton
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$HomeEventButtonCopyWith<_HomeEventButton> get copyWith => __$HomeEventButtonCopyWithImpl<_HomeEventButton>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeEventButton&&(identical(other.label, label) || other.label == label)&&(identical(other.link, link) || other.link == link));
 }
 
-/// @nodoc
-class __$$HomeEventButtonImplCopyWithImpl<$Res>
-    extends _$HomeEventButtonCopyWithImpl<$Res, _$HomeEventButtonImpl>
-    implements _$$HomeEventButtonImplCopyWith<$Res> {
-  __$$HomeEventButtonImplCopyWithImpl(
-    _$HomeEventButtonImpl _value,
-    $Res Function(_$HomeEventButtonImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of HomeEventButton
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? label = null, Object? link = null}) {
-    return _then(
-      _$HomeEventButtonImpl(
-        label: null == label
-            ? _value.label
-            : label // ignore: cast_nullable_to_non_nullable
-                  as LocalizedText,
-        link: null == link
-            ? _value.link
-            : link // ignore: cast_nullable_to_non_nullable
-                  as HomeEventLink,
-      ),
-    );
-  }
+@override
+int get hashCode {
+    return Object.hash(runtimeType,label,link);
 }
 
-/// @nodoc
-
-class _$HomeEventButtonImpl implements _HomeEventButton {
-  const _$HomeEventButtonImpl({required this.label, required this.link});
-
-  /// 버튼 글자. 그림형(poster)은 그림을 누르면 이동하므로 비어도 된다
-  @override
-  final LocalizedText label;
-
-  /// 눌렀을 때 갈 곳
-  @override
-  final HomeEventLink link;
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'HomeEventButton(label: $label, link: $link)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$HomeEventButtonImpl &&
-            (identical(other.label, label) || other.label == label) &&
-            (identical(other.link, link) || other.link == link));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, label, link);
-
-  /// Create a copy of HomeEventButton
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$HomeEventButtonImplCopyWith<_$HomeEventButtonImpl> get copyWith =>
-      __$$HomeEventButtonImplCopyWithImpl<_$HomeEventButtonImpl>(
-        this,
-        _$identity,
-      );
 }
 
-abstract class _HomeEventButton implements HomeEventButton {
-  const factory _HomeEventButton({
-    required final LocalizedText label,
-    required final HomeEventLink link,
-  }) = _$HomeEventButtonImpl;
 
-  /// 버튼 글자. 그림형(poster)은 그림을 누르면 이동하므로 비어도 된다
-  @override
-  LocalizedText get label;
+}
 
-  /// 눌렀을 때 갈 곳
-  @override
-  HomeEventLink get link;
+/// @nodoc
+abstract mixin class _$HomeEventButtonCopyWith<$Res> implements $HomeEventButtonCopyWith<$Res> {
+  factory _$HomeEventButtonCopyWith(_HomeEventButton value, $Res Function(_HomeEventButton) _then) = __$HomeEventButtonCopyWithImpl;
+@override @useResult
+$Res call({
+ LocalizedText label, HomeEventLink link
+});
 
-  /// Create a copy of HomeEventButton
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$HomeEventButtonImplCopyWith<_$HomeEventButtonImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override $LocalizedTextCopyWith<$Res> get label;@override $HomeEventLinkCopyWith<$Res> get link;
+
+}
+/// @nodoc
+class __$HomeEventButtonCopyWithImpl<$Res>
+    implements _$HomeEventButtonCopyWith<$Res> {
+  __$HomeEventButtonCopyWithImpl(this._self, this._then);
+
+  final _HomeEventButton _self;
+  final $Res Function(_HomeEventButton) _then;
+
+/// Create a copy of HomeEventButton
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? link = null,}) {
+  return _then(_HomeEventButton(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as LocalizedText,link: null == link ? _self.link : link // ignore: cast_nullable_to_non_nullable
+as HomeEventLink,
+  ));
+}
+
+/// Create a copy of HomeEventButton
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get label {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.label, (value) {
+    return _then(_self.copyWith(label: value));
+  });
+}/// Create a copy of HomeEventButton
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$HomeEventLinkCopyWith<$Res> get link {
+  
+  return $HomeEventLinkCopyWith<$Res>(_self.link, (value) {
+    return _then(_self.copyWith(link: value));
+  });
+}
 }
 
 /// @nodoc
 mixin _$HomeEventModal {
-  /// 행사 식별값. 바뀌면 닫았던 사람에게도 다시 띄운다
-  String get id => throw _privateConstructorUsedError;
-  HomeEventStyle get style => throw _privateConstructorUsedError;
-  HomeEventPosition get position => throw _privateConstructorUsedError;
 
-  /// https 그림 주소. 없으면 그림 칸을 숨긴다
-  String? get imageUrl => throw _privateConstructorUsedError;
-  HomeEventRatio get ratio => throw _privateConstructorUsedError;
+/// 행사 식별값. 바뀌면 닫았던 사람에게도 다시 띄운다
+ String get id; HomeEventStyle get style; HomeEventPosition get position;/// https 그림 주소. 없으면 그림 칸을 숨긴다
+ String? get imageUrl; HomeEventRatio get ratio;/// 제목 위 작은 칩(기간 등)
+ LocalizedText get badge; LocalizedText get title; LocalizedText get body; HomeEventButton? get button; HomeEventDismiss get dismiss;/// 띄우는 기간. 비운 쪽은 열려 있다
+ DateTime? get from; DateTime? get until;
+/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$HomeEventModalCopyWith<HomeEventModal> get copyWith => _$HomeEventModalCopyWithImpl<HomeEventModal>(this as HomeEventModal, _$identity);
 
-  /// 제목 위 작은 칩(기간 등)
-  LocalizedText get badge => throw _privateConstructorUsedError;
-  LocalizedText get title => throw _privateConstructorUsedError;
-  LocalizedText get body => throw _privateConstructorUsedError;
-  HomeEventButton? get button => throw _privateConstructorUsedError;
-  HomeEventDismiss get dismiss => throw _privateConstructorUsedError;
 
-  /// 띄우는 기간. 비운 쪽은 열려 있다
-  DateTime? get from => throw _privateConstructorUsedError;
-  DateTime? get until => throw _privateConstructorUsedError;
 
-  /// Create a copy of HomeEventModal
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $HomeEventModalCopyWith<HomeEventModal> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+bool operator ==(Object other) {
+  final _this = this as HomeEventModal;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeEventModal&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.style, _this.style) || other.style == _this.style)&&(identical(other.position, _this.position) || other.position == _this.position)&&(identical(other.imageUrl, _this.imageUrl) || other.imageUrl == _this.imageUrl)&&(identical(other.ratio, _this.ratio) || other.ratio == _this.ratio)&&(identical(other.badge, _this.badge) || other.badge == _this.badge)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.button, _this.button) || other.button == _this.button)&&(identical(other.dismiss, _this.dismiss) || other.dismiss == _this.dismiss)&&(identical(other.from, _this.from) || other.from == _this.from)&&(identical(other.until, _this.until) || other.until == _this.until));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as HomeEventModal;
+  return Object.hash(runtimeType,_this.id,_this.style,_this.position,_this.imageUrl,_this.ratio,_this.badge,_this.title,_this.body,_this.button,_this.dismiss,_this.from,_this.until);
+}
+
+@override
+String toString() {
+  final _this = this as HomeEventModal;
+  return 'HomeEventModal(id: ${_this.id}, style: ${_this.style}, position: ${_this.position}, imageUrl: ${_this.imageUrl}, ratio: ${_this.ratio}, badge: ${_this.badge}, title: ${_this.title}, body: ${_this.body}, button: ${_this.button}, dismiss: ${_this.dismiss}, from: ${_this.from}, until: ${_this.until})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $HomeEventModalCopyWith<$Res> {
-  factory $HomeEventModalCopyWith(
-    HomeEventModal value,
-    $Res Function(HomeEventModal) then,
-  ) = _$HomeEventModalCopyWithImpl<$Res, HomeEventModal>;
-  @useResult
-  $Res call({
-    String id,
-    HomeEventStyle style,
-    HomeEventPosition position,
-    String? imageUrl,
-    HomeEventRatio ratio,
-    LocalizedText badge,
-    LocalizedText title,
-    LocalizedText body,
-    HomeEventButton? button,
-    HomeEventDismiss dismiss,
-    DateTime? from,
-    DateTime? until,
-  });
+abstract mixin class $HomeEventModalCopyWith<$Res>  {
+  factory $HomeEventModalCopyWith(HomeEventModal value, $Res Function(HomeEventModal) _then) = _$HomeEventModalCopyWithImpl;
+@useResult
+$Res call({
+ String id, HomeEventStyle style, HomeEventPosition position, String? imageUrl, HomeEventRatio ratio, LocalizedText badge, LocalizedText title, LocalizedText body, HomeEventButton? button, HomeEventDismiss dismiss, DateTime? from, DateTime? until
+});
 
-  $LocalizedTextCopyWith<$Res> get badge;
-  $LocalizedTextCopyWith<$Res> get title;
-  $LocalizedTextCopyWith<$Res> get body;
-  $HomeEventButtonCopyWith<$Res>? get button;
+
+$LocalizedTextCopyWith<$Res> get badge;$LocalizedTextCopyWith<$Res> get title;$LocalizedTextCopyWith<$Res> get body;$HomeEventButtonCopyWith<$Res>? get button;
+
 }
-
 /// @nodoc
-class _$HomeEventModalCopyWithImpl<$Res, $Val extends HomeEventModal>
+class _$HomeEventModalCopyWithImpl<$Res>
     implements $HomeEventModalCopyWith<$Res> {
-  _$HomeEventModalCopyWithImpl(this._value, this._then);
+  _$HomeEventModalCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final HomeEventModal _self;
+  final $Res Function(HomeEventModal) _then;
 
-  /// Create a copy of HomeEventModal
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? style = null,
-    Object? position = null,
-    Object? imageUrl = freezed,
-    Object? ratio = null,
-    Object? badge = null,
-    Object? title = null,
-    Object? body = null,
-    Object? button = freezed,
-    Object? dismiss = null,
-    Object? from = freezed,
-    Object? until = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            style: null == style
-                ? _value.style
-                : style // ignore: cast_nullable_to_non_nullable
-                      as HomeEventStyle,
-            position: null == position
-                ? _value.position
-                : position // ignore: cast_nullable_to_non_nullable
-                      as HomeEventPosition,
-            imageUrl: freezed == imageUrl
-                ? _value.imageUrl
-                : imageUrl // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            ratio: null == ratio
-                ? _value.ratio
-                : ratio // ignore: cast_nullable_to_non_nullable
-                      as HomeEventRatio,
-            badge: null == badge
-                ? _value.badge
-                : badge // ignore: cast_nullable_to_non_nullable
-                      as LocalizedText,
-            title: null == title
-                ? _value.title
-                : title // ignore: cast_nullable_to_non_nullable
-                      as LocalizedText,
-            body: null == body
-                ? _value.body
-                : body // ignore: cast_nullable_to_non_nullable
-                      as LocalizedText,
-            button: freezed == button
-                ? _value.button
-                : button // ignore: cast_nullable_to_non_nullable
-                      as HomeEventButton?,
-            dismiss: null == dismiss
-                ? _value.dismiss
-                : dismiss // ignore: cast_nullable_to_non_nullable
-                      as HomeEventDismiss,
-            from: freezed == from
-                ? _value.from
-                : from // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            until: freezed == until
-                ? _value.until
-                : until // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of HomeEventModal
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $LocalizedTextCopyWith<$Res> get badge {
-    return $LocalizedTextCopyWith<$Res>(_value.badge, (value) {
-      return _then(_value.copyWith(badge: value) as $Val);
-    });
-  }
-
-  /// Create a copy of HomeEventModal
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $LocalizedTextCopyWith<$Res> get title {
-    return $LocalizedTextCopyWith<$Res>(_value.title, (value) {
-      return _then(_value.copyWith(title: value) as $Val);
-    });
-  }
-
-  /// Create a copy of HomeEventModal
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $LocalizedTextCopyWith<$Res> get body {
-    return $LocalizedTextCopyWith<$Res>(_value.body, (value) {
-      return _then(_value.copyWith(body: value) as $Val);
-    });
-  }
-
-  /// Create a copy of HomeEventModal
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $HomeEventButtonCopyWith<$Res>? get button {
-    if (_value.button == null) {
-      return null;
-    }
-
-    return $HomeEventButtonCopyWith<$Res>(_value.button!, (value) {
-      return _then(_value.copyWith(button: value) as $Val);
-    });
-  }
+/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? style = null,Object? position = null,Object? imageUrl = freezed,Object? ratio = null,Object? badge = null,Object? title = null,Object? body = null,Object? button = freezed,Object? dismiss = null,Object? from = freezed,Object? until = freezed,}) {
+  return _then(HomeEventModal(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,style: null == style ? _self.style : style // ignore: cast_nullable_to_non_nullable
+as HomeEventStyle,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
+as HomeEventPosition,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,ratio: null == ratio ? _self.ratio : ratio // ignore: cast_nullable_to_non_nullable
+as HomeEventRatio,badge: null == badge ? _self.badge : badge // ignore: cast_nullable_to_non_nullable
+as LocalizedText,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as LocalizedText,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
+as LocalizedText,button: freezed == button ? _self.button : button // ignore: cast_nullable_to_non_nullable
+as HomeEventButton?,dismiss: null == dismiss ? _self.dismiss : dismiss // ignore: cast_nullable_to_non_nullable
+as HomeEventDismiss,from: freezed == from ? _self.from : from // ignore: cast_nullable_to_non_nullable
+as DateTime?,until: freezed == until ? _self.until : until // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
 }
-
-/// @nodoc
-abstract class _$$HomeEventModalImplCopyWith<$Res>
-    implements $HomeEventModalCopyWith<$Res> {
-  factory _$$HomeEventModalImplCopyWith(
-    _$HomeEventModalImpl value,
-    $Res Function(_$HomeEventModalImpl) then,
-  ) = __$$HomeEventModalImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String id,
-    HomeEventStyle style,
-    HomeEventPosition position,
-    String? imageUrl,
-    HomeEventRatio ratio,
-    LocalizedText badge,
-    LocalizedText title,
-    LocalizedText body,
-    HomeEventButton? button,
-    HomeEventDismiss dismiss,
-    DateTime? from,
-    DateTime? until,
+/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get badge {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.badge, (value) {
+    return _then(_self.copyWith(badge: value));
   });
-
-  @override
-  $LocalizedTextCopyWith<$Res> get badge;
-  @override
-  $LocalizedTextCopyWith<$Res> get title;
-  @override
-  $LocalizedTextCopyWith<$Res> get body;
-  @override
-  $HomeEventButtonCopyWith<$Res>? get button;
-}
-
-/// @nodoc
-class __$$HomeEventModalImplCopyWithImpl<$Res>
-    extends _$HomeEventModalCopyWithImpl<$Res, _$HomeEventModalImpl>
-    implements _$$HomeEventModalImplCopyWith<$Res> {
-  __$$HomeEventModalImplCopyWithImpl(
-    _$HomeEventModalImpl _value,
-    $Res Function(_$HomeEventModalImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of HomeEventModal
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? style = null,
-    Object? position = null,
-    Object? imageUrl = freezed,
-    Object? ratio = null,
-    Object? badge = null,
-    Object? title = null,
-    Object? body = null,
-    Object? button = freezed,
-    Object? dismiss = null,
-    Object? from = freezed,
-    Object? until = freezed,
-  }) {
-    return _then(
-      _$HomeEventModalImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        style: null == style
-            ? _value.style
-            : style // ignore: cast_nullable_to_non_nullable
-                  as HomeEventStyle,
-        position: null == position
-            ? _value.position
-            : position // ignore: cast_nullable_to_non_nullable
-                  as HomeEventPosition,
-        imageUrl: freezed == imageUrl
-            ? _value.imageUrl
-            : imageUrl // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        ratio: null == ratio
-            ? _value.ratio
-            : ratio // ignore: cast_nullable_to_non_nullable
-                  as HomeEventRatio,
-        badge: null == badge
-            ? _value.badge
-            : badge // ignore: cast_nullable_to_non_nullable
-                  as LocalizedText,
-        title: null == title
-            ? _value.title
-            : title // ignore: cast_nullable_to_non_nullable
-                  as LocalizedText,
-        body: null == body
-            ? _value.body
-            : body // ignore: cast_nullable_to_non_nullable
-                  as LocalizedText,
-        button: freezed == button
-            ? _value.button
-            : button // ignore: cast_nullable_to_non_nullable
-                  as HomeEventButton?,
-        dismiss: null == dismiss
-            ? _value.dismiss
-            : dismiss // ignore: cast_nullable_to_non_nullable
-                  as HomeEventDismiss,
-        from: freezed == from
-            ? _value.from
-            : from // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        until: freezed == until
-            ? _value.until
-            : until // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-      ),
-    );
+}/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get title {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.title, (value) {
+    return _then(_self.copyWith(title: value));
+  });
+}/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get body {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.body, (value) {
+    return _then(_self.copyWith(body: value));
+  });
+}/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$HomeEventButtonCopyWith<$Res>? get button {
+    if (_self.button == null) {
+    return null;
   }
+
+  return $HomeEventButtonCopyWith<$Res>(_self.button!, (value) {
+    return _then(_self.copyWith(button: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [HomeEventModal].
+extension HomeEventModalPatterns on HomeEventModal {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _HomeEventModal value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _HomeEventModal() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _HomeEventModal value)  $default,){
+final _that = this;
+switch (_that) {
+case _HomeEventModal():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _HomeEventModal value)?  $default,){
+final _that = this;
+switch (_that) {
+case _HomeEventModal() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  HomeEventStyle style,  HomeEventPosition position,  String? imageUrl,  HomeEventRatio ratio,  LocalizedText badge,  LocalizedText title,  LocalizedText body,  HomeEventButton? button,  HomeEventDismiss dismiss,  DateTime? from,  DateTime? until)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _HomeEventModal() when $default != null:
+return $default(_that.id,_that.style,_that.position,_that.imageUrl,_that.ratio,_that.badge,_that.title,_that.body,_that.button,_that.dismiss,_that.from,_that.until);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  HomeEventStyle style,  HomeEventPosition position,  String? imageUrl,  HomeEventRatio ratio,  LocalizedText badge,  LocalizedText title,  LocalizedText body,  HomeEventButton? button,  HomeEventDismiss dismiss,  DateTime? from,  DateTime? until)  $default,) {final _that = this;
+switch (_that) {
+case _HomeEventModal():
+return $default(_that.id,_that.style,_that.position,_that.imageUrl,_that.ratio,_that.badge,_that.title,_that.body,_that.button,_that.dismiss,_that.from,_that.until);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  HomeEventStyle style,  HomeEventPosition position,  String? imageUrl,  HomeEventRatio ratio,  LocalizedText badge,  LocalizedText title,  LocalizedText body,  HomeEventButton? button,  HomeEventDismiss dismiss,  DateTime? from,  DateTime? until)?  $default,) {final _that = this;
+switch (_that) {
+case _HomeEventModal() when $default != null:
+return $default(_that.id,_that.style,_that.position,_that.imageUrl,_that.ratio,_that.badge,_that.title,_that.body,_that.button,_that.dismiss,_that.from,_that.until);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 
-class _$HomeEventModalImpl extends _HomeEventModal {
-  const _$HomeEventModalImpl({
-    required this.id,
-    this.style = HomeEventStyle.card,
-    this.position = HomeEventPosition.center,
-    this.imageUrl,
-    this.ratio = HomeEventRatio.wide,
-    this.badge = LocalizedText.empty,
-    this.title = LocalizedText.empty,
-    this.body = LocalizedText.empty,
-    this.button,
-    this.dismiss = HomeEventDismiss.forever,
-    this.from,
-    this.until,
-  }) : super._();
 
-  /// 행사 식별값. 바뀌면 닫았던 사람에게도 다시 띄운다
-  @override
-  final String id;
-  @override
-  @JsonKey()
-  final HomeEventStyle style;
-  @override
-  @JsonKey()
-  final HomeEventPosition position;
+class _HomeEventModal extends HomeEventModal {
+  const _HomeEventModal({required this.id, this.style = HomeEventStyle.card, this.position = HomeEventPosition.center, this.imageUrl, this.ratio = HomeEventRatio.wide, this.badge = LocalizedText.empty, this.title = LocalizedText.empty, this.body = LocalizedText.empty, this.button, this.dismiss = HomeEventDismiss.forever, this.from, this.until}): super._();
+  
 
-  /// https 그림 주소. 없으면 그림 칸을 숨긴다
-  @override
-  final String? imageUrl;
-  @override
-  @JsonKey()
-  final HomeEventRatio ratio;
+/// 행사 식별값. 바뀌면 닫았던 사람에게도 다시 띄운다
+@override final  String id;
+@override@JsonKey() final  HomeEventStyle style;
+@override@JsonKey() final  HomeEventPosition position;
+/// https 그림 주소. 없으면 그림 칸을 숨긴다
+@override final  String? imageUrl;
+@override@JsonKey() final  HomeEventRatio ratio;
+/// 제목 위 작은 칩(기간 등)
+@override@JsonKey() final  LocalizedText badge;
+@override@JsonKey() final  LocalizedText title;
+@override@JsonKey() final  LocalizedText body;
+@override final  HomeEventButton? button;
+@override@JsonKey() final  HomeEventDismiss dismiss;
+/// 띄우는 기간. 비운 쪽은 열려 있다
+@override final  DateTime? from;
+@override final  DateTime? until;
 
-  /// 제목 위 작은 칩(기간 등)
-  @override
-  @JsonKey()
-  final LocalizedText badge;
-  @override
-  @JsonKey()
-  final LocalizedText title;
-  @override
-  @JsonKey()
-  final LocalizedText body;
-  @override
-  final HomeEventButton? button;
-  @override
-  @JsonKey()
-  final HomeEventDismiss dismiss;
+/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$HomeEventModalCopyWith<_HomeEventModal> get copyWith => __$HomeEventModalCopyWithImpl<_HomeEventModal>(this, _$identity);
 
-  /// 띄우는 기간. 비운 쪽은 열려 있다
-  @override
-  final DateTime? from;
-  @override
-  final DateTime? until;
 
-  @override
-  String toString() {
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeEventModal&&(identical(other.id, id) || other.id == id)&&(identical(other.style, style) || other.style == style)&&(identical(other.position, position) || other.position == position)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.ratio, ratio) || other.ratio == ratio)&&(identical(other.badge, badge) || other.badge == badge)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&(identical(other.button, button) || other.button == button)&&(identical(other.dismiss, dismiss) || other.dismiss == dismiss)&&(identical(other.from, from) || other.from == from)&&(identical(other.until, until) || other.until == until));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,style,position,imageUrl,ratio,badge,title,body,button,dismiss,from,until);
+}
+
+@override
+String toString() {
     return 'HomeEventModal(id: $id, style: $style, position: $position, imageUrl: $imageUrl, ratio: $ratio, badge: $badge, title: $title, body: $body, button: $button, dismiss: $dismiss, from: $from, until: $until)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$HomeEventModalImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.style, style) || other.style == style) &&
-            (identical(other.position, position) ||
-                other.position == position) &&
-            (identical(other.imageUrl, imageUrl) ||
-                other.imageUrl == imageUrl) &&
-            (identical(other.ratio, ratio) || other.ratio == ratio) &&
-            (identical(other.badge, badge) || other.badge == badge) &&
-            (identical(other.title, title) || other.title == title) &&
-            (identical(other.body, body) || other.body == body) &&
-            (identical(other.button, button) || other.button == button) &&
-            (identical(other.dismiss, dismiss) || other.dismiss == dismiss) &&
-            (identical(other.from, from) || other.from == from) &&
-            (identical(other.until, until) || other.until == until));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    style,
-    position,
-    imageUrl,
-    ratio,
-    badge,
-    title,
-    body,
-    button,
-    dismiss,
-    from,
-    until,
-  );
-
-  /// Create a copy of HomeEventModal
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$HomeEventModalImplCopyWith<_$HomeEventModalImpl> get copyWith =>
-      __$$HomeEventModalImplCopyWithImpl<_$HomeEventModalImpl>(
-        this,
-        _$identity,
-      );
 }
 
-abstract class _HomeEventModal extends HomeEventModal {
-  const factory _HomeEventModal({
-    required final String id,
-    final HomeEventStyle style,
-    final HomeEventPosition position,
-    final String? imageUrl,
-    final HomeEventRatio ratio,
-    final LocalizedText badge,
-    final LocalizedText title,
-    final LocalizedText body,
-    final HomeEventButton? button,
-    final HomeEventDismiss dismiss,
-    final DateTime? from,
-    final DateTime? until,
-  }) = _$HomeEventModalImpl;
-  const _HomeEventModal._() : super._();
 
-  /// 행사 식별값. 바뀌면 닫았던 사람에게도 다시 띄운다
-  @override
-  String get id;
-  @override
-  HomeEventStyle get style;
-  @override
-  HomeEventPosition get position;
-
-  /// https 그림 주소. 없으면 그림 칸을 숨긴다
-  @override
-  String? get imageUrl;
-  @override
-  HomeEventRatio get ratio;
-
-  /// 제목 위 작은 칩(기간 등)
-  @override
-  LocalizedText get badge;
-  @override
-  LocalizedText get title;
-  @override
-  LocalizedText get body;
-  @override
-  HomeEventButton? get button;
-  @override
-  HomeEventDismiss get dismiss;
-
-  /// 띄우는 기간. 비운 쪽은 열려 있다
-  @override
-  DateTime? get from;
-  @override
-  DateTime? get until;
-
-  /// Create a copy of HomeEventModal
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$HomeEventModalImplCopyWith<_$HomeEventModalImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$HomeEventModalCopyWith<$Res> implements $HomeEventModalCopyWith<$Res> {
+  factory _$HomeEventModalCopyWith(_HomeEventModal value, $Res Function(_HomeEventModal) _then) = __$HomeEventModalCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, HomeEventStyle style, HomeEventPosition position, String? imageUrl, HomeEventRatio ratio, LocalizedText badge, LocalizedText title, LocalizedText body, HomeEventButton? button, HomeEventDismiss dismiss, DateTime? from, DateTime? until
+});
+
+
+@override $LocalizedTextCopyWith<$Res> get badge;@override $LocalizedTextCopyWith<$Res> get title;@override $LocalizedTextCopyWith<$Res> get body;@override $HomeEventButtonCopyWith<$Res>? get button;
+
+}
+/// @nodoc
+class __$HomeEventModalCopyWithImpl<$Res>
+    implements _$HomeEventModalCopyWith<$Res> {
+  __$HomeEventModalCopyWithImpl(this._self, this._then);
+
+  final _HomeEventModal _self;
+  final $Res Function(_HomeEventModal) _then;
+
+/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? style = null,Object? position = null,Object? imageUrl = freezed,Object? ratio = null,Object? badge = null,Object? title = null,Object? body = null,Object? button = freezed,Object? dismiss = null,Object? from = freezed,Object? until = freezed,}) {
+  return _then(_HomeEventModal(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,style: null == style ? _self.style : style // ignore: cast_nullable_to_non_nullable
+as HomeEventStyle,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
+as HomeEventPosition,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,ratio: null == ratio ? _self.ratio : ratio // ignore: cast_nullable_to_non_nullable
+as HomeEventRatio,badge: null == badge ? _self.badge : badge // ignore: cast_nullable_to_non_nullable
+as LocalizedText,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as LocalizedText,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
+as LocalizedText,button: freezed == button ? _self.button : button // ignore: cast_nullable_to_non_nullable
+as HomeEventButton?,dismiss: null == dismiss ? _self.dismiss : dismiss // ignore: cast_nullable_to_non_nullable
+as HomeEventDismiss,from: freezed == from ? _self.from : from // ignore: cast_nullable_to_non_nullable
+as DateTime?,until: freezed == until ? _self.until : until // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get badge {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.badge, (value) {
+    return _then(_self.copyWith(badge: value));
+  });
+}/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get title {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.title, (value) {
+    return _then(_self.copyWith(title: value));
+  });
+}/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get body {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.body, (value) {
+    return _then(_self.copyWith(body: value));
+  });
+}/// Create a copy of HomeEventModal
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$HomeEventButtonCopyWith<$Res>? get button {
+    if (_self.button == null) {
+    return null;
+  }
+
+  return $HomeEventButtonCopyWith<$Res>(_self.button!, (value) {
+    return _then(_self.copyWith(button: value));
+  });
+}
+}
+
+// dart format on

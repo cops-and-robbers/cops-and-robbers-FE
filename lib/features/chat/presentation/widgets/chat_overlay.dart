@@ -81,7 +81,7 @@ class _ChatOverlayState extends ConsumerState<ChatOverlay> {
   void _syncVisibility() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final notifier = ref.read(chatNotifierProvider.notifier);
+      final notifier = ref.read(chatProvider.notifier);
       notifier.setMyParticipantId(widget.myParticipantId);
       notifier.updateSheetExpanded(false);
       notifier.updateCurrentPage(_currentPage);
@@ -102,13 +102,13 @@ class _ChatOverlayState extends ConsumerState<ChatOverlay> {
     final hadFocus = _focusNode.hasFocus;
     _focusNode.unfocus();
     setState(() => _currentPage = page);
-    ref.read(chatNotifierProvider.notifier).updateCurrentPage(page);
+    ref.read(chatProvider.notifier).updateCurrentPage(page);
     if (hadFocus && widget.visible) _focusNode.requestFocus();
   }
 
   void _handleSend(String text, int page) {
     ref
-        .read(chatNotifierProvider.notifier)
+        .read(chatProvider.notifier)
         .sendMessage(
           gameId: widget.gameId,
           message: text,
@@ -151,7 +151,7 @@ class _ChatOverlayState extends ConsumerState<ChatOverlay> {
       onBlock: isMe
           ? null
           : () => ref
-                .read(chatNotifierProvider.notifier)
+                .read(chatProvider.notifier)
                 .blockUser(message.sender.participantId),
     );
   }
@@ -167,7 +167,7 @@ class _ChatOverlayState extends ConsumerState<ChatOverlay> {
 
   @override
   Widget build(BuildContext context) {
-    final chatState = ref.watch(chatNotifierProvider);
+    final chatState = ref.watch(chatProvider);
     final notifications = ref.watch(chatNotificationEnabledProvider);
     final l10n = AppLocalizations.of(context);
     final preview = chatState.lastPreviewMessage;
@@ -185,11 +185,11 @@ class _ChatOverlayState extends ConsumerState<ChatOverlay> {
                 isDarkMode: widget.isDarkMode,
                 onTap: () {
                   _selectPage(preview.scope == ChatScope.team ? 1 : 0);
-                  ref.read(chatNotifierProvider.notifier).onPreviewTapped();
+                  ref.read(chatProvider.notifier).onPreviewTapped();
                   widget.onOpen();
                 },
                 onDismissed: () =>
-                    ref.read(chatNotifierProvider.notifier).dismissPreview(),
+                    ref.read(chatProvider.notifier).dismissPreview(),
               ),
             ),
           Positioned.fill(

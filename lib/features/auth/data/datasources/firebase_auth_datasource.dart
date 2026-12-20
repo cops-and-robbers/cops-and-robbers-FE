@@ -17,9 +17,24 @@ class FirebaseAuthDataSource {
     GoogleSignIn? googleSignIn,
     Future<String> Function()? requestAppleAuthorizationCode,
   }) : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance,
-       _googleSignIn = googleSignIn ?? GoogleSignIn(),
+       _googleSignIn = googleSignIn ?? GoogleSignIn.instance,
        _requestAppleAuthorizationCode =
            requestAppleAuthorizationCode ?? _appleAuthorizationCode;
+
+  /// google_sign_in 7은 싱글턴이고 `initialize()`를 앱에서 한 번만 불러야 한다.
+  /// 이 데이터소스는 keepAlive provider가 앱에서 하나만 만들므로 인스턴스에 둔다.
+  /// 클라이언트 ID는 google-services.json / GoogleService-Info.plist에서 플러그인이 읽는다.
+  Future<void>? _googleInitialization;
+
+  Future<void> _ensureGoogleInitialized() {
+    return _googleInitialization ??= _googleSignIn.initialize().catchError((
+      Object e,
+    ) {
+      // 실패한 초기화를 붙잡아 두면 다음 시도도 계속 실패하므로 비운다
+      _googleInitialization = null;
+      throw e;
+    });
+  }
 
   /// Firebase Auth State Stream (GoRouter 감지용)
   Stream<User?> authStateChanges() {
@@ -32,24 +47,30 @@ class FirebaseAuthDataSource {
   /// Throws: [FirebaseAuthException], [Exception]
   Future<UserCredential> signInWithGoogle() async {
     try {
-      // 1. Google Sign-In 실행
-      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+      await _ensureGoogleInitialized();
 
-      // 2. 사용자가 취소한 경우
-      if (googleUser == null) {
-        throw FirebaseAuthException(
-          code: 'ERROR_ABORTED_BY_USER',
-          message: 'Sign in aborted by user',
-        );
+      // 1. Google Sign-In 실행 (7부터 취소는 null이 아니라 예외로 온다)
+      final GoogleSignInAccount googleUser;
+      try {
+        googleUser = await _googleSignIn.authenticate();
+      } on GoogleSignInException catch (e) {
+        // 2. 사용자가 취소한 경우
+        if (e.code == GoogleSignInExceptionCode.canceled) {
+          throw FirebaseAuthException(
+            code: 'ERROR_ABORTED_BY_USER',
+            message: 'Sign in aborted by user',
+          );
+        }
+        rethrow;
       }
 
       // 3. 인증 정보 획득
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
       // 4. Firebase Credential 생성
+      // 7부터 인증(idToken)과 권한(accessToken)이 나뉘었다. Firebase 로그인은
+      // idToken만으로 되고, 백엔드는 Firebase ID 토큰을 받으므로 accessToken은 필요 없다.
       final credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
 
@@ -73,7 +94,10 @@ class FirebaseAuthDataSource {
   /// 로그아웃
   Future<void> signOut() async {
     try {
-      await Future.wait([_firebaseAuth.signOut(), _googleSignIn.signOut()]);
+      await Future.wait([
+        _firebaseAuth.signOut(),
+        _ensureGoogleInitialized().then((_) => _googleSignIn.signOut()),
+      ]);
       debugPrint('✅ Sign out success');
     } catch (e) {
       debugPrint('❌ Sign out error: $e');
@@ -228,9 +252,6 @@ class FirebaseAuthDataSource {
       debugPrint('👤 DisplayName: ${userCredential.user?.displayName}');
       debugPrint('🖼️ PhotoURL: ${userCredential.user?.photoURL}');
       debugPrint('🎫 Google ID Token length: ${googleAuth.idToken?.length}');
-      debugPrint(
-        '🔄 Google Access Token length: ${googleAuth.accessToken?.length}',
-      );
       debugPrint('========================================');
     }
   }

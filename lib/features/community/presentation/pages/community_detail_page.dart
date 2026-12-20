@@ -62,7 +62,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final detail = ref.watch(communityDetailNotifierProvider(widget.postId));
+    final detail = ref.watch(communityDetailProvider(widget.postId));
 
     return Scaffold(
       backgroundColor: AppColors.white,
@@ -71,7 +71,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
         onBack: () => context.pop(),
         actions: [
           // 글을 못 불러왔으면 메뉴를 띄울 대상이 없다.
-          if (detail.valueOrNull != null)
+          if (detail.value != null)
             Padding(
               padding: EdgeInsets.only(right: AppSpacing.horizontal16),
               child: CommunityPostMenu(
@@ -127,7 +127,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
                 onPressed: gone
                     ? _backToList
                     : () => ref.invalidate(
-                        communityDetailNotifierProvider(widget.postId),
+                        communityDetailProvider(widget.postId),
                       ),
               ),
             ),
@@ -140,7 +140,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
 
   /// 목록으로 나간다. 딥링크로 상세만 열려 돌아갈 곳이 없으면 목록 탭으로 보낸다.
   void _backToList() {
-    ref.invalidate(communityFeedNotifierProvider);
+    ref.invalidate(communityFeedProvider);
 
     final navigator = Navigator.of(context);
     if (navigator.canPop()) {
@@ -382,9 +382,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
             onTap: () => _requireLogin(
               () => _runInteraction(
                 () => ref
-                    .read(
-                      communityDetailNotifierProvider(widget.postId).notifier,
-                    )
+                    .read(communityDetailProvider(widget.postId).notifier)
                     .toggleLike(),
               ),
             ),
@@ -401,9 +399,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
             onTap: () => _requireLogin(
               () => _runInteraction(
                 () => ref
-                    .read(
-                      communityDetailNotifierProvider(widget.postId).notifier,
-                    )
+                    .read(communityDetailProvider(widget.postId).notifier)
                     .toggleScrap(),
               ),
             ),
@@ -520,7 +516,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
   /// 있지도 않은 목록을 새로 만들어 조회까지 시작한다. `invalidate`는 아직
   /// 만들어지지 않은 provider에는 아무 일도 하지 않는다.
   void _leaveGonePost() {
-    ref.invalidate(communityFeedNotifierProvider);
+    ref.invalidate(communityFeedProvider);
 
     final navigator = Navigator.of(context);
     if (navigator.canPop()) {
@@ -529,7 +525,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
     }
     // 딥링크로 상세만 열려 돌아갈 곳이 없는 경우. 다시 조회시켜 404 안내
     // 화면(목록으로 돌아가기)으로 넘긴다.
-    ref.invalidate(communityDetailNotifierProvider(widget.postId));
+    ref.invalidate(communityDetailProvider(widget.postId));
   }
 
   /// 작성자는 자동 멤버, `chatJoined`는 BE 이슈 가정 필드(없으면 false). 멤버면
@@ -542,10 +538,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
       _goLogin();
       return;
     }
-    final post = ref
-        .read(communityDetailNotifierProvider(widget.postId))
-        .valueOrNull
-        ?.post;
+    final post = ref.read(communityDetailProvider(widget.postId)).value?.post;
     if (post == null) return;
 
     await _runAction(() async {
@@ -566,7 +559,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
 
     await _runAction(() async {
       await ref
-          .read(communityDetailNotifierProvider(widget.postId).notifier)
+          .read(communityDetailProvider(widget.postId).notifier)
           .addComment(content, parentId: parentId);
       if (!mounted) return;
       setState(() => _replyTarget = null);
@@ -576,7 +569,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
   Future<void> _handleDeleteComment(CommunityCommentEntity comment) {
     return _runAction(
       () => ref
-          .read(communityDetailNotifierProvider(widget.postId).notifier)
+          .read(communityDetailProvider(widget.postId).notifier)
           .deleteComment(comment.id),
     );
   }
@@ -585,7 +578,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
   Future<void> _handleToggleReplyNotification(CommunityCommentEntity comment) {
     return _runAction(
       () => ref
-          .read(communityDetailNotifierProvider(widget.postId).notifier)
+          .read(communityDetailProvider(widget.postId).notifier)
           .toggleReplyNotification(comment.id),
     );
   }
@@ -619,10 +612,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
 
   /// 수정 화면을 연다 — 이 상세 위로 솟아오르고, 닫으면 갱신된 이 화면이 남는다.
   Future<void> _openEdit() async {
-    final post = ref
-        .read(communityDetailNotifierProvider(widget.postId))
-        .valueOrNull
-        ?.post;
+    final post = ref.read(communityDetailProvider(widget.postId)).value?.post;
     if (post == null) return;
 
     await openCommunityEditor(context, ref, post);
@@ -631,14 +621,14 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
   /// 이 글 알림 토글 — 낙관적 갱신이라 화면은 즉시 바뀌고, 실패만 스낵바로 알린다.
   Future<void> _handleToggleNotification() => _runAction(
     () => ref
-        .read(communityDetailNotifierProvider(widget.postId).notifier)
+        .read(communityDetailProvider(widget.postId).notifier)
         .toggleNotification(),
   );
 
   Future<void> _handleToggleStatus() {
     return _runAction(
       () => ref
-          .read(communityDetailNotifierProvider(widget.postId).notifier)
+          .read(communityDetailProvider(widget.postId).notifier)
           .toggleStatus(),
     );
   }
@@ -656,7 +646,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
 
     await _runAction(() async {
       await ref
-          .read(communityDetailNotifierProvider(widget.postId).notifier)
+          .read(communityDetailProvider(widget.postId).notifier)
           .deletePost();
       if (!mounted) return;
       // 삭제된 글의 상세에 머물 수 없다 — 목록으로 돌아간다.

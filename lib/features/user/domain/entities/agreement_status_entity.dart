@@ -7,7 +7,7 @@ part 'agreement_status_entity.freezed.dart';
 /// 4종 약관(이용약관·개인정보처리방침·위치정보 이용약관·마케팅)의 동의 여부를 담는
 /// 불변 엔티티입니다. Presentation Layer는 이 엔티티만 참조합니다.
 @freezed
-class AgreementStatusEntity with _$AgreementStatusEntity {
+abstract class AgreementStatusEntity with _$AgreementStatusEntity {
   const factory AgreementStatusEntity({
     /// 이용약관 동의 여부 (필수)
     required bool termsOfService,

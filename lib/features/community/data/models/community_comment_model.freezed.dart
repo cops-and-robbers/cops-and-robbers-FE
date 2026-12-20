@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'community_comment_model.dart';
@@ -9,1094 +9,1154 @@ part of 'community_comment_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-CommunityCommentResponseModel _$CommunityCommentResponseModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityCommentResponseModel.fromJson(json);
-}
 
 /// @nodoc
 mixin _$CommunityCommentResponseModel {
-  int get id => throw _privateConstructorUsedError;
 
-  /// 부모 댓글 id. 1depth 댓글이면 null.
-  int? get parentId => throw _privateConstructorUsedError;
-  int? get writerId => throw _privateConstructorUsedError;
-  String? get writerNickname => throw _privateConstructorUsedError;
-  int? get writerProfileIcon => throw _privateConstructorUsedError;
-  String? get content => throw _privateConstructorUsedError;
-
-  /// 삭제 여부. true면 답글이 남아 자리만 지킨 댓글이다.
-  bool get deleted => throw _privateConstructorUsedError;
-  DateTime get createdAt => throw _privateConstructorUsedError;
-  DateTime? get updatedAt => throw _privateConstructorUsedError;
-
-  /// 이 댓글에 달리는 답글 알림 수신 여부 (BE #182, v2.26.0). 내가 쓴 댓글에만
-  /// 의미가 있다. 계약에 required가 없어 서버 기본값과 같은 true로 채운다.
-  bool get replyNotificationsEnabled => throw _privateConstructorUsedError;
-
-  /// 답글 목록. 댓글은 2depth 고정이라 답글의 이 값은 항상 비어 있다.
-  List<CommunityCommentResponseModel> get replies =>
-      throw _privateConstructorUsedError;
+ int get id;/// 부모 댓글 id. 1depth 댓글이면 null.
+ int? get parentId; int? get writerId; String? get writerNickname; int? get writerProfileIcon; String? get content;/// 삭제 여부. true면 답글이 남아 자리만 지킨 댓글이다.
+ bool get deleted; DateTime get createdAt; DateTime? get updatedAt;/// 이 댓글에 달리는 답글 알림 수신 여부 (BE #182, v2.26.0). 내가 쓴 댓글에만
+/// 의미가 있다. 계약에 required가 없어 서버 기본값과 같은 true로 채운다.
+ bool get replyNotificationsEnabled;/// 답글 목록. 댓글은 2depth 고정이라 답글의 이 값은 항상 비어 있다.
+ List<CommunityCommentResponseModel> get replies;
+/// Create a copy of CommunityCommentResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityCommentResponseModelCopyWith<CommunityCommentResponseModel> get copyWith => _$CommunityCommentResponseModelCopyWithImpl<CommunityCommentResponseModel>(this as CommunityCommentResponseModel, _$identity);
 
   /// Serializes this CommunityCommentResponseModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityCommentResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityCommentResponseModelCopyWith<CommunityCommentResponseModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityCommentResponseModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityCommentResponseModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.parentId, _this.parentId) || other.parentId == _this.parentId)&&(identical(other.writerId, _this.writerId) || other.writerId == _this.writerId)&&(identical(other.writerNickname, _this.writerNickname) || other.writerNickname == _this.writerNickname)&&(identical(other.writerProfileIcon, _this.writerProfileIcon) || other.writerProfileIcon == _this.writerProfileIcon)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.deleted, _this.deleted) || other.deleted == _this.deleted)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.replyNotificationsEnabled, _this.replyNotificationsEnabled) || other.replyNotificationsEnabled == _this.replyNotificationsEnabled)&&const DeepCollectionEquality().equals(other.replies, _this.replies));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityCommentResponseModel;
+  return Object.hash(runtimeType,_this.id,_this.parentId,_this.writerId,_this.writerNickname,_this.writerProfileIcon,_this.content,_this.deleted,_this.createdAt,_this.updatedAt,_this.replyNotificationsEnabled,const DeepCollectionEquality().hash(_this.replies));
+}
+
+@override
+String toString() {
+  final _this = this as CommunityCommentResponseModel;
+  return 'CommunityCommentResponseModel(id: ${_this.id}, parentId: ${_this.parentId}, writerId: ${_this.writerId}, writerNickname: ${_this.writerNickname}, writerProfileIcon: ${_this.writerProfileIcon}, content: ${_this.content}, deleted: ${_this.deleted}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, replyNotificationsEnabled: ${_this.replyNotificationsEnabled}, replies: ${_this.replies})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityCommentResponseModelCopyWith<$Res> {
-  factory $CommunityCommentResponseModelCopyWith(
-    CommunityCommentResponseModel value,
-    $Res Function(CommunityCommentResponseModel) then,
-  ) =
-      _$CommunityCommentResponseModelCopyWithImpl<
-        $Res,
-        CommunityCommentResponseModel
-      >;
-  @useResult
-  $Res call({
-    int id,
-    int? parentId,
-    int? writerId,
-    String? writerNickname,
-    int? writerProfileIcon,
-    String? content,
-    bool deleted,
-    DateTime createdAt,
-    DateTime? updatedAt,
-    bool replyNotificationsEnabled,
-    List<CommunityCommentResponseModel> replies,
-  });
-}
+abstract mixin class $CommunityCommentResponseModelCopyWith<$Res>  {
+  factory $CommunityCommentResponseModelCopyWith(CommunityCommentResponseModel value, $Res Function(CommunityCommentResponseModel) _then) = _$CommunityCommentResponseModelCopyWithImpl;
+@useResult
+$Res call({
+ int id, int? parentId, int? writerId, String? writerNickname, int? writerProfileIcon, String? content, bool deleted, DateTime createdAt, DateTime? updatedAt, bool replyNotificationsEnabled, List<CommunityCommentResponseModel> replies
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityCommentResponseModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityCommentResponseModel
->
+class _$CommunityCommentResponseModelCopyWithImpl<$Res>
     implements $CommunityCommentResponseModelCopyWith<$Res> {
-  _$CommunityCommentResponseModelCopyWithImpl(this._value, this._then);
+  _$CommunityCommentResponseModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityCommentResponseModel _self;
+  final $Res Function(CommunityCommentResponseModel) _then;
 
-  /// Create a copy of CommunityCommentResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? parentId = freezed,
-    Object? writerId = freezed,
-    Object? writerNickname = freezed,
-    Object? writerProfileIcon = freezed,
-    Object? content = freezed,
-    Object? deleted = null,
-    Object? createdAt = null,
-    Object? updatedAt = freezed,
-    Object? replyNotificationsEnabled = null,
-    Object? replies = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as int,
-            parentId: freezed == parentId
-                ? _value.parentId
-                : parentId // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            writerId: freezed == writerId
-                ? _value.writerId
-                : writerId // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            writerNickname: freezed == writerNickname
-                ? _value.writerNickname
-                : writerNickname // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            writerProfileIcon: freezed == writerProfileIcon
-                ? _value.writerProfileIcon
-                : writerProfileIcon // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            content: freezed == content
-                ? _value.content
-                : content // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            deleted: null == deleted
-                ? _value.deleted
-                : deleted // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            createdAt: null == createdAt
-                ? _value.createdAt
-                : createdAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime,
-            updatedAt: freezed == updatedAt
-                ? _value.updatedAt
-                : updatedAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            replyNotificationsEnabled: null == replyNotificationsEnabled
-                ? _value.replyNotificationsEnabled
-                : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            replies: null == replies
-                ? _value.replies
-                : replies // ignore: cast_nullable_to_non_nullable
-                      as List<CommunityCommentResponseModel>,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityCommentResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? parentId = freezed,Object? writerId = freezed,Object? writerNickname = freezed,Object? writerProfileIcon = freezed,Object? content = freezed,Object? deleted = null,Object? createdAt = null,Object? updatedAt = freezed,Object? replyNotificationsEnabled = null,Object? replies = null,}) {
+  return _then(CommunityCommentResponseModel(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int?,writerId: freezed == writerId ? _self.writerId : writerId // ignore: cast_nullable_to_non_nullable
+as int?,writerNickname: freezed == writerNickname ? _self.writerNickname : writerNickname // ignore: cast_nullable_to_non_nullable
+as String?,writerProfileIcon: freezed == writerProfileIcon ? _self.writerProfileIcon : writerProfileIcon // ignore: cast_nullable_to_non_nullable
+as int?,content: freezed == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String?,deleted: null == deleted ? _self.deleted : deleted // ignore: cast_nullable_to_non_nullable
+as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,replyNotificationsEnabled: null == replyNotificationsEnabled ? _self.replyNotificationsEnabled : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,replies: null == replies ? _self.replies : replies // ignore: cast_nullable_to_non_nullable
+as List<CommunityCommentResponseModel>,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityCommentResponseModelImplCopyWith<$Res>
-    implements $CommunityCommentResponseModelCopyWith<$Res> {
-  factory _$$CommunityCommentResponseModelImplCopyWith(
-    _$CommunityCommentResponseModelImpl value,
-    $Res Function(_$CommunityCommentResponseModelImpl) then,
-  ) = __$$CommunityCommentResponseModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    int id,
-    int? parentId,
-    int? writerId,
-    String? writerNickname,
-    int? writerProfileIcon,
-    String? content,
-    bool deleted,
-    DateTime createdAt,
-    DateTime? updatedAt,
-    bool replyNotificationsEnabled,
-    List<CommunityCommentResponseModel> replies,
-  });
 }
 
-/// @nodoc
-class __$$CommunityCommentResponseModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityCommentResponseModelCopyWithImpl<
-          $Res,
-          _$CommunityCommentResponseModelImpl
-        >
-    implements _$$CommunityCommentResponseModelImplCopyWith<$Res> {
-  __$$CommunityCommentResponseModelImplCopyWithImpl(
-    _$CommunityCommentResponseModelImpl _value,
-    $Res Function(_$CommunityCommentResponseModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityCommentResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? parentId = freezed,
-    Object? writerId = freezed,
-    Object? writerNickname = freezed,
-    Object? writerProfileIcon = freezed,
-    Object? content = freezed,
-    Object? deleted = null,
-    Object? createdAt = null,
-    Object? updatedAt = freezed,
-    Object? replyNotificationsEnabled = null,
-    Object? replies = null,
-  }) {
-    return _then(
-      _$CommunityCommentResponseModelImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-        parentId: freezed == parentId
-            ? _value.parentId
-            : parentId // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        writerId: freezed == writerId
-            ? _value.writerId
-            : writerId // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        writerNickname: freezed == writerNickname
-            ? _value.writerNickname
-            : writerNickname // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        writerProfileIcon: freezed == writerProfileIcon
-            ? _value.writerProfileIcon
-            : writerProfileIcon // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        content: freezed == content
-            ? _value.content
-            : content // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        deleted: null == deleted
-            ? _value.deleted
-            : deleted // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        createdAt: null == createdAt
-            ? _value.createdAt
-            : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        updatedAt: freezed == updatedAt
-            ? _value.updatedAt
-            : updatedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        replyNotificationsEnabled: null == replyNotificationsEnabled
-            ? _value.replyNotificationsEnabled
-            : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        replies: null == replies
-            ? _value._replies
-            : replies // ignore: cast_nullable_to_non_nullable
-                  as List<CommunityCommentResponseModel>,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityCommentResponseModel].
+extension CommunityCommentResponseModelPatterns on CommunityCommentResponseModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityCommentResponseModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityCommentResponseModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityCommentResponseModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCommentResponseModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityCommentResponseModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCommentResponseModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int? parentId,  int? writerId,  String? writerNickname,  int? writerProfileIcon,  String? content,  bool deleted,  DateTime createdAt,  DateTime? updatedAt,  bool replyNotificationsEnabled,  List<CommunityCommentResponseModel> replies)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityCommentResponseModel() when $default != null:
+return $default(_that.id,_that.parentId,_that.writerId,_that.writerNickname,_that.writerProfileIcon,_that.content,_that.deleted,_that.createdAt,_that.updatedAt,_that.replyNotificationsEnabled,_that.replies);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int? parentId,  int? writerId,  String? writerNickname,  int? writerProfileIcon,  String? content,  bool deleted,  DateTime createdAt,  DateTime? updatedAt,  bool replyNotificationsEnabled,  List<CommunityCommentResponseModel> replies)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCommentResponseModel():
+return $default(_that.id,_that.parentId,_that.writerId,_that.writerNickname,_that.writerProfileIcon,_that.content,_that.deleted,_that.createdAt,_that.updatedAt,_that.replyNotificationsEnabled,_that.replies);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int? parentId,  int? writerId,  String? writerNickname,  int? writerProfileIcon,  String? content,  bool deleted,  DateTime createdAt,  DateTime? updatedAt,  bool replyNotificationsEnabled,  List<CommunityCommentResponseModel> replies)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCommentResponseModel() when $default != null:
+return $default(_that.id,_that.parentId,_that.writerId,_that.writerNickname,_that.writerProfileIcon,_that.content,_that.deleted,_that.createdAt,_that.updatedAt,_that.replyNotificationsEnabled,_that.replies);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityCommentResponseModelImpl
-    implements _CommunityCommentResponseModel {
-  const _$CommunityCommentResponseModelImpl({
-    required this.id,
-    this.parentId,
-    this.writerId,
-    this.writerNickname,
-    this.writerProfileIcon,
-    this.content,
-    this.deleted = false,
-    required this.createdAt,
-    this.updatedAt,
-    this.replyNotificationsEnabled = true,
-    final List<CommunityCommentResponseModel> replies =
-        const <CommunityCommentResponseModel>[],
-  }) : _replies = replies;
 
-  factory _$CommunityCommentResponseModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityCommentResponseModelImplFromJson(json);
+class _CommunityCommentResponseModel implements CommunityCommentResponseModel {
+  const _CommunityCommentResponseModel({required this.id, this.parentId, this.writerId, this.writerNickname, this.writerProfileIcon, this.content, this.deleted = false, required this.createdAt, this.updatedAt, this.replyNotificationsEnabled = true,  List<CommunityCommentResponseModel> replies = const <CommunityCommentResponseModel>[]}): _replies = replies;
+  factory _CommunityCommentResponseModel.fromJson(Map<String, dynamic> json) => _$CommunityCommentResponseModelFromJson(json);
 
-  @override
-  final int id;
+@override final  int id;
+/// 부모 댓글 id. 1depth 댓글이면 null.
+@override final  int? parentId;
+@override final  int? writerId;
+@override final  String? writerNickname;
+@override final  int? writerProfileIcon;
+@override final  String? content;
+/// 삭제 여부. true면 답글이 남아 자리만 지킨 댓글이다.
+@override@JsonKey() final  bool deleted;
+@override final  DateTime createdAt;
+@override final  DateTime? updatedAt;
+/// 이 댓글에 달리는 답글 알림 수신 여부 (BE #182, v2.26.0). 내가 쓴 댓글에만
+/// 의미가 있다. 계약에 required가 없어 서버 기본값과 같은 true로 채운다.
+@override@JsonKey() final  bool replyNotificationsEnabled;
+/// 답글 목록. 댓글은 2depth 고정이라 답글의 이 값은 항상 비어 있다.
+ final  List<CommunityCommentResponseModel> _replies;
+/// 답글 목록. 댓글은 2depth 고정이라 답글의 이 값은 항상 비어 있다.
+@override@JsonKey() List<CommunityCommentResponseModel> get replies {
+  if (_replies is EqualUnmodifiableListView) return _replies;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_replies);
+}
 
-  /// 부모 댓글 id. 1depth 댓글이면 null.
-  @override
-  final int? parentId;
-  @override
-  final int? writerId;
-  @override
-  final String? writerNickname;
-  @override
-  final int? writerProfileIcon;
-  @override
-  final String? content;
 
-  /// 삭제 여부. true면 답글이 남아 자리만 지킨 댓글이다.
-  @override
-  @JsonKey()
-  final bool deleted;
-  @override
-  final DateTime createdAt;
-  @override
-  final DateTime? updatedAt;
+/// Create a copy of CommunityCommentResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityCommentResponseModelCopyWith<_CommunityCommentResponseModel> get copyWith => __$CommunityCommentResponseModelCopyWithImpl<_CommunityCommentResponseModel>(this, _$identity);
 
-  /// 이 댓글에 달리는 답글 알림 수신 여부 (BE #182, v2.26.0). 내가 쓴 댓글에만
-  /// 의미가 있다. 계약에 required가 없어 서버 기본값과 같은 true로 채운다.
-  @override
-  @JsonKey()
-  final bool replyNotificationsEnabled;
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityCommentResponseModelToJson(this, );
+}
 
-  /// 답글 목록. 댓글은 2depth 고정이라 답글의 이 값은 항상 비어 있다.
-  final List<CommunityCommentResponseModel> _replies;
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityCommentResponseModel&&(identical(other.id, id) || other.id == id)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.writerId, writerId) || other.writerId == writerId)&&(identical(other.writerNickname, writerNickname) || other.writerNickname == writerNickname)&&(identical(other.writerProfileIcon, writerProfileIcon) || other.writerProfileIcon == writerProfileIcon)&&(identical(other.content, content) || other.content == content)&&(identical(other.deleted, deleted) || other.deleted == deleted)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.replyNotificationsEnabled, replyNotificationsEnabled) || other.replyNotificationsEnabled == replyNotificationsEnabled)&&const DeepCollectionEquality().equals(other.replies, _replies));
+}
 
-  /// 답글 목록. 댓글은 2depth 고정이라 답글의 이 값은 항상 비어 있다.
-  @override
-  @JsonKey()
-  List<CommunityCommentResponseModel> get replies {
-    if (_replies is EqualUnmodifiableListView) return _replies;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_replies);
-  }
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,parentId,writerId,writerNickname,writerProfileIcon,content,deleted,createdAt,updatedAt,replyNotificationsEnabled,const DeepCollectionEquality().hash(_replies));
+}
 
-  @override
-  String toString() {
+@override
+String toString() {
     return 'CommunityCommentResponseModel(id: $id, parentId: $parentId, writerId: $writerId, writerNickname: $writerNickname, writerProfileIcon: $writerProfileIcon, content: $content, deleted: $deleted, createdAt: $createdAt, updatedAt: $updatedAt, replyNotificationsEnabled: $replyNotificationsEnabled, replies: $replies)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityCommentResponseModelImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.parentId, parentId) ||
-                other.parentId == parentId) &&
-            (identical(other.writerId, writerId) ||
-                other.writerId == writerId) &&
-            (identical(other.writerNickname, writerNickname) ||
-                other.writerNickname == writerNickname) &&
-            (identical(other.writerProfileIcon, writerProfileIcon) ||
-                other.writerProfileIcon == writerProfileIcon) &&
-            (identical(other.content, content) || other.content == content) &&
-            (identical(other.deleted, deleted) || other.deleted == deleted) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt) &&
-            (identical(
-                  other.replyNotificationsEnabled,
-                  replyNotificationsEnabled,
-                ) ||
-                other.replyNotificationsEnabled == replyNotificationsEnabled) &&
-            const DeepCollectionEquality().equals(other._replies, _replies));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    parentId,
-    writerId,
-    writerNickname,
-    writerProfileIcon,
-    content,
-    deleted,
-    createdAt,
-    updatedAt,
-    replyNotificationsEnabled,
-    const DeepCollectionEquality().hash(_replies),
-  );
-
-  /// Create a copy of CommunityCommentResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityCommentResponseModelImplCopyWith<
-    _$CommunityCommentResponseModelImpl
-  >
-  get copyWith =>
-      __$$CommunityCommentResponseModelImplCopyWithImpl<
-        _$CommunityCommentResponseModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityCommentResponseModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityCommentResponseModel
-    implements CommunityCommentResponseModel {
-  const factory _CommunityCommentResponseModel({
-    required final int id,
-    final int? parentId,
-    final int? writerId,
-    final String? writerNickname,
-    final int? writerProfileIcon,
-    final String? content,
-    final bool deleted,
-    required final DateTime createdAt,
-    final DateTime? updatedAt,
-    final bool replyNotificationsEnabled,
-    final List<CommunityCommentResponseModel> replies,
-  }) = _$CommunityCommentResponseModelImpl;
 
-  factory _CommunityCommentResponseModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityCommentResponseModelImpl.fromJson;
-
-  @override
-  int get id;
-
-  /// 부모 댓글 id. 1depth 댓글이면 null.
-  @override
-  int? get parentId;
-  @override
-  int? get writerId;
-  @override
-  String? get writerNickname;
-  @override
-  int? get writerProfileIcon;
-  @override
-  String? get content;
-
-  /// 삭제 여부. true면 답글이 남아 자리만 지킨 댓글이다.
-  @override
-  bool get deleted;
-  @override
-  DateTime get createdAt;
-  @override
-  DateTime? get updatedAt;
-
-  /// 이 댓글에 달리는 답글 알림 수신 여부 (BE #182, v2.26.0). 내가 쓴 댓글에만
-  /// 의미가 있다. 계약에 required가 없어 서버 기본값과 같은 true로 채운다.
-  @override
-  bool get replyNotificationsEnabled;
-
-  /// 답글 목록. 댓글은 2depth 고정이라 답글의 이 값은 항상 비어 있다.
-  @override
-  List<CommunityCommentResponseModel> get replies;
-
-  /// Create a copy of CommunityCommentResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityCommentResponseModelImplCopyWith<
-    _$CommunityCommentResponseModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityCommentListResponseModel _$CommunityCommentListResponseModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityCommentListResponseModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityCommentResponseModelCopyWith<$Res> implements $CommunityCommentResponseModelCopyWith<$Res> {
+  factory _$CommunityCommentResponseModelCopyWith(_CommunityCommentResponseModel value, $Res Function(_CommunityCommentResponseModel) _then) = __$CommunityCommentResponseModelCopyWithImpl;
+@override @useResult
+$Res call({
+ int id, int? parentId, int? writerId, String? writerNickname, int? writerProfileIcon, String? content, bool deleted, DateTime createdAt, DateTime? updatedAt, bool replyNotificationsEnabled, List<CommunityCommentResponseModel> replies
+});
+
+
+
+
 }
+/// @nodoc
+class __$CommunityCommentResponseModelCopyWithImpl<$Res>
+    implements _$CommunityCommentResponseModelCopyWith<$Res> {
+  __$CommunityCommentResponseModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityCommentResponseModel _self;
+  final $Res Function(_CommunityCommentResponseModel) _then;
+
+/// Create a copy of CommunityCommentResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? parentId = freezed,Object? writerId = freezed,Object? writerNickname = freezed,Object? writerProfileIcon = freezed,Object? content = freezed,Object? deleted = null,Object? createdAt = null,Object? updatedAt = freezed,Object? replyNotificationsEnabled = null,Object? replies = null,}) {
+  return _then(_CommunityCommentResponseModel(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int?,writerId: freezed == writerId ? _self.writerId : writerId // ignore: cast_nullable_to_non_nullable
+as int?,writerNickname: freezed == writerNickname ? _self.writerNickname : writerNickname // ignore: cast_nullable_to_non_nullable
+as String?,writerProfileIcon: freezed == writerProfileIcon ? _self.writerProfileIcon : writerProfileIcon // ignore: cast_nullable_to_non_nullable
+as int?,content: freezed == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String?,deleted: null == deleted ? _self.deleted : deleted // ignore: cast_nullable_to_non_nullable
+as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,replyNotificationsEnabled: null == replyNotificationsEnabled ? _self.replyNotificationsEnabled : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,replies: null == replies ? _self._replies : replies // ignore: cast_nullable_to_non_nullable
+as List<CommunityCommentResponseModel>,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityCommentListResponseModel {
-  /// 1depth 댓글 목록 (오래된 순). 각 댓글의 답글은 `replies`에 모두 담긴다.
-  List<CommunityCommentResponseModel> get content =>
-      throw _privateConstructorUsedError;
 
-  /// 다음 페이지 커서. 마지막 페이지면 null.
-  int? get nextCursor => throw _privateConstructorUsedError;
-  bool get hasNext => throw _privateConstructorUsedError;
+/// 1depth 댓글 목록 (오래된 순). 각 댓글의 답글은 `replies`에 모두 담긴다.
+ List<CommunityCommentResponseModel> get content;/// 다음 페이지 커서. 마지막 페이지면 null.
+ int? get nextCursor; bool get hasNext;
+/// Create a copy of CommunityCommentListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityCommentListResponseModelCopyWith<CommunityCommentListResponseModel> get copyWith => _$CommunityCommentListResponseModelCopyWithImpl<CommunityCommentListResponseModel>(this as CommunityCommentListResponseModel, _$identity);
 
   /// Serializes this CommunityCommentListResponseModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityCommentListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityCommentListResponseModelCopyWith<CommunityCommentListResponseModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityCommentListResponseModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityCommentListResponseModel&&const DeepCollectionEquality().equals(other.content, _this.content)&&(identical(other.nextCursor, _this.nextCursor) || other.nextCursor == _this.nextCursor)&&(identical(other.hasNext, _this.hasNext) || other.hasNext == _this.hasNext));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityCommentListResponseModel;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.content),_this.nextCursor,_this.hasNext);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityCommentListResponseModel;
+  return 'CommunityCommentListResponseModel(content: ${_this.content}, nextCursor: ${_this.nextCursor}, hasNext: ${_this.hasNext})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityCommentListResponseModelCopyWith<$Res> {
-  factory $CommunityCommentListResponseModelCopyWith(
-    CommunityCommentListResponseModel value,
-    $Res Function(CommunityCommentListResponseModel) then,
-  ) =
-      _$CommunityCommentListResponseModelCopyWithImpl<
-        $Res,
-        CommunityCommentListResponseModel
-      >;
-  @useResult
-  $Res call({
-    List<CommunityCommentResponseModel> content,
-    int? nextCursor,
-    bool hasNext,
-  });
-}
+abstract mixin class $CommunityCommentListResponseModelCopyWith<$Res>  {
+  factory $CommunityCommentListResponseModelCopyWith(CommunityCommentListResponseModel value, $Res Function(CommunityCommentListResponseModel) _then) = _$CommunityCommentListResponseModelCopyWithImpl;
+@useResult
+$Res call({
+ List<CommunityCommentResponseModel> content, int? nextCursor, bool hasNext
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityCommentListResponseModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityCommentListResponseModel
->
+class _$CommunityCommentListResponseModelCopyWithImpl<$Res>
     implements $CommunityCommentListResponseModelCopyWith<$Res> {
-  _$CommunityCommentListResponseModelCopyWithImpl(this._value, this._then);
+  _$CommunityCommentListResponseModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityCommentListResponseModel _self;
+  final $Res Function(CommunityCommentListResponseModel) _then;
 
-  /// Create a copy of CommunityCommentListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? content = null,
-    Object? nextCursor = freezed,
-    Object? hasNext = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            content: null == content
-                ? _value.content
-                : content // ignore: cast_nullable_to_non_nullable
-                      as List<CommunityCommentResponseModel>,
-            nextCursor: freezed == nextCursor
-                ? _value.nextCursor
-                : nextCursor // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            hasNext: null == hasNext
-                ? _value.hasNext
-                : hasNext // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityCommentListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? content = null,Object? nextCursor = freezed,Object? hasNext = null,}) {
+  return _then(CommunityCommentListResponseModel(
+content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as List<CommunityCommentResponseModel>,nextCursor: freezed == nextCursor ? _self.nextCursor : nextCursor // ignore: cast_nullable_to_non_nullable
+as int?,hasNext: null == hasNext ? _self.hasNext : hasNext // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityCommentListResponseModelImplCopyWith<$Res>
-    implements $CommunityCommentListResponseModelCopyWith<$Res> {
-  factory _$$CommunityCommentListResponseModelImplCopyWith(
-    _$CommunityCommentListResponseModelImpl value,
-    $Res Function(_$CommunityCommentListResponseModelImpl) then,
-  ) = __$$CommunityCommentListResponseModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    List<CommunityCommentResponseModel> content,
-    int? nextCursor,
-    bool hasNext,
-  });
 }
 
-/// @nodoc
-class __$$CommunityCommentListResponseModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityCommentListResponseModelCopyWithImpl<
-          $Res,
-          _$CommunityCommentListResponseModelImpl
-        >
-    implements _$$CommunityCommentListResponseModelImplCopyWith<$Res> {
-  __$$CommunityCommentListResponseModelImplCopyWithImpl(
-    _$CommunityCommentListResponseModelImpl _value,
-    $Res Function(_$CommunityCommentListResponseModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityCommentListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? content = null,
-    Object? nextCursor = freezed,
-    Object? hasNext = null,
-  }) {
-    return _then(
-      _$CommunityCommentListResponseModelImpl(
-        content: null == content
-            ? _value._content
-            : content // ignore: cast_nullable_to_non_nullable
-                  as List<CommunityCommentResponseModel>,
-        nextCursor: freezed == nextCursor
-            ? _value.nextCursor
-            : nextCursor // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        hasNext: null == hasNext
-            ? _value.hasNext
-            : hasNext // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityCommentListResponseModel].
+extension CommunityCommentListResponseModelPatterns on CommunityCommentListResponseModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityCommentListResponseModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityCommentListResponseModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityCommentListResponseModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCommentListResponseModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityCommentListResponseModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCommentListResponseModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CommunityCommentResponseModel> content,  int? nextCursor,  bool hasNext)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityCommentListResponseModel() when $default != null:
+return $default(_that.content,_that.nextCursor,_that.hasNext);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CommunityCommentResponseModel> content,  int? nextCursor,  bool hasNext)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCommentListResponseModel():
+return $default(_that.content,_that.nextCursor,_that.hasNext);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CommunityCommentResponseModel> content,  int? nextCursor,  bool hasNext)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCommentListResponseModel() when $default != null:
+return $default(_that.content,_that.nextCursor,_that.hasNext);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityCommentListResponseModelImpl
-    implements _CommunityCommentListResponseModel {
-  const _$CommunityCommentListResponseModelImpl({
-    final List<CommunityCommentResponseModel> content =
-        const <CommunityCommentResponseModel>[],
-    this.nextCursor,
-    this.hasNext = false,
-  }) : _content = content;
 
-  factory _$CommunityCommentListResponseModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityCommentListResponseModelImplFromJson(json);
+class _CommunityCommentListResponseModel implements CommunityCommentListResponseModel {
+  const _CommunityCommentListResponseModel({ List<CommunityCommentResponseModel> content = const <CommunityCommentResponseModel>[], this.nextCursor, this.hasNext = false}): _content = content;
+  factory _CommunityCommentListResponseModel.fromJson(Map<String, dynamic> json) => _$CommunityCommentListResponseModelFromJson(json);
 
-  /// 1depth 댓글 목록 (오래된 순). 각 댓글의 답글은 `replies`에 모두 담긴다.
-  final List<CommunityCommentResponseModel> _content;
+/// 1depth 댓글 목록 (오래된 순). 각 댓글의 답글은 `replies`에 모두 담긴다.
+ final  List<CommunityCommentResponseModel> _content;
+/// 1depth 댓글 목록 (오래된 순). 각 댓글의 답글은 `replies`에 모두 담긴다.
+@override@JsonKey() List<CommunityCommentResponseModel> get content {
+  if (_content is EqualUnmodifiableListView) return _content;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_content);
+}
 
-  /// 1depth 댓글 목록 (오래된 순). 각 댓글의 답글은 `replies`에 모두 담긴다.
-  @override
-  @JsonKey()
-  List<CommunityCommentResponseModel> get content {
-    if (_content is EqualUnmodifiableListView) return _content;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_content);
-  }
+/// 다음 페이지 커서. 마지막 페이지면 null.
+@override final  int? nextCursor;
+@override@JsonKey() final  bool hasNext;
 
-  /// 다음 페이지 커서. 마지막 페이지면 null.
-  @override
-  final int? nextCursor;
-  @override
-  @JsonKey()
-  final bool hasNext;
+/// Create a copy of CommunityCommentListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityCommentListResponseModelCopyWith<_CommunityCommentListResponseModel> get copyWith => __$CommunityCommentListResponseModelCopyWithImpl<_CommunityCommentListResponseModel>(this, _$identity);
 
-  @override
-  String toString() {
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityCommentListResponseModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityCommentListResponseModel&&const DeepCollectionEquality().equals(other.content, _content)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor)&&(identical(other.hasNext, hasNext) || other.hasNext == hasNext));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_content),nextCursor,hasNext);
+}
+
+@override
+String toString() {
     return 'CommunityCommentListResponseModel(content: $content, nextCursor: $nextCursor, hasNext: $hasNext)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityCommentListResponseModelImpl &&
-            const DeepCollectionEquality().equals(other._content, _content) &&
-            (identical(other.nextCursor, nextCursor) ||
-                other.nextCursor == nextCursor) &&
-            (identical(other.hasNext, hasNext) || other.hasNext == hasNext));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    const DeepCollectionEquality().hash(_content),
-    nextCursor,
-    hasNext,
-  );
-
-  /// Create a copy of CommunityCommentListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityCommentListResponseModelImplCopyWith<
-    _$CommunityCommentListResponseModelImpl
-  >
-  get copyWith =>
-      __$$CommunityCommentListResponseModelImplCopyWithImpl<
-        _$CommunityCommentListResponseModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityCommentListResponseModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityCommentListResponseModel
-    implements CommunityCommentListResponseModel {
-  const factory _CommunityCommentListResponseModel({
-    final List<CommunityCommentResponseModel> content,
-    final int? nextCursor,
-    final bool hasNext,
-  }) = _$CommunityCommentListResponseModelImpl;
 
-  factory _CommunityCommentListResponseModel.fromJson(
-    Map<String, dynamic> json,
-  ) = _$CommunityCommentListResponseModelImpl.fromJson;
-
-  /// 1depth 댓글 목록 (오래된 순). 각 댓글의 답글은 `replies`에 모두 담긴다.
-  @override
-  List<CommunityCommentResponseModel> get content;
-
-  /// 다음 페이지 커서. 마지막 페이지면 null.
-  @override
-  int? get nextCursor;
-  @override
-  bool get hasNext;
-
-  /// Create a copy of CommunityCommentListResponseModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityCommentListResponseModelImplCopyWith<
-    _$CommunityCommentListResponseModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityCommentCreateRequestModel _$CommunityCommentCreateRequestModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityCommentCreateRequestModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityCommentListResponseModelCopyWith<$Res> implements $CommunityCommentListResponseModelCopyWith<$Res> {
+  factory _$CommunityCommentListResponseModelCopyWith(_CommunityCommentListResponseModel value, $Res Function(_CommunityCommentListResponseModel) _then) = __$CommunityCommentListResponseModelCopyWithImpl;
+@override @useResult
+$Res call({
+ List<CommunityCommentResponseModel> content, int? nextCursor, bool hasNext
+});
+
+
+
+
 }
+/// @nodoc
+class __$CommunityCommentListResponseModelCopyWithImpl<$Res>
+    implements _$CommunityCommentListResponseModelCopyWith<$Res> {
+  __$CommunityCommentListResponseModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityCommentListResponseModel _self;
+  final $Res Function(_CommunityCommentListResponseModel) _then;
+
+/// Create a copy of CommunityCommentListResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? content = null,Object? nextCursor = freezed,Object? hasNext = null,}) {
+  return _then(_CommunityCommentListResponseModel(
+content: null == content ? _self._content : content // ignore: cast_nullable_to_non_nullable
+as List<CommunityCommentResponseModel>,nextCursor: freezed == nextCursor ? _self.nextCursor : nextCursor // ignore: cast_nullable_to_non_nullable
+as int?,hasNext: null == hasNext ? _self.hasNext : hasNext // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityCommentCreateRequestModel {
-  int? get parentId => throw _privateConstructorUsedError;
-  String get content => throw _privateConstructorUsedError;
+
+ int? get parentId; String get content;
+/// Create a copy of CommunityCommentCreateRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityCommentCreateRequestModelCopyWith<CommunityCommentCreateRequestModel> get copyWith => _$CommunityCommentCreateRequestModelCopyWithImpl<CommunityCommentCreateRequestModel>(this as CommunityCommentCreateRequestModel, _$identity);
 
   /// Serializes this CommunityCommentCreateRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityCommentCreateRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityCommentCreateRequestModelCopyWith<
-    CommunityCommentCreateRequestModel
-  >
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityCommentCreateRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityCommentCreateRequestModel&&(identical(other.parentId, _this.parentId) || other.parentId == _this.parentId)&&(identical(other.content, _this.content) || other.content == _this.content));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityCommentCreateRequestModel;
+  return Object.hash(runtimeType,_this.parentId,_this.content);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityCommentCreateRequestModel;
+  return 'CommunityCommentCreateRequestModel(parentId: ${_this.parentId}, content: ${_this.content})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityCommentCreateRequestModelCopyWith<$Res> {
-  factory $CommunityCommentCreateRequestModelCopyWith(
-    CommunityCommentCreateRequestModel value,
-    $Res Function(CommunityCommentCreateRequestModel) then,
-  ) =
-      _$CommunityCommentCreateRequestModelCopyWithImpl<
-        $Res,
-        CommunityCommentCreateRequestModel
-      >;
-  @useResult
-  $Res call({int? parentId, String content});
-}
+abstract mixin class $CommunityCommentCreateRequestModelCopyWith<$Res>  {
+  factory $CommunityCommentCreateRequestModelCopyWith(CommunityCommentCreateRequestModel value, $Res Function(CommunityCommentCreateRequestModel) _then) = _$CommunityCommentCreateRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ int? parentId, String content
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityCommentCreateRequestModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityCommentCreateRequestModel
->
+class _$CommunityCommentCreateRequestModelCopyWithImpl<$Res>
     implements $CommunityCommentCreateRequestModelCopyWith<$Res> {
-  _$CommunityCommentCreateRequestModelCopyWithImpl(this._value, this._then);
+  _$CommunityCommentCreateRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityCommentCreateRequestModel _self;
+  final $Res Function(CommunityCommentCreateRequestModel) _then;
 
-  /// Create a copy of CommunityCommentCreateRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? parentId = freezed, Object? content = null}) {
-    return _then(
-      _value.copyWith(
-            parentId: freezed == parentId
-                ? _value.parentId
-                : parentId // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            content: null == content
-                ? _value.content
-                : content // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityCommentCreateRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? parentId = freezed,Object? content = null,}) {
+  return _then(CommunityCommentCreateRequestModel(
+parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int?,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityCommentCreateRequestModelImplCopyWith<$Res>
-    implements $CommunityCommentCreateRequestModelCopyWith<$Res> {
-  factory _$$CommunityCommentCreateRequestModelImplCopyWith(
-    _$CommunityCommentCreateRequestModelImpl value,
-    $Res Function(_$CommunityCommentCreateRequestModelImpl) then,
-  ) = __$$CommunityCommentCreateRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int? parentId, String content});
 }
 
-/// @nodoc
-class __$$CommunityCommentCreateRequestModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityCommentCreateRequestModelCopyWithImpl<
-          $Res,
-          _$CommunityCommentCreateRequestModelImpl
-        >
-    implements _$$CommunityCommentCreateRequestModelImplCopyWith<$Res> {
-  __$$CommunityCommentCreateRequestModelImplCopyWithImpl(
-    _$CommunityCommentCreateRequestModelImpl _value,
-    $Res Function(_$CommunityCommentCreateRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityCommentCreateRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? parentId = freezed, Object? content = null}) {
-    return _then(
-      _$CommunityCommentCreateRequestModelImpl(
-        parentId: freezed == parentId
-            ? _value.parentId
-            : parentId // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        content: null == content
-            ? _value.content
-            : content // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityCommentCreateRequestModel].
+extension CommunityCommentCreateRequestModelPatterns on CommunityCommentCreateRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityCommentCreateRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityCommentCreateRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityCommentCreateRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCommentCreateRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityCommentCreateRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCommentCreateRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? parentId,  String content)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityCommentCreateRequestModel() when $default != null:
+return $default(_that.parentId,_that.content);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? parentId,  String content)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCommentCreateRequestModel():
+return $default(_that.parentId,_that.content);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? parentId,  String content)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCommentCreateRequestModel() when $default != null:
+return $default(_that.parentId,_that.content);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityCommentCreateRequestModelImpl
-    implements _CommunityCommentCreateRequestModel {
-  const _$CommunityCommentCreateRequestModelImpl({
-    this.parentId,
-    required this.content,
-  });
 
-  factory _$CommunityCommentCreateRequestModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityCommentCreateRequestModelImplFromJson(json);
+class _CommunityCommentCreateRequestModel implements CommunityCommentCreateRequestModel {
+  const _CommunityCommentCreateRequestModel({this.parentId, required this.content});
+  factory _CommunityCommentCreateRequestModel.fromJson(Map<String, dynamic> json) => _$CommunityCommentCreateRequestModelFromJson(json);
 
-  @override
-  final int? parentId;
-  @override
-  final String content;
+@override final  int? parentId;
+@override final  String content;
 
-  @override
-  String toString() {
+/// Create a copy of CommunityCommentCreateRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityCommentCreateRequestModelCopyWith<_CommunityCommentCreateRequestModel> get copyWith => __$CommunityCommentCreateRequestModelCopyWithImpl<_CommunityCommentCreateRequestModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityCommentCreateRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityCommentCreateRequestModel&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.content, content) || other.content == content));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,parentId,content);
+}
+
+@override
+String toString() {
     return 'CommunityCommentCreateRequestModel(parentId: $parentId, content: $content)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityCommentCreateRequestModelImpl &&
-            (identical(other.parentId, parentId) ||
-                other.parentId == parentId) &&
-            (identical(other.content, content) || other.content == content));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, parentId, content);
-
-  /// Create a copy of CommunityCommentCreateRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityCommentCreateRequestModelImplCopyWith<
-    _$CommunityCommentCreateRequestModelImpl
-  >
-  get copyWith =>
-      __$$CommunityCommentCreateRequestModelImplCopyWithImpl<
-        _$CommunityCommentCreateRequestModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityCommentCreateRequestModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityCommentCreateRequestModel
-    implements CommunityCommentCreateRequestModel {
-  const factory _CommunityCommentCreateRequestModel({
-    final int? parentId,
-    required final String content,
-  }) = _$CommunityCommentCreateRequestModelImpl;
 
-  factory _CommunityCommentCreateRequestModel.fromJson(
-    Map<String, dynamic> json,
-  ) = _$CommunityCommentCreateRequestModelImpl.fromJson;
-
-  @override
-  int? get parentId;
-  @override
-  String get content;
-
-  /// Create a copy of CommunityCommentCreateRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityCommentCreateRequestModelImplCopyWith<
-    _$CommunityCommentCreateRequestModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityCommentNotificationRequestModel
-_$CommunityCommentNotificationRequestModelFromJson(Map<String, dynamic> json) {
-  return _CommunityCommentNotificationRequestModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityCommentCreateRequestModelCopyWith<$Res> implements $CommunityCommentCreateRequestModelCopyWith<$Res> {
+  factory _$CommunityCommentCreateRequestModelCopyWith(_CommunityCommentCreateRequestModel value, $Res Function(_CommunityCommentCreateRequestModel) _then) = __$CommunityCommentCreateRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ int? parentId, String content
+});
+
+
+
+
 }
+/// @nodoc
+class __$CommunityCommentCreateRequestModelCopyWithImpl<$Res>
+    implements _$CommunityCommentCreateRequestModelCopyWith<$Res> {
+  __$CommunityCommentCreateRequestModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityCommentCreateRequestModel _self;
+  final $Res Function(_CommunityCommentCreateRequestModel) _then;
+
+/// Create a copy of CommunityCommentCreateRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? parentId = freezed,Object? content = null,}) {
+  return _then(_CommunityCommentCreateRequestModel(
+parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int?,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityCommentNotificationRequestModel {
-  bool get replyNotificationsEnabled => throw _privateConstructorUsedError;
+
+ bool get replyNotificationsEnabled;
+/// Create a copy of CommunityCommentNotificationRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityCommentNotificationRequestModelCopyWith<CommunityCommentNotificationRequestModel> get copyWith => _$CommunityCommentNotificationRequestModelCopyWithImpl<CommunityCommentNotificationRequestModel>(this as CommunityCommentNotificationRequestModel, _$identity);
 
   /// Serializes this CommunityCommentNotificationRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityCommentNotificationRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityCommentNotificationRequestModelCopyWith<
-    CommunityCommentNotificationRequestModel
-  >
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityCommentNotificationRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityCommentNotificationRequestModel&&(identical(other.replyNotificationsEnabled, _this.replyNotificationsEnabled) || other.replyNotificationsEnabled == _this.replyNotificationsEnabled));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityCommentNotificationRequestModel;
+  return Object.hash(runtimeType,_this.replyNotificationsEnabled);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityCommentNotificationRequestModel;
+  return 'CommunityCommentNotificationRequestModel(replyNotificationsEnabled: ${_this.replyNotificationsEnabled})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityCommentNotificationRequestModelCopyWith<$Res> {
-  factory $CommunityCommentNotificationRequestModelCopyWith(
-    CommunityCommentNotificationRequestModel value,
-    $Res Function(CommunityCommentNotificationRequestModel) then,
-  ) =
-      _$CommunityCommentNotificationRequestModelCopyWithImpl<
-        $Res,
-        CommunityCommentNotificationRequestModel
-      >;
-  @useResult
-  $Res call({bool replyNotificationsEnabled});
-}
+abstract mixin class $CommunityCommentNotificationRequestModelCopyWith<$Res>  {
+  factory $CommunityCommentNotificationRequestModelCopyWith(CommunityCommentNotificationRequestModel value, $Res Function(CommunityCommentNotificationRequestModel) _then) = _$CommunityCommentNotificationRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ bool replyNotificationsEnabled
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityCommentNotificationRequestModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityCommentNotificationRequestModel
->
+class _$CommunityCommentNotificationRequestModelCopyWithImpl<$Res>
     implements $CommunityCommentNotificationRequestModelCopyWith<$Res> {
-  _$CommunityCommentNotificationRequestModelCopyWithImpl(
-    this._value,
-    this._then,
-  );
+  _$CommunityCommentNotificationRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityCommentNotificationRequestModel _self;
+  final $Res Function(CommunityCommentNotificationRequestModel) _then;
 
-  /// Create a copy of CommunityCommentNotificationRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? replyNotificationsEnabled = null}) {
-    return _then(
-      _value.copyWith(
-            replyNotificationsEnabled: null == replyNotificationsEnabled
-                ? _value.replyNotificationsEnabled
-                : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityCommentNotificationRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? replyNotificationsEnabled = null,}) {
+  return _then(CommunityCommentNotificationRequestModel(
+replyNotificationsEnabled: null == replyNotificationsEnabled ? _self.replyNotificationsEnabled : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityCommentNotificationRequestModelImplCopyWith<$Res>
-    implements $CommunityCommentNotificationRequestModelCopyWith<$Res> {
-  factory _$$CommunityCommentNotificationRequestModelImplCopyWith(
-    _$CommunityCommentNotificationRequestModelImpl value,
-    $Res Function(_$CommunityCommentNotificationRequestModelImpl) then,
-  ) = __$$CommunityCommentNotificationRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({bool replyNotificationsEnabled});
 }
 
-/// @nodoc
-class __$$CommunityCommentNotificationRequestModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityCommentNotificationRequestModelCopyWithImpl<
-          $Res,
-          _$CommunityCommentNotificationRequestModelImpl
-        >
-    implements _$$CommunityCommentNotificationRequestModelImplCopyWith<$Res> {
-  __$$CommunityCommentNotificationRequestModelImplCopyWithImpl(
-    _$CommunityCommentNotificationRequestModelImpl _value,
-    $Res Function(_$CommunityCommentNotificationRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityCommentNotificationRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? replyNotificationsEnabled = null}) {
-    return _then(
-      _$CommunityCommentNotificationRequestModelImpl(
-        replyNotificationsEnabled: null == replyNotificationsEnabled
-            ? _value.replyNotificationsEnabled
-            : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityCommentNotificationRequestModel].
+extension CommunityCommentNotificationRequestModelPatterns on CommunityCommentNotificationRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityCommentNotificationRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityCommentNotificationRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityCommentNotificationRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCommentNotificationRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityCommentNotificationRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCommentNotificationRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool replyNotificationsEnabled)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityCommentNotificationRequestModel() when $default != null:
+return $default(_that.replyNotificationsEnabled);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool replyNotificationsEnabled)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCommentNotificationRequestModel():
+return $default(_that.replyNotificationsEnabled);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool replyNotificationsEnabled)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCommentNotificationRequestModel() when $default != null:
+return $default(_that.replyNotificationsEnabled);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityCommentNotificationRequestModelImpl
-    implements _CommunityCommentNotificationRequestModel {
-  const _$CommunityCommentNotificationRequestModelImpl({
-    required this.replyNotificationsEnabled,
-  });
 
-  factory _$CommunityCommentNotificationRequestModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityCommentNotificationRequestModelImplFromJson(json);
+class _CommunityCommentNotificationRequestModel implements CommunityCommentNotificationRequestModel {
+  const _CommunityCommentNotificationRequestModel({required this.replyNotificationsEnabled});
+  factory _CommunityCommentNotificationRequestModel.fromJson(Map<String, dynamic> json) => _$CommunityCommentNotificationRequestModelFromJson(json);
 
-  @override
-  final bool replyNotificationsEnabled;
+@override final  bool replyNotificationsEnabled;
 
-  @override
-  String toString() {
+/// Create a copy of CommunityCommentNotificationRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityCommentNotificationRequestModelCopyWith<_CommunityCommentNotificationRequestModel> get copyWith => __$CommunityCommentNotificationRequestModelCopyWithImpl<_CommunityCommentNotificationRequestModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityCommentNotificationRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityCommentNotificationRequestModel&&(identical(other.replyNotificationsEnabled, replyNotificationsEnabled) || other.replyNotificationsEnabled == replyNotificationsEnabled));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,replyNotificationsEnabled);
+}
+
+@override
+String toString() {
     return 'CommunityCommentNotificationRequestModel(replyNotificationsEnabled: $replyNotificationsEnabled)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityCommentNotificationRequestModelImpl &&
-            (identical(
-                  other.replyNotificationsEnabled,
-                  replyNotificationsEnabled,
-                ) ||
-                other.replyNotificationsEnabled == replyNotificationsEnabled));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, replyNotificationsEnabled);
-
-  /// Create a copy of CommunityCommentNotificationRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityCommentNotificationRequestModelImplCopyWith<
-    _$CommunityCommentNotificationRequestModelImpl
-  >
-  get copyWith =>
-      __$$CommunityCommentNotificationRequestModelImplCopyWithImpl<
-        _$CommunityCommentNotificationRequestModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityCommentNotificationRequestModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityCommentNotificationRequestModel
-    implements CommunityCommentNotificationRequestModel {
-  const factory _CommunityCommentNotificationRequestModel({
-    required final bool replyNotificationsEnabled,
-  }) = _$CommunityCommentNotificationRequestModelImpl;
 
-  factory _CommunityCommentNotificationRequestModel.fromJson(
-    Map<String, dynamic> json,
-  ) = _$CommunityCommentNotificationRequestModelImpl.fromJson;
-
-  @override
-  bool get replyNotificationsEnabled;
-
-  /// Create a copy of CommunityCommentNotificationRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityCommentNotificationRequestModelImplCopyWith<
-    _$CommunityCommentNotificationRequestModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$CommunityCommentNotificationRequestModelCopyWith<$Res> implements $CommunityCommentNotificationRequestModelCopyWith<$Res> {
+  factory _$CommunityCommentNotificationRequestModelCopyWith(_CommunityCommentNotificationRequestModel value, $Res Function(_CommunityCommentNotificationRequestModel) _then) = __$CommunityCommentNotificationRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ bool replyNotificationsEnabled
+});
+
+
+
+
+}
+/// @nodoc
+class __$CommunityCommentNotificationRequestModelCopyWithImpl<$Res>
+    implements _$CommunityCommentNotificationRequestModelCopyWith<$Res> {
+  __$CommunityCommentNotificationRequestModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityCommentNotificationRequestModel _self;
+  final $Res Function(_CommunityCommentNotificationRequestModel) _then;
+
+/// Create a copy of CommunityCommentNotificationRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? replyNotificationsEnabled = null,}) {
+  return _then(_CommunityCommentNotificationRequestModel(
+replyNotificationsEnabled: null == replyNotificationsEnabled ? _self.replyNotificationsEnabled : replyNotificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+// dart format on

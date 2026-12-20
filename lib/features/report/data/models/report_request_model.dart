@@ -8,7 +8,7 @@ part 'report_request_model.g.dart';
 /// `POST /api/report/chat` 요청 본문.
 /// [reportType]이 `ETC`일 때 [etcReason] 필수 (최대 300자).
 @freezed
-class ReportRequestModel with _$ReportRequestModel {
+abstract class ReportRequestModel with _$ReportRequestModel {
   const factory ReportRequestModel({
     required int gameId,
     required int reportedParticipantId,
@@ -28,7 +28,8 @@ class ReportRequestModel with _$ReportRequestModel {
 /// [reportType]은 인게임 신고와 같은 enum을 그대로 쓰며, `ETC`일 때
 /// [etcReason]이 필수다 (최대 300자).
 @freezed
-class CommunityPostReportRequestModel with _$CommunityPostReportRequestModel {
+abstract class CommunityPostReportRequestModel
+    with _$CommunityPostReportRequestModel {
   const factory CommunityPostReportRequestModel({
     required int postId,
     required String reportType,
@@ -49,7 +50,8 @@ class CommunityPostReportRequestModel with _$CommunityPostReportRequestModel {
 /// 보내면 서버가 못 찾는다(404 `CHAT_MESSAGE_NOT_FOUND`) — 대화 내역과 실시간
 /// 브로드캐스트 둘 다 이 id를 실어 주므로 따로 조회할 필요는 없다.
 @freezed
-class CommunityChatReportRequestModel with _$CommunityChatReportRequestModel {
+abstract class CommunityChatReportRequestModel
+    with _$CommunityChatReportRequestModel {
   const factory CommunityChatReportRequestModel({
     required int chatMessageId,
     required String reportType,

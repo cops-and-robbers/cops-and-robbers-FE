@@ -15,7 +15,7 @@ enum CommunityNotificationType { comment, reply }
 /// 커서로 판정한 결과라 개별 갱신은 불가능하다(DEC-0038) — 서버가 내려준 값을
 /// 그대로 보여주기만 한다.
 @freezed
-class CommunityNotificationEntity with _$CommunityNotificationEntity {
+abstract class CommunityNotificationEntity with _$CommunityNotificationEntity {
   const factory CommunityNotificationEntity({
     required int id,
     required CommunityNotificationType type,
@@ -31,7 +31,8 @@ class CommunityNotificationEntity with _$CommunityNotificationEntity {
 ///
 /// 커서는 스크랩 목록과 같은 형태(정수, [CommunityScrapPageEntity] 참고)다.
 @freezed
-class CommunityNotificationPageEntity with _$CommunityNotificationPageEntity {
+abstract class CommunityNotificationPageEntity
+    with _$CommunityNotificationPageEntity {
   const factory CommunityNotificationPageEntity({
     required List<CommunityNotificationEntity> items,
     required int? nextCursor,

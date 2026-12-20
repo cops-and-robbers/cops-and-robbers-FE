@@ -78,15 +78,12 @@ void main() {
     pinnedIds: {3},
   );
 
-  test(
-    'hasNewNotice_is_true_when_new_notice_posted_under_pinned_notice_since_last_visit',
-    () async {
-      SharedPreferences.setMockInitialValues({_lastSeenKey: 11});
-      final container = _container(firstPage);
+  test('hasNewNotice_is_true_when_new_notice_posted_under_pinned_notice_since_last_visit', () async {
+    SharedPreferences.setMockInitialValues({_lastSeenKey: 11});
+    final container = _container(firstPage);
 
-      expect(await container.read(hasNewNoticeProvider.future), isTrue);
-    },
-  );
+    expect(await container.read(hasNewNoticeProvider.future), isTrue);
+  });
 
   test('hasNewNotice_is_false_after_markSeen_with_first_page', () async {
     SharedPreferences.setMockInitialValues({_lastSeenKey: 11});
@@ -99,7 +96,7 @@ void main() {
       _notice(11),
     ]);
 
-    expect(container.read(hasNewNoticeProvider).valueOrNull, isFalse);
+    expect(container.read(hasNewNoticeProvider).value, isFalse);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getInt(_lastSeenKey), 12);
   });
@@ -140,6 +137,6 @@ void main() {
       container.read(hasNewNoticeProvider.future),
       throwsA(anything),
     );
-    expect(container.read(hasNewNoticeProvider).valueOrNull, isNot(isTrue));
+    expect(container.read(hasNewNoticeProvider).value, isNot(isTrue));
   });
 }

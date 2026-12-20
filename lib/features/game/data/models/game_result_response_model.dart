@@ -21,7 +21,7 @@ part 'game_result_response_model.g.dart';
 /// }
 /// ```
 @freezed
-class GameResultResponseModel with _$GameResultResponseModel {
+abstract class GameResultResponseModel with _$GameResultResponseModel {
   const factory GameResultResponseModel({
     /// 승리 팀 ("POLICE" | "ROBBER")
     required String winnerTeam,
@@ -47,7 +47,7 @@ class GameResultResponseModel with _$GameResultResponseModel {
 
 /// 팀 MVP 한 명 — 화면에는 닉네임만 쓴다.
 @freezed
-class GameMvpModel with _$GameMvpModel {
+abstract class GameMvpModel with _$GameMvpModel {
   const factory GameMvpModel({required String nickname}) = _GameMvpModel;
 
   factory GameMvpModel.fromJson(Map<String, dynamic> json) =>

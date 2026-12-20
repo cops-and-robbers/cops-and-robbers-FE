@@ -17,7 +17,7 @@ part 'community_chat_socket_provider.g.dart';
 
 /// 커뮤니티 소켓의 지금 상태 — 방 화면의 연결 띠와 전송 가드가 본다
 @freezed
-class CommunityChatSocketState with _$CommunityChatSocketState {
+abstract class CommunityChatSocketState with _$CommunityChatSocketState {
   const factory CommunityChatSocketState({
     @Default(CommunityChatConnectionState.disconnected)
     CommunityChatConnectionState connection,
@@ -72,7 +72,7 @@ class CommunityChatSocket extends _$CommunityChatSocket {
     // 돌아오면 바로 다시 붙인다. 붙어 있으면 아무것도 안 한다.
     // observer 등록(activate)은 MainScaffold.initState가 켠다.
     ref.listen(lifecycleStateProvider, (_, next) {
-      if (next.valueOrNull == AppLifecycleState.resumed) reconnectNow();
+      if (next.value == AppLifecycleState.resumed) reconnectNow();
     });
 
     ref.onDispose(() {

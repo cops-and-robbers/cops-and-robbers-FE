@@ -21,7 +21,7 @@ part 'chat_message_dto.g.dart';
 /// }
 /// ```
 @freezed
-class ChatMessageDto with _$ChatMessageDto {
+abstract class ChatMessageDto with _$ChatMessageDto {
   const factory ChatMessageDto({
     required String id,
     required int gameId,
@@ -66,7 +66,7 @@ extension ChatMessageFiltered on ChatMessageDto {
 
 /// 채팅 발신자 정보 DTO
 @freezed
-class ChatSenderDto with _$ChatSenderDto {
+abstract class ChatSenderDto with _$ChatSenderDto {
   const factory ChatSenderDto({
     required int participantId,
     required String nickname,

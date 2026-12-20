@@ -9,6 +9,7 @@ import 'package:cops_and_robbers/features/community/presentation/providers/commu
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../community_chat_fakes.dart';

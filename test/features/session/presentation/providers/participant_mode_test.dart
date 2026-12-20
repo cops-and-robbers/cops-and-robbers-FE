@@ -18,14 +18,14 @@ void main() {
     () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final notifier = container.read(gameParticipantNotifierProvider.notifier);
+      final notifier = container.read(gameParticipantProvider.notifier);
       notifier.setGameInfo(gameId: 1, nickname: '참가자');
 
       final settings = _settings('TAG');
       notifier.initFromLobby(participantId: 5, gameMode: settings.gameMode);
 
       expect(
-        container.read(gameParticipantNotifierProvider)!.gameMode,
+        container.read(gameParticipantProvider)!.gameMode,
         GameMode.hideAndSeek,
       );
     },
@@ -36,13 +36,13 @@ void main() {
     () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final notifier = container.read(gameParticipantNotifierProvider.notifier);
+      final notifier = container.read(gameParticipantProvider.notifier);
       notifier.setGameInfo(gameId: 1, nickname: '참가자');
 
       notifier.updateSettings(gameMode: _settings('TAG').gameMode);
 
       expect(
-        container.read(gameParticipantNotifierProvider)!.gameMode,
+        container.read(gameParticipantProvider)!.gameMode,
         GameMode.hideAndSeek,
       );
     },

@@ -7,7 +7,7 @@ part 'logout_request_model.g.dart';
 ///
 /// `POST /api/auth/logout` 요청 바디
 @freezed
-class LogoutRequestModel with _$LogoutRequestModel {
+abstract class LogoutRequestModel with _$LogoutRequestModel {
   const factory LogoutRequestModel({
     /// Refresh Token
     required String refreshToken,

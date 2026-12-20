@@ -14,7 +14,7 @@ part 'join_game_request.g.dart';
 /// }
 /// ```
 @freezed
-class JoinGameRequest with _$JoinGameRequest {
+abstract class JoinGameRequest with _$JoinGameRequest {
   const factory JoinGameRequest({
     /// 초대 코드
     required String inviteCode,

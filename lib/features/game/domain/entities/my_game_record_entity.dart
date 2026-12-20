@@ -4,7 +4,7 @@ part 'my_game_record_entity.freezed.dart';
 
 /// 내 개인 기록 Entity — 결과 다이얼로그 「개인」 탭이 읽는 값만 담는다.
 @freezed
-class MyGameRecordEntity with _$MyGameRecordEntity {
+abstract class MyGameRecordEntity with _$MyGameRecordEntity {
   const factory MyGameRecordEntity({
     /// 게임 시작 시점 닉네임 (개인 탭 1행)
     required String nickname,

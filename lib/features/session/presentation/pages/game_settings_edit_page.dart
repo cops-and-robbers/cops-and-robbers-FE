@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:cops_and_robbers/core/utils/read_future.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/i18n/role_names.dart';
@@ -107,7 +108,7 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
     final loading = AppLoading.show(context, LoadingCategory.saveSettings);
 
     try {
-      await ref.read(
+      await ref.readFuture(
         updateGameSettingsProvider(
           gameId,
           // PUT /settings는 통째로 덮어쓰므로 켜 둔 구역 축소도 함께 싣는다 (#668)

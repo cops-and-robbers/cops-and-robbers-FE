@@ -12,7 +12,7 @@ part 'create_session_result.freezed.dart';
 /// - `SessionCreationNotifier` 상태 값
 /// - `SessionCreationFlowPage`에서 대기실 이동 및 초대 코드 표시
 @freezed
-class CreateSessionResult with _$CreateSessionResult {
+abstract class CreateSessionResult with _$CreateSessionResult {
   const factory CreateSessionResult({
     /// 게임 세션 ID
     required int gameId,

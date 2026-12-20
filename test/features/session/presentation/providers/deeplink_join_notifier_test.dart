@@ -33,7 +33,7 @@ void main() {
   ProviderContainer makeContainer({AuthResultEntity? user}) {
     return ProviderContainer(
       overrides: [
-        authNotifierProvider.overrideWith(() => _FakeAuthNotifier(user)),
+        authProvider.overrideWith(() => _FakeAuthNotifier(user)),
         joinGameByInviteUseCaseProvider.overrideWithValue(joinUseCase),
         getMyActiveGameUsecaseProvider.overrideWithValue(activeGameUseCase),
       ],
@@ -52,7 +52,7 @@ void main() {
     addTearDown(container.dispose);
 
     final outcome = await container
-        .read(deepLinkJoinNotifierProvider.notifier)
+        .read(deepLinkJoinProvider.notifier)
         .handle('ABC123');
 
     expect(outcome, equals(const DeepLinkJoinOutcome.loginRedirect()));
@@ -75,7 +75,7 @@ void main() {
     );
 
     final outcome = await container
-        .read(deepLinkJoinNotifierProvider.notifier)
+        .read(deepLinkJoinProvider.notifier)
         .handle('ABC123');
 
     expect(
@@ -94,7 +94,7 @@ void main() {
     );
 
     final outcome = await container
-        .read(deepLinkJoinNotifierProvider.notifier)
+        .read(deepLinkJoinProvider.notifier)
         .handle('ABC123');
 
     expect(
@@ -137,7 +137,7 @@ void main() {
         );
 
         final outcome = await container
-            .read(deepLinkJoinNotifierProvider.notifier)
+            .read(deepLinkJoinProvider.notifier)
             .handle('ABC123');
 
         expect(
@@ -175,7 +175,7 @@ void main() {
         );
 
         final outcome = await container
-            .read(deepLinkJoinNotifierProvider.notifier)
+            .read(deepLinkJoinProvider.notifier)
             .handle('ABC123');
 
         expect(
@@ -204,7 +204,7 @@ void main() {
       );
 
       final outcome = await container
-          .read(deepLinkJoinNotifierProvider.notifier)
+          .read(deepLinkJoinProvider.notifier)
           .handle('ABC123');
 
       expect(outcome, equals(const DeepLinkJoinOutcome.alreadyInRoom()));
@@ -221,7 +221,7 @@ void main() {
         );
 
         final outcome = await container
-            .read(deepLinkJoinNotifierProvider.notifier)
+            .read(deepLinkJoinProvider.notifier)
             .handle('ABC123');
 
         expect(outcome, equals(const DeepLinkJoinOutcome.alreadyInRoom()));
@@ -248,7 +248,7 @@ void main() {
     );
 
     final outcome = await container
-        .read(deepLinkJoinNotifierProvider.notifier)
+        .read(deepLinkJoinProvider.notifier)
         .handle('ABC123');
 
     expect(outcome, isA<FailureOutcome>());
@@ -282,7 +282,7 @@ void main() {
       );
 
       final outcome = await container
-          .read(deepLinkJoinNotifierProvider.notifier)
+          .read(deepLinkJoinProvider.notifier)
           .handle('ABC123');
 
       expect(outcome, isA<FailureOutcome>());
@@ -292,17 +292,18 @@ void main() {
   );
 
   test('AuthNotifier 가 throw 하면 errorServerInternal Failure 결과 반환', () async {
-    // authNotifierProvider.future 가 throw 해도 Notifier 가 Outcome 으로 감싸서 반환한다.
+    // authProvider.future 가 throw 해도 Notifier 가 Outcome 으로 감싸서 반환한다.
     final container = ProviderContainer(
+      retry: (_, _) => null, // 앱(main.dart)과 같이 자동 재시도를 끈다
       overrides: [
-        authNotifierProvider.overrideWith(() => _ThrowingAuthNotifier()),
+        authProvider.overrideWith(() => _ThrowingAuthNotifier()),
         joinGameByInviteUseCaseProvider.overrideWithValue(joinUseCase),
       ],
     );
     addTearDown(container.dispose);
 
     final outcome = await container
-        .read(deepLinkJoinNotifierProvider.notifier)
+        .read(deepLinkJoinProvider.notifier)
         .handle('ABC123');
 
     expect(outcome, isA<FailureOutcome>());

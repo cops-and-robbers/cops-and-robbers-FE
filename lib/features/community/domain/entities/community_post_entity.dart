@@ -9,7 +9,8 @@ part 'community_post_entity.freezed.dart';
 /// 서버 요청이 두 값을 항상 함께 받으므로(둘 다 required) 앱도 둘을 한 덩어리로
 /// 다룬다. 메뉴의 토글 하나가 둘을 같이 뒤집고, 표시 상태는 [enabled]다.
 @freezed
-class CommunityPostNotificationSetting with _$CommunityPostNotificationSetting {
+abstract class CommunityPostNotificationSetting
+    with _$CommunityPostNotificationSetting {
   const CommunityPostNotificationSetting._();
 
   const factory CommunityPostNotificationSetting({
@@ -27,7 +28,7 @@ class CommunityPostNotificationSetting with _$CommunityPostNotificationSetting {
 /// UI가 직접 보는 형태. DTO의 중첩 `location`은 여기서 평평하게 편다 —
 /// 카드가 좌표와 주소를 따로 쓰기 때문이다. JSON 직렬화 미지원(외부 의존성 없음).
 @freezed
-class CommunityPostEntity with _$CommunityPostEntity {
+abstract class CommunityPostEntity with _$CommunityPostEntity {
   const CommunityPostEntity._();
 
   const factory CommunityPostEntity({
@@ -98,7 +99,7 @@ class CommunityPostEntity with _$CommunityPostEntity {
 /// [nextCursor]는 서버 내부 형식이라 해석하지 않고 다음 요청에 그대로 싣는다.
 /// [hasNext]가 false면 [nextCursor]는 null이다.
 @freezed
-class CommunityPostPageEntity with _$CommunityPostPageEntity {
+abstract class CommunityPostPageEntity with _$CommunityPostPageEntity {
   const factory CommunityPostPageEntity({
     required List<CommunityPostEntity> items,
     required String? nextCursor,
@@ -112,7 +113,7 @@ class CommunityPostPageEntity with _$CommunityPostPageEntity {
 /// 서버 내부 형식의 문자열이고 스크랩 커서는 스크랩 id 정수다. 하나로 합치면
 /// 한쪽이 문자열로 변환됐다 다시 파싱되는 왕복이 생긴다.
 @freezed
-class CommunityScrapPageEntity with _$CommunityScrapPageEntity {
+abstract class CommunityScrapPageEntity with _$CommunityScrapPageEntity {
   const factory CommunityScrapPageEntity({
     required List<CommunityPostEntity> items,
     required int? nextCursor,

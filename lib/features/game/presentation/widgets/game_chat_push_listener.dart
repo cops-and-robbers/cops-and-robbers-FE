@@ -73,7 +73,7 @@ class _GameChatPushListenerState extends ConsumerState<GameChatPushListener> {
   Future<void> _openChat() async {
     final generation = _generation;
     final event = ref.read(pendingGameChatPushProvider);
-    final user = widget.auth.valueOrNull;
+    final user = widget.auth.value;
     if (widget.auth.isLoading ||
         user == null ||
         user.isNewUser ||

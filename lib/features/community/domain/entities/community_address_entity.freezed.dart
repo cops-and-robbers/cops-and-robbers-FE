@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'community_address_entity.dart';
@@ -9,223 +9,293 @@ part of 'community_address_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
 /// @nodoc
 mixin _$CommunityAddressEntity {
-  /// 동 단위 지역 — `서울특별시 광진구 화양동`. 글에 저장될 값과 같다.
-  String? get region => throw _privateConstructorUsedError;
 
-  /// 번지까지 포함한 주소 — `서울특별시 광진구 화양동 1-20`. 확인용.
-  String? get address => throw _privateConstructorUsedError;
+/// 동 단위 지역 — `서울특별시 광진구 화양동`. 글에 저장될 값과 같다.
+ String? get region;/// 번지까지 포함한 주소 — `서울특별시 광진구 화양동 1-20`. 확인용.
+ String? get address;/// 국가 코드(ISO 3166-1 alpha-2) — **이 핀이 속한 나라**.
+///
+/// 목록 필터에는 쓰지 않는다. 목록의 기준은 보는 사람의 현재 위치라
+/// `communityCountryCodeProvider`(`/country`)가 따로 구한다. 지금은 읽는
+/// 화면이 없고, 작성자가 목록과 다른 나라에 핀을 찍었는지 알아내려면
+/// 이 값이 필요해 남겨 둔다.
+ String? get countryCode;
+/// Create a copy of CommunityAddressEntity
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityAddressEntityCopyWith<CommunityAddressEntity> get copyWith => _$CommunityAddressEntityCopyWithImpl<CommunityAddressEntity>(this as CommunityAddressEntity, _$identity);
 
-  /// 국가 코드(ISO 3166-1 alpha-2) — **이 핀이 속한 나라**.
-  ///
-  /// 목록 필터에는 쓰지 않는다. 목록의 기준은 보는 사람의 현재 위치라
-  /// `communityCountryCodeProvider`(`/country`)가 따로 구한다. 지금은 읽는
-  /// 화면이 없고, 작성자가 목록과 다른 나라에 핀을 찍었는지 알아내려면
-  /// 이 값이 필요해 남겨 둔다.
-  String? get countryCode => throw _privateConstructorUsedError;
 
-  /// Create a copy of CommunityAddressEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityAddressEntityCopyWith<CommunityAddressEntity> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityAddressEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityAddressEntity&&(identical(other.region, _this.region) || other.region == _this.region)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.countryCode, _this.countryCode) || other.countryCode == _this.countryCode));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as CommunityAddressEntity;
+  return Object.hash(runtimeType,_this.region,_this.address,_this.countryCode);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityAddressEntity;
+  return 'CommunityAddressEntity(region: ${_this.region}, address: ${_this.address}, countryCode: ${_this.countryCode})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityAddressEntityCopyWith<$Res> {
-  factory $CommunityAddressEntityCopyWith(
-    CommunityAddressEntity value,
-    $Res Function(CommunityAddressEntity) then,
-  ) = _$CommunityAddressEntityCopyWithImpl<$Res, CommunityAddressEntity>;
-  @useResult
-  $Res call({String? region, String? address, String? countryCode});
-}
+abstract mixin class $CommunityAddressEntityCopyWith<$Res>  {
+  factory $CommunityAddressEntityCopyWith(CommunityAddressEntity value, $Res Function(CommunityAddressEntity) _then) = _$CommunityAddressEntityCopyWithImpl;
+@useResult
+$Res call({
+ String? region, String? address, String? countryCode
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityAddressEntityCopyWithImpl<
-  $Res,
-  $Val extends CommunityAddressEntity
->
+class _$CommunityAddressEntityCopyWithImpl<$Res>
     implements $CommunityAddressEntityCopyWith<$Res> {
-  _$CommunityAddressEntityCopyWithImpl(this._value, this._then);
+  _$CommunityAddressEntityCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityAddressEntity _self;
+  final $Res Function(CommunityAddressEntity) _then;
 
-  /// Create a copy of CommunityAddressEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? region = freezed,
-    Object? address = freezed,
-    Object? countryCode = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            region: freezed == region
-                ? _value.region
-                : region // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            address: freezed == address
-                ? _value.address
-                : address // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            countryCode: freezed == countryCode
-                ? _value.countryCode
-                : countryCode // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityAddressEntity
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? region = freezed,Object? address = freezed,Object? countryCode = freezed,}) {
+  return _then(CommunityAddressEntity(
+region: freezed == region ? _self.region : region // ignore: cast_nullable_to_non_nullable
+as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String?,countryCode: freezed == countryCode ? _self.countryCode : countryCode // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CommunityAddressEntity].
+extension CommunityAddressEntityPatterns on CommunityAddressEntity {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityAddressEntity value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityAddressEntity() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityAddressEntity value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityAddressEntity():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityAddressEntity value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityAddressEntity() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? region,  String? address,  String? countryCode)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityAddressEntity() when $default != null:
+return $default(_that.region,_that.address,_that.countryCode);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? region,  String? address,  String? countryCode)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityAddressEntity():
+return $default(_that.region,_that.address,_that.countryCode);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? region,  String? address,  String? countryCode)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityAddressEntity() when $default != null:
+return $default(_that.region,_that.address,_that.countryCode);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$CommunityAddressEntityImplCopyWith<$Res>
-    implements $CommunityAddressEntityCopyWith<$Res> {
-  factory _$$CommunityAddressEntityImplCopyWith(
-    _$CommunityAddressEntityImpl value,
-    $Res Function(_$CommunityAddressEntityImpl) then,
-  ) = __$$CommunityAddressEntityImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String? region, String? address, String? countryCode});
+
+
+class _CommunityAddressEntity implements CommunityAddressEntity {
+  const _CommunityAddressEntity({this.region, this.address, this.countryCode});
+  
+
+/// 동 단위 지역 — `서울특별시 광진구 화양동`. 글에 저장될 값과 같다.
+@override final  String? region;
+/// 번지까지 포함한 주소 — `서울특별시 광진구 화양동 1-20`. 확인용.
+@override final  String? address;
+/// 국가 코드(ISO 3166-1 alpha-2) — **이 핀이 속한 나라**.
+///
+/// 목록 필터에는 쓰지 않는다. 목록의 기준은 보는 사람의 현재 위치라
+/// `communityCountryCodeProvider`(`/country`)가 따로 구한다. 지금은 읽는
+/// 화면이 없고, 작성자가 목록과 다른 나라에 핀을 찍었는지 알아내려면
+/// 이 값이 필요해 남겨 둔다.
+@override final  String? countryCode;
+
+/// Create a copy of CommunityAddressEntity
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityAddressEntityCopyWith<_CommunityAddressEntity> get copyWith => __$CommunityAddressEntityCopyWithImpl<_CommunityAddressEntity>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityAddressEntity&&(identical(other.region, region) || other.region == region)&&(identical(other.address, address) || other.address == address)&&(identical(other.countryCode, countryCode) || other.countryCode == countryCode));
 }
 
-/// @nodoc
-class __$$CommunityAddressEntityImplCopyWithImpl<$Res>
-    extends
-        _$CommunityAddressEntityCopyWithImpl<$Res, _$CommunityAddressEntityImpl>
-    implements _$$CommunityAddressEntityImplCopyWith<$Res> {
-  __$$CommunityAddressEntityImplCopyWithImpl(
-    _$CommunityAddressEntityImpl _value,
-    $Res Function(_$CommunityAddressEntityImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityAddressEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? region = freezed,
-    Object? address = freezed,
-    Object? countryCode = freezed,
-  }) {
-    return _then(
-      _$CommunityAddressEntityImpl(
-        region: freezed == region
-            ? _value.region
-            : region // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        address: freezed == address
-            ? _value.address
-            : address // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        countryCode: freezed == countryCode
-            ? _value.countryCode
-            : countryCode // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+@override
+int get hashCode {
+    return Object.hash(runtimeType,region,address,countryCode);
 }
 
-/// @nodoc
-
-class _$CommunityAddressEntityImpl implements _CommunityAddressEntity {
-  const _$CommunityAddressEntityImpl({
-    this.region,
-    this.address,
-    this.countryCode,
-  });
-
-  /// 동 단위 지역 — `서울특별시 광진구 화양동`. 글에 저장될 값과 같다.
-  @override
-  final String? region;
-
-  /// 번지까지 포함한 주소 — `서울특별시 광진구 화양동 1-20`. 확인용.
-  @override
-  final String? address;
-
-  /// 국가 코드(ISO 3166-1 alpha-2) — **이 핀이 속한 나라**.
-  ///
-  /// 목록 필터에는 쓰지 않는다. 목록의 기준은 보는 사람의 현재 위치라
-  /// `communityCountryCodeProvider`(`/country`)가 따로 구한다. 지금은 읽는
-  /// 화면이 없고, 작성자가 목록과 다른 나라에 핀을 찍었는지 알아내려면
-  /// 이 값이 필요해 남겨 둔다.
-  @override
-  final String? countryCode;
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'CommunityAddressEntity(region: $region, address: $address, countryCode: $countryCode)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityAddressEntityImpl &&
-            (identical(other.region, region) || other.region == region) &&
-            (identical(other.address, address) || other.address == address) &&
-            (identical(other.countryCode, countryCode) ||
-                other.countryCode == countryCode));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, region, address, countryCode);
-
-  /// Create a copy of CommunityAddressEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityAddressEntityImplCopyWith<_$CommunityAddressEntityImpl>
-  get copyWith =>
-      __$$CommunityAddressEntityImplCopyWithImpl<_$CommunityAddressEntityImpl>(
-        this,
-        _$identity,
-      );
 }
 
-abstract class _CommunityAddressEntity implements CommunityAddressEntity {
-  const factory _CommunityAddressEntity({
-    final String? region,
-    final String? address,
-    final String? countryCode,
-  }) = _$CommunityAddressEntityImpl;
 
-  /// 동 단위 지역 — `서울특별시 광진구 화양동`. 글에 저장될 값과 같다.
-  @override
-  String? get region;
-
-  /// 번지까지 포함한 주소 — `서울특별시 광진구 화양동 1-20`. 확인용.
-  @override
-  String? get address;
-
-  /// 국가 코드(ISO 3166-1 alpha-2) — **이 핀이 속한 나라**.
-  ///
-  /// 목록 필터에는 쓰지 않는다. 목록의 기준은 보는 사람의 현재 위치라
-  /// `communityCountryCodeProvider`(`/country`)가 따로 구한다. 지금은 읽는
-  /// 화면이 없고, 작성자가 목록과 다른 나라에 핀을 찍었는지 알아내려면
-  /// 이 값이 필요해 남겨 둔다.
-  @override
-  String? get countryCode;
-
-  /// Create a copy of CommunityAddressEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityAddressEntityImplCopyWith<_$CommunityAddressEntityImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$CommunityAddressEntityCopyWith<$Res> implements $CommunityAddressEntityCopyWith<$Res> {
+  factory _$CommunityAddressEntityCopyWith(_CommunityAddressEntity value, $Res Function(_CommunityAddressEntity) _then) = __$CommunityAddressEntityCopyWithImpl;
+@override @useResult
+$Res call({
+ String? region, String? address, String? countryCode
+});
+
+
+
+
+}
+/// @nodoc
+class __$CommunityAddressEntityCopyWithImpl<$Res>
+    implements _$CommunityAddressEntityCopyWith<$Res> {
+  __$CommunityAddressEntityCopyWithImpl(this._self, this._then);
+
+  final _CommunityAddressEntity _self;
+  final $Res Function(_CommunityAddressEntity) _then;
+
+/// Create a copy of CommunityAddressEntity
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? region = freezed,Object? address = freezed,Object? countryCode = freezed,}) {
+  return _then(_CommunityAddressEntity(
+region: freezed == region ? _self.region : region // ignore: cast_nullable_to_non_nullable
+as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String?,countryCode: freezed == countryCode ? _self.countryCode : countryCode // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+// dart format on

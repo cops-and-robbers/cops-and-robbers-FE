@@ -17,7 +17,7 @@ part 'agreement_request_model.g.dart';
 /// }
 /// ```
 @freezed
-class AgreementRequestModel with _$AgreementRequestModel {
+abstract class AgreementRequestModel with _$AgreementRequestModel {
   const factory AgreementRequestModel({
     /// 이용약관 동의 여부 (필수)
     required bool termsOfService,

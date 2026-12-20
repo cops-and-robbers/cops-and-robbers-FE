@@ -16,7 +16,7 @@ env:
   # 프로젝트 이름
   PROJECT_NAME: "your-project"
   # Flutter/Java 버전
-  FLUTTER_VERSION: "3.38.9"
+  FLUTTER_VERSION: "3.47.9"
   JAVA_VERSION: "17"
   PROJECT_TYPE: "flutter"
 

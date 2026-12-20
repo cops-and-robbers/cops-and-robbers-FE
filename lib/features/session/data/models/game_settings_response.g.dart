@@ -6,9 +6,9 @@ part of 'game_settings_response.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$GameSettingsResponseImpl _$$GameSettingsResponseImplFromJson(
+_GameSettingsResponse _$GameSettingsResponseFromJson(
   Map<String, dynamic> json,
-) => _$GameSettingsResponseImpl(
+) => _GameSettingsResponse(
   roundDurationMinutes: (json['roundDurationMinutes'] as num).toInt(),
   locationRevealIntervalMinutes: (json['locationRevealIntervalMinutes'] as num)
       .toInt(),
@@ -25,8 +25,8 @@ _$GameSettingsResponseImpl _$$GameSettingsResponseImplFromJson(
   startChaserCount: (json['startChaserCount'] as num?)?.toInt() ?? 1,
 );
 
-Map<String, dynamic> _$$GameSettingsResponseImplToJson(
-  _$GameSettingsResponseImpl instance,
+Map<String, dynamic> _$GameSettingsResponseToJson(
+  _GameSettingsResponse instance,
 ) => <String, dynamic>{
   'roundDurationMinutes': instance.roundDurationMinutes,
   'locationRevealIntervalMinutes': instance.locationRevealIntervalMinutes,

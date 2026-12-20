@@ -31,7 +31,7 @@ enum GameEventType {
 /// `/subscribe/game/{gameId}/system` STOMP 채널에서 수신하는 이벤트.
 /// [data] 필드는 이벤트 타입별로 구조가 다릅니다.
 @freezed
-class GameEventModel with _$GameEventModel {
+abstract class GameEventModel with _$GameEventModel {
   const factory GameEventModel({
     @Default('') String eventId,
     @JsonKey(unknownEnumValue: GameEventType.unknown)

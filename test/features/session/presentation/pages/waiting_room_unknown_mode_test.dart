@@ -70,11 +70,10 @@ Future<({_FakeLobby lobby, ProviderContainer container})> _enter(
   final lobby = _FakeLobby();
   final container = ProviderContainer(
     overrides: [
-      lobbyNotifierProvider.overrideWith(() => lobby),
+      lobbyProvider.overrideWith(() => lobby),
       fetchLobbyInfoProvider(7).overrideWith((ref) async => _lobby),
-      fetchGameSettingsProvider(
-        7,
-      ).overrideWith((ref) async => _settings(roomMode)),
+      fetchGameSettingsProvider(7)
+          .overrideWith((ref) async => _settings(roomMode)),
     ],
   );
   addTearDown(container.dispose);
@@ -131,7 +130,7 @@ void main() {
 
       // 로비 MODE_UPDATED 핸들러가 하는 일과 같다
       r.container
-          .read(gameParticipantNotifierProvider.notifier)
+          .read(gameParticipantProvider.notifier)
           .setGameMode(GameMode.unknown);
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 50));

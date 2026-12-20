@@ -20,7 +20,7 @@ class HomeProfileCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final iconId = ref.watch(profileIconProvider);
-    final nickname = ref.watch(authNotifierProvider).value?.nickname ?? '';
+    final nickname = ref.watch(authProvider).value?.nickname ?? '';
 
     return Container(
       width: double.infinity,

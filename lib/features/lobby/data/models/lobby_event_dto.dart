@@ -17,7 +17,7 @@ part 'lobby_event_dto.g.dart';
 /// }
 /// ```
 @freezed
-class LobbyEventDto with _$LobbyEventDto {
+abstract class LobbyEventDto with _$LobbyEventDto {
   const factory LobbyEventDto({
     required String eventId,
     required int gameId,
@@ -69,7 +69,7 @@ abstract class LobbyEventType {
 /// }
 /// ```
 @freezed
-class GameStartData with _$GameStartData {
+abstract class GameStartData with _$GameStartData {
   const factory GameStartData({
     required String message,
     required String startTime,
@@ -92,7 +92,7 @@ class GameStartData with _$GameStartData {
 /// 준비 상태가 없어져(#661, BE #230) 서버가 아직 내려 주는 `isReady` 는 읽지 않는다.
 /// 서버가 다음 단계에서 이 필드를 지워도 파싱이 깨지지 않게 하려는 것이다.
 @freezed
-class LobbyParticipantInfo with _$LobbyParticipantInfo {
+abstract class LobbyParticipantInfo with _$LobbyParticipantInfo {
   const factory LobbyParticipantInfo({
     required int participantId,
     required String nickname,

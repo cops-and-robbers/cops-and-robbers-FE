@@ -15,7 +15,7 @@ part 'leave_game_response.g.dart';
 /// }
 /// ```
 @freezed
-class LeaveGameResponse with _$LeaveGameResponse {
+abstract class LeaveGameResponse with _$LeaveGameResponse {
   const factory LeaveGameResponse({
     /// 퇴장한 사용자 ID
     required int leftUserId,

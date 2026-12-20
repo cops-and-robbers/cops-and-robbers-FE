@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'join_game_request.dart';
@@ -9,167 +9,279 @@ part of 'join_game_request.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-JoinGameRequest _$JoinGameRequestFromJson(Map<String, dynamic> json) {
-  return _JoinGameRequest.fromJson(json);
-}
 
 /// @nodoc
 mixin _$JoinGameRequest {
-  /// 초대 코드
-  String get inviteCode => throw _privateConstructorUsedError;
+
+/// 초대 코드
+ String get inviteCode;
+/// Create a copy of JoinGameRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$JoinGameRequestCopyWith<JoinGameRequest> get copyWith => _$JoinGameRequestCopyWithImpl<JoinGameRequest>(this as JoinGameRequest, _$identity);
 
   /// Serializes this JoinGameRequest to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of JoinGameRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $JoinGameRequestCopyWith<JoinGameRequest> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as JoinGameRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is JoinGameRequest&&(identical(other.inviteCode, _this.inviteCode) || other.inviteCode == _this.inviteCode));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as JoinGameRequest;
+  return Object.hash(runtimeType,_this.inviteCode);
+}
+
+@override
+String toString() {
+  final _this = this as JoinGameRequest;
+  return 'JoinGameRequest(inviteCode: ${_this.inviteCode})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $JoinGameRequestCopyWith<$Res> {
-  factory $JoinGameRequestCopyWith(
-    JoinGameRequest value,
-    $Res Function(JoinGameRequest) then,
-  ) = _$JoinGameRequestCopyWithImpl<$Res, JoinGameRequest>;
-  @useResult
-  $Res call({String inviteCode});
-}
+abstract mixin class $JoinGameRequestCopyWith<$Res>  {
+  factory $JoinGameRequestCopyWith(JoinGameRequest value, $Res Function(JoinGameRequest) _then) = _$JoinGameRequestCopyWithImpl;
+@useResult
+$Res call({
+ String inviteCode
+});
 
+
+
+
+}
 /// @nodoc
-class _$JoinGameRequestCopyWithImpl<$Res, $Val extends JoinGameRequest>
+class _$JoinGameRequestCopyWithImpl<$Res>
     implements $JoinGameRequestCopyWith<$Res> {
-  _$JoinGameRequestCopyWithImpl(this._value, this._then);
+  _$JoinGameRequestCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final JoinGameRequest _self;
+  final $Res Function(JoinGameRequest) _then;
 
-  /// Create a copy of JoinGameRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? inviteCode = null}) {
-    return _then(
-      _value.copyWith(
-            inviteCode: null == inviteCode
-                ? _value.inviteCode
-                : inviteCode // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of JoinGameRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? inviteCode = null,}) {
+  return _then(JoinGameRequest(
+inviteCode: null == inviteCode ? _self.inviteCode : inviteCode // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$JoinGameRequestImplCopyWith<$Res>
-    implements $JoinGameRequestCopyWith<$Res> {
-  factory _$$JoinGameRequestImplCopyWith(
-    _$JoinGameRequestImpl value,
-    $Res Function(_$JoinGameRequestImpl) then,
-  ) = __$$JoinGameRequestImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String inviteCode});
 }
 
-/// @nodoc
-class __$$JoinGameRequestImplCopyWithImpl<$Res>
-    extends _$JoinGameRequestCopyWithImpl<$Res, _$JoinGameRequestImpl>
-    implements _$$JoinGameRequestImplCopyWith<$Res> {
-  __$$JoinGameRequestImplCopyWithImpl(
-    _$JoinGameRequestImpl _value,
-    $Res Function(_$JoinGameRequestImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of JoinGameRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? inviteCode = null}) {
-    return _then(
-      _$JoinGameRequestImpl(
-        inviteCode: null == inviteCode
-            ? _value.inviteCode
-            : inviteCode // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [JoinGameRequest].
+extension JoinGameRequestPatterns on JoinGameRequest {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _JoinGameRequest value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _JoinGameRequest() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _JoinGameRequest value)  $default,){
+final _that = this;
+switch (_that) {
+case _JoinGameRequest():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _JoinGameRequest value)?  $default,){
+final _that = this;
+switch (_that) {
+case _JoinGameRequest() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String inviteCode)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _JoinGameRequest() when $default != null:
+return $default(_that.inviteCode);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String inviteCode)  $default,) {final _that = this;
+switch (_that) {
+case _JoinGameRequest():
+return $default(_that.inviteCode);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String inviteCode)?  $default,) {final _that = this;
+switch (_that) {
+case _JoinGameRequest() when $default != null:
+return $default(_that.inviteCode);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$JoinGameRequestImpl implements _JoinGameRequest {
-  const _$JoinGameRequestImpl({required this.inviteCode});
 
-  factory _$JoinGameRequestImpl.fromJson(Map<String, dynamic> json) =>
-      _$$JoinGameRequestImplFromJson(json);
+class _JoinGameRequest implements JoinGameRequest {
+  const _JoinGameRequest({required this.inviteCode});
+  factory _JoinGameRequest.fromJson(Map<String, dynamic> json) => _$JoinGameRequestFromJson(json);
 
-  /// 초대 코드
-  @override
-  final String inviteCode;
+/// 초대 코드
+@override final  String inviteCode;
 
-  @override
-  String toString() {
+/// Create a copy of JoinGameRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$JoinGameRequestCopyWith<_JoinGameRequest> get copyWith => __$JoinGameRequestCopyWithImpl<_JoinGameRequest>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$JoinGameRequestToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _JoinGameRequest&&(identical(other.inviteCode, inviteCode) || other.inviteCode == inviteCode));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,inviteCode);
+}
+
+@override
+String toString() {
     return 'JoinGameRequest(inviteCode: $inviteCode)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$JoinGameRequestImpl &&
-            (identical(other.inviteCode, inviteCode) ||
-                other.inviteCode == inviteCode));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, inviteCode);
-
-  /// Create a copy of JoinGameRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$JoinGameRequestImplCopyWith<_$JoinGameRequestImpl> get copyWith =>
-      __$$JoinGameRequestImplCopyWithImpl<_$JoinGameRequestImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$JoinGameRequestImplToJson(this);
-  }
 }
 
-abstract class _JoinGameRequest implements JoinGameRequest {
-  const factory _JoinGameRequest({required final String inviteCode}) =
-      _$JoinGameRequestImpl;
 
-  factory _JoinGameRequest.fromJson(Map<String, dynamic> json) =
-      _$JoinGameRequestImpl.fromJson;
-
-  /// 초대 코드
-  @override
-  String get inviteCode;
-
-  /// Create a copy of JoinGameRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$JoinGameRequestImplCopyWith<_$JoinGameRequestImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$JoinGameRequestCopyWith<$Res> implements $JoinGameRequestCopyWith<$Res> {
+  factory _$JoinGameRequestCopyWith(_JoinGameRequest value, $Res Function(_JoinGameRequest) _then) = __$JoinGameRequestCopyWithImpl;
+@override @useResult
+$Res call({
+ String inviteCode
+});
+
+
+
+
+}
+/// @nodoc
+class __$JoinGameRequestCopyWithImpl<$Res>
+    implements _$JoinGameRequestCopyWith<$Res> {
+  __$JoinGameRequestCopyWithImpl(this._self, this._then);
+
+  final _JoinGameRequest _self;
+  final $Res Function(_JoinGameRequest) _then;
+
+/// Create a copy of JoinGameRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? inviteCode = null,}) {
+  return _then(_JoinGameRequest(
+inviteCode: null == inviteCode ? _self.inviteCode : inviteCode // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

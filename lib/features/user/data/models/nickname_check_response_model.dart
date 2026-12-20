@@ -16,7 +16,7 @@ part 'nickname_check_response_model.g.dart';
 /// }
 /// ```
 @freezed
-class NicknameCheckResponseModel with _$NicknameCheckResponseModel {
+abstract class NicknameCheckResponseModel with _$NicknameCheckResponseModel {
   const factory NicknameCheckResponseModel({
     /// 사용 가능 여부
     required bool isAvailable,

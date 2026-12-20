@@ -63,40 +63,36 @@ void main() {
   test('서버가 준 동의 여부로 시작한다', () async {
     final container = _container(_FakeUserRemoteDataSource(serverValue: false));
 
-    expect(await container.read(communityPushNotifierProvider.future), isFalse);
+    expect(await container.read(communityPushProvider.future), isFalse);
   });
 
   test('토글하면 서버 응답 전에 먼저 뒤집히고, 뒤집힌 값을 보낸다', () async {
     final fake = _FakeUserRemoteDataSource(serverValue: true);
     final container = _container(fake);
-    await container.read(communityPushNotifierProvider.future);
+    await container.read(communityPushProvider.future);
 
-    final pending = container
-        .read(communityPushNotifierProvider.notifier)
-        .toggle();
+    final pending = container.read(communityPushProvider.notifier).toggle();
 
-    expect(container.read(communityPushNotifierProvider).valueOrNull, isFalse);
+    expect(container.read(communityPushProvider).value, isFalse);
     expect(fake.lastRequest?.allowCommunityPush, isFalse);
 
     fake.updateGate.complete();
     await pending;
 
-    expect(container.read(communityPushNotifierProvider).valueOrNull, isFalse);
+    expect(container.read(communityPushProvider).value, isFalse);
   });
 
   test('서버가 거절하면 원래 값으로 돌아오고 예외를 다시 던진다', () async {
     final fake = _FakeUserRemoteDataSource(serverValue: true);
     final container = _container(fake);
-    await container.read(communityPushNotifierProvider.future);
+    await container.read(communityPushProvider.future);
 
-    final pending = container
-        .read(communityPushNotifierProvider.notifier)
-        .toggle();
-    expect(container.read(communityPushNotifierProvider).valueOrNull, isFalse);
+    final pending = container.read(communityPushProvider.notifier).toggle();
+    expect(container.read(communityPushProvider).value, isFalse);
 
     fake.updateGate.completeError(_dioError(400));
 
     await expectLater(pending, throwsA(isA<AppException>()));
-    expect(container.read(communityPushNotifierProvider).valueOrNull, isTrue);
+    expect(container.read(communityPushProvider).value, isTrue);
   });
 }

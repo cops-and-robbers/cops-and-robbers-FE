@@ -20,7 +20,7 @@ part 'community_chat_room_provider.g.dart';
 
 /// 채팅방 화면이 그리는 것 전부
 @freezed
-class CommunityChatRoomState with _$CommunityChatRoomState {
+abstract class CommunityChatRoomState with _$CommunityChatRoomState {
   const factory CommunityChatRoomState({
     required CommunityChatTimeline timeline,
     @Default(CommunityChatConnectionState.connecting)
@@ -124,7 +124,7 @@ class CommunityChatRoomNotifier extends _$CommunityChatRoomNotifier {
   Future<void> send(String text) async {
     final me = ref.read(currentUserIdProvider);
     final trimmed = text.trim();
-    if (state.valueOrNull == null || me == null || trimmed.isEmpty) return;
+    if (state.value == null || me == null || trimmed.isEmpty) return;
 
     final pending = CommunityChatMessageEntity(
       messageKey: const Uuid().v4(),
@@ -141,7 +141,7 @@ class CommunityChatRoomNotifier extends _$CommunityChatRoomNotifier {
   /// 실패한 말풍선을 탭하면 같은 키로 다시 보낸다 — 서버가 같은 키를 두 번 받아도
   /// 에코 매칭은 키 기준이라 화면에 두 번 그려지지 않는다.
   Future<void> retry(String messageKey) async {
-    final messages = state.valueOrNull?.timeline.messages;
+    final messages = state.value?.timeline.messages;
     if (messages == null) return;
     final i = messages.indexWhere((m) => m.messageKey == messageKey);
     if (i == -1 || messages[i].status != CommunityChatMessageStatus.failed) {
@@ -178,7 +178,7 @@ class CommunityChatRoomNotifier extends _$CommunityChatRoomNotifier {
 
   /// 위로 끝까지 올렸을 때. 실패는 호출자가 알린다(스낵바).
   Future<void> loadOlder() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || !current.hasNext || current.loadingOlder) return;
 
     _update((s) => s.copyWith(loadingOlder: true));
@@ -223,9 +223,7 @@ class CommunityChatRoomNotifier extends _$CommunityChatRoomNotifier {
   /// `await` 뒤에 `ref`를 쓰지 않는다(LSN-0021) — 이 호출은 pop 도중이라 곧
   /// dispose된다. 필요한 것은 전부 `await` 전에 잡는다.
   Future<void> markReadOnExit() async {
-    final id = _newestServerId(
-      state.valueOrNull?.timeline.messages ?? const [],
-    );
+    final id = _newestServerId(state.value?.timeline.messages ?? const []);
     if (id == null || (_lastReadSent != null && id <= _lastReadSent!)) return;
     final repo = _repo;
     final rooms = ref.read(communityChatRoomsProvider.notifier);
@@ -270,7 +268,7 @@ class CommunityChatRoomNotifier extends _$CommunityChatRoomNotifier {
     if (_disposed) return;
     // 개인 채널은 모든 방의 메시지를 한 구독으로 보낸다 — 제 방 것만 받는다.
     if (event is CommunityChatMessageEvent && event.postId != postId) return;
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) {
       _early.add(event);
       return;
@@ -419,7 +417,7 @@ class CommunityChatRoomNotifier extends _$CommunityChatRoomNotifier {
 
   void _update(CommunityChatRoomState Function(CommunityChatRoomState) fn) {
     if (_disposed) return;
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
     state = AsyncData(fn(current));
   }

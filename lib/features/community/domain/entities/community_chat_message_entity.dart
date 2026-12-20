@@ -46,7 +46,7 @@ sealed class CommunityChatMessageBody with _$CommunityChatMessageBody {
 /// 메시지는 아직 null이고, 에코가 같은 [messageKey]로 돌아오면 채워진다.
 /// [senderNickname]은 조회 시점의 현재 닉네임이다(탈퇴자만 발신 당시 닉네임).
 @freezed
-class CommunityChatMessageEntity with _$CommunityChatMessageEntity {
+abstract class CommunityChatMessageEntity with _$CommunityChatMessageEntity {
   const CommunityChatMessageEntity._();
 
   const factory CommunityChatMessageEntity({

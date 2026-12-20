@@ -11,7 +11,7 @@ enum PingType { found, suspect }
 ///
 /// 좌표는 double로 보관하고, LatLng 변환은 presentation 경계에서 수행한다.
 @freezed
-class Ping with _$Ping {
+abstract class Ping with _$Ping {
   const factory Ping({
     /// 로컬 임시 id (마커/타이머 식별용, 'ping_<counter>').
     /// 서버 핑 API 도입 시 서버가 부여하는 id로 대체된다.

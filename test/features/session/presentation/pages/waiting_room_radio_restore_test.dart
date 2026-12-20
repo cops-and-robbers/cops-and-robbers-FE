@@ -58,7 +58,7 @@ Future<ProviderContainer> _reopenWaitingRoom(
 
   final container = ProviderContainer(
     overrides: [
-      lobbyNotifierProvider.overrideWith(_FakeLobby.new),
+      lobbyProvider.overrideWith(_FakeLobby.new),
       fetchLobbyInfoProvider(7).overrideWith((ref) async => _lobby),
       fetchGameSettingsProvider(7).overrideWith(
         (ref) async => GameSettingsResponse.fromJson(settingsJson),
@@ -113,10 +113,7 @@ void main() {
       settingsJson: {..._base, 'radioEnabled': true},
     );
 
-    expect(
-      container.read(gameParticipantNotifierProvider)?.radioEnabled,
-      isTrue,
-    );
+    expect(container.read(gameParticipantProvider)?.radioEnabled, isTrue);
   });
 
   // 방장이 무전을 켠 적 없는 방(응답에 키 없음)으로 돌아왔다
@@ -125,9 +122,6 @@ void main() {
   ) async {
     final container = await _reopenWaitingRoom(tester, settingsJson: _base);
 
-    expect(
-      container.read(gameParticipantNotifierProvider)?.radioEnabled,
-      isFalse,
-    );
+    expect(container.read(gameParticipantProvider)?.radioEnabled, isFalse);
   });
 }

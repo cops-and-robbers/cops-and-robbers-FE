@@ -425,7 +425,7 @@ void main() {
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {
-        if (call.method == 'requestAccess') {
+        if (call.method == 'requestPermission') {
           accessRequested = true;
           return galAccess.future;
         }
@@ -783,12 +783,9 @@ Future<void> pumpGameOverDialog(
     ProviderScope(
       overrides: [
         gameResultProvider(gameResultId).overrideWith((_) => resultFuture()),
-        playerGameRecordNotifierProvider.overrideWith(
-          () => _FakeRecord(record),
-        ),
-        myGameRecordProvider(
-          gameResultId,
-        ).overrideWith((_) => myRecordFuture()),
+        playerGameRecordProvider.overrideWith(() => _FakeRecord(record)),
+        myGameRecordProvider(gameResultId)
+            .overrideWith((_) => myRecordFuture()),
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),

@@ -64,7 +64,7 @@ class GamePushNotifier extends _$GamePushNotifier {
   }
 
   Future<void> toggle() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     final next = !current;
@@ -99,7 +99,7 @@ class CommunityPushNotifier extends _$CommunityPushNotifier {
   }
 
   Future<void> toggle() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     final next = !current;

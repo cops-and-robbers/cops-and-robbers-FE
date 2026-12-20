@@ -228,23 +228,23 @@ class _FakeSecureStorage implements FlutterSecureStorage {
   @override
   Future<void> write({
     required String key,
-    String? value,
-    IOSOptions? iOptions,
+    required String? value,
+    AppleOptions? iOptions,
     AndroidOptions? aOptions,
     LinuxOptions? lOptions,
     WebOptions? webOptions,
-    MacOsOptions? mOptions,
+    AppleOptions? mOptions,
     WindowsOptions? wOptions,
   }) async => value == null ? _store.remove(key) : _store[key] = value;
 
   @override
   Future<String?> read({
     required String key,
-    IOSOptions? iOptions,
+    AppleOptions? iOptions,
     AndroidOptions? aOptions,
     LinuxOptions? lOptions,
     WebOptions? webOptions,
-    MacOsOptions? mOptions,
+    AppleOptions? mOptions,
     WindowsOptions? wOptions,
   }) async => _store[key];
 

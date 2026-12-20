@@ -121,7 +121,7 @@ class CommunityDetailNotifier extends _$CommunityDetailNotifier {
     required CommunityPostEntity Function(CommunityPostEntity) apply,
     required Future<void> Function(CommunityPostEntity before) call,
   }) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     final before = current.post;
@@ -129,7 +129,9 @@ class CommunityDetailNotifier extends _$CommunityDetailNotifier {
     try {
       await call(before);
     } catch (_) {
-      state = AsyncData((state.valueOrNull ?? current).copyWith(post: before));
+      if (ref.mounted) {
+        state = AsyncData((state.value ?? current).copyWith(post: before));
+      }
       rethrow;
     }
     // try 밖: 서버는 이미 반응을 받았다. 여기서 던지면 catch가 그 성공을
@@ -148,10 +150,10 @@ class CommunityDetailNotifier extends _$CommunityDetailNotifier {
   /// 화면을 나가면 폐기되므로(keepAlive 없음) 무해하다. `replacePost`는 목록에
   /// 없는 글이면 아무 일도 하지 않는다.
   void _syncFeedCard() {
-    final post = state.valueOrNull?.post;
+    final post = state.value?.post;
     if (post == null) return;
 
-    final feedProvider = communityFeedNotifierProvider(
+    final feedProvider = communityFeedProvider(
       ref.read(selectedCommunityScopeProvider),
       ref.read(selectedCommunitySortProvider),
       null,
@@ -173,14 +175,16 @@ class CommunityDetailNotifier extends _$CommunityDetailNotifier {
   /// 서버는 만들어진 댓글 한 건만 주므로 목록에 합쳐 넣는다 — 다시 받아오면
   /// 커서가 처음으로 되감긴다.
   Future<void> addComment(String content, {int? parentId}) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     final created = await ref
         .read(communityCommentRepositoryProvider)
         .addComment(postId: postId, content: content, parentId: parentId);
+    // 응답 전에 화면을 떠났으면 반영할 상태가 없다 (riverpod 3은 폐기 뒤 state 접근을 던진다)
+    if (!ref.mounted) return;
 
-    final latest = state.valueOrNull ?? current;
+    final latest = state.value ?? current;
     state = AsyncData(
       latest.copyWith(comments: withNewComment(latest.comments, created)),
     );
@@ -193,11 +197,12 @@ class CommunityDetailNotifier extends _$CommunityDetailNotifier {
   /// 때문이다(DEC-0034) — 그 연쇄 규칙을 앱에 복제하면 서버가 바꿀 때 조용히
   /// 어긋난다.
   Future<void> deleteComment(int commentId) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     final repo = ref.read(communityCommentRepositoryProvider);
     await repo.deleteComment(commentId);
+    if (!ref.mounted) return;
 
     // 여기부터는 삭제가 이미 끝났다. 재조회가 실패해도 실패로 되돌리면 안 된다 —
     // 사용자는 삭제가 안 된 줄 알고 다시 누르고, 서버는 없는 댓글이라 거절한다.
@@ -209,15 +214,12 @@ class CommunityDetailNotifier extends _$CommunityDetailNotifier {
       if (kDebugMode) {
         debugPrint('⚠️ 댓글 삭제 후 재조회 실패 — 지운 댓글만 걷어낸다: $e');
       }
-      comments = withoutComment(
-        (state.valueOrNull ?? current).comments,
-        commentId,
-      );
+      if (!ref.mounted) return;
+      comments = withoutComment((state.value ?? current).comments, commentId);
     }
+    if (!ref.mounted) return;
 
-    state = AsyncData(
-      (state.valueOrNull ?? current).copyWith(comments: comments),
-    );
+    state = AsyncData((state.value ?? current).copyWith(comments: comments));
   }
 
   /// 내 댓글의 답글 알림 토글 — 낙관적 갱신, 실패 시 그 댓글만 되돌리고 다시 던진다.
@@ -226,7 +228,7 @@ class CommunityDetailNotifier extends _$CommunityDetailNotifier {
   /// 같이 지워지기 때문이다. 1depth에만 있는 id를 받는다 — 답글엔 메뉴 항목이
   /// 없고, 낡은 목록이라 못 찾으면 서버를 부르지 않는다.
   Future<void> toggleReplyNotification(int commentId) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     final targets = current.comments.where((c) => c.id == commentId);
@@ -243,12 +245,14 @@ class CommunityDetailNotifier extends _$CommunityDetailNotifier {
           .read(communityCommentRepositoryProvider)
           .updateReplyNotification(commentId: commentId, enabled: next);
     } catch (_) {
-      final latest = state.valueOrNull ?? current;
-      state = AsyncData(
-        latest.copyWith(
-          comments: withReplyNotification(latest.comments, commentId, !next),
-        ),
-      );
+      if (ref.mounted) {
+        final latest = state.value ?? current;
+        state = AsyncData(
+          latest.copyWith(
+            comments: withReplyNotification(latest.comments, commentId, !next),
+          ),
+        );
+      }
       rethrow;
     }
   }
@@ -258,7 +262,7 @@ class CommunityDetailNotifier extends _$CommunityDetailNotifier {
   /// 서버가 변경된 글을 돌려주므로 그대로 갈아끼운다. 목록도 낡은 상태를 들고
   /// 있으므로 함께 무효화한다.
   Future<void> toggleStatus() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
     // 종료 글은 서버가 조회 시 다시 ENDED로 판정한다 — 왕복만 낭비다.
     if (current.post.status == CommunityPostStatus.ended) return;
@@ -270,19 +274,21 @@ class CommunityDetailNotifier extends _$CommunityDetailNotifier {
     final updated = await ref
         .read(communityRepositoryProvider)
         .updateStatus(postId: postId, status: next);
+    // 응답 전에 화면을 떠났으면 반영할 상태가 없다 (riverpod 3은 폐기 뒤 state 접근을 던진다)
+    if (!ref.mounted) return;
 
     state = AsyncData(
-      (state.valueOrNull ?? current).copyWith(
+      (state.value ?? current).copyWith(
         post: _keepNotificationSetting(updated, current.post),
       ),
     );
-    ref.invalidate(communityFeedNotifierProvider);
+    ref.invalidate(communityFeedProvider);
   }
 
   /// 게시글 삭제. 성공하면 목록을 무효화한다 — 화면 이동은 호출자 몫이다.
   Future<void> deletePost() async {
     await ref.read(communityRepositoryProvider).deletePost(postId);
-    ref.invalidate(communityFeedNotifierProvider);
+    ref.invalidate(communityFeedProvider);
     // 글이 지워지면 서버가 그 채팅방도 지운다. 채팅방 목록은 keepAlive라 스스로
     // 다시 받지 않고, 사라진 방은 소켓 이벤트도 만들지 않는다 (LSN-0042).
     // 아직 안 만들어졌으면 두는 이유: 없는 걸 invalidate하면 그 자리에서 빌드돼
@@ -297,13 +303,13 @@ class CommunityDetailNotifier extends _$CommunityDetailNotifier {
   /// 서버가 수정 결과를 그대로 돌려주므로 다시 조회할 이유가 없다 — 재조회하면
   /// 값은 같은데 스피너만 한 번 깜빡인다 ([toggleStatus]와 같은 판단).
   void applyUpdatedPost(CommunityPostEntity updated) {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     state = AsyncData(
       current.copyWith(post: _keepNotificationSetting(updated, current.post)),
     );
-    ref.invalidate(communityFeedNotifierProvider);
+    ref.invalidate(communityFeedProvider);
   }
 
   /// 서버가 돌려준 글에 알림 설정이 없으면 지금 들고 있던 값을 유지한다.

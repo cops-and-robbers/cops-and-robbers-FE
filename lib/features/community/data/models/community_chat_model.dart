@@ -10,7 +10,7 @@ part 'community_chat_model.g.dart';
 /// 발신자 정보는 v2.25.0(BE #173)에 붙었다. 없으면 미리보기가 "OO님이 참여했어요"
 /// 대신 이름 없는 일반 문구로 물러선다.
 @freezed
-class CommunityChatLastMessageResponseModel
+abstract class CommunityChatLastMessageResponseModel
     with _$CommunityChatLastMessageResponseModel {
   const factory CommunityChatLastMessageResponseModel({
     required int id,
@@ -39,7 +39,8 @@ class CommunityChatLastMessageResponseModel
 /// Repository 경계에서 하고, 모르는 값이 와도 방 목록 한 장이 통째로 날아가지
 /// 않는다. `ENDED`가 추가됐을 때 실제로 그랬다.
 @freezed
-class CommunityChatRoomResponseModel with _$CommunityChatRoomResponseModel {
+abstract class CommunityChatRoomResponseModel
+    with _$CommunityChatRoomResponseModel {
   const factory CommunityChatRoomResponseModel({
     required int postId,
 
@@ -67,7 +68,7 @@ class CommunityChatRoomResponseModel with _$CommunityChatRoomResponseModel {
 /// 백엔드 스키마: api-docs.json#CommunityChatRoomListResponse (v2.25.0)
 /// 참여 방 수에 상한(100)이 있어 페이징하지 않는다.
 @freezed
-class CommunityChatRoomListResponseModel
+abstract class CommunityChatRoomListResponseModel
     with _$CommunityChatRoomListResponseModel {
   const factory CommunityChatRoomListResponseModel({
     @Default(<CommunityChatRoomResponseModel>[])
@@ -87,7 +88,7 @@ class CommunityChatRoomListResponseModel
 /// 이름이 남는다. 서버가 본문에 이름을 넣지 않는 것도 같은 이유다: 이름을 저장하면
 /// 개명해도 지난 메시지가 옛 이름으로 굳는다 (DOC-0037).
 @freezed
-class CommunityChatMessageResponseModel
+abstract class CommunityChatMessageResponseModel
     with _$CommunityChatMessageResponseModel {
   const factory CommunityChatMessageResponseModel({
     required int id,
@@ -124,7 +125,7 @@ class CommunityChatMessageResponseModel
 ///
 /// [messages]는 최신순이다. [hasNext]가 true일 때만 [nextCursor]가 실려 온다.
 @freezed
-class CommunityChatHistoryResponseModel
+abstract class CommunityChatHistoryResponseModel
     with _$CommunityChatHistoryResponseModel {
   const factory CommunityChatHistoryResponseModel({
     @Default(<CommunityChatMessageResponseModel>[])
@@ -145,7 +146,8 @@ class CommunityChatHistoryResponseModel
 /// [isAuthor]가 방장 표시다. 값이 없으면 일반 멤버로 본다 — 나가기 버튼 노출이
 /// 여기서 갈리므로, 모를 때 권한을 여는 쪽으로 물러서지 않는다.
 @freezed
-class CommunityChatMemberResponseModel with _$CommunityChatMemberResponseModel {
+abstract class CommunityChatMemberResponseModel
+    with _$CommunityChatMemberResponseModel {
   const factory CommunityChatMemberResponseModel({
     required int userId,
 
@@ -165,7 +167,7 @@ class CommunityChatMemberResponseModel with _$CommunityChatMemberResponseModel {
 /// 백엔드 스키마: api-docs.json#CommunityChatMemberListResponse (v2.25.0)
 /// 방 멤버만 부를 수 있다(403 `NOT_A_CHAT_MEMBER`). 페이징 없음 — 정원 상한이 있다.
 @freezed
-class CommunityChatMemberListResponseModel
+abstract class CommunityChatMemberListResponseModel
     with _$CommunityChatMemberListResponseModel {
   const factory CommunityChatMemberListResponseModel({
     /// 요청한 사용자 본인의 이 방 푸시 수신 여부 (v2.26.0). 멤버별 값이 아니라
@@ -185,7 +187,8 @@ class CommunityChatMemberListResponseModel
 /// 백엔드 스키마: api-docs.json#CommunityChatReadRequest (v2.26.0)
 /// 읽은 위치는 앞으로만 간다 — 과거 id를 보내도 뒤로 밀리지 않는다.
 @freezed
-class CommunityChatReadRequestModel with _$CommunityChatReadRequestModel {
+abstract class CommunityChatReadRequestModel
+    with _$CommunityChatReadRequestModel {
   const factory CommunityChatReadRequestModel({
     required int lastReadMessageId,
   }) = _CommunityChatReadRequestModel;
@@ -199,7 +202,7 @@ class CommunityChatReadRequestModel with _$CommunityChatReadRequestModel {
 /// 백엔드 스키마: api-docs.json#CommunityChatNotificationRequest (v2.26.0)
 /// 끄면 푸시만 안 오고 안 읽은 개수는 그대로 오른다.
 @freezed
-class CommunityChatNotificationRequestModel
+abstract class CommunityChatNotificationRequestModel
     with _$CommunityChatNotificationRequestModel {
   const factory CommunityChatNotificationRequestModel({
     required bool allowNotification,
@@ -217,7 +220,8 @@ class CommunityChatNotificationRequestModel
 /// **공지가 없어도 200이 온다** — 그때 `id`를 비롯한 필드가 전부 null이고
 /// `writerProfileIcon`만 0이다. 404가 아니므로 "없음"은 예외가 아니라 값이다.
 @freezed
-class CommunityChatPinResponseModel with _$CommunityChatPinResponseModel {
+abstract class CommunityChatPinResponseModel
+    with _$CommunityChatPinResponseModel {
   const factory CommunityChatPinResponseModel({
     // 앱은 이 값을 쓰지 않는다(어느 방인지는 요청 경로가 안다). `required`로 두면
     // 서버가 안 줬을 때 "공지 없음"이 예외가 되어 이 기능의 대전제가 깨진다.
@@ -240,7 +244,8 @@ class CommunityChatPinResponseModel with _$CommunityChatPinResponseModel {
 /// 백엔드 스키마: api-docs.json#CommunityChatPinRegisterRequest / …UpdateRequest
 /// (v2.31.0). 두 스키마가 `content` 하나로 같아 요청 DTO도 하나만 둔다.
 @freezed
-class CommunityChatPinRequestModel with _$CommunityChatPinRequestModel {
+abstract class CommunityChatPinRequestModel
+    with _$CommunityChatPinRequestModel {
   const factory CommunityChatPinRequestModel({required String content}) =
       _CommunityChatPinRequestModel;
 

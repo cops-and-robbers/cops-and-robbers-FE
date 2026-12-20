@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -380,8 +381,8 @@ class GameEventNotifier extends _$GameEventNotifier {
   /// 달아나는 쪽 → 쫓는 쪽만 받는다 — 감염 전에 떠난 늦은 명단이 나를 생존자로
   /// 적어 와도 좀비가 생존자로 돌아가지 않는다.
   void adoptTeam(String team) {
-    final participant = ref.read(gameParticipantNotifierProvider.notifier);
-    final current = ref.read(gameParticipantNotifierProvider)?.team;
+    final participant = ref.read(gameParticipantProvider.notifier);
+    final current = ref.read(gameParticipantProvider)?.team;
     if (GameTeam.isPolice(current) == GameTeam.isPolice(team)) return;
     if (_gameMode.infectsOnCatch && !GameTeam.isPolice(team)) return;
 
@@ -469,6 +470,8 @@ class GameEventNotifier extends _$GameEventNotifier {
 
     final tokenProvider = ref.read(tokenProviderProvider);
     final accessToken = await tokenProvider.getAccessToken();
+    // riverpod 3은 폐기된 뒤 state·ref를 만지면 던진다
+    if (_isDisposed) return;
     if (accessToken == null) {
       debugPrint('[GameEventNotifier] ❌ 토큰 획득 실패');
       final l10n = lookupAppLocalizations(ref.read(appLocaleProvider).locale);
@@ -579,11 +582,14 @@ class GameEventNotifier extends _$GameEventNotifier {
             gameId,
             ArrestRequestModel(robberParticipantId: robberParticipantId),
           );
+      // 응답 전에 게임 화면을 떠났으면 반영할 상태가 없다 (riverpod 3은 폐기 뒤 state 접근을 던진다)
+      if (_isDisposed) return;
       // API 성공 → 로딩 해제 (STOMP 이벤트에서 최종 상태 확정)
       _pendingArrestId = null;
       state = state.copyWith(isApiLoading: false);
     } catch (e) {
       debugPrint('[GameEventNotifier] ❌ 체포 요청 실패: $e');
+      if (_isDisposed) return;
       if (_pendingArrestId == null) {
         // STOMP ARREST 이벤트가 이미 도착하여 체포 확정 → rollback 하지 않음
         debugPrint('[GameEventNotifier] ℹ️ STOMP에서 이미 체포 확정됨 → rollback 생략');
@@ -828,8 +834,7 @@ class GameEventNotifier extends _$GameEventNotifier {
   }
 
   GameMode get _gameMode =>
-      ref.read(gameParticipantNotifierProvider)?.gameMode ??
-      GameMode.copsAndRobbers;
+      ref.read(gameParticipantProvider)?.gameMode ?? GameMode.copsAndRobbers;
 
   /// 닉네임 누락 시 사용하는 "경찰" 라벨 i18n
   String _localizePoliceLabel() {
@@ -859,7 +864,7 @@ class GameEventNotifier extends _$GameEventNotifier {
   /// 일반 게임은 시작·출동을 역할 배너·출동 카운팅(game_page)이 알리므로 위쪽 공지
   /// 배너를 띄우지 않는다. 이벤트 게임은 예전처럼 공지 배너로 알린다.
   bool get _announcesStartInTopBanner =>
-      ref.read(gameParticipantNotifierProvider)?.isEventGame ?? false;
+      ref.read(gameParticipantProvider)?.isEventGame ?? false;
 
   // ============================================================
   // 이벤트 처리
@@ -995,15 +1000,14 @@ class GameEventNotifier extends _$GameEventNotifier {
     // 이벤트 모드: 도둑 ALIVE 유지 — 전역 수감 집합/remainingThieves 미변경.
     // 스펙 §3: ARREST 수신을 단일 권위 신호로 사용. data.police.participantId == 내 id일 때만
     // 로컬 검거 집합 +1 & 영속화 & 증거 다이얼로그 신호(myArrestSeq)를 올린다(HTTP 응답과 분리).
-    final isEvent =
-        ref.read(gameParticipantNotifierProvider)?.isEventGame ?? false;
+    final isEvent = ref.read(gameParticipantProvider)?.isEventGame ?? false;
     if (isEvent) {
       final banner = _localizeGameEvent(GameEventMessageKey.arrestNotice, [
         policeNickname ?? _localizePoliceLabel(),
         robberNickname ?? _localizeRobberLabel(),
       ]).replaceAll(RegExp(r'@icon_(police|robber)\s*'), '');
 
-      final myPid = ref.read(gameParticipantNotifierProvider)?.participantId;
+      final myPid = ref.read(gameParticipantProvider)?.participantId;
       final policePid = (police?['participantId'] as num?)?.toInt();
 
       if (myPid != null &&
@@ -1090,11 +1094,11 @@ class GameEventNotifier extends _$GameEventNotifier {
     VibrationService.instance().arrested();
     // 내가 잡은 경우에만 잡은 위치 기록(STOMP 확정 기준).
     if (policePid != null && policePid == _myParticipantId) {
-      ref.read(playerGameRecordNotifierProvider.notifier).recordArrest();
+      ref.read(playerGameRecordProvider.notifier).recordArrest();
     }
     // 내가 잡힌 경우(도둑) 잡힌 위치 기록.
     if (robberPid == _myParticipantId) {
-      ref.read(playerGameRecordNotifierProvider.notifier).recordCaught();
+      ref.read(playerGameRecordProvider.notifier).recordCaught();
       if (infects) adoptTeam(GameTeam.police);
     }
     // 감염 수가 바뀌면 양쪽 시야가 바뀐다. ARREST에는 반경이 없어 다음 위치 공개까지 기다리지 않고 바로 조회한다
@@ -1268,7 +1272,7 @@ class GameEventNotifier extends _$GameEventNotifier {
   /// 도착한 경우 덮어쓰지 않음.
   Future<void> _fetchLastRobberLocations(int gameId) async {
     // 경찰 이동 시작 전에는 reveal 발생 불가 → API 호출 자체를 skip.
-    final participantInfo = ref.read(gameParticipantNotifierProvider);
+    final participantInfo = ref.read(gameParticipantProvider);
     final gameStartTimeStr = participantInfo?.gameStartTime;
     final policeWaitMinutes = participantInfo?.policeWaitMinutes;
     if (gameStartTimeStr == null || policeWaitMinutes == null) {

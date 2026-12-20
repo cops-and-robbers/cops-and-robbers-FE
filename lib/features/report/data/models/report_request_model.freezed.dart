@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'report_request_model.dart';
@@ -9,707 +9,841 @@ part of 'report_request_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-ReportRequestModel _$ReportRequestModelFromJson(Map<String, dynamic> json) {
-  return _ReportRequestModel.fromJson(json);
-}
 
 /// @nodoc
 mixin _$ReportRequestModel {
-  int get gameId => throw _privateConstructorUsedError;
-  int get reportedParticipantId => throw _privateConstructorUsedError;
-  String get messageContent => throw _privateConstructorUsedError;
-  String get reportType => throw _privateConstructorUsedError;
-  String? get etcReason => throw _privateConstructorUsedError;
+
+ int get gameId; int get reportedParticipantId; String get messageContent; String get reportType; String? get etcReason;
+/// Create a copy of ReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ReportRequestModelCopyWith<ReportRequestModel> get copyWith => _$ReportRequestModelCopyWithImpl<ReportRequestModel>(this as ReportRequestModel, _$identity);
 
   /// Serializes this ReportRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of ReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $ReportRequestModelCopyWith<ReportRequestModel> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ReportRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportRequestModel&&(identical(other.gameId, _this.gameId) || other.gameId == _this.gameId)&&(identical(other.reportedParticipantId, _this.reportedParticipantId) || other.reportedParticipantId == _this.reportedParticipantId)&&(identical(other.messageContent, _this.messageContent) || other.messageContent == _this.messageContent)&&(identical(other.reportType, _this.reportType) || other.reportType == _this.reportType)&&(identical(other.etcReason, _this.etcReason) || other.etcReason == _this.etcReason));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ReportRequestModel;
+  return Object.hash(runtimeType,_this.gameId,_this.reportedParticipantId,_this.messageContent,_this.reportType,_this.etcReason);
+}
+
+@override
+String toString() {
+  final _this = this as ReportRequestModel;
+  return 'ReportRequestModel(gameId: ${_this.gameId}, reportedParticipantId: ${_this.reportedParticipantId}, messageContent: ${_this.messageContent}, reportType: ${_this.reportType}, etcReason: ${_this.etcReason})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ReportRequestModelCopyWith<$Res> {
-  factory $ReportRequestModelCopyWith(
-    ReportRequestModel value,
-    $Res Function(ReportRequestModel) then,
-  ) = _$ReportRequestModelCopyWithImpl<$Res, ReportRequestModel>;
-  @useResult
-  $Res call({
-    int gameId,
-    int reportedParticipantId,
-    String messageContent,
-    String reportType,
-    String? etcReason,
-  });
-}
+abstract mixin class $ReportRequestModelCopyWith<$Res>  {
+  factory $ReportRequestModelCopyWith(ReportRequestModel value, $Res Function(ReportRequestModel) _then) = _$ReportRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ int gameId, int reportedParticipantId, String messageContent, String reportType, String? etcReason
+});
 
+
+
+
+}
 /// @nodoc
-class _$ReportRequestModelCopyWithImpl<$Res, $Val extends ReportRequestModel>
+class _$ReportRequestModelCopyWithImpl<$Res>
     implements $ReportRequestModelCopyWith<$Res> {
-  _$ReportRequestModelCopyWithImpl(this._value, this._then);
+  _$ReportRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final ReportRequestModel _self;
+  final $Res Function(ReportRequestModel) _then;
 
-  /// Create a copy of ReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? gameId = null,
-    Object? reportedParticipantId = null,
-    Object? messageContent = null,
-    Object? reportType = null,
-    Object? etcReason = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            gameId: null == gameId
-                ? _value.gameId
-                : gameId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            reportedParticipantId: null == reportedParticipantId
-                ? _value.reportedParticipantId
-                : reportedParticipantId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            messageContent: null == messageContent
-                ? _value.messageContent
-                : messageContent // ignore: cast_nullable_to_non_nullable
-                      as String,
-            reportType: null == reportType
-                ? _value.reportType
-                : reportType // ignore: cast_nullable_to_non_nullable
-                      as String,
-            etcReason: freezed == etcReason
-                ? _value.etcReason
-                : etcReason // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of ReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? gameId = null,Object? reportedParticipantId = null,Object? messageContent = null,Object? reportType = null,Object? etcReason = freezed,}) {
+  return _then(ReportRequestModel(
+gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
+as int,reportedParticipantId: null == reportedParticipantId ? _self.reportedParticipantId : reportedParticipantId // ignore: cast_nullable_to_non_nullable
+as int,messageContent: null == messageContent ? _self.messageContent : messageContent // ignore: cast_nullable_to_non_nullable
+as String,reportType: null == reportType ? _self.reportType : reportType // ignore: cast_nullable_to_non_nullable
+as String,etcReason: freezed == etcReason ? _self.etcReason : etcReason // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$ReportRequestModelImplCopyWith<$Res>
-    implements $ReportRequestModelCopyWith<$Res> {
-  factory _$$ReportRequestModelImplCopyWith(
-    _$ReportRequestModelImpl value,
-    $Res Function(_$ReportRequestModelImpl) then,
-  ) = __$$ReportRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    int gameId,
-    int reportedParticipantId,
-    String messageContent,
-    String reportType,
-    String? etcReason,
-  });
 }
 
-/// @nodoc
-class __$$ReportRequestModelImplCopyWithImpl<$Res>
-    extends _$ReportRequestModelCopyWithImpl<$Res, _$ReportRequestModelImpl>
-    implements _$$ReportRequestModelImplCopyWith<$Res> {
-  __$$ReportRequestModelImplCopyWithImpl(
-    _$ReportRequestModelImpl _value,
-    $Res Function(_$ReportRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of ReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? gameId = null,
-    Object? reportedParticipantId = null,
-    Object? messageContent = null,
-    Object? reportType = null,
-    Object? etcReason = freezed,
-  }) {
-    return _then(
-      _$ReportRequestModelImpl(
-        gameId: null == gameId
-            ? _value.gameId
-            : gameId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        reportedParticipantId: null == reportedParticipantId
-            ? _value.reportedParticipantId
-            : reportedParticipantId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        messageContent: null == messageContent
-            ? _value.messageContent
-            : messageContent // ignore: cast_nullable_to_non_nullable
-                  as String,
-        reportType: null == reportType
-            ? _value.reportType
-            : reportType // ignore: cast_nullable_to_non_nullable
-                  as String,
-        etcReason: freezed == etcReason
-            ? _value.etcReason
-            : etcReason // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [ReportRequestModel].
+extension ReportRequestModelPatterns on ReportRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ReportRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ReportRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ReportRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _ReportRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ReportRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ReportRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int gameId,  int reportedParticipantId,  String messageContent,  String reportType,  String? etcReason)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ReportRequestModel() when $default != null:
+return $default(_that.gameId,_that.reportedParticipantId,_that.messageContent,_that.reportType,_that.etcReason);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int gameId,  int reportedParticipantId,  String messageContent,  String reportType,  String? etcReason)  $default,) {final _that = this;
+switch (_that) {
+case _ReportRequestModel():
+return $default(_that.gameId,_that.reportedParticipantId,_that.messageContent,_that.reportType,_that.etcReason);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int gameId,  int reportedParticipantId,  String messageContent,  String reportType,  String? etcReason)?  $default,) {final _that = this;
+switch (_that) {
+case _ReportRequestModel() when $default != null:
+return $default(_that.gameId,_that.reportedParticipantId,_that.messageContent,_that.reportType,_that.etcReason);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$ReportRequestModelImpl implements _ReportRequestModel {
-  const _$ReportRequestModelImpl({
-    required this.gameId,
-    required this.reportedParticipantId,
-    required this.messageContent,
-    required this.reportType,
-    this.etcReason,
-  });
 
-  factory _$ReportRequestModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ReportRequestModelImplFromJson(json);
+class _ReportRequestModel implements ReportRequestModel {
+  const _ReportRequestModel({required this.gameId, required this.reportedParticipantId, required this.messageContent, required this.reportType, this.etcReason});
+  factory _ReportRequestModel.fromJson(Map<String, dynamic> json) => _$ReportRequestModelFromJson(json);
 
-  @override
-  final int gameId;
-  @override
-  final int reportedParticipantId;
-  @override
-  final String messageContent;
-  @override
-  final String reportType;
-  @override
-  final String? etcReason;
+@override final  int gameId;
+@override final  int reportedParticipantId;
+@override final  String messageContent;
+@override final  String reportType;
+@override final  String? etcReason;
 
-  @override
-  String toString() {
+/// Create a copy of ReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ReportRequestModelCopyWith<_ReportRequestModel> get copyWith => __$ReportRequestModelCopyWithImpl<_ReportRequestModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ReportRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReportRequestModel&&(identical(other.gameId, gameId) || other.gameId == gameId)&&(identical(other.reportedParticipantId, reportedParticipantId) || other.reportedParticipantId == reportedParticipantId)&&(identical(other.messageContent, messageContent) || other.messageContent == messageContent)&&(identical(other.reportType, reportType) || other.reportType == reportType)&&(identical(other.etcReason, etcReason) || other.etcReason == etcReason));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,gameId,reportedParticipantId,messageContent,reportType,etcReason);
+}
+
+@override
+String toString() {
     return 'ReportRequestModel(gameId: $gameId, reportedParticipantId: $reportedParticipantId, messageContent: $messageContent, reportType: $reportType, etcReason: $etcReason)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ReportRequestModelImpl &&
-            (identical(other.gameId, gameId) || other.gameId == gameId) &&
-            (identical(other.reportedParticipantId, reportedParticipantId) ||
-                other.reportedParticipantId == reportedParticipantId) &&
-            (identical(other.messageContent, messageContent) ||
-                other.messageContent == messageContent) &&
-            (identical(other.reportType, reportType) ||
-                other.reportType == reportType) &&
-            (identical(other.etcReason, etcReason) ||
-                other.etcReason == etcReason));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    gameId,
-    reportedParticipantId,
-    messageContent,
-    reportType,
-    etcReason,
-  );
-
-  /// Create a copy of ReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ReportRequestModelImplCopyWith<_$ReportRequestModelImpl> get copyWith =>
-      __$$ReportRequestModelImplCopyWithImpl<_$ReportRequestModelImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$ReportRequestModelImplToJson(this);
-  }
 }
 
-abstract class _ReportRequestModel implements ReportRequestModel {
-  const factory _ReportRequestModel({
-    required final int gameId,
-    required final int reportedParticipantId,
-    required final String messageContent,
-    required final String reportType,
-    final String? etcReason,
-  }) = _$ReportRequestModelImpl;
 
-  factory _ReportRequestModel.fromJson(Map<String, dynamic> json) =
-      _$ReportRequestModelImpl.fromJson;
-
-  @override
-  int get gameId;
-  @override
-  int get reportedParticipantId;
-  @override
-  String get messageContent;
-  @override
-  String get reportType;
-  @override
-  String? get etcReason;
-
-  /// Create a copy of ReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ReportRequestModelImplCopyWith<_$ReportRequestModelImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-CommunityPostReportRequestModel _$CommunityPostReportRequestModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityPostReportRequestModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$ReportRequestModelCopyWith<$Res> implements $ReportRequestModelCopyWith<$Res> {
+  factory _$ReportRequestModelCopyWith(_ReportRequestModel value, $Res Function(_ReportRequestModel) _then) = __$ReportRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ int gameId, int reportedParticipantId, String messageContent, String reportType, String? etcReason
+});
+
+
+
+
 }
+/// @nodoc
+class __$ReportRequestModelCopyWithImpl<$Res>
+    implements _$ReportRequestModelCopyWith<$Res> {
+  __$ReportRequestModelCopyWithImpl(this._self, this._then);
+
+  final _ReportRequestModel _self;
+  final $Res Function(_ReportRequestModel) _then;
+
+/// Create a copy of ReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? gameId = null,Object? reportedParticipantId = null,Object? messageContent = null,Object? reportType = null,Object? etcReason = freezed,}) {
+  return _then(_ReportRequestModel(
+gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
+as int,reportedParticipantId: null == reportedParticipantId ? _self.reportedParticipantId : reportedParticipantId // ignore: cast_nullable_to_non_nullable
+as int,messageContent: null == messageContent ? _self.messageContent : messageContent // ignore: cast_nullable_to_non_nullable
+as String,reportType: null == reportType ? _self.reportType : reportType // ignore: cast_nullable_to_non_nullable
+as String,etcReason: freezed == etcReason ? _self.etcReason : etcReason // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityPostReportRequestModel {
-  int get postId => throw _privateConstructorUsedError;
-  String get reportType => throw _privateConstructorUsedError;
-  String? get etcReason => throw _privateConstructorUsedError;
+
+ int get postId; String get reportType; String? get etcReason;
+/// Create a copy of CommunityPostReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityPostReportRequestModelCopyWith<CommunityPostReportRequestModel> get copyWith => _$CommunityPostReportRequestModelCopyWithImpl<CommunityPostReportRequestModel>(this as CommunityPostReportRequestModel, _$identity);
 
   /// Serializes this CommunityPostReportRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityPostReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityPostReportRequestModelCopyWith<CommunityPostReportRequestModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityPostReportRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityPostReportRequestModel&&(identical(other.postId, _this.postId) || other.postId == _this.postId)&&(identical(other.reportType, _this.reportType) || other.reportType == _this.reportType)&&(identical(other.etcReason, _this.etcReason) || other.etcReason == _this.etcReason));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityPostReportRequestModel;
+  return Object.hash(runtimeType,_this.postId,_this.reportType,_this.etcReason);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityPostReportRequestModel;
+  return 'CommunityPostReportRequestModel(postId: ${_this.postId}, reportType: ${_this.reportType}, etcReason: ${_this.etcReason})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityPostReportRequestModelCopyWith<$Res> {
-  factory $CommunityPostReportRequestModelCopyWith(
-    CommunityPostReportRequestModel value,
-    $Res Function(CommunityPostReportRequestModel) then,
-  ) =
-      _$CommunityPostReportRequestModelCopyWithImpl<
-        $Res,
-        CommunityPostReportRequestModel
-      >;
-  @useResult
-  $Res call({int postId, String reportType, String? etcReason});
-}
+abstract mixin class $CommunityPostReportRequestModelCopyWith<$Res>  {
+  factory $CommunityPostReportRequestModelCopyWith(CommunityPostReportRequestModel value, $Res Function(CommunityPostReportRequestModel) _then) = _$CommunityPostReportRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ int postId, String reportType, String? etcReason
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityPostReportRequestModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityPostReportRequestModel
->
+class _$CommunityPostReportRequestModelCopyWithImpl<$Res>
     implements $CommunityPostReportRequestModelCopyWith<$Res> {
-  _$CommunityPostReportRequestModelCopyWithImpl(this._value, this._then);
+  _$CommunityPostReportRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityPostReportRequestModel _self;
+  final $Res Function(CommunityPostReportRequestModel) _then;
 
-  /// Create a copy of CommunityPostReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? postId = null,
-    Object? reportType = null,
-    Object? etcReason = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            postId: null == postId
-                ? _value.postId
-                : postId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            reportType: null == reportType
-                ? _value.reportType
-                : reportType // ignore: cast_nullable_to_non_nullable
-                      as String,
-            etcReason: freezed == etcReason
-                ? _value.etcReason
-                : etcReason // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityPostReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? postId = null,Object? reportType = null,Object? etcReason = freezed,}) {
+  return _then(CommunityPostReportRequestModel(
+postId: null == postId ? _self.postId : postId // ignore: cast_nullable_to_non_nullable
+as int,reportType: null == reportType ? _self.reportType : reportType // ignore: cast_nullable_to_non_nullable
+as String,etcReason: freezed == etcReason ? _self.etcReason : etcReason // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityPostReportRequestModelImplCopyWith<$Res>
-    implements $CommunityPostReportRequestModelCopyWith<$Res> {
-  factory _$$CommunityPostReportRequestModelImplCopyWith(
-    _$CommunityPostReportRequestModelImpl value,
-    $Res Function(_$CommunityPostReportRequestModelImpl) then,
-  ) = __$$CommunityPostReportRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int postId, String reportType, String? etcReason});
 }
 
-/// @nodoc
-class __$$CommunityPostReportRequestModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityPostReportRequestModelCopyWithImpl<
-          $Res,
-          _$CommunityPostReportRequestModelImpl
-        >
-    implements _$$CommunityPostReportRequestModelImplCopyWith<$Res> {
-  __$$CommunityPostReportRequestModelImplCopyWithImpl(
-    _$CommunityPostReportRequestModelImpl _value,
-    $Res Function(_$CommunityPostReportRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityPostReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? postId = null,
-    Object? reportType = null,
-    Object? etcReason = freezed,
-  }) {
-    return _then(
-      _$CommunityPostReportRequestModelImpl(
-        postId: null == postId
-            ? _value.postId
-            : postId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        reportType: null == reportType
-            ? _value.reportType
-            : reportType // ignore: cast_nullable_to_non_nullable
-                  as String,
-        etcReason: freezed == etcReason
-            ? _value.etcReason
-            : etcReason // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityPostReportRequestModel].
+extension CommunityPostReportRequestModelPatterns on CommunityPostReportRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityPostReportRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityPostReportRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityPostReportRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostReportRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityPostReportRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityPostReportRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int postId,  String reportType,  String? etcReason)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityPostReportRequestModel() when $default != null:
+return $default(_that.postId,_that.reportType,_that.etcReason);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int postId,  String reportType,  String? etcReason)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostReportRequestModel():
+return $default(_that.postId,_that.reportType,_that.etcReason);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int postId,  String reportType,  String? etcReason)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityPostReportRequestModel() when $default != null:
+return $default(_that.postId,_that.reportType,_that.etcReason);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityPostReportRequestModelImpl
-    implements _CommunityPostReportRequestModel {
-  const _$CommunityPostReportRequestModelImpl({
-    required this.postId,
-    required this.reportType,
-    this.etcReason,
-  });
 
-  factory _$CommunityPostReportRequestModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityPostReportRequestModelImplFromJson(json);
+class _CommunityPostReportRequestModel implements CommunityPostReportRequestModel {
+  const _CommunityPostReportRequestModel({required this.postId, required this.reportType, this.etcReason});
+  factory _CommunityPostReportRequestModel.fromJson(Map<String, dynamic> json) => _$CommunityPostReportRequestModelFromJson(json);
 
-  @override
-  final int postId;
-  @override
-  final String reportType;
-  @override
-  final String? etcReason;
+@override final  int postId;
+@override final  String reportType;
+@override final  String? etcReason;
 
-  @override
-  String toString() {
+/// Create a copy of CommunityPostReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityPostReportRequestModelCopyWith<_CommunityPostReportRequestModel> get copyWith => __$CommunityPostReportRequestModelCopyWithImpl<_CommunityPostReportRequestModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityPostReportRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityPostReportRequestModel&&(identical(other.postId, postId) || other.postId == postId)&&(identical(other.reportType, reportType) || other.reportType == reportType)&&(identical(other.etcReason, etcReason) || other.etcReason == etcReason));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,postId,reportType,etcReason);
+}
+
+@override
+String toString() {
     return 'CommunityPostReportRequestModel(postId: $postId, reportType: $reportType, etcReason: $etcReason)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityPostReportRequestModelImpl &&
-            (identical(other.postId, postId) || other.postId == postId) &&
-            (identical(other.reportType, reportType) ||
-                other.reportType == reportType) &&
-            (identical(other.etcReason, etcReason) ||
-                other.etcReason == etcReason));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, postId, reportType, etcReason);
-
-  /// Create a copy of CommunityPostReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityPostReportRequestModelImplCopyWith<
-    _$CommunityPostReportRequestModelImpl
-  >
-  get copyWith =>
-      __$$CommunityPostReportRequestModelImplCopyWithImpl<
-        _$CommunityPostReportRequestModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityPostReportRequestModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityPostReportRequestModel
-    implements CommunityPostReportRequestModel {
-  const factory _CommunityPostReportRequestModel({
-    required final int postId,
-    required final String reportType,
-    final String? etcReason,
-  }) = _$CommunityPostReportRequestModelImpl;
 
-  factory _CommunityPostReportRequestModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityPostReportRequestModelImpl.fromJson;
-
-  @override
-  int get postId;
-  @override
-  String get reportType;
-  @override
-  String? get etcReason;
-
-  /// Create a copy of CommunityPostReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityPostReportRequestModelImplCopyWith<
-    _$CommunityPostReportRequestModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
 
-CommunityChatReportRequestModel _$CommunityChatReportRequestModelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _CommunityChatReportRequestModel.fromJson(json);
+/// @nodoc
+abstract mixin class _$CommunityPostReportRequestModelCopyWith<$Res> implements $CommunityPostReportRequestModelCopyWith<$Res> {
+  factory _$CommunityPostReportRequestModelCopyWith(_CommunityPostReportRequestModel value, $Res Function(_CommunityPostReportRequestModel) _then) = __$CommunityPostReportRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ int postId, String reportType, String? etcReason
+});
+
+
+
+
 }
+/// @nodoc
+class __$CommunityPostReportRequestModelCopyWithImpl<$Res>
+    implements _$CommunityPostReportRequestModelCopyWith<$Res> {
+  __$CommunityPostReportRequestModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityPostReportRequestModel _self;
+  final $Res Function(_CommunityPostReportRequestModel) _then;
+
+/// Create a copy of CommunityPostReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? postId = null,Object? reportType = null,Object? etcReason = freezed,}) {
+  return _then(_CommunityPostReportRequestModel(
+postId: null == postId ? _self.postId : postId // ignore: cast_nullable_to_non_nullable
+as int,reportType: null == reportType ? _self.reportType : reportType // ignore: cast_nullable_to_non_nullable
+as String,etcReason: freezed == etcReason ? _self.etcReason : etcReason // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$CommunityChatReportRequestModel {
-  int get chatMessageId => throw _privateConstructorUsedError;
-  String get reportType => throw _privateConstructorUsedError;
-  String? get etcReason => throw _privateConstructorUsedError;
+
+ int get chatMessageId; String get reportType; String? get etcReason;
+/// Create a copy of CommunityChatReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityChatReportRequestModelCopyWith<CommunityChatReportRequestModel> get copyWith => _$CommunityChatReportRequestModelCopyWithImpl<CommunityChatReportRequestModel>(this as CommunityChatReportRequestModel, _$identity);
 
   /// Serializes this CommunityChatReportRequestModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of CommunityChatReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CommunityChatReportRequestModelCopyWith<CommunityChatReportRequestModel>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityChatReportRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityChatReportRequestModel&&(identical(other.chatMessageId, _this.chatMessageId) || other.chatMessageId == _this.chatMessageId)&&(identical(other.reportType, _this.reportType) || other.reportType == _this.reportType)&&(identical(other.etcReason, _this.etcReason) || other.etcReason == _this.etcReason));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityChatReportRequestModel;
+  return Object.hash(runtimeType,_this.chatMessageId,_this.reportType,_this.etcReason);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityChatReportRequestModel;
+  return 'CommunityChatReportRequestModel(chatMessageId: ${_this.chatMessageId}, reportType: ${_this.reportType}, etcReason: ${_this.etcReason})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $CommunityChatReportRequestModelCopyWith<$Res> {
-  factory $CommunityChatReportRequestModelCopyWith(
-    CommunityChatReportRequestModel value,
-    $Res Function(CommunityChatReportRequestModel) then,
-  ) =
-      _$CommunityChatReportRequestModelCopyWithImpl<
-        $Res,
-        CommunityChatReportRequestModel
-      >;
-  @useResult
-  $Res call({int chatMessageId, String reportType, String? etcReason});
-}
+abstract mixin class $CommunityChatReportRequestModelCopyWith<$Res>  {
+  factory $CommunityChatReportRequestModelCopyWith(CommunityChatReportRequestModel value, $Res Function(CommunityChatReportRequestModel) _then) = _$CommunityChatReportRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ int chatMessageId, String reportType, String? etcReason
+});
 
+
+
+
+}
 /// @nodoc
-class _$CommunityChatReportRequestModelCopyWithImpl<
-  $Res,
-  $Val extends CommunityChatReportRequestModel
->
+class _$CommunityChatReportRequestModelCopyWithImpl<$Res>
     implements $CommunityChatReportRequestModelCopyWith<$Res> {
-  _$CommunityChatReportRequestModelCopyWithImpl(this._value, this._then);
+  _$CommunityChatReportRequestModelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final CommunityChatReportRequestModel _self;
+  final $Res Function(CommunityChatReportRequestModel) _then;
 
-  /// Create a copy of CommunityChatReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? chatMessageId = null,
-    Object? reportType = null,
-    Object? etcReason = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            chatMessageId: null == chatMessageId
-                ? _value.chatMessageId
-                : chatMessageId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            reportType: null == reportType
-                ? _value.reportType
-                : reportType // ignore: cast_nullable_to_non_nullable
-                      as String,
-            etcReason: freezed == etcReason
-                ? _value.etcReason
-                : etcReason // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of CommunityChatReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? chatMessageId = null,Object? reportType = null,Object? etcReason = freezed,}) {
+  return _then(CommunityChatReportRequestModel(
+chatMessageId: null == chatMessageId ? _self.chatMessageId : chatMessageId // ignore: cast_nullable_to_non_nullable
+as int,reportType: null == reportType ? _self.reportType : reportType // ignore: cast_nullable_to_non_nullable
+as String,etcReason: freezed == etcReason ? _self.etcReason : etcReason // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$CommunityChatReportRequestModelImplCopyWith<$Res>
-    implements $CommunityChatReportRequestModelCopyWith<$Res> {
-  factory _$$CommunityChatReportRequestModelImplCopyWith(
-    _$CommunityChatReportRequestModelImpl value,
-    $Res Function(_$CommunityChatReportRequestModelImpl) then,
-  ) = __$$CommunityChatReportRequestModelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int chatMessageId, String reportType, String? etcReason});
 }
 
-/// @nodoc
-class __$$CommunityChatReportRequestModelImplCopyWithImpl<$Res>
-    extends
-        _$CommunityChatReportRequestModelCopyWithImpl<
-          $Res,
-          _$CommunityChatReportRequestModelImpl
-        >
-    implements _$$CommunityChatReportRequestModelImplCopyWith<$Res> {
-  __$$CommunityChatReportRequestModelImplCopyWithImpl(
-    _$CommunityChatReportRequestModelImpl _value,
-    $Res Function(_$CommunityChatReportRequestModelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of CommunityChatReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? chatMessageId = null,
-    Object? reportType = null,
-    Object? etcReason = freezed,
-  }) {
-    return _then(
-      _$CommunityChatReportRequestModelImpl(
-        chatMessageId: null == chatMessageId
-            ? _value.chatMessageId
-            : chatMessageId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        reportType: null == reportType
-            ? _value.reportType
-            : reportType // ignore: cast_nullable_to_non_nullable
-                  as String,
-        etcReason: freezed == etcReason
-            ? _value.etcReason
-            : etcReason // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [CommunityChatReportRequestModel].
+extension CommunityChatReportRequestModelPatterns on CommunityChatReportRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityChatReportRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityChatReportRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityChatReportRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityChatReportRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityChatReportRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityChatReportRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int chatMessageId,  String reportType,  String? etcReason)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityChatReportRequestModel() when $default != null:
+return $default(_that.chatMessageId,_that.reportType,_that.etcReason);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int chatMessageId,  String reportType,  String? etcReason)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityChatReportRequestModel():
+return $default(_that.chatMessageId,_that.reportType,_that.etcReason);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int chatMessageId,  String reportType,  String? etcReason)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityChatReportRequestModel() when $default != null:
+return $default(_that.chatMessageId,_that.reportType,_that.etcReason);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CommunityChatReportRequestModelImpl
-    implements _CommunityChatReportRequestModel {
-  const _$CommunityChatReportRequestModelImpl({
-    required this.chatMessageId,
-    required this.reportType,
-    this.etcReason,
-  });
 
-  factory _$CommunityChatReportRequestModelImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$CommunityChatReportRequestModelImplFromJson(json);
+class _CommunityChatReportRequestModel implements CommunityChatReportRequestModel {
+  const _CommunityChatReportRequestModel({required this.chatMessageId, required this.reportType, this.etcReason});
+  factory _CommunityChatReportRequestModel.fromJson(Map<String, dynamic> json) => _$CommunityChatReportRequestModelFromJson(json);
 
-  @override
-  final int chatMessageId;
-  @override
-  final String reportType;
-  @override
-  final String? etcReason;
+@override final  int chatMessageId;
+@override final  String reportType;
+@override final  String? etcReason;
 
-  @override
-  String toString() {
+/// Create a copy of CommunityChatReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityChatReportRequestModelCopyWith<_CommunityChatReportRequestModel> get copyWith => __$CommunityChatReportRequestModelCopyWithImpl<_CommunityChatReportRequestModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityChatReportRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityChatReportRequestModel&&(identical(other.chatMessageId, chatMessageId) || other.chatMessageId == chatMessageId)&&(identical(other.reportType, reportType) || other.reportType == reportType)&&(identical(other.etcReason, etcReason) || other.etcReason == etcReason));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,chatMessageId,reportType,etcReason);
+}
+
+@override
+String toString() {
     return 'CommunityChatReportRequestModel(chatMessageId: $chatMessageId, reportType: $reportType, etcReason: $etcReason)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CommunityChatReportRequestModelImpl &&
-            (identical(other.chatMessageId, chatMessageId) ||
-                other.chatMessageId == chatMessageId) &&
-            (identical(other.reportType, reportType) ||
-                other.reportType == reportType) &&
-            (identical(other.etcReason, etcReason) ||
-                other.etcReason == etcReason));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, chatMessageId, reportType, etcReason);
-
-  /// Create a copy of CommunityChatReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CommunityChatReportRequestModelImplCopyWith<
-    _$CommunityChatReportRequestModelImpl
-  >
-  get copyWith =>
-      __$$CommunityChatReportRequestModelImplCopyWithImpl<
-        _$CommunityChatReportRequestModelImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CommunityChatReportRequestModelImplToJson(this);
-  }
 }
 
-abstract class _CommunityChatReportRequestModel
-    implements CommunityChatReportRequestModel {
-  const factory _CommunityChatReportRequestModel({
-    required final int chatMessageId,
-    required final String reportType,
-    final String? etcReason,
-  }) = _$CommunityChatReportRequestModelImpl;
 
-  factory _CommunityChatReportRequestModel.fromJson(Map<String, dynamic> json) =
-      _$CommunityChatReportRequestModelImpl.fromJson;
-
-  @override
-  int get chatMessageId;
-  @override
-  String get reportType;
-  @override
-  String? get etcReason;
-
-  /// Create a copy of CommunityChatReportRequestModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CommunityChatReportRequestModelImplCopyWith<
-    _$CommunityChatReportRequestModelImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$CommunityChatReportRequestModelCopyWith<$Res> implements $CommunityChatReportRequestModelCopyWith<$Res> {
+  factory _$CommunityChatReportRequestModelCopyWith(_CommunityChatReportRequestModel value, $Res Function(_CommunityChatReportRequestModel) _then) = __$CommunityChatReportRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ int chatMessageId, String reportType, String? etcReason
+});
+
+
+
+
+}
+/// @nodoc
+class __$CommunityChatReportRequestModelCopyWithImpl<$Res>
+    implements _$CommunityChatReportRequestModelCopyWith<$Res> {
+  __$CommunityChatReportRequestModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityChatReportRequestModel _self;
+  final $Res Function(_CommunityChatReportRequestModel) _then;
+
+/// Create a copy of CommunityChatReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? chatMessageId = null,Object? reportType = null,Object? etcReason = freezed,}) {
+  return _then(_CommunityChatReportRequestModel(
+chatMessageId: null == chatMessageId ? _self.chatMessageId : chatMessageId // ignore: cast_nullable_to_non_nullable
+as int,reportType: null == reportType ? _self.reportType : reportType // ignore: cast_nullable_to_non_nullable
+as String,etcReason: freezed == etcReason ? _self.etcReason : etcReason // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+// dart format on

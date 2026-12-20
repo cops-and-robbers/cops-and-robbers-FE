@@ -6,9 +6,9 @@ part of 'community_post_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$CommunityLocationModelImpl _$$CommunityLocationModelImplFromJson(
+_CommunityLocationModel _$CommunityLocationModelFromJson(
   Map<String, dynamic> json,
-) => _$CommunityLocationModelImpl(
+) => _CommunityLocationModel(
   latitude: (json['latitude'] as num).toDouble(),
   longitude: (json['longitude'] as num).toDouble(),
   region: json['region'] as String?,
@@ -17,8 +17,8 @@ _$CommunityLocationModelImpl _$$CommunityLocationModelImplFromJson(
   countryCode: json['countryCode'] as String?,
 );
 
-Map<String, dynamic> _$$CommunityLocationModelImplToJson(
-  _$CommunityLocationModelImpl instance,
+Map<String, dynamic> _$CommunityLocationModelToJson(
+  _CommunityLocationModel instance,
 ) => <String, dynamic>{
   'latitude': instance.latitude,
   'longitude': instance.longitude,
@@ -28,69 +28,66 @@ Map<String, dynamic> _$$CommunityLocationModelImplToJson(
   'countryCode': instance.countryCode,
 };
 
-_$CommunityAddressResponseModelImpl
-_$$CommunityAddressResponseModelImplFromJson(Map<String, dynamic> json) =>
-    _$CommunityAddressResponseModelImpl(
-      region: json['region'] as String?,
-      address: json['address'] as String?,
-      countryCode: json['countryCode'] as String?,
-    );
+_CommunityAddressResponseModel _$CommunityAddressResponseModelFromJson(
+  Map<String, dynamic> json,
+) => _CommunityAddressResponseModel(
+  region: json['region'] as String?,
+  address: json['address'] as String?,
+  countryCode: json['countryCode'] as String?,
+);
 
-Map<String, dynamic> _$$CommunityAddressResponseModelImplToJson(
-  _$CommunityAddressResponseModelImpl instance,
+Map<String, dynamic> _$CommunityAddressResponseModelToJson(
+  _CommunityAddressResponseModel instance,
 ) => <String, dynamic>{
   'region': instance.region,
   'address': instance.address,
   'countryCode': instance.countryCode,
 };
 
-_$CursorInfoModelImpl _$$CursorInfoModelImplFromJson(
-  Map<String, dynamic> json,
-) => _$CursorInfoModelImpl(
-  nextCursor: json['nextCursor'] as String?,
-  hasNext: json['hasNext'] as bool,
-);
+_CursorInfoModel _$CursorInfoModelFromJson(Map<String, dynamic> json) =>
+    _CursorInfoModel(
+      nextCursor: json['nextCursor'] as String?,
+      hasNext: json['hasNext'] as bool,
+    );
 
-Map<String, dynamic> _$$CursorInfoModelImplToJson(
-  _$CursorInfoModelImpl instance,
-) => <String, dynamic>{
-  'nextCursor': instance.nextCursor,
-  'hasNext': instance.hasNext,
-};
+Map<String, dynamic> _$CursorInfoModelToJson(_CursorInfoModel instance) =>
+    <String, dynamic>{
+      'nextCursor': instance.nextCursor,
+      'hasNext': instance.hasNext,
+    };
 
-_$CommunityPostNotificationSettingModelImpl
-_$$CommunityPostNotificationSettingModelImplFromJson(
-  Map<String, dynamic> json,
-) => _$CommunityPostNotificationSettingModelImpl(
-  commentNotificationsEnabled: json['commentNotificationsEnabled'] as bool,
-  replyNotificationsEnabled: json['replyNotificationsEnabled'] as bool,
-);
+_CommunityPostNotificationSettingModel
+_$CommunityPostNotificationSettingModelFromJson(Map<String, dynamic> json) =>
+    _CommunityPostNotificationSettingModel(
+      commentNotificationsEnabled: json['commentNotificationsEnabled'] as bool,
+      replyNotificationsEnabled: json['replyNotificationsEnabled'] as bool,
+    );
 
-Map<String, dynamic> _$$CommunityPostNotificationSettingModelImplToJson(
-  _$CommunityPostNotificationSettingModelImpl instance,
+Map<String, dynamic> _$CommunityPostNotificationSettingModelToJson(
+  _CommunityPostNotificationSettingModel instance,
 ) => <String, dynamic>{
   'commentNotificationsEnabled': instance.commentNotificationsEnabled,
   'replyNotificationsEnabled': instance.replyNotificationsEnabled,
 };
 
-_$CommunityPostNotificationSettingRequestModelImpl
-_$$CommunityPostNotificationSettingRequestModelImplFromJson(
+_CommunityPostNotificationSettingRequestModel
+_$CommunityPostNotificationSettingRequestModelFromJson(
   Map<String, dynamic> json,
-) => _$CommunityPostNotificationSettingRequestModelImpl(
+) => _CommunityPostNotificationSettingRequestModel(
   commentNotificationsEnabled: json['commentNotificationsEnabled'] as bool,
   replyNotificationsEnabled: json['replyNotificationsEnabled'] as bool,
 );
 
-Map<String, dynamic> _$$CommunityPostNotificationSettingRequestModelImplToJson(
-  _$CommunityPostNotificationSettingRequestModelImpl instance,
+Map<String, dynamic> _$CommunityPostNotificationSettingRequestModelToJson(
+  _CommunityPostNotificationSettingRequestModel instance,
 ) => <String, dynamic>{
   'commentNotificationsEnabled': instance.commentNotificationsEnabled,
   'replyNotificationsEnabled': instance.replyNotificationsEnabled,
 };
 
-_$CommunityPostResponseModelImpl _$$CommunityPostResponseModelImplFromJson(
+_CommunityPostResponseModel _$CommunityPostResponseModelFromJson(
   Map<String, dynamic> json,
-) => _$CommunityPostResponseModelImpl(
+) => _CommunityPostResponseModel(
   id: (json['id'] as num).toInt(),
   writerId: (json['writerId'] as num).toInt(),
   title: json['title'] as String,
@@ -116,8 +113,8 @@ _$CommunityPostResponseModelImpl _$$CommunityPostResponseModelImplFromJson(
   chatJoined: json['chatJoined'] as bool?,
 );
 
-Map<String, dynamic> _$$CommunityPostResponseModelImplToJson(
-  _$CommunityPostResponseModelImpl instance,
+Map<String, dynamic> _$CommunityPostResponseModelToJson(
+  _CommunityPostResponseModel instance,
 ) => <String, dynamic>{
   'id': instance.id,
   'writerId': instance.writerId,
@@ -138,86 +135,83 @@ Map<String, dynamic> _$$CommunityPostResponseModelImplToJson(
   'chatJoined': instance.chatJoined,
 };
 
-_$CommunityPostListResponseModelImpl
-_$$CommunityPostListResponseModelImplFromJson(Map<String, dynamic> json) =>
-    _$CommunityPostListResponseModelImpl(
-      content: (json['content'] as List<dynamic>)
-          .map(
-            (e) =>
-                CommunityPostResponseModel.fromJson(e as Map<String, dynamic>),
-          )
-          .toList(),
-      cursor: CursorInfoModel.fromJson(json['cursor'] as Map<String, dynamic>),
-    );
+_CommunityPostListResponseModel _$CommunityPostListResponseModelFromJson(
+  Map<String, dynamic> json,
+) => _CommunityPostListResponseModel(
+  content: (json['content'] as List<dynamic>)
+      .map(
+        (e) => CommunityPostResponseModel.fromJson(e as Map<String, dynamic>),
+      )
+      .toList(),
+  cursor: CursorInfoModel.fromJson(json['cursor'] as Map<String, dynamic>),
+);
 
-Map<String, dynamic> _$$CommunityPostListResponseModelImplToJson(
-  _$CommunityPostListResponseModelImpl instance,
+Map<String, dynamic> _$CommunityPostListResponseModelToJson(
+  _CommunityPostListResponseModel instance,
 ) => <String, dynamic>{
   'content': instance.content.map((e) => e.toJson()).toList(),
   'cursor': instance.cursor.toJson(),
 };
 
-_$CommunityScrapListResponseModelImpl
-_$$CommunityScrapListResponseModelImplFromJson(Map<String, dynamic> json) =>
-    _$CommunityScrapListResponseModelImpl(
-      content: (json['content'] as List<dynamic>)
-          .map(
-            (e) =>
-                CommunityPostResponseModel.fromJson(e as Map<String, dynamic>),
-          )
-          .toList(),
-      hasNext: json['hasNext'] as bool,
-      nextCursor: (json['nextCursor'] as num?)?.toInt(),
-    );
+_CommunityScrapListResponseModel _$CommunityScrapListResponseModelFromJson(
+  Map<String, dynamic> json,
+) => _CommunityScrapListResponseModel(
+  content: (json['content'] as List<dynamic>)
+      .map(
+        (e) => CommunityPostResponseModel.fromJson(e as Map<String, dynamic>),
+      )
+      .toList(),
+  hasNext: json['hasNext'] as bool,
+  nextCursor: (json['nextCursor'] as num?)?.toInt(),
+);
 
-Map<String, dynamic> _$$CommunityScrapListResponseModelImplToJson(
-  _$CommunityScrapListResponseModelImpl instance,
+Map<String, dynamic> _$CommunityScrapListResponseModelToJson(
+  _CommunityScrapListResponseModel instance,
 ) => <String, dynamic>{
   'content': instance.content.map((e) => e.toJson()).toList(),
   'hasNext': instance.hasNext,
   'nextCursor': instance.nextCursor,
 };
 
-_$CommunityCountryResponseModelImpl
-_$$CommunityCountryResponseModelImplFromJson(Map<String, dynamic> json) =>
-    _$CommunityCountryResponseModelImpl(
-      countryCode: json['countryCode'] as String?,
-    );
+_CommunityCountryResponseModel _$CommunityCountryResponseModelFromJson(
+  Map<String, dynamic> json,
+) =>
+    _CommunityCountryResponseModel(countryCode: json['countryCode'] as String?);
 
-Map<String, dynamic> _$$CommunityCountryResponseModelImplToJson(
-  _$CommunityCountryResponseModelImpl instance,
+Map<String, dynamic> _$CommunityCountryResponseModelToJson(
+  _CommunityCountryResponseModel instance,
 ) => <String, dynamic>{'countryCode': instance.countryCode};
 
-_$CommunityLocationRequestModelImpl
-_$$CommunityLocationRequestModelImplFromJson(Map<String, dynamic> json) =>
-    _$CommunityLocationRequestModelImpl(
-      latitude: (json['latitude'] as num).toDouble(),
-      longitude: (json['longitude'] as num).toDouble(),
-      placeName: json['placeName'] as String,
-    );
+_CommunityLocationRequestModel _$CommunityLocationRequestModelFromJson(
+  Map<String, dynamic> json,
+) => _CommunityLocationRequestModel(
+  latitude: (json['latitude'] as num).toDouble(),
+  longitude: (json['longitude'] as num).toDouble(),
+  placeName: json['placeName'] as String,
+);
 
-Map<String, dynamic> _$$CommunityLocationRequestModelImplToJson(
-  _$CommunityLocationRequestModelImpl instance,
+Map<String, dynamic> _$CommunityLocationRequestModelToJson(
+  _CommunityLocationRequestModel instance,
 ) => <String, dynamic>{
   'latitude': instance.latitude,
   'longitude': instance.longitude,
   'placeName': instance.placeName,
 };
 
-_$CommunityPostWriteRequestModelImpl
-_$$CommunityPostWriteRequestModelImplFromJson(Map<String, dynamic> json) =>
-    _$CommunityPostWriteRequestModelImpl(
-      title: json['title'] as String,
-      content: json['content'] as String,
-      meetingAt: DateTime.parse(json['meetingAt'] as String),
-      location: CommunityLocationRequestModel.fromJson(
-        json['location'] as Map<String, dynamic>,
-      ),
-      maxParticipants: (json['maxParticipants'] as num).toInt(),
-    );
+_CommunityPostWriteRequestModel _$CommunityPostWriteRequestModelFromJson(
+  Map<String, dynamic> json,
+) => _CommunityPostWriteRequestModel(
+  title: json['title'] as String,
+  content: json['content'] as String,
+  meetingAt: DateTime.parse(json['meetingAt'] as String),
+  location: CommunityLocationRequestModel.fromJson(
+    json['location'] as Map<String, dynamic>,
+  ),
+  maxParticipants: (json['maxParticipants'] as num).toInt(),
+);
 
-Map<String, dynamic> _$$CommunityPostWriteRequestModelImplToJson(
-  _$CommunityPostWriteRequestModelImpl instance,
+Map<String, dynamic> _$CommunityPostWriteRequestModelToJson(
+  _CommunityPostWriteRequestModel instance,
 ) => <String, dynamic>{
   'title': instance.title,
   'content': instance.content,
@@ -226,10 +220,10 @@ Map<String, dynamic> _$$CommunityPostWriteRequestModelImplToJson(
   'maxParticipants': instance.maxParticipants,
 };
 
-_$CommunityPostStatusRequestModelImpl
-_$$CommunityPostStatusRequestModelImplFromJson(Map<String, dynamic> json) =>
-    _$CommunityPostStatusRequestModelImpl(status: json['status'] as String);
+_CommunityPostStatusRequestModel _$CommunityPostStatusRequestModelFromJson(
+  Map<String, dynamic> json,
+) => _CommunityPostStatusRequestModel(status: json['status'] as String);
 
-Map<String, dynamic> _$$CommunityPostStatusRequestModelImplToJson(
-  _$CommunityPostStatusRequestModelImpl instance,
+Map<String, dynamic> _$CommunityPostStatusRequestModelToJson(
+  _CommunityPostStatusRequestModel instance,
 ) => <String, dynamic>{'status': instance.status};

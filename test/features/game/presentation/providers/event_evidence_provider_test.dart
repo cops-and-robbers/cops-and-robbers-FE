@@ -53,7 +53,7 @@ void main() {
 
   group('EventEvidenceNotifier', () {
     EventEvidenceNotifier notifierOf(ProviderContainer c) =>
-        c.read(eventEvidenceNotifierProvider.notifier);
+        c.read(eventEvidenceProvider.notifier);
 
     test('uses_bundled_photos_when_no_url_is_set', () async {
       final container = _container({});
@@ -61,7 +61,7 @@ void main() {
       await notifierOf(container).prepare(1, const []);
 
       expect(
-        container.read(eventEvidenceNotifierProvider),
+        container.read(eventEvidenceProvider),
         same(EventEvidence.bundled),
       );
     });
@@ -71,7 +71,7 @@ void main() {
 
       await notifierOf(container).prepare(1, ['a', 'b']);
 
-      final evidence = container.read(eventEvidenceNotifierProvider);
+      final evidence = container.read(eventEvidenceProvider);
       expect(evidence.aspectRatio, 1.5);
       expect(evidence.photos.map((p) => p.url), ['a', 'b']);
     });
@@ -81,7 +81,7 @@ void main() {
 
       await notifierOf(container).prepare(1, ['a']);
 
-      expect(container.read(eventEvidenceNotifierProvider).count, 1);
+      expect(container.read(eventEvidenceProvider).count, 1);
     });
 
     test('keeps_url_so_screen_can_retry_when_photo_fails_to_load', () async {
@@ -89,7 +89,7 @@ void main() {
 
       await notifierOf(container).prepare(1, ['a', 'b']);
 
-      final photos = container.read(eventEvidenceNotifierProvider).photos;
+      final photos = container.read(eventEvidenceProvider).photos;
       expect(photos[1].url, 'b');
       expect(photos[1].assetPath, 'assets/events/evidence2.png');
     });
@@ -99,7 +99,7 @@ void main() {
 
       await notifierOf(container).prepare(1, ['a', 'b', 'c']);
 
-      final photos = container.read(eventEvidenceNotifierProvider).photos;
+      final photos = container.read(eventEvidenceProvider).photos;
       expect(photos, hasLength(3));
       expect(photos[2].assetPath, 'assets/events/evidence2.png');
     });
@@ -109,7 +109,7 @@ void main() {
 
       await notifierOf(container).prepare(1, ['a', 'b', 'c']);
 
-      expect(container.read(eventEvidenceNotifierProvider).aspectRatio, 16 / 9);
+      expect(container.read(eventEvidenceProvider).aspectRatio, 16 / 9);
     });
 
     test('uses_bundled_ratio_when_no_photo_loads', () async {
@@ -118,7 +118,7 @@ void main() {
       await notifierOf(container).prepare(1, ['a']);
 
       expect(
-        container.read(eventEvidenceNotifierProvider).aspectRatio,
+        container.read(eventEvidenceProvider).aspectRatio,
         EventEvidence.bundledAspectRatio,
       );
     });
@@ -130,10 +130,7 @@ void main() {
       await notifier.prepare(1, ['old']);
       await notifier.prepare(1, ['new']);
 
-      expect(
-        container.read(eventEvidenceNotifierProvider).photos.single.url,
-        'old',
-      );
+      expect(container.read(eventEvidenceProvider).photos.single.url, 'old');
     });
 
     test('ignores_late_result_when_next_game_already_prepared', () async {
@@ -146,7 +143,7 @@ void main() {
       slow.complete(0.5);
       await first;
 
-      final evidence = container.read(eventEvidenceNotifierProvider);
+      final evidence = container.read(eventEvidenceProvider);
       expect(evidence.photos.single.url, 'new');
       expect(evidence.aspectRatio, 1.0);
     });

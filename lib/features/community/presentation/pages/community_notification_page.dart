@@ -84,7 +84,7 @@ class _CommunityNotificationPageState
   /// 유일한 수단이라, 조용히 삼키면 "당겼는데 아무 일도 없다"가 된다.
   Future<void> _refresh() async {
     try {
-      await ref.read(communityNotificationNotifierProvider.notifier).refresh();
+      await ref.read(communityNotificationProvider.notifier).refresh();
     } on AppException catch (e) {
       if (!mounted) return;
       if (e is AuthException) return;
@@ -105,7 +105,7 @@ class _CommunityNotificationPageState
 
   Future<void> _loadMore() async {
     try {
-      await ref.read(communityNotificationNotifierProvider.notifier).loadMore();
+      await ref.read(communityNotificationProvider.notifier).loadMore();
     } on AppException catch (e) {
       if (!mounted) return;
       if (e is AuthException) return;
@@ -144,7 +144,7 @@ class _CommunityNotificationPageState
           onBack: () => context.pop(),
         ),
         body: ref
-            .watch(communityNotificationNotifierProvider)
+            .watch(communityNotificationProvider)
             .when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (e, _) => e is AuthException

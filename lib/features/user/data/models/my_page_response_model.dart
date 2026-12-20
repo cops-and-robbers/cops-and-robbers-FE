@@ -18,7 +18,7 @@ part 'my_page_response_model.g.dart';
 /// }
 /// ```
 @freezed
-class MyPageResponseModel with _$MyPageResponseModel {
+abstract class MyPageResponseModel with _$MyPageResponseModel {
   const factory MyPageResponseModel({
     /// 사용자 ID
     required int userId,

@@ -16,7 +16,7 @@ part 'community_comment_entity.freezed.dart';
 ///
 /// [writerProfileIconId]는 앱 내장 아이콘 번호다(`assets/profiles/<id>.svg`).
 @freezed
-class CommunityCommentEntity with _$CommunityCommentEntity {
+abstract class CommunityCommentEntity with _$CommunityCommentEntity {
   const factory CommunityCommentEntity({
     required int id,
 

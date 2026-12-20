@@ -74,7 +74,7 @@ enum RadioStatus {
 }
 
 @freezed
-class RadioSessionState with _$RadioSessionState {
+abstract class RadioSessionState with _$RadioSessionState {
   const factory RadioSessionState({
     @Default(RadioStatus.off) RadioStatus status,
 

@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/i18n/error_message_mapper.dart';
+
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -25,7 +26,9 @@ import '../../../../core/widgets/dialogs/dialog_animation.dart';
 import '../../../../core/widgets/inputs/app_text_field.dart';
 import '../../../../core/i18n/locale_provider.dart';
 import '../../../../router/route_paths.dart';
+
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
+
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../user/presentation/providers/profile_icon_provider.dart';
 import '../../../user/presentation/providers/user_provider.dart';
@@ -78,8 +81,8 @@ class _MyPageState extends ConsumerState<MyPage> {
 
   @override
   Widget build(BuildContext context) {
-    final gamePushState = ref.watch(gamePushNotifierProvider);
-    final communityPushState = ref.watch(communityPushNotifierProvider);
+    final gamePushState = ref.watch(gamePushProvider);
+    final communityPushState = ref.watch(communityPushProvider);
     final selectedIconId = ref.watch(profileIconProvider);
     final l10n = AppLocalizations.of(context);
     return Scaffold(
@@ -131,7 +134,7 @@ class _MyPageState extends ConsumerState<MyPage> {
               text: l10n.settingsAppGameNotification,
               subtitle: l10n.settingsAppGameNotificationDescription,
               leadingAsset: AppIcons.gameConsole,
-              value: gamePushState.valueOrNull ?? false,
+              value: gamePushState.value ?? false,
               onToggle: _onGamePushToggle,
             ),
             _buildItemDivider(),
@@ -141,7 +144,7 @@ class _MyPageState extends ConsumerState<MyPage> {
               // 커뮤니티 알림함 진입 아이콘과 같은 종 — "커뮤니티 알림"이 한 정체로 읽힌다.
               // ponytail: 시안이 다른 아이콘을 주면 이 한 줄만 바꾼다.
               leadingAsset: AppIcons.noti,
-              value: communityPushState.valueOrNull ?? false,
+              value: communityPushState.value ?? false,
               onToggle: _onCommunityPushToggle,
             ),
             _buildItemDivider(),
@@ -580,7 +583,7 @@ class _MyPageState extends ConsumerState<MyPage> {
     if (_gamePushToggling) return;
     _gamePushToggling = true;
     try {
-      await ref.read(gamePushNotifierProvider.notifier).toggle();
+      await ref.read(gamePushProvider.notifier).toggle();
     } catch (e) {
       if (!mounted) return;
       final l10n = AppLocalizations.of(context);
@@ -604,7 +607,7 @@ class _MyPageState extends ConsumerState<MyPage> {
     if (_communityPushToggling) return;
     _communityPushToggling = true;
     try {
-      await ref.read(communityPushNotifierProvider.notifier).toggle();
+      await ref.read(communityPushProvider.notifier).toggle();
     } catch (e) {
       if (!mounted) return;
       final l10n = AppLocalizations.of(context);
@@ -687,13 +690,13 @@ class _MyPageState extends ConsumerState<MyPage> {
     final loading = AppLoading.show(context, LoadingCategory.logout);
 
     try {
-      await ref.read(authNotifierProvider.notifier).signOut();
+      await ref.read(authProvider.notifier).signOut();
     } finally {
       await loading.close();
     }
     if (!mounted) return;
 
-    final authState = ref.read(authNotifierProvider);
+    final authState = ref.read(authProvider);
     AppSnackbar.show(
       // ignore: use_build_context_synchronously
       context,
@@ -769,16 +772,14 @@ class _MyPageState extends ConsumerState<MyPage> {
         return;
       }
 
-      await ref
-          .read(authNotifierProvider.notifier)
-          .cleanupAfterAccountDeletion();
+      await ref.read(authProvider.notifier).cleanupAfterAccountDeletion();
 
       // 로그인 화면 위에 로딩이 남지 않도록 이동 전에 닫는다
       await loading.close();
       if (!mounted) return;
 
       context.go('${RoutePaths.login}?accountDeleted=true');
-      ref.read(authNotifierProvider.notifier).forceLogout();
+      ref.read(authProvider.notifier).forceLogout();
       return;
     } on AuthException {
       await loading.close();

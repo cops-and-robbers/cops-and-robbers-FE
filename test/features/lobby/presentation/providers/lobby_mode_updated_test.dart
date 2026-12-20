@@ -48,10 +48,10 @@ void main() {
       );
       addTearDown(container.dispose);
       container
-          .read(gameParticipantNotifierProvider.notifier)
+          .read(gameParticipantProvider.notifier)
           .setGameInfo(gameId: 7, nickname: '참가자');
       await container
-          .read(lobbyNotifierProvider.notifier)
+          .read(lobbyProvider.notifier)
           .connectAndSubscribe(gameId: 7);
 
       // 방장이 경찰과 도둑 → 술래잡기로 바꿨다 (BE LobbyModeUpdatedData)
@@ -67,7 +67,7 @@ void main() {
       await Future<void>.delayed(Duration.zero);
 
       expect(
-        container.read(gameParticipantNotifierProvider)?.gameMode,
+        container.read(gameParticipantProvider)?.gameMode,
         GameMode.hideAndSeek,
       );
     },

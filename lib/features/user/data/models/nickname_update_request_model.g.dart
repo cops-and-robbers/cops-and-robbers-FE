@@ -6,10 +6,10 @@ part of 'nickname_update_request_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$NicknameUpdateRequestModelImpl _$$NicknameUpdateRequestModelImplFromJson(
+_NicknameUpdateRequestModel _$NicknameUpdateRequestModelFromJson(
   Map<String, dynamic> json,
-) => _$NicknameUpdateRequestModelImpl(nickname: json['nickname'] as String);
+) => _NicknameUpdateRequestModel(nickname: json['nickname'] as String);
 
-Map<String, dynamic> _$$NicknameUpdateRequestModelImplToJson(
-  _$NicknameUpdateRequestModelImpl instance,
+Map<String, dynamic> _$NicknameUpdateRequestModelToJson(
+  _NicknameUpdateRequestModel instance,
 ) => <String, dynamic>{'nickname': instance.nickname};

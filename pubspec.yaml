@@ -10,7 +10,7 @@ version: 4.3.8+436
 # Dart SDK 버전 제약
 # --------------------------------------------
 environment:
-  sdk: ^3.9.2
+  sdk: ^3.13.0
 # --------------------------------------------
 # 프로덕션 의존성 (앱 실행에 필요한 패키지)
 # --------------------------------------------
@@ -22,76 +22,73 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   # 메시지 포맷팅(복수형/성별/플레이스홀더) 및 날짜·숫자 로캘 처리
-  intl: ^0.20.2
+  intl: ^0.20.3
   # iOS 스타일 아이콘 (Cupertino 디자인)
-  cupertino_icons: ^1.0.8
-  go_router: ^17.0.1 # 화면 라우팅 및 내비게이션
-  app_links: ^6.4.0 # 딥링크 URI 수신 (Android App Links / iOS Universal Links)
+  cupertino_icons: ^2.0.0
+  go_router: ^18.2.1 # 화면 라우팅 및 내비게이션
+  app_links: ^7.2.2 # 딥링크 URI 수신 (Android App Links / iOS Universal Links)
   # 상태 관리 및 데이터 모델
-  flutter_riverpod: ^2.6.1
-  riverpod_annotation: ^2.6.1
-  freezed_annotation: ^2.4.4 # freezed 어노테이션 (불변 데이터 클래스)
-  json_annotation: ^4.9.0 # JSON 직렬화 어노테이션
-  shared_preferences: ^2.3.4 # 로컬 설정 저장 (테마, 온보딩 등)
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
+  freezed_annotation: ^3.1.0 # freezed 어노테이션 (불변 데이터 클래스)
+  json_annotation: ^4.12.0 # JSON 직렬화 어노테이션
+  shared_preferences: ^2.5.6 # 로컬 설정 저장 (테마, 온보딩 등)
   sensors_plus: ^7.1.1 # 튜토리얼 QR 장면의 폰 움직임 (카메라 권한 없이)
   # 네트워크 & 인증
-  dio: ^5.9.0 # HTTP 클라이언트
-  retrofit: 4.7.3 # REST API 클라이언트 생성 (4.9.x logError 호환성 이슈로 고정)
-  flutter_secure_storage: ^9.2.4 # 민감 데이터 안전 저장
-  flutter_dotenv: ^6.0.0 # 환경 변수 관리 (.env 파일)
-  uuid: ^4.5.2 # 앱 내 고유 식별자 생성
-  clock: ^1.1.2 # 테스트에서 시간 제어 가능한 now() (rate-limit)
+  dio: ^5.11.1 # HTTP 클라이언트
+  retrofit: ^4.10.0 # REST API 클라이언트 생성
+  flutter_secure_storage: ^10.3.4 # 민감 데이터 안전 저장 (11은 v9 데이터를 못 읽는다 — v10으로 마이그레이션된 뒤 올린다)
+  flutter_dotenv: ^6.0.2 # 환경 변수 관리 (.env 파일)
+  uuid: ^4.7.0 # 앱 내 고유 식별자 생성
+  clock: ^1.1.3 # 테스트에서 시간 제어 가능한 now() (rate-limit)
   # 소셜 로그인
-  google_sign_in: ^6.2.3 # Google 소셜 로그인
-  sign_in_with_apple: ^6.1.3 # Apple 소셜 로그인
-  firebase_auth: ^6.1.3 # Firebase 인증
+  google_sign_in: ^7.2.0 # Google 소셜 로그인
+  sign_in_with_apple: ^8.2.0 # Apple 소셜 로그인
+  firebase_auth: ^7.2.0 # Firebase 인증
   # UI/UX 레이아웃
   flutter_screenutil: ^5.9.3 # 화면, 해상도 대응 유틸리티
-  smooth_page_indicator: ^1.2.1 # 페이지 이동 인디케이터 UI (온보딩)
+  smooth_page_indicator: ^3.0.0 # 페이지 이동 인디케이터 UI (온보딩)
   toggle_switch: ^2.3.0 # 토글 버튼 UI
-  flutter_svg: ^2.2.1 # 앱 아이콘
-  animations: ^2.1.1 # 페이지 전환 애니메이션
+  flutter_svg: ^2.5.1 # 앱 아이콘
+  animations: ^3.0.0 # 페이지 전환 애니메이션
   # 외부 링크
-  url_launcher: ^6.3.2 # 외부 URL 브라우저 열기
-  # 4.14.x 는 Flutter 3.38 이상을 요구해 팀의 SDK 하한을 끌어올린다. 우리가 쓰는
-  # API(JS 비활성화, NavigationDelegate, onHttpError)는 4.13 에 모두 있다.
-  webview_flutter: ^4.13.1 # 앱 안에서 웹 문서 표시 (법적 문서)
-  share_plus: ^12.0.1 # 네이티브 공유 시트
-  path_provider: ^2.1.5 # 공유용 임시 파일 경로 (현재 transitive → 명시화)
-  gal: ^2.3.3 # 결과 이미지를 Android 갤러리 / iOS 사진 보관함에 저장
+  url_launcher: ^6.3.3 # 외부 URL 브라우저 열기
+  webview_flutter: ^4.14.1 # 앱 안에서 웹 문서 표시 (법적 문서)
+  share_plus: ^13.3.1 # 네이티브 공유 시트
+  path_provider: ^2.1.7 # 공유용 임시 파일 경로 (현재 transitive → 명시화)
+  gal: ^3.0.2 # 결과 이미지를 Android 갤러리 / iOS 사진 보관함에 저장
   # 지도
-  google_maps_flutter: ^2.14.0 # Google Maps SDK (Flutter)
+  google_maps_flutter: ^2.20.1 # Google Maps SDK (Flutter)
   # 위치 추적
-  geolocator: ^14.0.2 # 위치 권한 및 실시간 위치 조회
+  geolocator: ^14.2.0 # 위치 권한 및 실시간 위치 조회
   # 알림 & 실시간 통신
-  firebase_core: ^4.1.0
-  firebase_remote_config: ^6.3.0 # 앱 버전 관리 및 점검 모드 (Remote Config)
-  firebase_messaging: ^16.0.1 # 푸시 알림(Firebase Cloud Messaging)
-  firebase_crashlytics: ^5.0.6 # 에러 리포팅 및 크래시 수집
-  firebase_analytics: ^12.4.2 # 사용자 행동 분석 (게임 퍼널 이벤트)
-  flutter_local_notifications: ^19.4.2 # 로컬 알림 생성 및 관리
+  firebase_core: ^5.3.0
+  firebase_remote_config: ^7.2.0 # 앱 버전 관리 및 점검 모드 (Remote Config)
+  firebase_messaging: ^17.2.0 # 푸시 알림(Firebase Cloud Messaging)
+  firebase_crashlytics: ^6.2.0 # 에러 리포팅 및 크래시 수집
+  firebase_analytics: ^13.2.0 # 사용자 행동 분석 (게임 퍼널 이벤트)
+  flutter_local_notifications: ^23.2.0 # 로컬 알림 생성 및 관리
   stomp_dart_client: ^3.0.1 # WebSocket 기반 실시간 통신
   # 진동 피드백
-  vibration: ^3.1.8 # 커스텀 진동 패턴 및 강도 제어
+  vibration: ^3.3.0 # 커스텀 진동 패턴 및 강도 제어
   # 기기 정보
-  package_info_plus: ^9.0.0 # 앱 정보 수집 (버전 등)
-  device_info_plus: ^11.5.0 # 기기 정보 수집 (기기 이름·OS 버전, iOS IDFV)
+  package_info_plus: ^10.2.2 # 앱 정보 수집 (버전 등)
+  device_info_plus: ^13.3.0 # 기기 정보 수집 (기기 이름·OS 버전, iOS IDFV)
   # Android 기기 ID(ANDROID_ID). device_info_plus 의 id 는 OS 빌드 번호라 쓰면 안 된다 (#687)
-  # 0.6.0 부터 Flutter 3.47 이상 필요 — 지금 SDK(3.38)에 맞춰 0.5.x 에 둔다
-  android_id: ^0.5.2+1
-  app_settings: ^7.0.0
+  android_id: ^1.0.0
+  app_settings: ^9.1.0
   # QR 코드 (체포 시스템)
   qr_flutter: ^4.1.0 # QR 코드 생성 (도둑 QR 표시)
-  mobile_scanner: ^7.2.0 # QR 코드 스캔 (경찰 체포용)
-  shimmer: ^3.0.0
+  mobile_scanner: ^7.5.1 # QR 코드 스캔 (경찰 체포용)
+  shimmer: ^4.0.0
   # 네트워크 연결 상태 체크 (스플래시 오프라인 가드용)
-  connectivity_plus: ^6.1.0
+  connectivity_plus: ^7.3.1
   # 광고
-  google_mobile_ads: ^7.0.0 # AdMob 전면 광고 (게임 종료 시점)
+  google_mobile_ads: ^9.3.0 # AdMob 전면 광고 (게임 종료 시점)
   in_app_review: ^2.0.12 # 스토어 기본 리뷰 창 (게임 종료 후 이긴 판)
-  custom_refresh_indicator: ^4.0.2
-  audioplayers: ^6.7.1
-  livekit_client: ^2.4.9
+  custom_refresh_indicator: ^4.1.0
+  audioplayers: ^6.8.1
+  livekit_client: ^2.15.0
   # 로케일 기반 동적 앱 아이콘은 third-party 없이 자체 네이티브 채널(cops_and_robbers/app_icon)로 구현.
   #   iOS: AppDelegate에서 UIApplication.setAlternateIconName / Android: MainActivity activity-alias 토글
   #   (flutter_dynamic_icon=AGP8·v1 embedding 비호환, flutter_dynamic_icon_plus=iOS SwiftTryCatch 원본 삭제로 모두 제거)
@@ -103,15 +100,15 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   # 테스트 Mock 생성 (Classist TDD 스타일, 시스템 경계에서만 사용)
-  mocktail: ^1.0.4
+  mocktail: ^1.0.5
   fake_async: ^1.3.3 # Timer/clock 가상 시간 (핑 소멸·rate-limit 테스트)
   # 코드 품질 및 자동화 도구
   flutter_lints: ^6.0.0 # 추천 코드 린트 규칙
-  build_runner: ^2.4.14 # 코드 자동 생성 툴
-  riverpod_generator: ^2.6.2 # @riverpod 코드 생성
-  freezed: ^2.5.7 # freezed 코드 생성기 (불변 클래스)
-  json_serializable: ^6.9.2 # JSON 직렬화 코드 생성기
-  retrofit_generator: ^9.1.8 # REST API 클라이언트 코드 생성기
+  build_runner: ^2.17.2 # 코드 자동 생성 툴
+  riverpod_generator: ^4.0.10 # @riverpod 코드 생성
+  freezed: ^4.0.3 # freezed 코드 생성기 (불변 클래스)
+  json_serializable: ^6.15.2 # JSON 직렬화 코드 생성기
+  retrofit_generator: ^10.3.4 # REST API 클라이언트 코드 생성기
   # 앱 통합 관리 도구
   flutter_launcher_icons: ^0.14.4 # 앱 런처 아이콘 자동 생성
   change_app_package_name: ^1.5.0 # 앱 패키지명 변경 자동화

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/legal_doc.dart';
 import '../../../../core/constants/text_styles.dart';
@@ -74,9 +75,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       if (!mounted) return;
 
       // 회원 탈퇴 완료 메시지 표시
-      final accountDeleted = GoRouterState.of(
-        context,
-      ).uri.queryParameters['accountDeleted'];
+      final accountDeleted = GoRouterState.of(context)
+          .uri
+          .queryParameters['accountDeleted'];
       // 강제 로그아웃 사유 messageKey (토큰 재발급 실패 등) — errorByKey로 i18n 변환
       final forceLogoutKey = ref.read(forceLogoutMessageKeyProvider);
       if (forceLogoutKey != null) {
@@ -137,7 +138,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     setState(() => _isGoogleLoading = true);
 
     try {
-      await ref.read(authNotifierProvider.notifier).signInWithGoogle();
+      await ref.read(authProvider.notifier).signInWithGoogle();
       // 네비게이션은 app_router.dart의 redirect가 처리
       // (_GoRouterRefreshNotifier가 auth 상태 변경 감지 → GoRouter redirect 실행)
     } on AuthCancelledException {
@@ -165,7 +166,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     setState(() => _isAppleLoading = true);
 
     try {
-      await ref.read(authNotifierProvider.notifier).signInWithApple();
+      await ref.read(authProvider.notifier).signInWithApple();
       // 네비게이션은 app_router.dart의 redirect가 처리
       // (_GoRouterRefreshNotifier가 auth 상태 변경 감지 → GoRouter redirect 실행)
     } on AuthCancelledException {
@@ -186,7 +187,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   /// 로그인 에러 SnackBar 표시
   void _showLoginError(String fallbackMessage) {
-    final authState = ref.read(authNotifierProvider);
+    final authState = ref.read(authProvider);
     final l10n = AppLocalizations.of(context);
 
     // AuthException이면 messageKey 기반 i18n 변환, 아니면 fallback

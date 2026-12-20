@@ -6,52 +6,50 @@ part of 'report_request_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ReportRequestModelImpl _$$ReportRequestModelImplFromJson(
-  Map<String, dynamic> json,
-) => _$ReportRequestModelImpl(
-  gameId: (json['gameId'] as num).toInt(),
-  reportedParticipantId: (json['reportedParticipantId'] as num).toInt(),
-  messageContent: json['messageContent'] as String,
-  reportType: json['reportType'] as String,
-  etcReason: json['etcReason'] as String?,
-);
-
-Map<String, dynamic> _$$ReportRequestModelImplToJson(
-  _$ReportRequestModelImpl instance,
-) => <String, dynamic>{
-  'gameId': instance.gameId,
-  'reportedParticipantId': instance.reportedParticipantId,
-  'messageContent': instance.messageContent,
-  'reportType': instance.reportType,
-  'etcReason': instance.etcReason,
-};
-
-_$CommunityPostReportRequestModelImpl
-_$$CommunityPostReportRequestModelImplFromJson(Map<String, dynamic> json) =>
-    _$CommunityPostReportRequestModelImpl(
-      postId: (json['postId'] as num).toInt(),
+_ReportRequestModel _$ReportRequestModelFromJson(Map<String, dynamic> json) =>
+    _ReportRequestModel(
+      gameId: (json['gameId'] as num).toInt(),
+      reportedParticipantId: (json['reportedParticipantId'] as num).toInt(),
+      messageContent: json['messageContent'] as String,
       reportType: json['reportType'] as String,
       etcReason: json['etcReason'] as String?,
     );
 
-Map<String, dynamic> _$$CommunityPostReportRequestModelImplToJson(
-  _$CommunityPostReportRequestModelImpl instance,
+Map<String, dynamic> _$ReportRequestModelToJson(_ReportRequestModel instance) =>
+    <String, dynamic>{
+      'gameId': instance.gameId,
+      'reportedParticipantId': instance.reportedParticipantId,
+      'messageContent': instance.messageContent,
+      'reportType': instance.reportType,
+      'etcReason': instance.etcReason,
+    };
+
+_CommunityPostReportRequestModel _$CommunityPostReportRequestModelFromJson(
+  Map<String, dynamic> json,
+) => _CommunityPostReportRequestModel(
+  postId: (json['postId'] as num).toInt(),
+  reportType: json['reportType'] as String,
+  etcReason: json['etcReason'] as String?,
+);
+
+Map<String, dynamic> _$CommunityPostReportRequestModelToJson(
+  _CommunityPostReportRequestModel instance,
 ) => <String, dynamic>{
   'postId': instance.postId,
   'reportType': instance.reportType,
   'etcReason': instance.etcReason,
 };
 
-_$CommunityChatReportRequestModelImpl
-_$$CommunityChatReportRequestModelImplFromJson(Map<String, dynamic> json) =>
-    _$CommunityChatReportRequestModelImpl(
-      chatMessageId: (json['chatMessageId'] as num).toInt(),
-      reportType: json['reportType'] as String,
-      etcReason: json['etcReason'] as String?,
-    );
+_CommunityChatReportRequestModel _$CommunityChatReportRequestModelFromJson(
+  Map<String, dynamic> json,
+) => _CommunityChatReportRequestModel(
+  chatMessageId: (json['chatMessageId'] as num).toInt(),
+  reportType: json['reportType'] as String,
+  etcReason: json['etcReason'] as String?,
+);
 
-Map<String, dynamic> _$$CommunityChatReportRequestModelImplToJson(
-  _$CommunityChatReportRequestModelImpl instance,
+Map<String, dynamic> _$CommunityChatReportRequestModelToJson(
+  _CommunityChatReportRequestModel instance,
 ) => <String, dynamic>{
   'chatMessageId': instance.chatMessageId,
   'reportType': instance.reportType,

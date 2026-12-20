@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -135,8 +136,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance),
     ],
     // refreshListenable 활성화 (auth 상태 변경 감지)
-    // authNotifierProvider 사용: 즉시 반영되는 인증 상태
-    refreshListenable: _GoRouterRefreshNotifier(ref, authNotifierProvider),
+    // authProvider 사용: 즉시 반영되는 인증 상태
+    refreshListenable: _GoRouterRefreshNotifier(ref, authProvider),
     redirect: (BuildContext context, GoRouterState state) {
       try {
         // ====================================================================
@@ -148,9 +149,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         // ====================================================================
         // 실제 Provider에서 인증 상태 가져오기
         // ====================================================================
-        // authNotifierProvider 사용: 즉시 반영되는 인증 상태
+        // authProvider 사용: 즉시 반영되는 인증 상태
         // authStateProvider (Stream 기반)는 비동기 업데이트 지연 가능
-        final authState = ref.read(authNotifierProvider);
+        final authState = ref.read(authProvider);
 
         debugPrint(
           '🔀 [GoRouter redirect] path=${state.uri.path}, '
@@ -1010,7 +1011,7 @@ class _ErrorPage extends ConsumerWidget {
               AppButton(
                 text: l10n.buttonLogout,
                 onPressed: () async {
-                  await ref.read(authNotifierProvider.notifier).signOut();
+                  await ref.read(authProvider.notifier).signOut();
                   if (context.mounted) {
                     context.go(RoutePaths.login);
                   }
@@ -1047,7 +1048,7 @@ class _GoRouterRefreshNotifier extends ChangeNotifier {
       if (next.isLoading) return;
 
       // 인증 여부, 신규 회원 여부, 약관 동의 여부 모두 비교하여 변경 시에만 notify
-      final user = next.valueOrNull;
+      final user = next.value;
       final isAuthenticated = user != null;
       final isNewUser = user?.isNewUser as bool?;
       final requiresAgreement = user?.requiresAgreement as bool?;

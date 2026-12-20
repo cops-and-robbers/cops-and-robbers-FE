@@ -6,9 +6,9 @@ part of 'game_create_request_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$GameCreateRequestModelImpl _$$GameCreateRequestModelImplFromJson(
+_GameCreateRequestModel _$GameCreateRequestModelFromJson(
   Map<String, dynamic> json,
-) => _$GameCreateRequestModelImpl(
+) => _GameCreateRequestModel(
   gameMode: GameMode.fromJson(json['gameMode'] as String?),
   area: GameAreaRequestModel.fromJson(json['area'] as Map<String, dynamic>),
   settings: GameSettingsRequestModel.fromJson(
@@ -16,17 +16,17 @@ _$GameCreateRequestModelImpl _$$GameCreateRequestModelImplFromJson(
   ),
 );
 
-Map<String, dynamic> _$$GameCreateRequestModelImplToJson(
-  _$GameCreateRequestModelImpl instance,
+Map<String, dynamic> _$GameCreateRequestModelToJson(
+  _GameCreateRequestModel instance,
 ) => <String, dynamic>{
   'gameMode': gameModeToJson(instance.gameMode),
   'area': instance.area.toJson(),
   'settings': instance.settings.toJson(),
 };
 
-_$GameAreaRequestModelImpl _$$GameAreaRequestModelImplFromJson(
+_GameAreaRequestModel _$GameAreaRequestModelFromJson(
   Map<String, dynamic> json,
-) => _$GameAreaRequestModelImpl(
+) => _GameAreaRequestModel(
   areaType: $enumDecode(_$GameAreaTypeEnumMap, json['areaType']),
   circle: json['circle'] == null
       ? null
@@ -38,12 +38,12 @@ _$GameAreaRequestModelImpl _$$GameAreaRequestModelImplFromJson(
         ),
 );
 
-Map<String, dynamic> _$$GameAreaRequestModelImplToJson(
-  _$GameAreaRequestModelImpl instance,
+Map<String, dynamic> _$GameAreaRequestModelToJson(
+  _GameAreaRequestModel instance,
 ) => <String, dynamic>{
   'areaType': _$GameAreaTypeEnumMap[instance.areaType]!,
-  if (instance.circle?.toJson() case final value?) 'circle': value,
-  if (instance.polygon?.toJson() case final value?) 'polygon': value,
+  'circle': ?instance.circle?.toJson(),
+  'polygon': ?instance.polygon?.toJson(),
 };
 
 const _$GameAreaTypeEnumMap = {
@@ -51,9 +51,9 @@ const _$GameAreaTypeEnumMap = {
   GameAreaType.polygon: 'POLYGON',
 };
 
-_$CircleAreaRequestModelImpl _$$CircleAreaRequestModelImplFromJson(
+_CircleAreaRequestModel _$CircleAreaRequestModelFromJson(
   Map<String, dynamic> json,
-) => _$CircleAreaRequestModelImpl(
+) => _CircleAreaRequestModel(
   playgroundCenter: CoordinatesRequestModel.fromJson(
     json['playgroundCenter'] as Map<String, dynamic>,
   ),
@@ -66,19 +66,18 @@ _$CircleAreaRequestModelImpl _$$CircleAreaRequestModelImplFromJson(
   jailRadiusInMeters: (json['jailRadiusInMeters'] as num?)?.toInt(),
 );
 
-Map<String, dynamic> _$$CircleAreaRequestModelImplToJson(
-  _$CircleAreaRequestModelImpl instance,
+Map<String, dynamic> _$CircleAreaRequestModelToJson(
+  _CircleAreaRequestModel instance,
 ) => <String, dynamic>{
   'playgroundCenter': instance.playgroundCenter.toJson(),
   'playgroundRadiusInMeters': instance.playgroundRadiusInMeters,
-  if (instance.jailCenter?.toJson() case final value?) 'jailCenter': value,
-  if (instance.jailRadiusInMeters case final value?)
-    'jailRadiusInMeters': value,
+  'jailCenter': ?instance.jailCenter?.toJson(),
+  'jailRadiusInMeters': ?instance.jailRadiusInMeters,
 };
 
-_$PolygonAreaRequestModelImpl _$$PolygonAreaRequestModelImplFromJson(
+_PolygonAreaRequestModel _$PolygonAreaRequestModelFromJson(
   Map<String, dynamic> json,
-) => _$PolygonAreaRequestModelImpl(
+) => _PolygonAreaRequestModel(
   playgroundPolygon: (json['playgroundPolygon'] as List<dynamic>)
       .map((e) => CoordinatesRequestModel.fromJson(e as Map<String, dynamic>))
       .toList(),
@@ -87,33 +86,32 @@ _$PolygonAreaRequestModelImpl _$$PolygonAreaRequestModelImplFromJson(
       .toList(),
 );
 
-Map<String, dynamic> _$$PolygonAreaRequestModelImplToJson(
-  _$PolygonAreaRequestModelImpl instance,
+Map<String, dynamic> _$PolygonAreaRequestModelToJson(
+  _PolygonAreaRequestModel instance,
 ) => <String, dynamic>{
   'playgroundPolygon': instance.playgroundPolygon
       .map((e) => e.toJson())
       .toList(),
-  if (instance.jailPolygon?.map((e) => e.toJson()).toList() case final value?)
-    'jailPolygon': value,
+  'jailPolygon': ?instance.jailPolygon?.map((e) => e.toJson()).toList(),
 };
 
-_$CoordinatesRequestModelImpl _$$CoordinatesRequestModelImplFromJson(
+_CoordinatesRequestModel _$CoordinatesRequestModelFromJson(
   Map<String, dynamic> json,
-) => _$CoordinatesRequestModelImpl(
+) => _CoordinatesRequestModel(
   latitude: (json['latitude'] as num).toDouble(),
   longitude: (json['longitude'] as num).toDouble(),
 );
 
-Map<String, dynamic> _$$CoordinatesRequestModelImplToJson(
-  _$CoordinatesRequestModelImpl instance,
+Map<String, dynamic> _$CoordinatesRequestModelToJson(
+  _CoordinatesRequestModel instance,
 ) => <String, dynamic>{
   'latitude': instance.latitude,
   'longitude': instance.longitude,
 };
 
-_$GameSettingsRequestModelImpl _$$GameSettingsRequestModelImplFromJson(
+_GameSettingsRequestModel _$GameSettingsRequestModelFromJson(
   Map<String, dynamic> json,
-) => _$GameSettingsRequestModelImpl(
+) => _GameSettingsRequestModel(
   roundDurationMinutes: (json['roundDurationMinutes'] as num).toInt(),
   locationRevealIntervalMinutes: (json['locationRevealIntervalMinutes'] as num)
       .toInt(),
@@ -125,8 +123,8 @@ _$GameSettingsRequestModelImpl _$$GameSettingsRequestModelImplFromJson(
   startChaserCount: (json['startChaserCount'] as num?)?.toInt(),
 );
 
-Map<String, dynamic> _$$GameSettingsRequestModelImplToJson(
-  _$GameSettingsRequestModelImpl instance,
+Map<String, dynamic> _$GameSettingsRequestModelToJson(
+  _GameSettingsRequestModel instance,
 ) => <String, dynamic>{
   'roundDurationMinutes': instance.roundDurationMinutes,
   'locationRevealIntervalMinutes': instance.locationRevealIntervalMinutes,
@@ -134,5 +132,5 @@ Map<String, dynamic> _$$GameSettingsRequestModelImplToJson(
   'maxParticipants': instance.maxParticipants,
   'shrinkFinalRadiusInMeters': instance.shrinkFinalRadiusInMeters,
   'radioEnabled': instance.radioEnabled,
-  if (instance.startChaserCount case final value?) 'startChaserCount': value,
+  'startChaserCount': ?instance.startChaserCount,
 };

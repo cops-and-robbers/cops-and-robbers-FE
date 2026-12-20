@@ -121,7 +121,7 @@ void main() {
               _ReplayingConnectivity(initial: [ConnectivityResult.wifi]),
             ),
           ),
-          authNotifierProvider.overrideWith(
+          authProvider.overrideWith(
             () => _DelayedAuthNotifier(_user, authDelay),
           ),
           getMyActiveGameUsecaseProvider.overrideWithValue(

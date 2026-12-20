@@ -6,10 +6,8 @@ part of 'team_change_request.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$TeamChangeRequestImpl _$$TeamChangeRequestImplFromJson(
-  Map<String, dynamic> json,
-) => _$TeamChangeRequestImpl(targetTeam: json['targetTeam'] as String);
+_TeamChangeRequest _$TeamChangeRequestFromJson(Map<String, dynamic> json) =>
+    _TeamChangeRequest(targetTeam: json['targetTeam'] as String);
 
-Map<String, dynamic> _$$TeamChangeRequestImplToJson(
-  _$TeamChangeRequestImpl instance,
-) => <String, dynamic>{'targetTeam': toServerTeam(instance.targetTeam)};
+Map<String, dynamic> _$TeamChangeRequestToJson(_TeamChangeRequest instance) =>
+    <String, dynamic>{'targetTeam': toServerTeam(instance.targetTeam)};

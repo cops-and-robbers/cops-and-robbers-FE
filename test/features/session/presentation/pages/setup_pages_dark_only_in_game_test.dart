@@ -34,7 +34,7 @@ Future<Color?> _scaffoldBg(WidgetTester tester, Widget page) async {
   addTearDown(container.dispose);
   // 도둑으로 게임에 참가 중인 상태 — 역할 테마는 true
   container
-      .read(gameParticipantNotifierProvider.notifier)
+      .read(gameParticipantProvider.notifier)
       .setGameInfo(gameId: 1, nickname: 'me', team: GameTeam.robber);
 
   await tester.pumpWidget(

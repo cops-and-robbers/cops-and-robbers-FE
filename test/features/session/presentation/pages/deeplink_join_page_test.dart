@@ -110,7 +110,7 @@ void main() {
       ProviderScope(
         overrides: [
           gameEntryGateProvider.overrideWithValue(gate),
-          authNotifierProvider.overrideWith(() => _FakeAuthNotifier(user)),
+          authProvider.overrideWith(() => _FakeAuthNotifier(user)),
           joinGameByInviteUseCaseProvider.overrideWithValue(joinUseCase),
           analyticsServiceProvider.overrideWithValue(
             analytics ?? fakeAnalytics,

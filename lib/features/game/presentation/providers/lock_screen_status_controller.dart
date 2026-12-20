@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:clock/clock.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/constants/game_team.dart';
@@ -53,7 +54,7 @@ class LockScreenStatusController extends _$LockScreenStatusController {
     });
 
     ref.listen(
-      gameEventNotifierProvider.select(
+      gameEventProvider.select(
         (s) => (
           s.robberParticipantIds,
           s.arrestedParticipantIds,
@@ -66,7 +67,7 @@ class LockScreenStatusController extends _$LockScreenStatusController {
       (_, _) => _push(),
     );
     ref.listen(
-      gameParticipantNotifierProvider,
+      gameParticipantProvider,
       (_, _) => _push(),
       fireImmediately: true,
     );
@@ -74,13 +75,13 @@ class LockScreenStatusController extends _$LockScreenStatusController {
 
   void _push() {
     if (_disposed || !_listening) return;
-    final game = ref.read(gameEventNotifierProvider);
+    final game = ref.read(gameEventProvider);
     if (game.isGameOver) {
       // 종료 뒤 보내면 다음 게임 시작 때 이전 게임 값이 재생된다. 표시 제거는 기존 stop 경로가 한다.
       _revealTimer?.cancel();
       return;
     }
-    final info = ref.read(gameParticipantNotifierProvider);
+    final info = ref.read(gameParticipantProvider);
     // 게임 화면 타이머(_buildAppBar)와 같은 우선순위: STOMP START → 대기실 응답
     final start =
         game.gameStartTime ?? IsoTimestampParser.parse(info?.gameStartTime);

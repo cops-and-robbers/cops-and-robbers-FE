@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-/// authNotifierProvider의 콜드 스타트는 Firebase currentUser를 직접 읽는다 —
+/// authProvider의 콜드 스타트는 Firebase currentUser를 직접 읽는다 —
 /// 여기서는 라우터 "구성"만 읽을 뿐 리다이렉트를 평가하지 않으므로, 그 시스템
 /// 경계를 끊어 Firebase 미초기화 상태에서도 routerProvider를 만들 수 있게 한다.
 class _StubAuthNotifier extends AuthNotifier {
@@ -17,7 +17,7 @@ class _StubAuthNotifier extends AuthNotifier {
 void main() {
   test('community_branch_is_at_the_index_route_paths_declares', () {
     final container = ProviderContainer(
-      overrides: [authNotifierProvider.overrideWith(_StubAuthNotifier.new)],
+      overrides: [authProvider.overrideWith(_StubAuthNotifier.new)],
     );
     addTearDown(container.dispose);
 

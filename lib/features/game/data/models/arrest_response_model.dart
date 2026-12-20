@@ -5,7 +5,7 @@ part 'arrest_response_model.g.dart';
 
 /// 체포 응답 바디
 @freezed
-class ArrestResponseModel with _$ArrestResponseModel {
+abstract class ArrestResponseModel with _$ArrestResponseModel {
   const factory ArrestResponseModel({
     required String robberNickname,
     required int remainingThieves,

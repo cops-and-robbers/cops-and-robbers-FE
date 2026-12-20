@@ -8,7 +8,7 @@ part 'community_chat_notice_entity.freezed.dart';
 /// 그래서 목록도 이력도 없고, 화면이 다루는 것은 "있다/없다" 둘뿐이다.
 /// 없음은 이 엔티티의 `null`로 표현한다(서버는 200 + 필드 null로 준다).
 @freezed
-class CommunityChatNoticeEntity with _$CommunityChatNoticeEntity {
+abstract class CommunityChatNoticeEntity with _$CommunityChatNoticeEntity {
   const factory CommunityChatNoticeEntity({
     required int id,
     required int writerId,

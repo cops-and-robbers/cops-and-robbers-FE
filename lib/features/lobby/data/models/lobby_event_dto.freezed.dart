@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'lobby_event_dto.dart';
@@ -9,638 +9,844 @@ part of 'lobby_event_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-LobbyEventDto _$LobbyEventDtoFromJson(Map<String, dynamic> json) {
-  return _LobbyEventDto.fromJson(json);
-}
 
 /// @nodoc
 mixin _$LobbyEventDto {
-  String get eventId => throw _privateConstructorUsedError;
-  int get gameId => throw _privateConstructorUsedError;
-  String get type => throw _privateConstructorUsedError;
-  String get timestamp => throw _privateConstructorUsedError;
-  Map<String, dynamic> get data => throw _privateConstructorUsedError;
+
+ String get eventId; int get gameId; String get type; String get timestamp; Map<String, dynamic> get data;
+/// Create a copy of LobbyEventDto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LobbyEventDtoCopyWith<LobbyEventDto> get copyWith => _$LobbyEventDtoCopyWithImpl<LobbyEventDto>(this as LobbyEventDto, _$identity);
 
   /// Serializes this LobbyEventDto to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of LobbyEventDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $LobbyEventDtoCopyWith<LobbyEventDto> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as LobbyEventDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LobbyEventDto&&(identical(other.eventId, _this.eventId) || other.eventId == _this.eventId)&&(identical(other.gameId, _this.gameId) || other.gameId == _this.gameId)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.timestamp, _this.timestamp) || other.timestamp == _this.timestamp)&&const DeepCollectionEquality().equals(other.data, _this.data));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as LobbyEventDto;
+  return Object.hash(runtimeType,_this.eventId,_this.gameId,_this.type,_this.timestamp,const DeepCollectionEquality().hash(_this.data));
+}
+
+@override
+String toString() {
+  final _this = this as LobbyEventDto;
+  return 'LobbyEventDto(eventId: ${_this.eventId}, gameId: ${_this.gameId}, type: ${_this.type}, timestamp: ${_this.timestamp}, data: ${_this.data})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $LobbyEventDtoCopyWith<$Res> {
-  factory $LobbyEventDtoCopyWith(
-    LobbyEventDto value,
-    $Res Function(LobbyEventDto) then,
-  ) = _$LobbyEventDtoCopyWithImpl<$Res, LobbyEventDto>;
-  @useResult
-  $Res call({
-    String eventId,
-    int gameId,
-    String type,
-    String timestamp,
-    Map<String, dynamic> data,
-  });
-}
+abstract mixin class $LobbyEventDtoCopyWith<$Res>  {
+  factory $LobbyEventDtoCopyWith(LobbyEventDto value, $Res Function(LobbyEventDto) _then) = _$LobbyEventDtoCopyWithImpl;
+@useResult
+$Res call({
+ String eventId, int gameId, String type, String timestamp, Map<String, dynamic> data
+});
 
+
+
+
+}
 /// @nodoc
-class _$LobbyEventDtoCopyWithImpl<$Res, $Val extends LobbyEventDto>
+class _$LobbyEventDtoCopyWithImpl<$Res>
     implements $LobbyEventDtoCopyWith<$Res> {
-  _$LobbyEventDtoCopyWithImpl(this._value, this._then);
+  _$LobbyEventDtoCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final LobbyEventDto _self;
+  final $Res Function(LobbyEventDto) _then;
 
-  /// Create a copy of LobbyEventDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? eventId = null,
-    Object? gameId = null,
-    Object? type = null,
-    Object? timestamp = null,
-    Object? data = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            eventId: null == eventId
-                ? _value.eventId
-                : eventId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            gameId: null == gameId
-                ? _value.gameId
-                : gameId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            type: null == type
-                ? _value.type
-                : type // ignore: cast_nullable_to_non_nullable
-                      as String,
-            timestamp: null == timestamp
-                ? _value.timestamp
-                : timestamp // ignore: cast_nullable_to_non_nullable
-                      as String,
-            data: null == data
-                ? _value.data
-                : data // ignore: cast_nullable_to_non_nullable
-                      as Map<String, dynamic>,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of LobbyEventDto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? eventId = null,Object? gameId = null,Object? type = null,Object? timestamp = null,Object? data = null,}) {
+  return _then(LobbyEventDto(
+eventId: null == eventId ? _self.eventId : eventId // ignore: cast_nullable_to_non_nullable
+as String,gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
+as int,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
+as String,data: null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>,
+  ));
 }
 
-/// @nodoc
-abstract class _$$LobbyEventDtoImplCopyWith<$Res>
-    implements $LobbyEventDtoCopyWith<$Res> {
-  factory _$$LobbyEventDtoImplCopyWith(
-    _$LobbyEventDtoImpl value,
-    $Res Function(_$LobbyEventDtoImpl) then,
-  ) = __$$LobbyEventDtoImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String eventId,
-    int gameId,
-    String type,
-    String timestamp,
-    Map<String, dynamic> data,
-  });
 }
 
-/// @nodoc
-class __$$LobbyEventDtoImplCopyWithImpl<$Res>
-    extends _$LobbyEventDtoCopyWithImpl<$Res, _$LobbyEventDtoImpl>
-    implements _$$LobbyEventDtoImplCopyWith<$Res> {
-  __$$LobbyEventDtoImplCopyWithImpl(
-    _$LobbyEventDtoImpl _value,
-    $Res Function(_$LobbyEventDtoImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of LobbyEventDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? eventId = null,
-    Object? gameId = null,
-    Object? type = null,
-    Object? timestamp = null,
-    Object? data = null,
-  }) {
-    return _then(
-      _$LobbyEventDtoImpl(
-        eventId: null == eventId
-            ? _value.eventId
-            : eventId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        gameId: null == gameId
-            ? _value.gameId
-            : gameId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        type: null == type
-            ? _value.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as String,
-        timestamp: null == timestamp
-            ? _value.timestamp
-            : timestamp // ignore: cast_nullable_to_non_nullable
-                  as String,
-        data: null == data
-            ? _value._data
-            : data // ignore: cast_nullable_to_non_nullable
-                  as Map<String, dynamic>,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [LobbyEventDto].
+extension LobbyEventDtoPatterns on LobbyEventDto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LobbyEventDto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LobbyEventDto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LobbyEventDto value)  $default,){
+final _that = this;
+switch (_that) {
+case _LobbyEventDto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LobbyEventDto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LobbyEventDto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String eventId,  int gameId,  String type,  String timestamp,  Map<String, dynamic> data)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LobbyEventDto() when $default != null:
+return $default(_that.eventId,_that.gameId,_that.type,_that.timestamp,_that.data);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String eventId,  int gameId,  String type,  String timestamp,  Map<String, dynamic> data)  $default,) {final _that = this;
+switch (_that) {
+case _LobbyEventDto():
+return $default(_that.eventId,_that.gameId,_that.type,_that.timestamp,_that.data);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String eventId,  int gameId,  String type,  String timestamp,  Map<String, dynamic> data)?  $default,) {final _that = this;
+switch (_that) {
+case _LobbyEventDto() when $default != null:
+return $default(_that.eventId,_that.gameId,_that.type,_that.timestamp,_that.data);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$LobbyEventDtoImpl implements _LobbyEventDto {
-  const _$LobbyEventDtoImpl({
-    required this.eventId,
-    required this.gameId,
-    required this.type,
-    required this.timestamp,
-    final Map<String, dynamic> data = const {},
-  }) : _data = data;
 
-  factory _$LobbyEventDtoImpl.fromJson(Map<String, dynamic> json) =>
-      _$$LobbyEventDtoImplFromJson(json);
+class _LobbyEventDto implements LobbyEventDto {
+  const _LobbyEventDto({required this.eventId, required this.gameId, required this.type, required this.timestamp,  Map<String, dynamic> data = const {}}): _data = data;
+  factory _LobbyEventDto.fromJson(Map<String, dynamic> json) => _$LobbyEventDtoFromJson(json);
 
-  @override
-  final String eventId;
-  @override
-  final int gameId;
-  @override
-  final String type;
-  @override
-  final String timestamp;
-  final Map<String, dynamic> _data;
-  @override
-  @JsonKey()
-  Map<String, dynamic> get data {
-    if (_data is EqualUnmodifiableMapView) return _data;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(_data);
-  }
+@override final  String eventId;
+@override final  int gameId;
+@override final  String type;
+@override final  String timestamp;
+ final  Map<String, dynamic> _data;
+@override@JsonKey() Map<String, dynamic> get data {
+  if (_data is EqualUnmodifiableMapView) return _data;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_data);
+}
 
-  @override
-  String toString() {
+
+/// Create a copy of LobbyEventDto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LobbyEventDtoCopyWith<_LobbyEventDto> get copyWith => __$LobbyEventDtoCopyWithImpl<_LobbyEventDto>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LobbyEventDtoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LobbyEventDto&&(identical(other.eventId, eventId) || other.eventId == eventId)&&(identical(other.gameId, gameId) || other.gameId == gameId)&&(identical(other.type, type) || other.type == type)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&const DeepCollectionEquality().equals(other.data, _data));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,eventId,gameId,type,timestamp,const DeepCollectionEquality().hash(_data));
+}
+
+@override
+String toString() {
     return 'LobbyEventDto(eventId: $eventId, gameId: $gameId, type: $type, timestamp: $timestamp, data: $data)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LobbyEventDtoImpl &&
-            (identical(other.eventId, eventId) || other.eventId == eventId) &&
-            (identical(other.gameId, gameId) || other.gameId == gameId) &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.timestamp, timestamp) ||
-                other.timestamp == timestamp) &&
-            const DeepCollectionEquality().equals(other._data, _data));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    eventId,
-    gameId,
-    type,
-    timestamp,
-    const DeepCollectionEquality().hash(_data),
-  );
-
-  /// Create a copy of LobbyEventDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LobbyEventDtoImplCopyWith<_$LobbyEventDtoImpl> get copyWith =>
-      __$$LobbyEventDtoImplCopyWithImpl<_$LobbyEventDtoImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LobbyEventDtoImplToJson(this);
-  }
 }
 
-abstract class _LobbyEventDto implements LobbyEventDto {
-  const factory _LobbyEventDto({
-    required final String eventId,
-    required final int gameId,
-    required final String type,
-    required final String timestamp,
-    final Map<String, dynamic> data,
-  }) = _$LobbyEventDtoImpl;
 
-  factory _LobbyEventDto.fromJson(Map<String, dynamic> json) =
-      _$LobbyEventDtoImpl.fromJson;
-
-  @override
-  String get eventId;
-  @override
-  int get gameId;
-  @override
-  String get type;
-  @override
-  String get timestamp;
-  @override
-  Map<String, dynamic> get data;
-
-  /// Create a copy of LobbyEventDto
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$LobbyEventDtoImplCopyWith<_$LobbyEventDtoImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-GameStartData _$GameStartDataFromJson(Map<String, dynamic> json) {
-  return _GameStartData.fromJson(json);
+/// @nodoc
+abstract mixin class _$LobbyEventDtoCopyWith<$Res> implements $LobbyEventDtoCopyWith<$Res> {
+  factory _$LobbyEventDtoCopyWith(_LobbyEventDto value, $Res Function(_LobbyEventDto) _then) = __$LobbyEventDtoCopyWithImpl;
+@override @useResult
+$Res call({
+ String eventId, int gameId, String type, String timestamp, Map<String, dynamic> data
+});
+
+
+
+
 }
+/// @nodoc
+class __$LobbyEventDtoCopyWithImpl<$Res>
+    implements _$LobbyEventDtoCopyWith<$Res> {
+  __$LobbyEventDtoCopyWithImpl(this._self, this._then);
+
+  final _LobbyEventDto _self;
+  final $Res Function(_LobbyEventDto) _then;
+
+/// Create a copy of LobbyEventDto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? eventId = null,Object? gameId = null,Object? type = null,Object? timestamp = null,Object? data = null,}) {
+  return _then(_LobbyEventDto(
+eventId: null == eventId ? _self.eventId : eventId // ignore: cast_nullable_to_non_nullable
+as String,gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
+as int,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
+as String,data: null == data ? _self._data : data // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$GameStartData {
-  String get message => throw _privateConstructorUsedError;
-  String get startTime => throw _privateConstructorUsedError;
+
+ String get message; String get startTime;
+/// Create a copy of GameStartData
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GameStartDataCopyWith<GameStartData> get copyWith => _$GameStartDataCopyWithImpl<GameStartData>(this as GameStartData, _$identity);
 
   /// Serializes this GameStartData to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of GameStartData
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $GameStartDataCopyWith<GameStartData> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as GameStartData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameStartData&&(identical(other.message, _this.message) || other.message == _this.message)&&(identical(other.startTime, _this.startTime) || other.startTime == _this.startTime));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as GameStartData;
+  return Object.hash(runtimeType,_this.message,_this.startTime);
+}
+
+@override
+String toString() {
+  final _this = this as GameStartData;
+  return 'GameStartData(message: ${_this.message}, startTime: ${_this.startTime})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $GameStartDataCopyWith<$Res> {
-  factory $GameStartDataCopyWith(
-    GameStartData value,
-    $Res Function(GameStartData) then,
-  ) = _$GameStartDataCopyWithImpl<$Res, GameStartData>;
-  @useResult
-  $Res call({String message, String startTime});
-}
+abstract mixin class $GameStartDataCopyWith<$Res>  {
+  factory $GameStartDataCopyWith(GameStartData value, $Res Function(GameStartData) _then) = _$GameStartDataCopyWithImpl;
+@useResult
+$Res call({
+ String message, String startTime
+});
 
+
+
+
+}
 /// @nodoc
-class _$GameStartDataCopyWithImpl<$Res, $Val extends GameStartData>
+class _$GameStartDataCopyWithImpl<$Res>
     implements $GameStartDataCopyWith<$Res> {
-  _$GameStartDataCopyWithImpl(this._value, this._then);
+  _$GameStartDataCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final GameStartData _self;
+  final $Res Function(GameStartData) _then;
 
-  /// Create a copy of GameStartData
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? message = null, Object? startTime = null}) {
-    return _then(
-      _value.copyWith(
-            message: null == message
-                ? _value.message
-                : message // ignore: cast_nullable_to_non_nullable
-                      as String,
-            startTime: null == startTime
-                ? _value.startTime
-                : startTime // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of GameStartData
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? message = null,Object? startTime = null,}) {
+  return _then(GameStartData(
+message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,startTime: null == startTime ? _self.startTime : startTime // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$GameStartDataImplCopyWith<$Res>
-    implements $GameStartDataCopyWith<$Res> {
-  factory _$$GameStartDataImplCopyWith(
-    _$GameStartDataImpl value,
-    $Res Function(_$GameStartDataImpl) then,
-  ) = __$$GameStartDataImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String message, String startTime});
 }
 
-/// @nodoc
-class __$$GameStartDataImplCopyWithImpl<$Res>
-    extends _$GameStartDataCopyWithImpl<$Res, _$GameStartDataImpl>
-    implements _$$GameStartDataImplCopyWith<$Res> {
-  __$$GameStartDataImplCopyWithImpl(
-    _$GameStartDataImpl _value,
-    $Res Function(_$GameStartDataImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of GameStartData
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? message = null, Object? startTime = null}) {
-    return _then(
-      _$GameStartDataImpl(
-        message: null == message
-            ? _value.message
-            : message // ignore: cast_nullable_to_non_nullable
-                  as String,
-        startTime: null == startTime
-            ? _value.startTime
-            : startTime // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [GameStartData].
+extension GameStartDataPatterns on GameStartData {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _GameStartData value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _GameStartData() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _GameStartData value)  $default,){
+final _that = this;
+switch (_that) {
+case _GameStartData():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _GameStartData value)?  $default,){
+final _that = this;
+switch (_that) {
+case _GameStartData() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String message,  String startTime)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _GameStartData() when $default != null:
+return $default(_that.message,_that.startTime);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String message,  String startTime)  $default,) {final _that = this;
+switch (_that) {
+case _GameStartData():
+return $default(_that.message,_that.startTime);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String message,  String startTime)?  $default,) {final _that = this;
+switch (_that) {
+case _GameStartData() when $default != null:
+return $default(_that.message,_that.startTime);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$GameStartDataImpl implements _GameStartData {
-  const _$GameStartDataImpl({required this.message, required this.startTime});
 
-  factory _$GameStartDataImpl.fromJson(Map<String, dynamic> json) =>
-      _$$GameStartDataImplFromJson(json);
+class _GameStartData implements GameStartData {
+  const _GameStartData({required this.message, required this.startTime});
+  factory _GameStartData.fromJson(Map<String, dynamic> json) => _$GameStartDataFromJson(json);
 
-  @override
-  final String message;
-  @override
-  final String startTime;
+@override final  String message;
+@override final  String startTime;
 
-  @override
-  String toString() {
+/// Create a copy of GameStartData
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GameStartDataCopyWith<_GameStartData> get copyWith => __$GameStartDataCopyWithImpl<_GameStartData>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$GameStartDataToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameStartData&&(identical(other.message, message) || other.message == message)&&(identical(other.startTime, startTime) || other.startTime == startTime));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,message,startTime);
+}
+
+@override
+String toString() {
     return 'GameStartData(message: $message, startTime: $startTime)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GameStartDataImpl &&
-            (identical(other.message, message) || other.message == message) &&
-            (identical(other.startTime, startTime) ||
-                other.startTime == startTime));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, message, startTime);
-
-  /// Create a copy of GameStartData
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GameStartDataImplCopyWith<_$GameStartDataImpl> get copyWith =>
-      __$$GameStartDataImplCopyWithImpl<_$GameStartDataImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$GameStartDataImplToJson(this);
-  }
 }
 
-abstract class _GameStartData implements GameStartData {
-  const factory _GameStartData({
-    required final String message,
-    required final String startTime,
-  }) = _$GameStartDataImpl;
 
-  factory _GameStartData.fromJson(Map<String, dynamic> json) =
-      _$GameStartDataImpl.fromJson;
-
-  @override
-  String get message;
-  @override
-  String get startTime;
-
-  /// Create a copy of GameStartData
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$GameStartDataImplCopyWith<_$GameStartDataImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-LobbyParticipantInfo _$LobbyParticipantInfoFromJson(Map<String, dynamic> json) {
-  return _LobbyParticipantInfo.fromJson(json);
+/// @nodoc
+abstract mixin class _$GameStartDataCopyWith<$Res> implements $GameStartDataCopyWith<$Res> {
+  factory _$GameStartDataCopyWith(_GameStartData value, $Res Function(_GameStartData) _then) = __$GameStartDataCopyWithImpl;
+@override @useResult
+$Res call({
+ String message, String startTime
+});
+
+
+
+
 }
+/// @nodoc
+class __$GameStartDataCopyWithImpl<$Res>
+    implements _$GameStartDataCopyWith<$Res> {
+  __$GameStartDataCopyWithImpl(this._self, this._then);
+
+  final _GameStartData _self;
+  final $Res Function(_GameStartData) _then;
+
+/// Create a copy of GameStartData
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? message = null,Object? startTime = null,}) {
+  return _then(_GameStartData(
+message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,startTime: null == startTime ? _self.startTime : startTime // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$LobbyParticipantInfo {
-  int get participantId => throw _privateConstructorUsedError;
-  String get nickname => throw _privateConstructorUsedError;
-  String get team => throw _privateConstructorUsedError;
+
+ int get participantId; String get nickname; String get team;
+/// Create a copy of LobbyParticipantInfo
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LobbyParticipantInfoCopyWith<LobbyParticipantInfo> get copyWith => _$LobbyParticipantInfoCopyWithImpl<LobbyParticipantInfo>(this as LobbyParticipantInfo, _$identity);
 
   /// Serializes this LobbyParticipantInfo to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of LobbyParticipantInfo
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $LobbyParticipantInfoCopyWith<LobbyParticipantInfo> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as LobbyParticipantInfo;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LobbyParticipantInfo&&(identical(other.participantId, _this.participantId) || other.participantId == _this.participantId)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname)&&(identical(other.team, _this.team) || other.team == _this.team));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as LobbyParticipantInfo;
+  return Object.hash(runtimeType,_this.participantId,_this.nickname,_this.team);
+}
+
+@override
+String toString() {
+  final _this = this as LobbyParticipantInfo;
+  return 'LobbyParticipantInfo(participantId: ${_this.participantId}, nickname: ${_this.nickname}, team: ${_this.team})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $LobbyParticipantInfoCopyWith<$Res> {
-  factory $LobbyParticipantInfoCopyWith(
-    LobbyParticipantInfo value,
-    $Res Function(LobbyParticipantInfo) then,
-  ) = _$LobbyParticipantInfoCopyWithImpl<$Res, LobbyParticipantInfo>;
-  @useResult
-  $Res call({int participantId, String nickname, String team});
-}
+abstract mixin class $LobbyParticipantInfoCopyWith<$Res>  {
+  factory $LobbyParticipantInfoCopyWith(LobbyParticipantInfo value, $Res Function(LobbyParticipantInfo) _then) = _$LobbyParticipantInfoCopyWithImpl;
+@useResult
+$Res call({
+ int participantId, String nickname, String team
+});
 
+
+
+
+}
 /// @nodoc
-class _$LobbyParticipantInfoCopyWithImpl<
-  $Res,
-  $Val extends LobbyParticipantInfo
->
+class _$LobbyParticipantInfoCopyWithImpl<$Res>
     implements $LobbyParticipantInfoCopyWith<$Res> {
-  _$LobbyParticipantInfoCopyWithImpl(this._value, this._then);
+  _$LobbyParticipantInfoCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final LobbyParticipantInfo _self;
+  final $Res Function(LobbyParticipantInfo) _then;
 
-  /// Create a copy of LobbyParticipantInfo
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? participantId = null,
-    Object? nickname = null,
-    Object? team = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            participantId: null == participantId
-                ? _value.participantId
-                : participantId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            nickname: null == nickname
-                ? _value.nickname
-                : nickname // ignore: cast_nullable_to_non_nullable
-                      as String,
-            team: null == team
-                ? _value.team
-                : team // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of LobbyParticipantInfo
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? participantId = null,Object? nickname = null,Object? team = null,}) {
+  return _then(LobbyParticipantInfo(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$LobbyParticipantInfoImplCopyWith<$Res>
-    implements $LobbyParticipantInfoCopyWith<$Res> {
-  factory _$$LobbyParticipantInfoImplCopyWith(
-    _$LobbyParticipantInfoImpl value,
-    $Res Function(_$LobbyParticipantInfoImpl) then,
-  ) = __$$LobbyParticipantInfoImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int participantId, String nickname, String team});
 }
 
-/// @nodoc
-class __$$LobbyParticipantInfoImplCopyWithImpl<$Res>
-    extends _$LobbyParticipantInfoCopyWithImpl<$Res, _$LobbyParticipantInfoImpl>
-    implements _$$LobbyParticipantInfoImplCopyWith<$Res> {
-  __$$LobbyParticipantInfoImplCopyWithImpl(
-    _$LobbyParticipantInfoImpl _value,
-    $Res Function(_$LobbyParticipantInfoImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of LobbyParticipantInfo
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? participantId = null,
-    Object? nickname = null,
-    Object? team = null,
-  }) {
-    return _then(
-      _$LobbyParticipantInfoImpl(
-        participantId: null == participantId
-            ? _value.participantId
-            : participantId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        nickname: null == nickname
-            ? _value.nickname
-            : nickname // ignore: cast_nullable_to_non_nullable
-                  as String,
-        team: null == team
-            ? _value.team
-            : team // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [LobbyParticipantInfo].
+extension LobbyParticipantInfoPatterns on LobbyParticipantInfo {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LobbyParticipantInfo value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LobbyParticipantInfo() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LobbyParticipantInfo value)  $default,){
+final _that = this;
+switch (_that) {
+case _LobbyParticipantInfo():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LobbyParticipantInfo value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LobbyParticipantInfo() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int participantId,  String nickname,  String team)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LobbyParticipantInfo() when $default != null:
+return $default(_that.participantId,_that.nickname,_that.team);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int participantId,  String nickname,  String team)  $default,) {final _that = this;
+switch (_that) {
+case _LobbyParticipantInfo():
+return $default(_that.participantId,_that.nickname,_that.team);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int participantId,  String nickname,  String team)?  $default,) {final _that = this;
+switch (_that) {
+case _LobbyParticipantInfo() when $default != null:
+return $default(_that.participantId,_that.nickname,_that.team);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$LobbyParticipantInfoImpl implements _LobbyParticipantInfo {
-  const _$LobbyParticipantInfoImpl({
-    required this.participantId,
-    required this.nickname,
-    required this.team,
-  });
 
-  factory _$LobbyParticipantInfoImpl.fromJson(Map<String, dynamic> json) =>
-      _$$LobbyParticipantInfoImplFromJson(json);
+class _LobbyParticipantInfo implements LobbyParticipantInfo {
+  const _LobbyParticipantInfo({required this.participantId, required this.nickname, required this.team});
+  factory _LobbyParticipantInfo.fromJson(Map<String, dynamic> json) => _$LobbyParticipantInfoFromJson(json);
 
-  @override
-  final int participantId;
-  @override
-  final String nickname;
-  @override
-  final String team;
+@override final  int participantId;
+@override final  String nickname;
+@override final  String team;
 
-  @override
-  String toString() {
+/// Create a copy of LobbyParticipantInfo
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LobbyParticipantInfoCopyWith<_LobbyParticipantInfo> get copyWith => __$LobbyParticipantInfoCopyWithImpl<_LobbyParticipantInfo>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LobbyParticipantInfoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LobbyParticipantInfo&&(identical(other.participantId, participantId) || other.participantId == participantId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.team, team) || other.team == team));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,participantId,nickname,team);
+}
+
+@override
+String toString() {
     return 'LobbyParticipantInfo(participantId: $participantId, nickname: $nickname, team: $team)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LobbyParticipantInfoImpl &&
-            (identical(other.participantId, participantId) ||
-                other.participantId == participantId) &&
-            (identical(other.nickname, nickname) ||
-                other.nickname == nickname) &&
-            (identical(other.team, team) || other.team == team));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, participantId, nickname, team);
-
-  /// Create a copy of LobbyParticipantInfo
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LobbyParticipantInfoImplCopyWith<_$LobbyParticipantInfoImpl>
-  get copyWith =>
-      __$$LobbyParticipantInfoImplCopyWithImpl<_$LobbyParticipantInfoImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LobbyParticipantInfoImplToJson(this);
-  }
 }
 
-abstract class _LobbyParticipantInfo implements LobbyParticipantInfo {
-  const factory _LobbyParticipantInfo({
-    required final int participantId,
-    required final String nickname,
-    required final String team,
-  }) = _$LobbyParticipantInfoImpl;
 
-  factory _LobbyParticipantInfo.fromJson(Map<String, dynamic> json) =
-      _$LobbyParticipantInfoImpl.fromJson;
-
-  @override
-  int get participantId;
-  @override
-  String get nickname;
-  @override
-  String get team;
-
-  /// Create a copy of LobbyParticipantInfo
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$LobbyParticipantInfoImplCopyWith<_$LobbyParticipantInfoImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$LobbyParticipantInfoCopyWith<$Res> implements $LobbyParticipantInfoCopyWith<$Res> {
+  factory _$LobbyParticipantInfoCopyWith(_LobbyParticipantInfo value, $Res Function(_LobbyParticipantInfo) _then) = __$LobbyParticipantInfoCopyWithImpl;
+@override @useResult
+$Res call({
+ int participantId, String nickname, String team
+});
+
+
+
+
+}
+/// @nodoc
+class __$LobbyParticipantInfoCopyWithImpl<$Res>
+    implements _$LobbyParticipantInfoCopyWith<$Res> {
+  __$LobbyParticipantInfoCopyWithImpl(this._self, this._then);
+
+  final _LobbyParticipantInfo _self;
+  final $Res Function(_LobbyParticipantInfo) _then;
+
+/// Create a copy of LobbyParticipantInfo
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? participantId = null,Object? nickname = null,Object? team = null,}) {
+  return _then(_LobbyParticipantInfo(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

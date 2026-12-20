@@ -33,9 +33,7 @@ void main() {
         );
       final c = _container(repo);
 
-      final s = await c.read(
-        communityChatMembersNotifierProvider(_postId).future,
-      );
+      final s = await c.read(communityChatMembersProvider(_postId).future);
 
       expect(s.notificationEnabled, isFalse);
     });
@@ -43,15 +41,15 @@ void main() {
     test('flips_notification_and_saves_it', () async {
       final repo = FakeCommunityChatRepository();
       final c = _container(repo);
-      await c.read(communityChatMembersNotifierProvider(_postId).future);
+      await c.read(communityChatMembersProvider(_postId).future);
 
       await c
-          .read(communityChatMembersNotifierProvider(_postId).notifier)
+          .read(communityChatMembersProvider(_postId).notifier)
           .toggleNotification();
 
       expect(
         c
-            .read(communityChatMembersNotifierProvider(_postId))
+            .read(communityChatMembersProvider(_postId))
             .requireValue
             .notificationEnabled,
         isFalse,
@@ -62,7 +60,7 @@ void main() {
     test('replaces_members_with_the_server_list_after_kick', () async {
       final repo = FakeCommunityChatRepository()..members = _twoMembers;
       final c = _container(repo);
-      await c.read(communityChatMembersNotifierProvider(_postId).future);
+      await c.read(communityChatMembersProvider(_postId).future);
       // 강퇴 뒤 서버가 돌려줄 목록 — 앱이 로컬에서 지우는 게 아니라 다시 받는다.
       repo.members = const CommunityChatMembersEntity(
         members: [
@@ -70,13 +68,11 @@ void main() {
         ],
       );
 
-      await c
-          .read(communityChatMembersNotifierProvider(_postId).notifier)
-          .kick(2);
+      await c.read(communityChatMembersProvider(_postId).notifier).kick(2);
 
       expect(
         c
-            .read(communityChatMembersNotifierProvider(_postId))
+            .read(communityChatMembersProvider(_postId))
             .requireValue
             .members
             .map((m) => m.userId),
@@ -93,18 +89,15 @@ void main() {
           messageKey: 'errorCodeForbiddenNotChatHost',
         );
       final c = _container(repo);
-      await c.read(communityChatMembersNotifierProvider(_postId).future);
+      await c.read(communityChatMembersProvider(_postId).future);
 
       await expectLater(
-        c.read(communityChatMembersNotifierProvider(_postId).notifier).kick(2),
+        c.read(communityChatMembersProvider(_postId).notifier).kick(2),
         throwsA(isA<AppException>()),
       );
 
       expect(
-        c
-            .read(communityChatMembersNotifierProvider(_postId))
-            .requireValue
-            .members,
+        c.read(communityChatMembersProvider(_postId)).requireValue.members,
         hasLength(2),
       );
     });
@@ -116,18 +109,18 @@ void main() {
           messageKey: 'errorTemporaryRetry',
         );
       final c = _container(repo);
-      await c.read(communityChatMembersNotifierProvider(_postId).future);
+      await c.read(communityChatMembersProvider(_postId).future);
 
       await expectLater(
         c
-            .read(communityChatMembersNotifierProvider(_postId).notifier)
+            .read(communityChatMembersProvider(_postId).notifier)
             .toggleNotification(),
         throwsA(isA<AppException>()),
       );
 
       expect(
         c
-            .read(communityChatMembersNotifierProvider(_postId))
+            .read(communityChatMembersProvider(_postId))
             .requireValue
             .notificationEnabled,
         isTrue,

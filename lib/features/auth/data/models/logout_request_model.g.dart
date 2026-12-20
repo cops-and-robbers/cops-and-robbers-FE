@@ -6,10 +6,8 @@ part of 'logout_request_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$LogoutRequestModelImpl _$$LogoutRequestModelImplFromJson(
-  Map<String, dynamic> json,
-) => _$LogoutRequestModelImpl(refreshToken: json['refreshToken'] as String);
+_LogoutRequestModel _$LogoutRequestModelFromJson(Map<String, dynamic> json) =>
+    _LogoutRequestModel(refreshToken: json['refreshToken'] as String);
 
-Map<String, dynamic> _$$LogoutRequestModelImplToJson(
-  _$LogoutRequestModelImpl instance,
-) => <String, dynamic>{'refreshToken': instance.refreshToken};
+Map<String, dynamic> _$LogoutRequestModelToJson(_LogoutRequestModel instance) =>
+    <String, dynamic>{'refreshToken': instance.refreshToken};

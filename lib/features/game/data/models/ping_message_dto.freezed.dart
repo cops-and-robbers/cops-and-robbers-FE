@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ping_message_dto.dart';
@@ -9,666 +9,874 @@ part of 'ping_message_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-PingMessageDto _$PingMessageDtoFromJson(Map<String, dynamic> json) {
-  return _PingMessageDto.fromJson(json);
-}
 
 /// @nodoc
 mixin _$PingMessageDto {
-  String get id => throw _privateConstructorUsedError; // 서버 UUID
-  int get gameId => throw _privateConstructorUsedError;
-  String get pingType =>
-      throw _privateConstructorUsedError; // "FOUND" | "SUSPECT" | "HELP" — String으로 받는다
-  PingLocationDto get location => throw _privateConstructorUsedError;
-  PingSenderDto get pingSender => throw _privateConstructorUsedError;
-  String get timestamp => throw _privateConstructorUsedError;
+
+ String get id; int get gameId; String get pingType; PingLocationDto get location; PingSenderDto get pingSender; String get timestamp;
+/// Create a copy of PingMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PingMessageDtoCopyWith<PingMessageDto> get copyWith => _$PingMessageDtoCopyWithImpl<PingMessageDto>(this as PingMessageDto, _$identity);
 
   /// Serializes this PingMessageDto to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of PingMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $PingMessageDtoCopyWith<PingMessageDto> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PingMessageDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PingMessageDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.gameId, _this.gameId) || other.gameId == _this.gameId)&&(identical(other.pingType, _this.pingType) || other.pingType == _this.pingType)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.pingSender, _this.pingSender) || other.pingSender == _this.pingSender)&&(identical(other.timestamp, _this.timestamp) || other.timestamp == _this.timestamp));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PingMessageDto;
+  return Object.hash(runtimeType,_this.id,_this.gameId,_this.pingType,_this.location,_this.pingSender,_this.timestamp);
+}
+
+@override
+String toString() {
+  final _this = this as PingMessageDto;
+  return 'PingMessageDto(id: ${_this.id}, gameId: ${_this.gameId}, pingType: ${_this.pingType}, location: ${_this.location}, pingSender: ${_this.pingSender}, timestamp: ${_this.timestamp})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $PingMessageDtoCopyWith<$Res> {
-  factory $PingMessageDtoCopyWith(
-    PingMessageDto value,
-    $Res Function(PingMessageDto) then,
-  ) = _$PingMessageDtoCopyWithImpl<$Res, PingMessageDto>;
-  @useResult
-  $Res call({
-    String id,
-    int gameId,
-    String pingType,
-    PingLocationDto location,
-    PingSenderDto pingSender,
-    String timestamp,
-  });
+abstract mixin class $PingMessageDtoCopyWith<$Res>  {
+  factory $PingMessageDtoCopyWith(PingMessageDto value, $Res Function(PingMessageDto) _then) = _$PingMessageDtoCopyWithImpl;
+@useResult
+$Res call({
+ String id, int gameId, String pingType, PingLocationDto location, PingSenderDto pingSender, String timestamp
+});
 
-  $PingLocationDtoCopyWith<$Res> get location;
-  $PingSenderDtoCopyWith<$Res> get pingSender;
+
+$PingLocationDtoCopyWith<$Res> get location;$PingSenderDtoCopyWith<$Res> get pingSender;
+
 }
-
 /// @nodoc
-class _$PingMessageDtoCopyWithImpl<$Res, $Val extends PingMessageDto>
+class _$PingMessageDtoCopyWithImpl<$Res>
     implements $PingMessageDtoCopyWith<$Res> {
-  _$PingMessageDtoCopyWithImpl(this._value, this._then);
+  _$PingMessageDtoCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final PingMessageDto _self;
+  final $Res Function(PingMessageDto) _then;
 
-  /// Create a copy of PingMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? gameId = null,
-    Object? pingType = null,
-    Object? location = null,
-    Object? pingSender = null,
-    Object? timestamp = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            gameId: null == gameId
-                ? _value.gameId
-                : gameId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            pingType: null == pingType
-                ? _value.pingType
-                : pingType // ignore: cast_nullable_to_non_nullable
-                      as String,
-            location: null == location
-                ? _value.location
-                : location // ignore: cast_nullable_to_non_nullable
-                      as PingLocationDto,
-            pingSender: null == pingSender
-                ? _value.pingSender
-                : pingSender // ignore: cast_nullable_to_non_nullable
-                      as PingSenderDto,
-            timestamp: null == timestamp
-                ? _value.timestamp
-                : timestamp // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of PingMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PingLocationDtoCopyWith<$Res> get location {
-    return $PingLocationDtoCopyWith<$Res>(_value.location, (value) {
-      return _then(_value.copyWith(location: value) as $Val);
-    });
-  }
-
-  /// Create a copy of PingMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PingSenderDtoCopyWith<$Res> get pingSender {
-    return $PingSenderDtoCopyWith<$Res>(_value.pingSender, (value) {
-      return _then(_value.copyWith(pingSender: value) as $Val);
-    });
-  }
+/// Create a copy of PingMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gameId = null,Object? pingType = null,Object? location = null,Object? pingSender = null,Object? timestamp = null,}) {
+  return _then(PingMessageDto(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
+as int,pingType: null == pingType ? _self.pingType : pingType // ignore: cast_nullable_to_non_nullable
+as String,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as PingLocationDto,pingSender: null == pingSender ? _self.pingSender : pingSender // ignore: cast_nullable_to_non_nullable
+as PingSenderDto,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
-
-/// @nodoc
-abstract class _$$PingMessageDtoImplCopyWith<$Res>
-    implements $PingMessageDtoCopyWith<$Res> {
-  factory _$$PingMessageDtoImplCopyWith(
-    _$PingMessageDtoImpl value,
-    $Res Function(_$PingMessageDtoImpl) then,
-  ) = __$$PingMessageDtoImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String id,
-    int gameId,
-    String pingType,
-    PingLocationDto location,
-    PingSenderDto pingSender,
-    String timestamp,
+/// Create a copy of PingMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PingLocationDtoCopyWith<$Res> get location {
+  
+  return $PingLocationDtoCopyWith<$Res>(_self.location, (value) {
+    return _then(_self.copyWith(location: value));
   });
-
-  @override
-  $PingLocationDtoCopyWith<$Res> get location;
-  @override
-  $PingSenderDtoCopyWith<$Res> get pingSender;
+}/// Create a copy of PingMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PingSenderDtoCopyWith<$Res> get pingSender {
+  
+  return $PingSenderDtoCopyWith<$Res>(_self.pingSender, (value) {
+    return _then(_self.copyWith(pingSender: value));
+  });
+}
 }
 
-/// @nodoc
-class __$$PingMessageDtoImplCopyWithImpl<$Res>
-    extends _$PingMessageDtoCopyWithImpl<$Res, _$PingMessageDtoImpl>
-    implements _$$PingMessageDtoImplCopyWith<$Res> {
-  __$$PingMessageDtoImplCopyWithImpl(
-    _$PingMessageDtoImpl _value,
-    $Res Function(_$PingMessageDtoImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of PingMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? gameId = null,
-    Object? pingType = null,
-    Object? location = null,
-    Object? pingSender = null,
-    Object? timestamp = null,
-  }) {
-    return _then(
-      _$PingMessageDtoImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        gameId: null == gameId
-            ? _value.gameId
-            : gameId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        pingType: null == pingType
-            ? _value.pingType
-            : pingType // ignore: cast_nullable_to_non_nullable
-                  as String,
-        location: null == location
-            ? _value.location
-            : location // ignore: cast_nullable_to_non_nullable
-                  as PingLocationDto,
-        pingSender: null == pingSender
-            ? _value.pingSender
-            : pingSender // ignore: cast_nullable_to_non_nullable
-                  as PingSenderDto,
-        timestamp: null == timestamp
-            ? _value.timestamp
-            : timestamp // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [PingMessageDto].
+extension PingMessageDtoPatterns on PingMessageDto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PingMessageDto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PingMessageDto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PingMessageDto value)  $default,){
+final _that = this;
+switch (_that) {
+case _PingMessageDto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PingMessageDto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PingMessageDto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int gameId,  String pingType,  PingLocationDto location,  PingSenderDto pingSender,  String timestamp)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PingMessageDto() when $default != null:
+return $default(_that.id,_that.gameId,_that.pingType,_that.location,_that.pingSender,_that.timestamp);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int gameId,  String pingType,  PingLocationDto location,  PingSenderDto pingSender,  String timestamp)  $default,) {final _that = this;
+switch (_that) {
+case _PingMessageDto():
+return $default(_that.id,_that.gameId,_that.pingType,_that.location,_that.pingSender,_that.timestamp);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int gameId,  String pingType,  PingLocationDto location,  PingSenderDto pingSender,  String timestamp)?  $default,) {final _that = this;
+switch (_that) {
+case _PingMessageDto() when $default != null:
+return $default(_that.id,_that.gameId,_that.pingType,_that.location,_that.pingSender,_that.timestamp);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$PingMessageDtoImpl implements _PingMessageDto {
-  const _$PingMessageDtoImpl({
-    required this.id,
-    required this.gameId,
-    required this.pingType,
-    required this.location,
-    required this.pingSender,
-    required this.timestamp,
-  });
 
-  factory _$PingMessageDtoImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PingMessageDtoImplFromJson(json);
+class _PingMessageDto implements PingMessageDto {
+  const _PingMessageDto({required this.id, required this.gameId, required this.pingType, required this.location, required this.pingSender, required this.timestamp});
+  factory _PingMessageDto.fromJson(Map<String, dynamic> json) => _$PingMessageDtoFromJson(json);
 
-  @override
-  final String id;
-  // 서버 UUID
-  @override
-  final int gameId;
-  @override
-  final String pingType;
-  // "FOUND" | "SUSPECT" | "HELP" — String으로 받는다
-  @override
-  final PingLocationDto location;
-  @override
-  final PingSenderDto pingSender;
-  @override
-  final String timestamp;
+@override final  String id;
+@override final  int gameId;
+@override final  String pingType;
+@override final  PingLocationDto location;
+@override final  PingSenderDto pingSender;
+@override final  String timestamp;
 
-  @override
-  String toString() {
+/// Create a copy of PingMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PingMessageDtoCopyWith<_PingMessageDto> get copyWith => __$PingMessageDtoCopyWithImpl<_PingMessageDto>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PingMessageDtoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PingMessageDto&&(identical(other.id, id) || other.id == id)&&(identical(other.gameId, gameId) || other.gameId == gameId)&&(identical(other.pingType, pingType) || other.pingType == pingType)&&(identical(other.location, location) || other.location == location)&&(identical(other.pingSender, pingSender) || other.pingSender == pingSender)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,gameId,pingType,location,pingSender,timestamp);
+}
+
+@override
+String toString() {
     return 'PingMessageDto(id: $id, gameId: $gameId, pingType: $pingType, location: $location, pingSender: $pingSender, timestamp: $timestamp)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PingMessageDtoImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.gameId, gameId) || other.gameId == gameId) &&
-            (identical(other.pingType, pingType) ||
-                other.pingType == pingType) &&
-            (identical(other.location, location) ||
-                other.location == location) &&
-            (identical(other.pingSender, pingSender) ||
-                other.pingSender == pingSender) &&
-            (identical(other.timestamp, timestamp) ||
-                other.timestamp == timestamp));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    gameId,
-    pingType,
-    location,
-    pingSender,
-    timestamp,
-  );
-
-  /// Create a copy of PingMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PingMessageDtoImplCopyWith<_$PingMessageDtoImpl> get copyWith =>
-      __$$PingMessageDtoImplCopyWithImpl<_$PingMessageDtoImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PingMessageDtoImplToJson(this);
-  }
 }
 
-abstract class _PingMessageDto implements PingMessageDto {
-  const factory _PingMessageDto({
-    required final String id,
-    required final int gameId,
-    required final String pingType,
-    required final PingLocationDto location,
-    required final PingSenderDto pingSender,
-    required final String timestamp,
-  }) = _$PingMessageDtoImpl;
 
-  factory _PingMessageDto.fromJson(Map<String, dynamic> json) =
-      _$PingMessageDtoImpl.fromJson;
-
-  @override
-  String get id; // 서버 UUID
-  @override
-  int get gameId;
-  @override
-  String get pingType; // "FOUND" | "SUSPECT" | "HELP" — String으로 받는다
-  @override
-  PingLocationDto get location;
-  @override
-  PingSenderDto get pingSender;
-  @override
-  String get timestamp;
-
-  /// Create a copy of PingMessageDto
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PingMessageDtoImplCopyWith<_$PingMessageDtoImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-PingLocationDto _$PingLocationDtoFromJson(Map<String, dynamic> json) {
-  return _PingLocationDto.fromJson(json);
+/// @nodoc
+abstract mixin class _$PingMessageDtoCopyWith<$Res> implements $PingMessageDtoCopyWith<$Res> {
+  factory _$PingMessageDtoCopyWith(_PingMessageDto value, $Res Function(_PingMessageDto) _then) = __$PingMessageDtoCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, int gameId, String pingType, PingLocationDto location, PingSenderDto pingSender, String timestamp
+});
+
+
+@override $PingLocationDtoCopyWith<$Res> get location;@override $PingSenderDtoCopyWith<$Res> get pingSender;
+
 }
+/// @nodoc
+class __$PingMessageDtoCopyWithImpl<$Res>
+    implements _$PingMessageDtoCopyWith<$Res> {
+  __$PingMessageDtoCopyWithImpl(this._self, this._then);
+
+  final _PingMessageDto _self;
+  final $Res Function(_PingMessageDto) _then;
+
+/// Create a copy of PingMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gameId = null,Object? pingType = null,Object? location = null,Object? pingSender = null,Object? timestamp = null,}) {
+  return _then(_PingMessageDto(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
+as int,pingType: null == pingType ? _self.pingType : pingType // ignore: cast_nullable_to_non_nullable
+as String,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as PingLocationDto,pingSender: null == pingSender ? _self.pingSender : pingSender // ignore: cast_nullable_to_non_nullable
+as PingSenderDto,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+/// Create a copy of PingMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PingLocationDtoCopyWith<$Res> get location {
+  
+  return $PingLocationDtoCopyWith<$Res>(_self.location, (value) {
+    return _then(_self.copyWith(location: value));
+  });
+}/// Create a copy of PingMessageDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PingSenderDtoCopyWith<$Res> get pingSender {
+  
+  return $PingSenderDtoCopyWith<$Res>(_self.pingSender, (value) {
+    return _then(_self.copyWith(pingSender: value));
+  });
+}
+}
+
 
 /// @nodoc
 mixin _$PingLocationDto {
-  double get latitude => throw _privateConstructorUsedError;
-  double get longitude => throw _privateConstructorUsedError;
+
+ double get latitude; double get longitude;
+/// Create a copy of PingLocationDto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PingLocationDtoCopyWith<PingLocationDto> get copyWith => _$PingLocationDtoCopyWithImpl<PingLocationDto>(this as PingLocationDto, _$identity);
 
   /// Serializes this PingLocationDto to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of PingLocationDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $PingLocationDtoCopyWith<PingLocationDto> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PingLocationDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PingLocationDto&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PingLocationDto;
+  return Object.hash(runtimeType,_this.latitude,_this.longitude);
+}
+
+@override
+String toString() {
+  final _this = this as PingLocationDto;
+  return 'PingLocationDto(latitude: ${_this.latitude}, longitude: ${_this.longitude})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $PingLocationDtoCopyWith<$Res> {
-  factory $PingLocationDtoCopyWith(
-    PingLocationDto value,
-    $Res Function(PingLocationDto) then,
-  ) = _$PingLocationDtoCopyWithImpl<$Res, PingLocationDto>;
-  @useResult
-  $Res call({double latitude, double longitude});
-}
+abstract mixin class $PingLocationDtoCopyWith<$Res>  {
+  factory $PingLocationDtoCopyWith(PingLocationDto value, $Res Function(PingLocationDto) _then) = _$PingLocationDtoCopyWithImpl;
+@useResult
+$Res call({
+ double latitude, double longitude
+});
 
+
+
+
+}
 /// @nodoc
-class _$PingLocationDtoCopyWithImpl<$Res, $Val extends PingLocationDto>
+class _$PingLocationDtoCopyWithImpl<$Res>
     implements $PingLocationDtoCopyWith<$Res> {
-  _$PingLocationDtoCopyWithImpl(this._value, this._then);
+  _$PingLocationDtoCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final PingLocationDto _self;
+  final $Res Function(PingLocationDto) _then;
 
-  /// Create a copy of PingLocationDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? latitude = null, Object? longitude = null}) {
-    return _then(
-      _value.copyWith(
-            latitude: null == latitude
-                ? _value.latitude
-                : latitude // ignore: cast_nullable_to_non_nullable
-                      as double,
-            longitude: null == longitude
-                ? _value.longitude
-                : longitude // ignore: cast_nullable_to_non_nullable
-                      as double,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of PingLocationDto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? latitude = null,Object? longitude = null,}) {
+  return _then(PingLocationDto(
+latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
 }
 
-/// @nodoc
-abstract class _$$PingLocationDtoImplCopyWith<$Res>
-    implements $PingLocationDtoCopyWith<$Res> {
-  factory _$$PingLocationDtoImplCopyWith(
-    _$PingLocationDtoImpl value,
-    $Res Function(_$PingLocationDtoImpl) then,
-  ) = __$$PingLocationDtoImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({double latitude, double longitude});
 }
 
-/// @nodoc
-class __$$PingLocationDtoImplCopyWithImpl<$Res>
-    extends _$PingLocationDtoCopyWithImpl<$Res, _$PingLocationDtoImpl>
-    implements _$$PingLocationDtoImplCopyWith<$Res> {
-  __$$PingLocationDtoImplCopyWithImpl(
-    _$PingLocationDtoImpl _value,
-    $Res Function(_$PingLocationDtoImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of PingLocationDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? latitude = null, Object? longitude = null}) {
-    return _then(
-      _$PingLocationDtoImpl(
-        latitude: null == latitude
-            ? _value.latitude
-            : latitude // ignore: cast_nullable_to_non_nullable
-                  as double,
-        longitude: null == longitude
-            ? _value.longitude
-            : longitude // ignore: cast_nullable_to_non_nullable
-                  as double,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [PingLocationDto].
+extension PingLocationDtoPatterns on PingLocationDto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PingLocationDto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PingLocationDto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PingLocationDto value)  $default,){
+final _that = this;
+switch (_that) {
+case _PingLocationDto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PingLocationDto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PingLocationDto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double latitude,  double longitude)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PingLocationDto() when $default != null:
+return $default(_that.latitude,_that.longitude);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double latitude,  double longitude)  $default,) {final _that = this;
+switch (_that) {
+case _PingLocationDto():
+return $default(_that.latitude,_that.longitude);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double latitude,  double longitude)?  $default,) {final _that = this;
+switch (_that) {
+case _PingLocationDto() when $default != null:
+return $default(_that.latitude,_that.longitude);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$PingLocationDtoImpl implements _PingLocationDto {
-  const _$PingLocationDtoImpl({
-    required this.latitude,
-    required this.longitude,
-  });
 
-  factory _$PingLocationDtoImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PingLocationDtoImplFromJson(json);
+class _PingLocationDto implements PingLocationDto {
+  const _PingLocationDto({required this.latitude, required this.longitude});
+  factory _PingLocationDto.fromJson(Map<String, dynamic> json) => _$PingLocationDtoFromJson(json);
 
-  @override
-  final double latitude;
-  @override
-  final double longitude;
+@override final  double latitude;
+@override final  double longitude;
 
-  @override
-  String toString() {
+/// Create a copy of PingLocationDto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PingLocationDtoCopyWith<_PingLocationDto> get copyWith => __$PingLocationDtoCopyWithImpl<_PingLocationDto>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PingLocationDtoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PingLocationDto&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,latitude,longitude);
+}
+
+@override
+String toString() {
     return 'PingLocationDto(latitude: $latitude, longitude: $longitude)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PingLocationDtoImpl &&
-            (identical(other.latitude, latitude) ||
-                other.latitude == latitude) &&
-            (identical(other.longitude, longitude) ||
-                other.longitude == longitude));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, latitude, longitude);
-
-  /// Create a copy of PingLocationDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PingLocationDtoImplCopyWith<_$PingLocationDtoImpl> get copyWith =>
-      __$$PingLocationDtoImplCopyWithImpl<_$PingLocationDtoImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PingLocationDtoImplToJson(this);
-  }
 }
 
-abstract class _PingLocationDto implements PingLocationDto {
-  const factory _PingLocationDto({
-    required final double latitude,
-    required final double longitude,
-  }) = _$PingLocationDtoImpl;
 
-  factory _PingLocationDto.fromJson(Map<String, dynamic> json) =
-      _$PingLocationDtoImpl.fromJson;
-
-  @override
-  double get latitude;
-  @override
-  double get longitude;
-
-  /// Create a copy of PingLocationDto
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PingLocationDtoImplCopyWith<_$PingLocationDtoImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-PingSenderDto _$PingSenderDtoFromJson(Map<String, dynamic> json) {
-  return _PingSenderDto.fromJson(json);
+/// @nodoc
+abstract mixin class _$PingLocationDtoCopyWith<$Res> implements $PingLocationDtoCopyWith<$Res> {
+  factory _$PingLocationDtoCopyWith(_PingLocationDto value, $Res Function(_PingLocationDto) _then) = __$PingLocationDtoCopyWithImpl;
+@override @useResult
+$Res call({
+ double latitude, double longitude
+});
+
+
+
+
 }
+/// @nodoc
+class __$PingLocationDtoCopyWithImpl<$Res>
+    implements _$PingLocationDtoCopyWith<$Res> {
+  __$PingLocationDtoCopyWithImpl(this._self, this._then);
+
+  final _PingLocationDto _self;
+  final $Res Function(_PingLocationDto) _then;
+
+/// Create a copy of PingLocationDto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? latitude = null,Object? longitude = null,}) {
+  return _then(_PingLocationDto(
+latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$PingSenderDto {
-  int get participantId => throw _privateConstructorUsedError;
-  String get nickname => throw _privateConstructorUsedError;
+
+ int get participantId; String get nickname;
+/// Create a copy of PingSenderDto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PingSenderDtoCopyWith<PingSenderDto> get copyWith => _$PingSenderDtoCopyWithImpl<PingSenderDto>(this as PingSenderDto, _$identity);
 
   /// Serializes this PingSenderDto to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of PingSenderDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $PingSenderDtoCopyWith<PingSenderDto> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PingSenderDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PingSenderDto&&(identical(other.participantId, _this.participantId) || other.participantId == _this.participantId)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PingSenderDto;
+  return Object.hash(runtimeType,_this.participantId,_this.nickname);
+}
+
+@override
+String toString() {
+  final _this = this as PingSenderDto;
+  return 'PingSenderDto(participantId: ${_this.participantId}, nickname: ${_this.nickname})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $PingSenderDtoCopyWith<$Res> {
-  factory $PingSenderDtoCopyWith(
-    PingSenderDto value,
-    $Res Function(PingSenderDto) then,
-  ) = _$PingSenderDtoCopyWithImpl<$Res, PingSenderDto>;
-  @useResult
-  $Res call({int participantId, String nickname});
-}
+abstract mixin class $PingSenderDtoCopyWith<$Res>  {
+  factory $PingSenderDtoCopyWith(PingSenderDto value, $Res Function(PingSenderDto) _then) = _$PingSenderDtoCopyWithImpl;
+@useResult
+$Res call({
+ int participantId, String nickname
+});
 
+
+
+
+}
 /// @nodoc
-class _$PingSenderDtoCopyWithImpl<$Res, $Val extends PingSenderDto>
+class _$PingSenderDtoCopyWithImpl<$Res>
     implements $PingSenderDtoCopyWith<$Res> {
-  _$PingSenderDtoCopyWithImpl(this._value, this._then);
+  _$PingSenderDtoCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final PingSenderDto _self;
+  final $Res Function(PingSenderDto) _then;
 
-  /// Create a copy of PingSenderDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? participantId = null, Object? nickname = null}) {
-    return _then(
-      _value.copyWith(
-            participantId: null == participantId
-                ? _value.participantId
-                : participantId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            nickname: null == nickname
-                ? _value.nickname
-                : nickname // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of PingSenderDto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? participantId = null,Object? nickname = null,}) {
+  return _then(PingSenderDto(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$PingSenderDtoImplCopyWith<$Res>
-    implements $PingSenderDtoCopyWith<$Res> {
-  factory _$$PingSenderDtoImplCopyWith(
-    _$PingSenderDtoImpl value,
-    $Res Function(_$PingSenderDtoImpl) then,
-  ) = __$$PingSenderDtoImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int participantId, String nickname});
 }
 
-/// @nodoc
-class __$$PingSenderDtoImplCopyWithImpl<$Res>
-    extends _$PingSenderDtoCopyWithImpl<$Res, _$PingSenderDtoImpl>
-    implements _$$PingSenderDtoImplCopyWith<$Res> {
-  __$$PingSenderDtoImplCopyWithImpl(
-    _$PingSenderDtoImpl _value,
-    $Res Function(_$PingSenderDtoImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of PingSenderDto
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? participantId = null, Object? nickname = null}) {
-    return _then(
-      _$PingSenderDtoImpl(
-        participantId: null == participantId
-            ? _value.participantId
-            : participantId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        nickname: null == nickname
-            ? _value.nickname
-            : nickname // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [PingSenderDto].
+extension PingSenderDtoPatterns on PingSenderDto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PingSenderDto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PingSenderDto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PingSenderDto value)  $default,){
+final _that = this;
+switch (_that) {
+case _PingSenderDto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PingSenderDto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PingSenderDto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int participantId,  String nickname)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PingSenderDto() when $default != null:
+return $default(_that.participantId,_that.nickname);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int participantId,  String nickname)  $default,) {final _that = this;
+switch (_that) {
+case _PingSenderDto():
+return $default(_that.participantId,_that.nickname);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int participantId,  String nickname)?  $default,) {final _that = this;
+switch (_that) {
+case _PingSenderDto() when $default != null:
+return $default(_that.participantId,_that.nickname);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$PingSenderDtoImpl implements _PingSenderDto {
-  const _$PingSenderDtoImpl({
-    required this.participantId,
-    required this.nickname,
-  });
 
-  factory _$PingSenderDtoImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PingSenderDtoImplFromJson(json);
+class _PingSenderDto implements PingSenderDto {
+  const _PingSenderDto({required this.participantId, required this.nickname});
+  factory _PingSenderDto.fromJson(Map<String, dynamic> json) => _$PingSenderDtoFromJson(json);
 
-  @override
-  final int participantId;
-  @override
-  final String nickname;
+@override final  int participantId;
+@override final  String nickname;
 
-  @override
-  String toString() {
+/// Create a copy of PingSenderDto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PingSenderDtoCopyWith<_PingSenderDto> get copyWith => __$PingSenderDtoCopyWithImpl<_PingSenderDto>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PingSenderDtoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PingSenderDto&&(identical(other.participantId, participantId) || other.participantId == participantId)&&(identical(other.nickname, nickname) || other.nickname == nickname));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,participantId,nickname);
+}
+
+@override
+String toString() {
     return 'PingSenderDto(participantId: $participantId, nickname: $nickname)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PingSenderDtoImpl &&
-            (identical(other.participantId, participantId) ||
-                other.participantId == participantId) &&
-            (identical(other.nickname, nickname) ||
-                other.nickname == nickname));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, participantId, nickname);
-
-  /// Create a copy of PingSenderDto
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PingSenderDtoImplCopyWith<_$PingSenderDtoImpl> get copyWith =>
-      __$$PingSenderDtoImplCopyWithImpl<_$PingSenderDtoImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PingSenderDtoImplToJson(this);
-  }
 }
 
-abstract class _PingSenderDto implements PingSenderDto {
-  const factory _PingSenderDto({
-    required final int participantId,
-    required final String nickname,
-  }) = _$PingSenderDtoImpl;
 
-  factory _PingSenderDto.fromJson(Map<String, dynamic> json) =
-      _$PingSenderDtoImpl.fromJson;
-
-  @override
-  int get participantId;
-  @override
-  String get nickname;
-
-  /// Create a copy of PingSenderDto
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PingSenderDtoImplCopyWith<_$PingSenderDtoImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$PingSenderDtoCopyWith<$Res> implements $PingSenderDtoCopyWith<$Res> {
+  factory _$PingSenderDtoCopyWith(_PingSenderDto value, $Res Function(_PingSenderDto) _then) = __$PingSenderDtoCopyWithImpl;
+@override @useResult
+$Res call({
+ int participantId, String nickname
+});
+
+
+
+
+}
+/// @nodoc
+class __$PingSenderDtoCopyWithImpl<$Res>
+    implements _$PingSenderDtoCopyWith<$Res> {
+  __$PingSenderDtoCopyWithImpl(this._self, this._then);
+
+  final _PingSenderDto _self;
+  final $Res Function(_PingSenderDto) _then;
+
+/// Create a copy of PingSenderDto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? participantId = null,Object? nickname = null,}) {
+  return _then(_PingSenderDto(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

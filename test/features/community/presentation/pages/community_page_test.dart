@@ -24,8 +24,10 @@ import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../../community_fakes.dart';
 
 CommunityPostEntity _post(int id) => CommunityPostEntity(
@@ -255,6 +257,7 @@ Widget _wrapRouted(CommunityRepository repo, {int? currentUserId}) {
   final router = _communityRouter();
   addTearDown(router.dispose);
   return ProviderScope(
+    retry: (_, _) => null, // 앱(main.dart)과 같이 자동 재시도를 끈다
     overrides: [
       communityRepositoryProvider.overrideWithValue(repo),
       currentUserIdProvider.overrideWithValue(currentUserId),
@@ -280,8 +283,10 @@ Widget _wrapRouted(CommunityRepository repo, {int? currentUserId}) {
 Widget _wrap(
   CommunityRepository repo, {
   int? currentUserId,
+  Override? countryCode,
   List<Override> overrides = const [],
 }) => ProviderScope(
+  retry: (_, _) => null, // 앱(main.dart)과 같이 자동 재시도를 끈다
   overrides: [
     communityRepositoryProvider.overrideWithValue(repo),
     // 카드의 더보기 메뉴가 로그인 사용자 id를 watch 한다. 덮지 않으면 실제
@@ -289,7 +294,9 @@ Widget _wrap(
     currentUserIdProvider.overrideWithValue(currentUserId),
     // 목록 조회 전에 국가를 정하느라 GPS·권한·벤더를 친다. 덮지 않으면 플랫폼
     // 채널이 응답하지 않아 pumpAndSettle이 영원히 안 끝난다.
-    communityCountryCodeProvider.overrideWith((ref) async => 'KR'),
+    // riverpod 3은 같은 provider를 두 번 덮으면 assert로 막아, 바꿀 땐 countryCode로 넘긴다
+    countryCode ??
+        communityCountryCodeProvider.overrideWith((ref) async => 'KR'),
     ...overrides,
   ],
   child: ScreenUtilInit(
@@ -314,6 +321,7 @@ Future<void> _pumpCommunityPage(
   WidgetTester tester,
   CommunityRepository repo, {
   int? currentUserId,
+  Override? countryCode,
   List<Override> overrides = const [],
 }) async {
   // 기본 뷰포트(800x600)는 실존하지 않는 폰 비율이라 `.h`로 잡은 고정 높이가 줄어
@@ -322,7 +330,12 @@ Future<void> _pumpCommunityPage(
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    _wrap(repo, currentUserId: currentUserId, overrides: overrides),
+    _wrap(
+      repo,
+      currentUserId: currentUserId,
+      countryCode: countryCode,
+      overrides: overrides,
+    ),
   );
   await tester.pumpAndSettle();
 }
@@ -599,11 +612,11 @@ void main() {
               () async => LocationPermission.whileInUse,
             ),
             currentPositionResolverProvider.overrideWithValue(() async => null),
-            communityCountryCodeProvider.overrideWith((ref) async {
-              countryCodeCalls++;
-              return 'KR';
-            }),
           ],
+          countryCode: communityCountryCodeProvider.overrideWith((ref) async {
+            countryCodeCalls++;
+            return 'KR';
+          }),
         );
 
         final callsAfterFirstLoad = countryCodeCalls;

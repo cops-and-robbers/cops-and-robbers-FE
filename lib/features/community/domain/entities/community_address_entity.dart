@@ -8,7 +8,7 @@ part 'community_address_entity.freezed.dart';
 /// 용도로만 쓰고, 글에 실제로 저장되는 건 서버가 다시 계산하는 [region]이다.
 /// [address]는 번지까지 붙어 확인에 쓰이고 전송하지 않는다.
 @freezed
-class CommunityAddressEntity with _$CommunityAddressEntity {
+abstract class CommunityAddressEntity with _$CommunityAddressEntity {
   const factory CommunityAddressEntity({
     /// 동 단위 지역 — `서울특별시 광진구 화양동`. 글에 저장될 값과 같다.
     String? region,

@@ -6,112 +6,277 @@ part of 'user_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// UserRemoteDataSource Provider (Retrofit)
+
+@ProviderFor(userRemoteDataSource)
+final userRemoteDataSourceProvider = UserRemoteDataSourceProvider._();
+
+/// UserRemoteDataSource Provider (Retrofit)
+
+final class UserRemoteDataSourceProvider
+    extends
+        $FunctionalProvider<
+          UserRemoteDataSource,
+          UserRemoteDataSource,
+          UserRemoteDataSource
+        >
+    with $Provider<UserRemoteDataSource> {
+  /// UserRemoteDataSource Provider (Retrofit)
+  UserRemoteDataSourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'userRemoteDataSourceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$userRemoteDataSourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<UserRemoteDataSource> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  UserRemoteDataSource create(Ref ref) {
+    return userRemoteDataSource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(UserRemoteDataSource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<UserRemoteDataSource>(value),
+    );
+  }
+}
+
 String _$userRemoteDataSourceHash() =>
     r'b1fa5886c2738db2132aef83101460191ae7b925';
 
-/// UserRemoteDataSource Provider (Retrofit)
-///
-/// Copied from [userRemoteDataSource].
-@ProviderFor(userRemoteDataSource)
-final userRemoteDataSourceProvider =
-    AutoDisposeProvider<UserRemoteDataSource>.internal(
-      userRemoteDataSource,
-      name: r'userRemoteDataSourceProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$userRemoteDataSourceHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+/// UserRepository Provider
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef UserRemoteDataSourceRef = AutoDisposeProviderRef<UserRemoteDataSource>;
-String _$userRepositoryHash() => r'78606b68c038a0b347d86931701bc33a28996c87';
+@ProviderFor(userRepository)
+final userRepositoryProvider = UserRepositoryProvider._();
 
 /// UserRepository Provider
-///
-/// Copied from [userRepository].
-@ProviderFor(userRepository)
-final userRepositoryProvider = AutoDisposeProvider<UserRepository>.internal(
-  userRepository,
-  name: r'userRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$userRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef UserRepositoryRef = AutoDisposeProviderRef<UserRepository>;
+final class UserRepositoryProvider
+    extends $FunctionalProvider<UserRepository, UserRepository, UserRepository>
+    with $Provider<UserRepository> {
+  /// UserRepository Provider
+  UserRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'userRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$userRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<UserRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  UserRepository create(Ref ref) {
+    return userRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(UserRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<UserRepository>(value),
+    );
+  }
+}
+
+String _$userRepositoryHash() => r'78606b68c038a0b347d86931701bc33a28996c87';
+
+/// 회원 탈퇴 UseCase Provider
+
+@ProviderFor(deleteAccountUseCase)
+final deleteAccountUseCaseProvider = DeleteAccountUseCaseProvider._();
+
+/// 회원 탈퇴 UseCase Provider
+
+final class DeleteAccountUseCaseProvider
+    extends
+        $FunctionalProvider<
+          DeleteAccountUseCase,
+          DeleteAccountUseCase,
+          DeleteAccountUseCase
+        >
+    with $Provider<DeleteAccountUseCase> {
+  /// 회원 탈퇴 UseCase Provider
+  DeleteAccountUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'deleteAccountUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$deleteAccountUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<DeleteAccountUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  DeleteAccountUseCase create(Ref ref) {
+    return deleteAccountUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DeleteAccountUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DeleteAccountUseCase>(value),
+    );
+  }
+}
+
 String _$deleteAccountUseCaseHash() =>
     r'd993a978fb237900e04ca974fcf0341de9ddc008';
 
-/// 회원 탈퇴 UseCase Provider
-///
-/// Copied from [deleteAccountUseCase].
-@ProviderFor(deleteAccountUseCase)
-final deleteAccountUseCaseProvider =
-    AutoDisposeProvider<DeleteAccountUseCase>.internal(
-      deleteAccountUseCase,
-      name: r'deleteAccountUseCaseProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$deleteAccountUseCaseHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef DeleteAccountUseCaseRef = AutoDisposeProviderRef<DeleteAccountUseCase>;
-String _$prepareAccountDeletionUseCaseHash() =>
-    r'442f7cdec22788ebc25672cc596e847966578741';
-
 /// 회원 탈퇴 준비 UseCase Provider
-///
-/// Copied from [prepareAccountDeletionUseCase].
+
 @ProviderFor(prepareAccountDeletionUseCase)
 final prepareAccountDeletionUseCaseProvider =
-    AutoDisposeProvider<PrepareAccountDeletionUseCase>.internal(
-      prepareAccountDeletionUseCase,
-      name: r'prepareAccountDeletionUseCaseProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$prepareAccountDeletionUseCaseHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+    PrepareAccountDeletionUseCaseProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef PrepareAccountDeletionUseCaseRef =
-    AutoDisposeProviderRef<PrepareAccountDeletionUseCase>;
-String _$gamePushNotifierHash() => r'd34c1d27b4ea78fde34fa429e0e725a5b0a9c9ed';
+/// 회원 탈퇴 준비 UseCase Provider
+
+final class PrepareAccountDeletionUseCaseProvider
+    extends
+        $FunctionalProvider<
+          PrepareAccountDeletionUseCase,
+          PrepareAccountDeletionUseCase,
+          PrepareAccountDeletionUseCase
+        >
+    with $Provider<PrepareAccountDeletionUseCase> {
+  /// 회원 탈퇴 준비 UseCase Provider
+  PrepareAccountDeletionUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'prepareAccountDeletionUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$prepareAccountDeletionUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<PrepareAccountDeletionUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  PrepareAccountDeletionUseCase create(Ref ref) {
+    return prepareAccountDeletionUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PrepareAccountDeletionUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PrepareAccountDeletionUseCase>(
+        value,
+      ),
+    );
+  }
+}
+
+String _$prepareAccountDeletionUseCaseHash() =>
+    r'442f7cdec22788ebc25672cc596e847966578741';
 
 /// 게임 푸시 알림 동의 상태 Provider
 ///
 /// build: GET /api/user/agreements/game-push
 /// toggle: PUT /api/user/agreements/game-push (낙관적 업데이트, 실패 시 원복)
-///
-/// Copied from [GamePushNotifier].
-@ProviderFor(GamePushNotifier)
-final gamePushNotifierProvider =
-    AutoDisposeAsyncNotifierProvider<GamePushNotifier, bool>.internal(
-      GamePushNotifier.new,
-      name: r'gamePushNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$gamePushNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-typedef _$GamePushNotifier = AutoDisposeAsyncNotifier<bool>;
-String _$communityPushNotifierHash() =>
-    r'777c4bd3cfe7a1b000eb889af4d09759614f9b88';
+@ProviderFor(GamePushNotifier)
+final gamePushProvider = GamePushNotifierProvider._();
+
+/// 게임 푸시 알림 동의 상태 Provider
+///
+/// build: GET /api/user/agreements/game-push
+/// toggle: PUT /api/user/agreements/game-push (낙관적 업데이트, 실패 시 원복)
+final class GamePushNotifierProvider
+    extends $AsyncNotifierProvider<GamePushNotifier, bool> {
+  /// 게임 푸시 알림 동의 상태 Provider
+  ///
+  /// build: GET /api/user/agreements/game-push
+  /// toggle: PUT /api/user/agreements/game-push (낙관적 업데이트, 실패 시 원복)
+  GamePushNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'gamePushProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$gamePushNotifierHash();
+
+  @$internal
+  @override
+  GamePushNotifier create() => GamePushNotifier();
+}
+
+String _$gamePushNotifierHash() => r'fffb8f7e44d192abbe5c4755a3365e1cd3de947a';
+
+/// 게임 푸시 알림 동의 상태 Provider
+///
+/// build: GET /api/user/agreements/game-push
+/// toggle: PUT /api/user/agreements/game-push (낙관적 업데이트, 실패 시 원복)
+
+abstract class _$GamePushNotifier extends $AsyncNotifier<bool> {
+  FutureOr<bool> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<bool>, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<bool>, bool>,
+              AsyncValue<bool>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
 
 /// 커뮤니티 푸시 알림 동의 상태 Provider
 ///
@@ -120,20 +285,70 @@ String _$communityPushNotifierHash() =>
 ///
 /// 끄면 푸시만 막힌다 — 알림함·게시글별·댓글별 설정은 서버 의미가 독립이라
 /// 이 값으로 그쪽 UI를 비활성화하지 않는다.
-///
-/// Copied from [CommunityPushNotifier].
-@ProviderFor(CommunityPushNotifier)
-final communityPushNotifierProvider =
-    AutoDisposeAsyncNotifierProvider<CommunityPushNotifier, bool>.internal(
-      CommunityPushNotifier.new,
-      name: r'communityPushNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$communityPushNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-typedef _$CommunityPushNotifier = AutoDisposeAsyncNotifier<bool>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+@ProviderFor(CommunityPushNotifier)
+final communityPushProvider = CommunityPushNotifierProvider._();
+
+/// 커뮤니티 푸시 알림 동의 상태 Provider
+///
+/// build: GET /api/user/agreements/community-push
+/// toggle: PUT /api/user/agreements/community-push (낙관적 업데이트, 실패 시 원복)
+///
+/// 끄면 푸시만 막힌다 — 알림함·게시글별·댓글별 설정은 서버 의미가 독립이라
+/// 이 값으로 그쪽 UI를 비활성화하지 않는다.
+final class CommunityPushNotifierProvider
+    extends $AsyncNotifierProvider<CommunityPushNotifier, bool> {
+  /// 커뮤니티 푸시 알림 동의 상태 Provider
+  ///
+  /// build: GET /api/user/agreements/community-push
+  /// toggle: PUT /api/user/agreements/community-push (낙관적 업데이트, 실패 시 원복)
+  ///
+  /// 끄면 푸시만 막힌다 — 알림함·게시글별·댓글별 설정은 서버 의미가 독립이라
+  /// 이 값으로 그쪽 UI를 비활성화하지 않는다.
+  CommunityPushNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'communityPushProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$communityPushNotifierHash();
+
+  @$internal
+  @override
+  CommunityPushNotifier create() => CommunityPushNotifier();
+}
+
+String _$communityPushNotifierHash() =>
+    r'64fe9a0e88050cd9d6a2f8825779cccdb40a06cc';
+
+/// 커뮤니티 푸시 알림 동의 상태 Provider
+///
+/// build: GET /api/user/agreements/community-push
+/// toggle: PUT /api/user/agreements/community-push (낙관적 업데이트, 실패 시 원복)
+///
+/// 끄면 푸시만 막힌다 — 알림함·게시글별·댓글별 설정은 서버 의미가 독립이라
+/// 이 값으로 그쪽 UI를 비활성화하지 않는다.
+
+abstract class _$CommunityPushNotifier extends $AsyncNotifier<bool> {
+  FutureOr<bool> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<bool>, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<bool>, bool>,
+              AsyncValue<bool>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

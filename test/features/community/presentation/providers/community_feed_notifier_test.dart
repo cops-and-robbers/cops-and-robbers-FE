@@ -14,7 +14,9 @@ import 'package:cops_and_robbers/features/auth/presentation/providers/auth_provi
 import 'package:cops_and_robbers/features/community/presentation/providers/community_chat_rooms_provider.dart';
 import 'package:cops_and_robbers/features/community/presentation/providers/community_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../../community_chat_fakes.dart';
 import '../../community_fakes.dart';
 
@@ -306,7 +308,7 @@ void main() {
       final container = _containerWith(repo);
 
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -314,7 +316,7 @@ void main() {
       );
       await container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -324,7 +326,7 @@ void main() {
 
       final state = container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -346,7 +348,7 @@ void main() {
       final container = _containerWith(repo, countryCode: 'JP');
 
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -354,7 +356,7 @@ void main() {
       );
       await container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -385,7 +387,7 @@ void main() {
       addTearDown(container.dispose);
 
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -393,7 +395,7 @@ void main() {
       );
       await container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -414,7 +416,7 @@ void main() {
       final container = _containerWith(repo);
 
       final first = await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -424,7 +426,7 @@ void main() {
 
       await container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -434,7 +436,7 @@ void main() {
 
       final state = container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -451,7 +453,7 @@ void main() {
       final container = _containerWith(repo);
 
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -459,7 +461,7 @@ void main() {
       );
       await container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -480,7 +482,7 @@ void main() {
       final container = _containerWith(repo);
 
       final state = await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.nearby,
           CommunitySortOption.latest,
           null,
@@ -502,21 +504,21 @@ void main() {
       final container = _containerWith(repo);
 
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
         ).future,
       );
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.mine,
           CommunitySortOption.latest,
           null,
         ).future,
       );
       final state = await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -540,7 +542,7 @@ void main() {
       final container = _containerWith(repo);
 
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -548,7 +550,7 @@ void main() {
       );
       final loadMoreDone = container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -557,14 +559,14 @@ void main() {
           .loadMore();
 
       container.invalidate(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
         ),
       );
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -582,7 +584,7 @@ void main() {
 
       final state = container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -600,14 +602,14 @@ void main() {
       final container = _containerWith(repo);
 
       final first = await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
         ).future,
       );
       final second = await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.deadline,
           null,
@@ -634,7 +636,7 @@ void main() {
         });
         final container = _containerWith(repo);
 
-        final provider = communityFeedNotifierProvider(
+        final provider = communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.distance,
           null,
@@ -673,7 +675,7 @@ void main() {
         );
         addTearDown(container.dispose);
 
-        final provider = communityFeedNotifierProvider(
+        final provider = communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.distance,
           null,
@@ -704,7 +706,7 @@ void main() {
       });
       final container = _containerWith(repo);
 
-      final provider = communityFeedNotifierProvider(
+      final provider = communityFeedProvider(
         CommunityScope.all,
         CommunitySortOption.latest,
         '서울',
@@ -718,45 +720,42 @@ void main() {
       expect(state.items.map((e) => e.id), [1, 2]);
     });
 
-    test(
-      'keeps_resolved_country_when_feed_family_is_invalidated_without_listeners',
-      () async {
-        // communityCountryCodeProvider(autoDispose)가 계속 살아 있는 유일한
-        // 근거는 피드 인스턴스가 그것을 watch하며 스스로도 keepAlive되는 것이다.
-        // 피드가 리스너 없이 무효화되면(글 작성·수정·삭제·상태변경이 인자 없는
-        // invalidate를 부른다) 이 근거가 흔들리는지 실측한다.
-        var resolveCount = 0;
-        final repo = _FakeCommunityRepository({
-          null: (items: [_post(1)], next: null),
-        });
-        final container = ProviderContainer(
-          overrides: [
-            communityRepositoryProvider.overrideWithValue(repo),
-            communityCountryCodeProvider.overrideWith((ref) async {
-              resolveCount++;
-              return 'KR';
-            }),
-          ],
-        );
-        addTearDown(container.dispose);
+    test('keeps_resolved_country_when_feed_family_is_invalidated_without_listeners', () async {
+      // communityCountryCodeProvider(autoDispose)가 계속 살아 있는 유일한
+      // 근거는 피드 인스턴스가 그것을 watch하며 스스로도 keepAlive되는 것이다.
+      // 피드가 리스너 없이 무효화되면(글 작성·수정·삭제·상태변경이 인자 없는
+      // invalidate를 부른다) 이 근거가 흔들리는지 실측한다.
+      var resolveCount = 0;
+      final repo = _FakeCommunityRepository({
+        null: (items: [_post(1)], next: null),
+      });
+      final container = ProviderContainer(
+        overrides: [
+          communityRepositoryProvider.overrideWithValue(repo),
+          communityCountryCodeProvider.overrideWith((ref) async {
+            resolveCount++;
+            return 'KR';
+          }),
+        ],
+      );
+      addTearDown(container.dispose);
 
-        final provider = communityFeedNotifierProvider(
-          CommunityScope.all,
-          CommunitySortOption.latest,
-          null,
-        );
-        await container.read(provider.future);
+      final provider = communityFeedProvider(
+        CommunityScope.all,
+        CommunitySortOption.latest,
+        null,
+      );
+      await container.read(provider.future);
 
-        // 화면을 나가 아무도 watch하지 않는 상태에서 글 작성 등이 무효화를 부른다.
-        container.invalidate(communityFeedNotifierProvider);
-        // autoDispose 폐기 검사는 마이크로태스크 단위로 예약된다 — 통과시킨다.
-        await Future<void>.delayed(Duration.zero);
+      // 화면을 나가 아무도 watch하지 않는 상태에서 글 작성 등이 무효화를 부른다.
+      container.invalidate(communityFeedProvider);
+      // autoDispose 폐기 검사는 마이크로태스크 단위로 예약된다 — 통과시킨다.
+      await Future<void>.delayed(Duration.zero);
 
-        await container.read(provider.future);
+      await container.read(provider.future);
 
-        expect(resolveCount, 1);
-      },
-    );
+      expect(resolveCount, 1);
+    });
   });
 
   group('CommunityFeedNotifier 목록 액션', () {
@@ -764,7 +763,7 @@ void main() {
       final repo = _MutatingRepository([_post(1), _post(2)]);
       final container = _containerWith(repo);
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -773,7 +772,7 @@ void main() {
 
       await container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -783,7 +782,7 @@ void main() {
 
       final items = container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -808,7 +807,7 @@ void main() {
       final repo = _MutatingRepository([_post(1), endedPost]);
       final container = _containerWith(repo);
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -817,7 +816,7 @@ void main() {
 
       await container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -827,7 +826,7 @@ void main() {
 
       final items = container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -856,7 +855,7 @@ void main() {
       // 삭제가 아니라 소켓이 갱신한 것이라 이 테스트가 아무것도 지키지 못한다.
       await pumpEventQueue();
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -867,7 +866,7 @@ void main() {
 
       await container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -883,7 +882,7 @@ void main() {
       final repo = _MutatingRepository([_post(1), _post(2), _post(3)]);
       final container = _containerWith(repo);
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -892,7 +891,7 @@ void main() {
 
       await container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -903,7 +902,7 @@ void main() {
       expect(
         container
             .read(
-              communityFeedNotifierProvider(
+              communityFeedProvider(
                 CommunityScope.all,
                 CommunitySortOption.latest,
                 null,
@@ -924,7 +923,7 @@ void main() {
       final repo = _MutatingRepository([_post(1), _post(2)], goneIds: {2});
       final container = _containerWith(repo);
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -934,7 +933,7 @@ void main() {
       await expectLater(
         container
             .read(
-              communityFeedNotifierProvider(
+              communityFeedProvider(
                 CommunityScope.all,
                 CommunitySortOption.latest,
                 null,
@@ -947,7 +946,7 @@ void main() {
       expect(
         container
             .read(
-              communityFeedNotifierProvider(
+              communityFeedProvider(
                 CommunityScope.all,
                 CommunitySortOption.latest,
                 null,
@@ -964,7 +963,7 @@ void main() {
       final repo = _MutatingRepository([_post(1), _post(2)]);
       final container = _containerWith(repo);
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -973,7 +972,7 @@ void main() {
 
       container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -983,7 +982,7 @@ void main() {
 
       final items = container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -1000,14 +999,14 @@ void main() {
       final repo = _MutatingRepository([_post(1), _post(2)]);
       final container = _containerWith(repo);
       final notifier = container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
         ).notifier,
       );
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -1016,7 +1015,7 @@ void main() {
 
       final before = container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -1031,7 +1030,7 @@ void main() {
 
       final after = container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -1063,21 +1062,19 @@ void main() {
       // _syncFeedCard가 읽는 family 키(스코프 all·정렬 latest·keyword null)와
       // 같은 인스턴스를 먼저 살려 둔다.
       await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
         ).future,
       );
-      await container.read(communityDetailNotifierProvider(2).future);
+      await container.read(communityDetailProvider(2).future);
 
-      await container
-          .read(communityDetailNotifierProvider(2).notifier)
-          .toggleLike();
+      await container.read(communityDetailProvider(2).notifier).toggleLike();
 
       final items = container
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               CommunityScope.all,
               CommunitySortOption.latest,
               null,
@@ -1116,26 +1113,24 @@ void main() {
         );
 
         await container.read(
-          communityFeedNotifierProvider(
+          communityFeedProvider(
             CommunityScope.all,
             CommunitySortOption.latest,
             null,
           ).future,
         );
-        await container.read(communityDetailNotifierProvider(2).future);
+        await container.read(communityDetailProvider(2).future);
 
-        await container
-            .read(communityDetailNotifierProvider(2).notifier)
-            .toggleLike();
+        await container.read(communityDetailProvider(2).notifier).toggleLike();
 
         final detailSetting = container
-            .read(communityDetailNotifierProvider(2))
+            .read(communityDetailProvider(2))
             .requireValue
             .post
             .notificationSetting;
         final feedSetting = container
             .read(
-              communityFeedNotifierProvider(
+              communityFeedProvider(
                 CommunityScope.all,
                 CommunitySortOption.latest,
                 null,
@@ -1171,10 +1166,8 @@ void main() {
         );
 
         // 피드는 한 번도 read하지 않는다 — 채팅방에서 상세로 곧장 온 상황.
-        await container.read(communityDetailNotifierProvider(2).future);
-        await container
-            .read(communityDetailNotifierProvider(2).notifier)
-            .toggleLike();
+        await container.read(communityDetailProvider(2).future);
+        await container.read(communityDetailProvider(2).notifier).toggleLike();
         // 가드 없이 .notifier를 읽었다면 build()가 마이크로태스크로 이어지며
         // getPosts()를 나중에 부른다 — 그 잔여 마이크로태스크까지 흘려보낸
         // 뒤에 세야 가드 부재를 놓치지 않는다.
@@ -1200,7 +1193,7 @@ void main() {
         });
         final fake = fakeClock();
         final container = _containerWith(repo, now: fake.clock);
-        final provider = communityFeedNotifierProvider(
+        final provider = communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -1224,7 +1217,7 @@ void main() {
         });
         final fake = fakeClock();
         final container = _containerWith(repo, now: fake.clock);
-        final provider = communityFeedNotifierProvider(
+        final provider = communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -1240,13 +1233,38 @@ void main() {
       },
     );
 
+    // 다른 탭에 3분 넘게 있다가 커뮤니티 탭으로 돌아온 사용자 — 배경 갱신이 도는
+    // 동안 보고 있던 목록이 스피너로 바뀌면 스크롤 위치까지 잃는다.
+    test('keeps_showing_the_list_while_the_background_refresh_runs', () async {
+      final repo = _FakeCommunityRepository({
+        null: (items: [_post(1)], next: null),
+      });
+      final fake = fakeClock();
+      final container = _containerWith(repo, now: fake.clock);
+      final provider = communityFeedProvider(
+        CommunityScope.all,
+        CommunitySortOption.latest,
+        null,
+      );
+      await container.read(provider.future);
+      final seen = <AsyncValue<Object?>>[];
+      container.listen(provider, (_, next) => seen.add(next));
+
+      fake.advance(const Duration(minutes: 3, seconds: 1));
+      await container.read(provider.notifier).refreshIfStale();
+
+      // 갱신 결과는 도착했고(양성 대조), 그 사이 로딩 상태는 한 번도 없었다.
+      expect(seen, isNotEmpty);
+      expect(seen.where((s) => s.isLoading), isEmpty);
+    });
+
     test('refetches_when_exactly_the_stale_window_has_passed', () async {
       final repo = _FakeCommunityRepository({
         null: (items: [_post(1)], next: null),
       });
       final fake = fakeClock();
       final container = _containerWith(repo, now: fake.clock);
-      final provider = communityFeedNotifierProvider(
+      final provider = communityFeedProvider(
         CommunityScope.all,
         CommunitySortOption.latest,
         null,
@@ -1268,7 +1286,7 @@ void main() {
       });
       final fake = fakeClock();
       final container = _containerWith(repo, now: fake.clock);
-      final provider = communityFeedNotifierProvider(
+      final provider = communityFeedProvider(
         CommunityScope.all,
         CommunitySortOption.latest,
         null,
@@ -1294,7 +1312,7 @@ void main() {
       final container = _containerWith(repo, now: fake.clock);
 
       final state = await container.read(
-        communityFeedNotifierProvider(
+        communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,
@@ -1308,7 +1326,7 @@ void main() {
       final repo = _FailingAfterFirstRepository([_post(1)]);
       final fake = fakeClock();
       final container = _containerWith(repo, now: fake.clock);
-      final provider = communityFeedNotifierProvider(
+      final provider = communityFeedProvider(
         CommunityScope.all,
         CommunitySortOption.latest,
         null,
@@ -1336,7 +1354,7 @@ void main() {
         });
         final fake = fakeClock();
         final container = _containerWith(repo, now: fake.clock);
-        final provider = communityFeedNotifierProvider(
+        final provider = communityFeedProvider(
           CommunityScope.all,
           CommunitySortOption.latest,
           null,

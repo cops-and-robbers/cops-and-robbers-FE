@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:cops_and_robbers/core/utils/read_future.dart';
 
 import '../../../../core/constants/game_mode.dart';
 import '../../../../core/i18n/role_names.dart';
@@ -21,6 +22,7 @@ import '../../domain/robber_count.dart';
 import '../helpers/game_over_guard.dart';
 import '../providers/game_event_provider.dart';
 import 'game_action_modal.dart';
+
 import 'package:cops_and_robbers/core/constants/game_team.dart';
 import 'package:cops_and_robbers/core/constants/participant_status.dart';
 
@@ -71,17 +73,17 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
 
   Future<void> _loadParticipants() async {
     if (!mounted) return;
-    if (ref.read(gameEventNotifierProvider).isGameOver) return;
+    if (ref.read(gameEventProvider).isGameOver) return;
 
-    final gameInfo = ref.read(gameParticipantNotifierProvider);
+    final gameInfo = ref.read(gameParticipantProvider);
     if (gameInfo == null) return;
 
     try {
-      final result = await ref.read(
+      final result = await ref.readFuture(
         fetchGameParticipantsProvider(gameInfo.gameId).future,
       );
       if (!mounted) return;
-      if (ref.read(gameEventNotifierProvider).isGameOver) return;
+      if (ref.read(gameEventProvider).isGameOver) return;
       setState(() => _participants = result);
     } catch (e) {
       if (_isGameNotInProgressError(e)) return;
@@ -116,7 +118,7 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
   /// 예전에는 카드 정보의 준비 필드를 수감 표시로 빌려 썼는데, 준비 상태가 없어지며(#661)
   /// 같은 판정을 여기서 직접 한다.
   bool _isRobberJailedNow(int participantId) {
-    final gameEventState = ref.read(gameEventNotifierProvider);
+    final gameEventState = ref.read(gameEventProvider);
     final robber = _participants?.robbers
         .where((p) => p.participantId == participantId)
         .firstOrNull;
@@ -148,8 +150,8 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
     if (!GameTeam.isPolice(widget.myTeam)) return;
     if (!kDebugMode) return;
 
-    final gameEventState = ref.read(gameEventNotifierProvider);
-    final participantInfo = ref.read(gameParticipantNotifierProvider);
+    final gameEventState = ref.read(gameEventProvider);
+    final participantInfo = ref.read(gameParticipantProvider);
     final mode = participantInfo?.gameMode ?? GameMode.copsAndRobbers;
 
     if (!gameEventState.canPoliceArrest(participantInfo: participantInfo)) {
@@ -159,9 +161,8 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
           mode,
           classic: AppLocalizations.of(context).errorCannotArrestDuringWait,
           tag: AppLocalizations.of(context).errorCannotArrestDuringWaitTag,
-          zombie: AppLocalizations.of(
-            context,
-          ).errorCannotArrestDuringWaitZombie,
+          zombie: AppLocalizations.of(context)
+              .errorCannotArrestDuringWaitZombie,
         ),
       );
       return;
@@ -192,7 +193,7 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
       confirmLabel: l10n.buttonYes,
       nickname: member.nickname,
       onConfirm: () => ref
-          .read(gameEventNotifierProvider.notifier)
+          .read(gameEventProvider.notifier)
           .arrestRobber(widget.gameId, member.participantId),
     );
   }
@@ -208,7 +209,7 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
       // 도둑 역할: 본인 카드 + JAILED 상태일 때만 탈옥
       if (member.participantId != widget.myParticipantId) return;
       // 감옥 없는 모드는 탈옥이 없다 (서버도 거절)
-      if (!(ref.read(gameParticipantNotifierProvider)?.gameMode ??
+      if (!(ref.read(gameParticipantProvider)?.gameMode ??
               GameMode.copsAndRobbers)
           .usesJail) {
         return;
@@ -219,9 +220,7 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
       // 채팅 시트가 올라오는 현상 방지
       FocusScope.of(context).unfocus();
       final l10n = AppLocalizations.of(context);
-      final arrestRevision = ref
-          .read(gameEventNotifierProvider)
-          .localArrestRevision;
+      final arrestRevision = ref.read(gameEventProvider).localArrestRevision;
       GameActionModal.show(
         context: context,
         title: l10n.buttonEscape,
@@ -229,7 +228,7 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
         confirmLabel: l10n.buttonEscape,
         isDarkMode: widget.isDarkMode,
         onConfirm: () => ref
-            .read(gameEventNotifierProvider.notifier)
+            .read(gameEventProvider.notifier)
             .escape(
               widget.gameId,
               widget.myParticipantId,
@@ -241,19 +240,19 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
 
   @override
   Widget build(BuildContext context) {
-    final gameInfo = ref.watch(gameParticipantNotifierProvider);
+    final gameInfo = ref.watch(gameParticipantProvider);
     final hostParticipantId = gameInfo?.hostParticipantId;
     final gameMode = gameInfo?.gameMode ?? GameMode.copsAndRobbers;
 
     // 게임 이벤트 상태 구독 (체포/탈옥 상태 반영용)
-    final gameEventState = ref.watch(gameEventNotifierProvider);
+    final gameEventState = ref.watch(gameEventProvider);
     final arrestedIds = gameEventState.arrestedParticipantIds;
     // 탈옥 낙관적 업데이트 반영용 (STOMP 이벤트 도착 전 즉시 UI 반영)
     final escapedIds = gameEventState.escapedParticipantIds;
 
     // 체포 이벤트 수신 시 참가자 목록 갱신
     // 좀비 모드 감염은 수감 집합을 바꾸지 않으므로(생존자 칸 → 좀비 칸) 체포 횟수로도 본다
-    ref.listen(gameEventNotifierProvider, (prev, next) {
+    ref.listen(gameEventProvider, (prev, next) {
       if (next.isGameOver) return;
       if (prev?.arrestEventCount != next.arrestEventCount ||
           prev?.arrestedParticipantIds != next.arrestedParticipantIds ||

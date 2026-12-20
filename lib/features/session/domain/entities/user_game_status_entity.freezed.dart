@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_game_status_entity.dart';
@@ -9,430 +9,575 @@ part of 'user_game_status_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
 /// @nodoc
 mixin _$UserGameStatusEntity {
-  bool get isParticipating => throw _privateConstructorUsedError;
-  UserGameParticipationEntity? get participationInfo =>
-      throw _privateConstructorUsedError;
 
-  /// Create a copy of UserGameStatusEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $UserGameStatusEntityCopyWith<UserGameStatusEntity> get copyWith =>
-      throw _privateConstructorUsedError;
+ bool get isParticipating; UserGameParticipationEntity? get participationInfo;
+/// Create a copy of UserGameStatusEntity
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UserGameStatusEntityCopyWith<UserGameStatusEntity> get copyWith => _$UserGameStatusEntityCopyWithImpl<UserGameStatusEntity>(this as UserGameStatusEntity, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as UserGameStatusEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserGameStatusEntity&&(identical(other.isParticipating, _this.isParticipating) || other.isParticipating == _this.isParticipating)&&(identical(other.participationInfo, _this.participationInfo) || other.participationInfo == _this.participationInfo));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as UserGameStatusEntity;
+  return Object.hash(runtimeType,_this.isParticipating,_this.participationInfo);
+}
+
+@override
+String toString() {
+  final _this = this as UserGameStatusEntity;
+  return 'UserGameStatusEntity(isParticipating: ${_this.isParticipating}, participationInfo: ${_this.participationInfo})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $UserGameStatusEntityCopyWith<$Res> {
-  factory $UserGameStatusEntityCopyWith(
-    UserGameStatusEntity value,
-    $Res Function(UserGameStatusEntity) then,
-  ) = _$UserGameStatusEntityCopyWithImpl<$Res, UserGameStatusEntity>;
-  @useResult
-  $Res call({
-    bool isParticipating,
-    UserGameParticipationEntity? participationInfo,
-  });
+abstract mixin class $UserGameStatusEntityCopyWith<$Res>  {
+  factory $UserGameStatusEntityCopyWith(UserGameStatusEntity value, $Res Function(UserGameStatusEntity) _then) = _$UserGameStatusEntityCopyWithImpl;
+@useResult
+$Res call({
+ bool isParticipating, UserGameParticipationEntity? participationInfo
+});
 
-  $UserGameParticipationEntityCopyWith<$Res>? get participationInfo;
+
+$UserGameParticipationEntityCopyWith<$Res>? get participationInfo;
+
 }
-
 /// @nodoc
-class _$UserGameStatusEntityCopyWithImpl<
-  $Res,
-  $Val extends UserGameStatusEntity
->
+class _$UserGameStatusEntityCopyWithImpl<$Res>
     implements $UserGameStatusEntityCopyWith<$Res> {
-  _$UserGameStatusEntityCopyWithImpl(this._value, this._then);
+  _$UserGameStatusEntityCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final UserGameStatusEntity _self;
+  final $Res Function(UserGameStatusEntity) _then;
 
-  /// Create a copy of UserGameStatusEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? isParticipating = null,
-    Object? participationInfo = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            isParticipating: null == isParticipating
-                ? _value.isParticipating
-                : isParticipating // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            participationInfo: freezed == participationInfo
-                ? _value.participationInfo
-                : participationInfo // ignore: cast_nullable_to_non_nullable
-                      as UserGameParticipationEntity?,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of UserGameStatusEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $UserGameParticipationEntityCopyWith<$Res>? get participationInfo {
-    if (_value.participationInfo == null) {
-      return null;
-    }
-
-    return $UserGameParticipationEntityCopyWith<$Res>(
-      _value.participationInfo!,
-      (value) {
-        return _then(_value.copyWith(participationInfo: value) as $Val);
-      },
-    );
-  }
+/// Create a copy of UserGameStatusEntity
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? isParticipating = null,Object? participationInfo = freezed,}) {
+  return _then(UserGameStatusEntity(
+isParticipating: null == isParticipating ? _self.isParticipating : isParticipating // ignore: cast_nullable_to_non_nullable
+as bool,participationInfo: freezed == participationInfo ? _self.participationInfo : participationInfo // ignore: cast_nullable_to_non_nullable
+as UserGameParticipationEntity?,
+  ));
 }
+/// Create a copy of UserGameStatusEntity
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserGameParticipationEntityCopyWith<$Res>? get participationInfo {
+    if (_self.participationInfo == null) {
+    return null;
+  }
 
-/// @nodoc
-abstract class _$$UserGameStatusEntityImplCopyWith<$Res>
-    implements $UserGameStatusEntityCopyWith<$Res> {
-  factory _$$UserGameStatusEntityImplCopyWith(
-    _$UserGameStatusEntityImpl value,
-    $Res Function(_$UserGameStatusEntityImpl) then,
-  ) = __$$UserGameStatusEntityImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    bool isParticipating,
-    UserGameParticipationEntity? participationInfo,
+  return $UserGameParticipationEntityCopyWith<$Res>(_self.participationInfo!, (value) {
+    return _then(_self.copyWith(participationInfo: value));
   });
+}
+}
 
-  @override
-  $UserGameParticipationEntityCopyWith<$Res>? get participationInfo;
+
+/// Adds pattern-matching-related methods to [UserGameStatusEntity].
+extension UserGameStatusEntityPatterns on UserGameStatusEntity {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _UserGameStatusEntity value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _UserGameStatusEntity() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _UserGameStatusEntity value)  $default,){
+final _that = this;
+switch (_that) {
+case _UserGameStatusEntity():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _UserGameStatusEntity value)?  $default,){
+final _that = this;
+switch (_that) {
+case _UserGameStatusEntity() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isParticipating,  UserGameParticipationEntity? participationInfo)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _UserGameStatusEntity() when $default != null:
+return $default(_that.isParticipating,_that.participationInfo);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isParticipating,  UserGameParticipationEntity? participationInfo)  $default,) {final _that = this;
+switch (_that) {
+case _UserGameStatusEntity():
+return $default(_that.isParticipating,_that.participationInfo);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isParticipating,  UserGameParticipationEntity? participationInfo)?  $default,) {final _that = this;
+switch (_that) {
+case _UserGameStatusEntity() when $default != null:
+return $default(_that.isParticipating,_that.participationInfo);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-class __$$UserGameStatusEntityImplCopyWithImpl<$Res>
-    extends _$UserGameStatusEntityCopyWithImpl<$Res, _$UserGameStatusEntityImpl>
-    implements _$$UserGameStatusEntityImplCopyWith<$Res> {
-  __$$UserGameStatusEntityImplCopyWithImpl(
-    _$UserGameStatusEntityImpl _value,
-    $Res Function(_$UserGameStatusEntityImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of UserGameStatusEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? isParticipating = null,
-    Object? participationInfo = freezed,
-  }) {
-    return _then(
-      _$UserGameStatusEntityImpl(
-        isParticipating: null == isParticipating
-            ? _value.isParticipating
-            : isParticipating // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        participationInfo: freezed == participationInfo
-            ? _value.participationInfo
-            : participationInfo // ignore: cast_nullable_to_non_nullable
-                  as UserGameParticipationEntity?,
-      ),
-    );
-  }
+
+class _UserGameStatusEntity implements UserGameStatusEntity {
+  const _UserGameStatusEntity({required this.isParticipating, this.participationInfo});
+  
+
+@override final  bool isParticipating;
+@override final  UserGameParticipationEntity? participationInfo;
+
+/// Create a copy of UserGameStatusEntity
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UserGameStatusEntityCopyWith<_UserGameStatusEntity> get copyWith => __$UserGameStatusEntityCopyWithImpl<_UserGameStatusEntity>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserGameStatusEntity&&(identical(other.isParticipating, isParticipating) || other.isParticipating == isParticipating)&&(identical(other.participationInfo, participationInfo) || other.participationInfo == participationInfo));
 }
 
-/// @nodoc
 
-class _$UserGameStatusEntityImpl implements _UserGameStatusEntity {
-  const _$UserGameStatusEntityImpl({
-    required this.isParticipating,
-    this.participationInfo,
-  });
+@override
+int get hashCode {
+    return Object.hash(runtimeType,isParticipating,participationInfo);
+}
 
-  @override
-  final bool isParticipating;
-  @override
-  final UserGameParticipationEntity? participationInfo;
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'UserGameStatusEntity(isParticipating: $isParticipating, participationInfo: $participationInfo)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$UserGameStatusEntityImpl &&
-            (identical(other.isParticipating, isParticipating) ||
-                other.isParticipating == isParticipating) &&
-            (identical(other.participationInfo, participationInfo) ||
-                other.participationInfo == participationInfo));
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, isParticipating, participationInfo);
-
-  /// Create a copy of UserGameStatusEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$UserGameStatusEntityImplCopyWith<_$UserGameStatusEntityImpl>
-  get copyWith =>
-      __$$UserGameStatusEntityImplCopyWithImpl<_$UserGameStatusEntityImpl>(
-        this,
-        _$identity,
-      );
 }
 
-abstract class _UserGameStatusEntity implements UserGameStatusEntity {
-  const factory _UserGameStatusEntity({
-    required final bool isParticipating,
-    final UserGameParticipationEntity? participationInfo,
-  }) = _$UserGameStatusEntityImpl;
 
-  @override
-  bool get isParticipating;
-  @override
-  UserGameParticipationEntity? get participationInfo;
+}
 
-  /// Create a copy of UserGameStatusEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UserGameStatusEntityImplCopyWith<_$UserGameStatusEntityImpl>
-  get copyWith => throw _privateConstructorUsedError;
+/// @nodoc
+abstract mixin class _$UserGameStatusEntityCopyWith<$Res> implements $UserGameStatusEntityCopyWith<$Res> {
+  factory _$UserGameStatusEntityCopyWith(_UserGameStatusEntity value, $Res Function(_UserGameStatusEntity) _then) = __$UserGameStatusEntityCopyWithImpl;
+@override @useResult
+$Res call({
+ bool isParticipating, UserGameParticipationEntity? participationInfo
+});
+
+
+@override $UserGameParticipationEntityCopyWith<$Res>? get participationInfo;
+
+}
+/// @nodoc
+class __$UserGameStatusEntityCopyWithImpl<$Res>
+    implements _$UserGameStatusEntityCopyWith<$Res> {
+  __$UserGameStatusEntityCopyWithImpl(this._self, this._then);
+
+  final _UserGameStatusEntity _self;
+  final $Res Function(_UserGameStatusEntity) _then;
+
+/// Create a copy of UserGameStatusEntity
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? isParticipating = null,Object? participationInfo = freezed,}) {
+  return _then(_UserGameStatusEntity(
+isParticipating: null == isParticipating ? _self.isParticipating : isParticipating // ignore: cast_nullable_to_non_nullable
+as bool,participationInfo: freezed == participationInfo ? _self.participationInfo : participationInfo // ignore: cast_nullable_to_non_nullable
+as UserGameParticipationEntity?,
+  ));
+}
+
+/// Create a copy of UserGameStatusEntity
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserGameParticipationEntityCopyWith<$Res>? get participationInfo {
+    if (_self.participationInfo == null) {
+    return null;
+  }
+
+  return $UserGameParticipationEntityCopyWith<$Res>(_self.participationInfo!, (value) {
+    return _then(_self.copyWith(participationInfo: value));
+  });
+}
 }
 
 /// @nodoc
 mixin _$UserGameParticipationEntity {
-  int get gameId => throw _privateConstructorUsedError;
-  int get participantId => throw _privateConstructorUsedError;
 
-  /// 게임 상태. `WAITING` | `IN_PROGRESS`
-  String get gameStatus => throw _privateConstructorUsedError;
+ int get gameId; int get participantId;/// 게임 상태. `WAITING` | `IN_PROGRESS`
+ String get gameStatus;/// 팀. `POLICE` | `ROBBER`
+ String get team;
+/// Create a copy of UserGameParticipationEntity
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UserGameParticipationEntityCopyWith<UserGameParticipationEntity> get copyWith => _$UserGameParticipationEntityCopyWithImpl<UserGameParticipationEntity>(this as UserGameParticipationEntity, _$identity);
 
-  /// 팀. `POLICE` | `ROBBER`
-  String get team => throw _privateConstructorUsedError;
 
-  /// Create a copy of UserGameParticipationEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $UserGameParticipationEntityCopyWith<UserGameParticipationEntity>
-  get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as UserGameParticipationEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserGameParticipationEntity&&(identical(other.gameId, _this.gameId) || other.gameId == _this.gameId)&&(identical(other.participantId, _this.participantId) || other.participantId == _this.participantId)&&(identical(other.gameStatus, _this.gameStatus) || other.gameStatus == _this.gameStatus)&&(identical(other.team, _this.team) || other.team == _this.team));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as UserGameParticipationEntity;
+  return Object.hash(runtimeType,_this.gameId,_this.participantId,_this.gameStatus,_this.team);
+}
+
+@override
+String toString() {
+  final _this = this as UserGameParticipationEntity;
+  return 'UserGameParticipationEntity(gameId: ${_this.gameId}, participantId: ${_this.participantId}, gameStatus: ${_this.gameStatus}, team: ${_this.team})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $UserGameParticipationEntityCopyWith<$Res> {
-  factory $UserGameParticipationEntityCopyWith(
-    UserGameParticipationEntity value,
-    $Res Function(UserGameParticipationEntity) then,
-  ) =
-      _$UserGameParticipationEntityCopyWithImpl<
-        $Res,
-        UserGameParticipationEntity
-      >;
-  @useResult
-  $Res call({int gameId, int participantId, String gameStatus, String team});
-}
+abstract mixin class $UserGameParticipationEntityCopyWith<$Res>  {
+  factory $UserGameParticipationEntityCopyWith(UserGameParticipationEntity value, $Res Function(UserGameParticipationEntity) _then) = _$UserGameParticipationEntityCopyWithImpl;
+@useResult
+$Res call({
+ int gameId, int participantId, String gameStatus, String team
+});
 
+
+
+
+}
 /// @nodoc
-class _$UserGameParticipationEntityCopyWithImpl<
-  $Res,
-  $Val extends UserGameParticipationEntity
->
+class _$UserGameParticipationEntityCopyWithImpl<$Res>
     implements $UserGameParticipationEntityCopyWith<$Res> {
-  _$UserGameParticipationEntityCopyWithImpl(this._value, this._then);
+  _$UserGameParticipationEntityCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final UserGameParticipationEntity _self;
+  final $Res Function(UserGameParticipationEntity) _then;
 
-  /// Create a copy of UserGameParticipationEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? gameId = null,
-    Object? participantId = null,
-    Object? gameStatus = null,
-    Object? team = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            gameId: null == gameId
-                ? _value.gameId
-                : gameId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            participantId: null == participantId
-                ? _value.participantId
-                : participantId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            gameStatus: null == gameStatus
-                ? _value.gameStatus
-                : gameStatus // ignore: cast_nullable_to_non_nullable
-                      as String,
-            team: null == team
-                ? _value.team
-                : team // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of UserGameParticipationEntity
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? gameId = null,Object? participantId = null,Object? gameStatus = null,Object? team = null,}) {
+  return _then(UserGameParticipationEntity(
+gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
+as int,participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,gameStatus: null == gameStatus ? _self.gameStatus : gameStatus // ignore: cast_nullable_to_non_nullable
+as String,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [UserGameParticipationEntity].
+extension UserGameParticipationEntityPatterns on UserGameParticipationEntity {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _UserGameParticipationEntity value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _UserGameParticipationEntity() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _UserGameParticipationEntity value)  $default,){
+final _that = this;
+switch (_that) {
+case _UserGameParticipationEntity():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _UserGameParticipationEntity value)?  $default,){
+final _that = this;
+switch (_that) {
+case _UserGameParticipationEntity() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int gameId,  int participantId,  String gameStatus,  String team)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _UserGameParticipationEntity() when $default != null:
+return $default(_that.gameId,_that.participantId,_that.gameStatus,_that.team);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int gameId,  int participantId,  String gameStatus,  String team)  $default,) {final _that = this;
+switch (_that) {
+case _UserGameParticipationEntity():
+return $default(_that.gameId,_that.participantId,_that.gameStatus,_that.team);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int gameId,  int participantId,  String gameStatus,  String team)?  $default,) {final _that = this;
+switch (_that) {
+case _UserGameParticipationEntity() when $default != null:
+return $default(_that.gameId,_that.participantId,_that.gameStatus,_that.team);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$UserGameParticipationEntityImplCopyWith<$Res>
-    implements $UserGameParticipationEntityCopyWith<$Res> {
-  factory _$$UserGameParticipationEntityImplCopyWith(
-    _$UserGameParticipationEntityImpl value,
-    $Res Function(_$UserGameParticipationEntityImpl) then,
-  ) = __$$UserGameParticipationEntityImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int gameId, int participantId, String gameStatus, String team});
+
+
+class _UserGameParticipationEntity implements UserGameParticipationEntity {
+  const _UserGameParticipationEntity({required this.gameId, required this.participantId, required this.gameStatus, required this.team});
+  
+
+@override final  int gameId;
+@override final  int participantId;
+/// 게임 상태. `WAITING` | `IN_PROGRESS`
+@override final  String gameStatus;
+/// 팀. `POLICE` | `ROBBER`
+@override final  String team;
+
+/// Create a copy of UserGameParticipationEntity
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UserGameParticipationEntityCopyWith<_UserGameParticipationEntity> get copyWith => __$UserGameParticipationEntityCopyWithImpl<_UserGameParticipationEntity>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserGameParticipationEntity&&(identical(other.gameId, gameId) || other.gameId == gameId)&&(identical(other.participantId, participantId) || other.participantId == participantId)&&(identical(other.gameStatus, gameStatus) || other.gameStatus == gameStatus)&&(identical(other.team, team) || other.team == team));
 }
 
-/// @nodoc
-class __$$UserGameParticipationEntityImplCopyWithImpl<$Res>
-    extends
-        _$UserGameParticipationEntityCopyWithImpl<
-          $Res,
-          _$UserGameParticipationEntityImpl
-        >
-    implements _$$UserGameParticipationEntityImplCopyWith<$Res> {
-  __$$UserGameParticipationEntityImplCopyWithImpl(
-    _$UserGameParticipationEntityImpl _value,
-    $Res Function(_$UserGameParticipationEntityImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of UserGameParticipationEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? gameId = null,
-    Object? participantId = null,
-    Object? gameStatus = null,
-    Object? team = null,
-  }) {
-    return _then(
-      _$UserGameParticipationEntityImpl(
-        gameId: null == gameId
-            ? _value.gameId
-            : gameId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        participantId: null == participantId
-            ? _value.participantId
-            : participantId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        gameStatus: null == gameStatus
-            ? _value.gameStatus
-            : gameStatus // ignore: cast_nullable_to_non_nullable
-                  as String,
-        team: null == team
-            ? _value.team
-            : team // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+@override
+int get hashCode {
+    return Object.hash(runtimeType,gameId,participantId,gameStatus,team);
 }
 
-/// @nodoc
-
-class _$UserGameParticipationEntityImpl
-    implements _UserGameParticipationEntity {
-  const _$UserGameParticipationEntityImpl({
-    required this.gameId,
-    required this.participantId,
-    required this.gameStatus,
-    required this.team,
-  });
-
-  @override
-  final int gameId;
-  @override
-  final int participantId;
-
-  /// 게임 상태. `WAITING` | `IN_PROGRESS`
-  @override
-  final String gameStatus;
-
-  /// 팀. `POLICE` | `ROBBER`
-  @override
-  final String team;
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'UserGameParticipationEntity(gameId: $gameId, participantId: $participantId, gameStatus: $gameStatus, team: $team)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$UserGameParticipationEntityImpl &&
-            (identical(other.gameId, gameId) || other.gameId == gameId) &&
-            (identical(other.participantId, participantId) ||
-                other.participantId == participantId) &&
-            (identical(other.gameStatus, gameStatus) ||
-                other.gameStatus == gameStatus) &&
-            (identical(other.team, team) || other.team == team));
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, gameId, participantId, gameStatus, team);
-
-  /// Create a copy of UserGameParticipationEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$UserGameParticipationEntityImplCopyWith<_$UserGameParticipationEntityImpl>
-  get copyWith =>
-      __$$UserGameParticipationEntityImplCopyWithImpl<
-        _$UserGameParticipationEntityImpl
-      >(this, _$identity);
 }
 
-abstract class _UserGameParticipationEntity
-    implements UserGameParticipationEntity {
-  const factory _UserGameParticipationEntity({
-    required final int gameId,
-    required final int participantId,
-    required final String gameStatus,
-    required final String team,
-  }) = _$UserGameParticipationEntityImpl;
 
-  @override
-  int get gameId;
-  @override
-  int get participantId;
-
-  /// 게임 상태. `WAITING` | `IN_PROGRESS`
-  @override
-  String get gameStatus;
-
-  /// 팀. `POLICE` | `ROBBER`
-  @override
-  String get team;
-
-  /// Create a copy of UserGameParticipationEntity
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UserGameParticipationEntityImplCopyWith<_$UserGameParticipationEntityImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$UserGameParticipationEntityCopyWith<$Res> implements $UserGameParticipationEntityCopyWith<$Res> {
+  factory _$UserGameParticipationEntityCopyWith(_UserGameParticipationEntity value, $Res Function(_UserGameParticipationEntity) _then) = __$UserGameParticipationEntityCopyWithImpl;
+@override @useResult
+$Res call({
+ int gameId, int participantId, String gameStatus, String team
+});
+
+
+
+
+}
+/// @nodoc
+class __$UserGameParticipationEntityCopyWithImpl<$Res>
+    implements _$UserGameParticipationEntityCopyWith<$Res> {
+  __$UserGameParticipationEntityCopyWithImpl(this._self, this._then);
+
+  final _UserGameParticipationEntity _self;
+  final $Res Function(_UserGameParticipationEntity) _then;
+
+/// Create a copy of UserGameParticipationEntity
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? gameId = null,Object? participantId = null,Object? gameStatus = null,Object? team = null,}) {
+  return _then(_UserGameParticipationEntity(
+gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
+as int,participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,gameStatus: null == gameStatus ? _self.gameStatus : gameStatus // ignore: cast_nullable_to_non_nullable
+as String,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

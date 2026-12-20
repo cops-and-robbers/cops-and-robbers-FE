@@ -14,7 +14,7 @@ part 'delete_account_response_model.g.dart';
 /// }
 /// ```
 @freezed
-class DeleteAccountResponseModel with _$DeleteAccountResponseModel {
+abstract class DeleteAccountResponseModel with _$DeleteAccountResponseModel {
   const factory DeleteAccountResponseModel({
     /// 결과 메시지
     required String message,

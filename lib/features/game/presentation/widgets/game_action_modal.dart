@@ -19,7 +19,7 @@ import '../../../../core/widgets/dialogs/app_dialog.dart';
 ///   message: '',
 ///   confirmLabel: '체포',
 ///   nickname: robber.nickname,
-///   onConfirm: () => ref.read(gameEventNotifierProvider.notifier)
+///   onConfirm: () => ref.read(gameEventProvider.notifier)
 ///       .arrestRobber(gameId, robber.participantId),
 /// );
 ///
@@ -30,7 +30,7 @@ import '../../../../core/widgets/dialogs/app_dialog.dart';
 ///   message: '탈옥을 시도하시겠습니까?',
 ///   confirmLabel: '탈옥',
 ///   isDarkMode: true,
-///   onConfirm: () => ref.read(gameEventNotifierProvider.notifier).escape(gameId),
+///   onConfirm: () => ref.read(gameEventProvider.notifier).escape(gameId),
 /// );
 /// ```
 class GameActionModal {

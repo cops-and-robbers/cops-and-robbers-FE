@@ -6,17 +6,17 @@ part of 'agreement_request_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$AgreementRequestModelImpl _$$AgreementRequestModelImplFromJson(
+_AgreementRequestModel _$AgreementRequestModelFromJson(
   Map<String, dynamic> json,
-) => _$AgreementRequestModelImpl(
+) => _AgreementRequestModel(
   termsOfService: json['termsOfService'] as bool,
   privacyPolicy: json['privacyPolicy'] as bool,
   locationTerms: json['locationTerms'] as bool,
   marketing: json['marketing'] as bool,
 );
 
-Map<String, dynamic> _$$AgreementRequestModelImplToJson(
-  _$AgreementRequestModelImpl instance,
+Map<String, dynamic> _$AgreementRequestModelToJson(
+  _AgreementRequestModel instance,
 ) => <String, dynamic>{
   'termsOfService': instance.termsOfService,
   'privacyPolicy': instance.privacyPolicy,

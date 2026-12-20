@@ -7,7 +7,7 @@ part 'auth_result_entity.freezed.dart';
 /// 백엔드 로그인 API 응답을 Domain Layer에서 사용하는 형태로 변환합니다.
 /// Presentation Layer는 이 엔티티만 참조합니다.
 @freezed
-class AuthResultEntity with _$AuthResultEntity {
+abstract class AuthResultEntity with _$AuthResultEntity {
   const factory AuthResultEntity({
     /// 사용자 ID
     required int userId,

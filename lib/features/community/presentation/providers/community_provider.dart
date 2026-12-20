@@ -274,6 +274,14 @@ class CommunityFeedNotifier extends _$CommunityFeedNotifier {
       );
     }
 
+    return _loadFirstPage(ref.watch);
+  }
+
+  /// 첫 페이지를 조회한다. build()는 [watch]로 ref.watch를 넘겨 의존성을 잡고,
+  /// [refreshIfStale]은 ref.read를 넘겨 다시 빌드하지 않고 조회만 한다.
+  Future<CommunityFeedState> _loadFirstPage(
+    T Function<T>(ProviderListenable<T>) watch,
+  ) async {
     final coordinates = await _resolveSortCoordinates(sort);
     // 거리순인데 좌표가 없으면 서버가 400을 준다. 화면이 권한을 확보한 뒤에만
     // 거리순을 고르게 하므로 정상 경로에서는 오지 않는다 — 권한이 나중에
@@ -288,17 +296,15 @@ class CommunityFeedNotifier extends _$CommunityFeedNotifier {
 
     // 첫 요청은 커서 없이, 대신 국가 코드를 실어 보낸다. 국가 판별은
     // communityCountryCodeProvider가 앱 세션 내내 한 번만 하고 결과를 들고 있는다.
-    final countryCode = await ref.watch(communityCountryCodeProvider.future);
-    final page = await ref
-        .watch(communityRepositoryProvider)
-        .getPosts(
-          size: _pageSize,
-          countryCode: countryCode,
-          sort: effectiveSort,
-          keyword: keyword,
-          latitude: coordinates?.latitude,
-          longitude: coordinates?.longitude,
-        );
+    final countryCode = await watch(communityCountryCodeProvider.future);
+    final page = await watch(communityRepositoryProvider).getPosts(
+      size: _pageSize,
+      countryCode: countryCode,
+      sort: effectiveSort,
+      keyword: keyword,
+      latitude: coordinates?.latitude,
+      longitude: coordinates?.longitude,
+    );
 
     return CommunityFeedState(
       items: page.items,
@@ -333,7 +339,7 @@ class CommunityFeedNotifier extends _$CommunityFeedNotifier {
   Future<void> loadMore() async {
     // 새 첫 페이지를 기다릴 때 남아 있는 이전 값의 커서는 사용하지 않는다.
     if (state.isLoading) return;
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || !current.hasMore || current.isLoadingMore) return;
 
     // 이 대입은 첫 await 이전이라 동기적으로 끝난다. 스크롤 리스너가 프레임마다
@@ -397,7 +403,7 @@ class CommunityFeedNotifier extends _$CommunityFeedNotifier {
   /// 사용자가 부른 동작이 아니므로 조용히 갱신하고, 아래 세 경우에는 손대지
   /// 않는다 — 건드려 봐야 이득이 없거나 진행 중인 일을 망친다.
   Future<void> refreshIfStale() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     // 한 번도 성공한 적 없는 상태다 — 첫 로드 중이거나 첫 로드가 실패했다.
     // 전자는 곧 최신이 되고, 후자는 되살릴 목록 자체가 없다.
     //
@@ -425,13 +431,15 @@ class CommunityFeedNotifier extends _$CommunityFeedNotifier {
     // 다음 복귀에 다시 시도한다.
     // (당겨서 새로고침은 사용자가 요청한 것이므로 refresh()가 그대로 에러를
     //  화면에 반영하는 것이 맞다.)
-    final previous = state;
-    try {
-      await refresh();
-    } catch (_) {
-      state = previous;
-      rethrow;
-    }
+    // riverpod 3은 다시 빌드되면 이전 ref를 닫는다. invalidateSelf()로 다시 받으면
+    // 실패 뒤 이전 상태로 되돌릴 수 없어서, 빌드 없이 첫 페이지만 직접 받는다.
+    // 로딩 상태도 넣지 않는다 — 넣으면 목록 대신 스피너가 뜨고 스크롤이 처음으로 돌아간다.
+    // 실패하면 state를 건드린 적이 없으니 보고 있던 목록이 그대로 남는다.
+    // 진행 중인 loadMore 결과를 버린다 (다시 빌드할 때 onDispose가 하던 일)
+    final generation = ++_generation;
+    final fresh = await _loadFirstPage(ref.read);
+    if (!ref.mounted || generation != _generation) return;
+    state = AsyncData(fresh);
   }
 
   /// 모집 상태를 뒤집는다 (모집중 ↔ 마감). 서버가 돌려준 글로 그 카드만 간다.
@@ -487,7 +495,7 @@ class CommunityFeedNotifier extends _$CommunityFeedNotifier {
   /// 수정 화면이 돌려준 글을 반영하는 통로다. 목록에 없는 글이면 아무 일도
   /// 일어나지 않는다 — 상세만 열려 있는 동안 목록이 폐기됐을 수 있다.
   void replacePost(CommunityPostEntity updated) {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     state = AsyncData(
@@ -502,7 +510,7 @@ class CommunityFeedNotifier extends _$CommunityFeedNotifier {
 
   /// 글 하나를 목록에서 걷어낸다 (네트워크 없음).
   void removePost(int postId) {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     state = AsyncData(

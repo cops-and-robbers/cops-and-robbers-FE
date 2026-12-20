@@ -7,7 +7,7 @@ part 'area_shape.freezed.dart';
 
 /// 도메인 좌표 (google_maps LatLng 비의존 — 순수 도메인 타입)
 @freezed
-class GeoPoint with _$GeoPoint {
+abstract class GeoPoint with _$GeoPoint {
   const factory GeoPoint({
     required double latitude,
     required double longitude,
@@ -20,7 +20,7 @@ class GeoPoint with _$GeoPoint {
 /// 분기를 union 내부에 숨긴다. 렌더링처럼 출력이 실제로 다른 곳만
 /// `when()`으로 명시 분기한다.
 @freezed
-class AreaShape with _$AreaShape {
+sealed class AreaShape with _$AreaShape {
   const AreaShape._();
 
   const factory AreaShape.circle({
@@ -124,7 +124,7 @@ class AreaShape with _$AreaShape {
 /// 게임 구역 엔티티 — 서버 제약상 두 구역은 항상 같은 도형 타입이지만,
 /// 소비처는 타입 혼합 여부와 무관하게 각 shape만 다루면 된다.
 @freezed
-class GameAreaEntity with _$GameAreaEntity {
+abstract class GameAreaEntity with _$GameAreaEntity {
   const factory GameAreaEntity({
     required AreaShape playground,
     // null이면 감옥 없는 방(술래잡기)

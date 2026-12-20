@@ -8,7 +8,7 @@ void main() {
     test('requiresAgreement: false → true로 전환된다', () async {
       final container = ProviderContainer(
         overrides: [
-          authNotifierProvider.overrideWith(
+          authProvider.overrideWith(
             () => _TestAuthNotifier(
               const AuthResultEntity(
                 userId: 1,
@@ -23,18 +23,12 @@ void main() {
       addTearDown(container.dispose);
 
       // 초기 상태가 AsyncValue.data로 세팅될 때까지 대기
-      await container.read(authNotifierProvider.future);
-      expect(
-        container.read(authNotifierProvider).value?.requiresAgreement,
-        isFalse,
-      );
+      await container.read(authProvider.future);
+      expect(container.read(authProvider).value?.requiresAgreement, isFalse);
 
-      container.read(authNotifierProvider.notifier).markNeedsAgreement();
+      container.read(authProvider.notifier).markNeedsAgreement();
 
-      expect(
-        container.read(authNotifierProvider).value?.requiresAgreement,
-        isTrue,
-      );
+      expect(container.read(authProvider).value?.requiresAgreement, isTrue);
     });
 
     test('이미 requiresAgreement: true이면 state 값이 그대로 유지된다', () async {
@@ -46,35 +40,33 @@ void main() {
       );
       final container = ProviderContainer(
         overrides: [
-          authNotifierProvider.overrideWith(() => _TestAuthNotifier(initial)),
+          authProvider.overrideWith(() => _TestAuthNotifier(initial)),
         ],
       );
       addTearDown(container.dispose);
 
-      await container.read(authNotifierProvider.future);
-      final before = container.read(authNotifierProvider).value;
+      await container.read(authProvider.future);
+      final before = container.read(authProvider).value;
 
-      container.read(authNotifierProvider.notifier).markNeedsAgreement();
+      container.read(authProvider.notifier).markNeedsAgreement();
 
-      final after = container.read(authNotifierProvider).value;
+      final after = container.read(authProvider).value;
       expect(after, same(before));
     });
 
     test('state가 null이면 무시된다 (예외 없음)', () async {
       final container = ProviderContainer(
-        overrides: [
-          authNotifierProvider.overrideWith(() => _TestAuthNotifier(null)),
-        ],
+        overrides: [authProvider.overrideWith(() => _TestAuthNotifier(null))],
       );
       addTearDown(container.dispose);
 
-      await container.read(authNotifierProvider.future);
-      expect(container.read(authNotifierProvider).value, isNull);
+      await container.read(authProvider.future);
+      expect(container.read(authProvider).value, isNull);
 
       // 예외 없이 호출 가능해야 함
-      container.read(authNotifierProvider.notifier).markNeedsAgreement();
+      container.read(authProvider.notifier).markNeedsAgreement();
 
-      expect(container.read(authNotifierProvider).value, isNull);
+      expect(container.read(authProvider).value, isNull);
     });
   });
 }

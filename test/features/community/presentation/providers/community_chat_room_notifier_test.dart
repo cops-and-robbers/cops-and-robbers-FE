@@ -51,16 +51,16 @@ ProviderContainer _container(FakeCommunityChatRepository repo) {
 /// 방을 열고 첫 로드까지 끝낸 컨테이너
 ProviderContainer _opened(FakeAsync async, FakeCommunityChatRepository repo) {
   final c = _container(repo);
-  c.listen(communityChatRoomNotifierProvider(_postId), (_, _) {});
+  c.listen(communityChatRoomProvider(_postId), (_, _) {});
   async.flushMicrotasks();
   return c;
 }
 
 CommunityChatRoomState _state(ProviderContainer c) =>
-    c.read(communityChatRoomNotifierProvider(_postId)).requireValue;
+    c.read(communityChatRoomProvider(_postId)).requireValue;
 
 CommunityChatRoomNotifier _notifier(ProviderContainer c) =>
-    c.read(communityChatRoomNotifierProvider(_postId).notifier);
+    c.read(communityChatRoomProvider(_postId).notifier);
 
 void main() {
   group('CommunityChatRoomNotifier', () {
@@ -238,7 +238,7 @@ void main() {
         // 가면 새 연결에서 오는 이벤트를 전부 무시하게 된다(재빌드 플래그 리셋 검증).
         // 리빌드 스케줄링은 Timer.run(Future() 생성자 내부 구현)을 타므로
         // flushMicrotasks만으로는 부족하다 — elapse(zero)로 타이머까지 흘려보낸다.
-        c.invalidate(communityChatRoomNotifierProvider(_postId));
+        c.invalidate(communityChatRoomProvider(_postId));
         async.elapse(Duration.zero);
 
         repo.emitMessage(_text(5));
@@ -304,7 +304,7 @@ void main() {
             ),
           ],
         );
-        c.listen(communityChatRoomNotifierProvider(_postId), (_, _) {});
+        c.listen(communityChatRoomProvider(_postId), (_, _) {});
         async.flushMicrotasks();
 
         c.dispose();
@@ -401,29 +401,26 @@ void main() {
       });
     });
 
-    test(
-      'clears_the_badge_as_soon_as_the_room_is_opened_regardless_of_the_read_receipt',
-      () {
-        // 사용자가 방을 실제로 열었다 — REST 성공 여부·dedupe와 무관하게
-        // 로컬 배지부터 내린다. 서버 진실은 다음 기준선 조회가 맞춘다(최종
-        // 리뷰 M-1).
-        fakeAsync((async) {
-          final repo = FakeCommunityChatRepository()
-            ..firstPage = [_text(3)]
-            ..markReadError = const ServerException(
-              message: 'read failed',
-              messageKey: 'errorTemporaryRetry',
-            );
-          repo.rooms = [repo.rooms.single.copyWith(unreadCount: 5)];
-          final c = _opened(async, repo);
-
-          expect(
-            c.read(communityChatRoomsProvider).requireValue.single.unreadCount,
-            0,
+    test('clears_the_badge_as_soon_as_the_room_is_opened_regardless_of_the_read_receipt', () {
+      // 사용자가 방을 실제로 열었다 — REST 성공 여부·dedupe와 무관하게
+      // 로컬 배지부터 내린다. 서버 진실은 다음 기준선 조회가 맞춘다(최종
+      // 리뷰 M-1).
+      fakeAsync((async) {
+        final repo = FakeCommunityChatRepository()
+          ..firstPage = [_text(3)]
+          ..markReadError = const ServerException(
+            message: 'read failed',
+            messageKey: 'errorTemporaryRetry',
           );
-        });
-      },
-    );
+        repo.rooms = [repo.rooms.single.copyWith(unreadCount: 5)];
+        final c = _opened(async, repo);
+
+        expect(
+          c.read(communityChatRoomsProvider).requireValue.single.unreadCount,
+          0,
+        );
+      });
+    });
 
     test('retries_the_read_receipt_on_exit_when_the_entry_call_failed', () {
       // 진입 markRead가 실패했는데 _lastReadSent를 안 되돌리면, 이탈 때

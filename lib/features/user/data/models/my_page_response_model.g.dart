@@ -6,20 +6,19 @@ part of 'my_page_response_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$MyPageResponseModelImpl _$$MyPageResponseModelImplFromJson(
-  Map<String, dynamic> json,
-) => _$MyPageResponseModelImpl(
-  userId: (json['userId'] as num).toInt(),
-  nickname: json['nickname'] as String,
-  socialPlatform: json['socialPlatform'] as String,
-  allowGamePush: json['allowGamePush'] as bool,
-  allowMarketingPush: json['allowMarketingPush'] as bool,
-  allowCommunityPush: json['allowCommunityPush'] as bool? ?? true,
-  profileIcon: (json['profileIcon'] as num?)?.toInt() ?? 1,
-);
+_MyPageResponseModel _$MyPageResponseModelFromJson(Map<String, dynamic> json) =>
+    _MyPageResponseModel(
+      userId: (json['userId'] as num).toInt(),
+      nickname: json['nickname'] as String,
+      socialPlatform: json['socialPlatform'] as String,
+      allowGamePush: json['allowGamePush'] as bool,
+      allowMarketingPush: json['allowMarketingPush'] as bool,
+      allowCommunityPush: json['allowCommunityPush'] as bool? ?? true,
+      profileIcon: (json['profileIcon'] as num?)?.toInt() ?? 1,
+    );
 
-Map<String, dynamic> _$$MyPageResponseModelImplToJson(
-  _$MyPageResponseModelImpl instance,
+Map<String, dynamic> _$MyPageResponseModelToJson(
+  _MyPageResponseModel instance,
 ) => <String, dynamic>{
   'userId': instance.userId,
   'nickname': instance.nickname,
