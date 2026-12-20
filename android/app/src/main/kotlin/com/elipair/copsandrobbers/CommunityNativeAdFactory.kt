@@ -15,7 +15,7 @@ import com.google.android.gms.ads.nativead.MediaView
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdView
 import io.flutter.FlutterInjector
-import io.flutter.plugins.googlemobileads.GoogleMobileAdsPlugin.NativeAdFactory
+import io.flutter.plugins.googlemobileads.NativeAdFactory
 
 class CommunityNativeAdFactory(private val context: Context) : NativeAdFactory {
     private val fonts = listOf("Medium", "SemiBold").associateWith {

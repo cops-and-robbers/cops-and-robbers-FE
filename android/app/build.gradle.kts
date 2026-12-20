@@ -7,7 +7,6 @@ plugins {
     id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
     // END: FlutterFire Configuration
-    id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -21,17 +20,14 @@ if (localPropertiesFile.exists()) {
 
 android {
     namespace = "com.elipair.copsandrobbers"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23·androidx.core 1.19가 37 이상으로 컴파일하길 요구한다 (targetSdk는 그대로)
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
         isCoreLibraryDesugaringEnabled = true
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
     }
 
     defaultConfig {
@@ -70,6 +66,13 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+    }
+}
+
+// AGP 9는 Kotlin을 내장해 kotlin-android 플러그인과 kotlinOptions를 쓰지 않는다 (Flutter 3.47 템플릿과 같은 방식)
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
     }
 }
 
