@@ -26,10 +26,9 @@ class CommunityNativeAd extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final config = RemoteConfigService.instance;
-    final enabled =
-        ref.watch(adsEnabledProvider).valueOrNull ?? config.adsEnabled;
+    final enabled = ref.watch(adsEnabledProvider).value ?? config.adsEnabled;
     final communityEnabled =
-        ref.watch(communityAdsEnabledProvider).valueOrNull ??
+        ref.watch(communityAdsEnabledProvider).value ??
         config.communityAdsEnabled;
     if (!enabled || !communityEnabled) {
       return const SizedBox.shrink();

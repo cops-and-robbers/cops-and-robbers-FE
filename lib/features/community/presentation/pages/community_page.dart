@@ -69,7 +69,7 @@ class _CommunityPageState extends ConsumerState<CommunityPage> {
 
     // 앱이 백그라운드에서 돌아왔을 때.
     ref.listen(lifecycleStateProvider, (previous, next) {
-      if (next.valueOrNull != AppLifecycleState.resumed) return;
+      if (next.value != AppLifecycleState.resumed) return;
       // 커뮤니티 탭이 아니면 보이지 않는 화면이다. 안 보이는 것을 위해
       // 네트워크를 쓰지 않는다.
       if (ref.read(currentBranchIndexProvider) !=
@@ -113,7 +113,7 @@ class _CommunityPageState extends ConsumerState<CommunityPage> {
             builder: (context, ref, _) {
               final unreadCount = ref
                   .watch(communityNotificationUnreadCountProvider)
-                  .valueOrNull;
+                  .value;
               final hasUnread = unreadCount != null && unreadCount > 0;
               // 종 모양이 그대로인 icon_noti.svg 하나만 쓰고 배지는 직접
               // 그린다 — 예전엔 icon_noti_on.svg로 통째로 바꿨는데, 그 svg가
@@ -179,7 +179,7 @@ class _CommunityPageState extends ConsumerState<CommunityPage> {
     try {
       await ref
           .read(
-            communityFeedNotifierProvider(
+            communityFeedProvider(
               ref.read(selectedCommunityScopeProvider),
               ref.read(selectedCommunitySortProvider),
               null,
@@ -262,7 +262,7 @@ class _CommunityPageState extends ConsumerState<CommunityPage> {
     // CommunityFeedList가 그 상태에서 무반응(SizedBox.shrink)으로 그리는 것과
     // 짝을 이루는 판단이라 같은 provider 상태를 여기서 한 번 더 살핀다.
     final showCreateButton = ref
-        .watch(communityFeedNotifierProvider(scope, sort, null))
+        .watch(communityFeedProvider(scope, sort, null))
         .maybeWhen(
           data: (_) => true,
           error: (e, _) => e is! AuthException,

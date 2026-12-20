@@ -14,7 +14,7 @@ part 'community_scrap_provider.g.dart';
 /// 피드와 달리 `fetchedAt`이 없다 — 화면을 나가면 provider가 폐기되므로
 /// 유효 시간을 잴 대상이 없다.
 @freezed
-class CommunityScrapState with _$CommunityScrapState {
+abstract class CommunityScrapState with _$CommunityScrapState {
   const factory CommunityScrapState({
     required List<CommunityPostEntity> items,
     required int? nextCursor,
@@ -71,7 +71,7 @@ class CommunityScrapNotifier extends _$CommunityScrapNotifier {
 
   /// 다음 페이지를 이어붙인다. 실패해도 보이는 목록은 지우지 않고 다시 던진다.
   Future<void> loadMore() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || !current.hasMore || current.isLoadingMore) return;
 
     state = AsyncData(current.copyWith(isLoadingMore: true));
@@ -83,8 +83,8 @@ class CommunityScrapNotifier extends _$CommunityScrapNotifier {
       // 그 사이 새로고침이 목록을 갈아엎었으면 이 페이지는 사라진 커서에 대한
       // 답이다. 이어붙이면 방금 받은 첫 장 위에 옛 페이지가 겹치고, nextCursor도
       // 새로고침 이전 값으로 되돌아간다. isLoadingMore는 새 상태가 이미 껐다.
-      if (generation != _generation) return;
-      final latest = state.valueOrNull ?? current;
+      if (!ref.mounted || generation != _generation) return;
+      final latest = state.value ?? current;
       state = AsyncData(
         latest.copyWith(
           items: [...latest.items, ...page.items],
@@ -94,9 +94,12 @@ class CommunityScrapNotifier extends _$CommunityScrapNotifier {
         ),
       );
     } catch (_) {
-      state = AsyncData(
-        (state.valueOrNull ?? current).copyWith(isLoadingMore: false),
-      );
+      // 응답 전에 화면을 떠났으면 되돌릴 상태가 없다 (riverpod 3은 폐기 뒤 state 접근을 던진다)
+      if (ref.mounted) {
+        state = AsyncData(
+          (state.value ?? current).copyWith(isLoadingMore: false),
+        );
+      }
       rethrow;
     }
   }
@@ -109,12 +112,12 @@ class CommunityScrapNotifier extends _$CommunityScrapNotifier {
   /// 배관도 만들지 않는다 — 왕복 1회가 그 둘보다 싸다. 조회가 실패하면
   /// 아무것도 하지 않는다(행을 남긴다).
   Future<void> syncAfterDetail(int postId) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     try {
       final post = await ref.read(communityRepositoryProvider).getPost(postId);
-      final latest = state.valueOrNull ?? current;
+      final latest = state.value ?? current;
       state = AsyncData(
         post.isScrapped
             ? latest.copyWith(

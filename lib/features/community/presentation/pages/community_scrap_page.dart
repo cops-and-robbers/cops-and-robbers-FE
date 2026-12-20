@@ -65,7 +65,7 @@ class _CommunityScrapPageState extends ConsumerState<CommunityScrapPage> {
 
   Future<void> _loadMore() async {
     try {
-      await ref.read(communityScrapNotifierProvider.notifier).loadMore();
+      await ref.read(communityScrapProvider.notifier).loadMore();
     } on AppException catch (e) {
       if (!mounted) return;
       // AuthInterceptor가 강제 로그아웃을 처리하므로 UI는 무반응.
@@ -81,7 +81,7 @@ class _CommunityScrapPageState extends ConsumerState<CommunityScrapPage> {
   /// 당겨서 새로고침 — 실패는 스낵바로만 알린다(보던 목록은 그대로 둔다).
   Future<void> _refresh() async {
     try {
-      await ref.read(communityScrapNotifierProvider.notifier).refresh();
+      await ref.read(communityScrapProvider.notifier).refresh();
     } on AppException catch (e) {
       if (!mounted) return;
       // AuthInterceptor가 강제 로그아웃을 처리하므로 UI는 무반응.
@@ -106,9 +106,7 @@ class _CommunityScrapPageState extends ConsumerState<CommunityScrapPage> {
       pathParameters: {'postId': '$postId'},
     );
     if (!context.mounted) return;
-    await ref
-        .read(communityScrapNotifierProvider.notifier)
-        .syncAfterDetail(postId);
+    await ref.read(communityScrapProvider.notifier).syncAfterDetail(postId);
   }
 
   /// 더보기 메뉴.
@@ -146,7 +144,7 @@ class _CommunityScrapPageState extends ConsumerState<CommunityScrapPage> {
         onBack: () => context.pop(),
       ),
       body: ref
-          .watch(communityScrapNotifierProvider)
+          .watch(communityScrapProvider)
           .when(
             loading: () => const Center(child: CircularProgressIndicator()),
             // AuthInterceptor가 강제 로그아웃(→ 화면 전환)을 처리하므로 UI는 무반응.

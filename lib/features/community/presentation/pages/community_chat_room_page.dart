@@ -49,25 +49,23 @@ class _CommunityChatRoomPageState extends ConsumerState<CommunityChatRoomPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final provider = communityChatRoomNotifierProvider(widget.postId);
+    final provider = communityChatRoomProvider(widget.postId);
     final room = ref.watch(provider);
     final socket = ref.watch(communityChatSocketProvider);
     // 상세 provider가 아니라 글만 받는 쪽을 본다 — 그쪽은 댓글·좋아요를 함께
     // 받아 하나만 실패해도 모임 카드가 통째로 사라진다.
-    final post = ref
-        .watch(communityChatPostProvider(widget.postId))
-        .valueOrNull;
+    final post = ref.watch(communityChatPostProvider(widget.postId)).value;
     // 내 모임 탭에서 들어오면 상세가 아직 없다 — 목록 응답의 제목으로 먼저 채운다.
-    final rooms = ref.watch(communityChatRoomsProvider).valueOrNull;
+    final rooms = ref.watch(communityChatRoomsProvider).value;
     final roomMatches =
         rooms?.where((r) => r.postId == widget.postId) ?? const [];
     final roomTitle = roomMatches.isEmpty ? null : roomMatches.first.title;
     final chatTitle = post?.title ?? roomTitle ?? '';
 
     ref.listen(provider, (prev, next) {
-      final s = next.valueOrNull;
+      final s = next.value;
       if (s == null) return;
-      final p = prev?.valueOrNull;
+      final p = prev?.value;
       if (s.evicted && !(p?.evicted ?? false)) {
         AppSnackbar.show(context, message: l10n.communityChatEvicted);
         // 사이드바가 위에 떠 있어도 목록까지 걷는다 — 나간 방에 남을 이유가 없다(leave 흐름과 동일).
@@ -219,9 +217,8 @@ class _CommunityChatRoomPageState extends ConsumerState<CommunityChatRoomPage> {
             AppButton(
               width: double.infinity,
               text: l10n.buttonRetry,
-              onPressed: () => ref.invalidate(
-                communityChatRoomNotifierProvider(widget.postId),
-              ),
+              onPressed: () =>
+                  ref.invalidate(communityChatRoomProvider(widget.postId)),
             ),
           ],
         ),
@@ -232,7 +229,7 @@ class _CommunityChatRoomPageState extends ConsumerState<CommunityChatRoomPage> {
   Future<void> _loadOlder() async {
     try {
       await ref
-          .read(communityChatRoomNotifierProvider(widget.postId).notifier)
+          .read(communityChatRoomProvider(widget.postId).notifier)
           .loadOlder();
     } on AppException catch (e) {
       if (!mounted) return;

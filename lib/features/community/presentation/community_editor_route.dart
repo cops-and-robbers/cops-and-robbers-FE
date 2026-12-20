@@ -40,7 +40,5 @@ Future<void> openCommunityEditor(
   );
   if (updated == null) return;
 
-  ref
-      .read(communityDetailNotifierProvider(post.id).notifier)
-      .applyUpdatedPost(updated);
+  ref.read(communityDetailProvider(post.id).notifier).applyUpdatedPost(updated);
 }

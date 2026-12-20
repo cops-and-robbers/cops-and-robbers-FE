@@ -9,7 +9,7 @@ part 'community_feed_state.freezed.dart';
 /// `CommunityPostPageEntity`(서버 응답 한 장)와 달리 [items]는 페이지를 거듭할수록
 /// 쌓인다. [isLoadingMore]는 하단 인디케이터 표시와 중복 요청 차단을 겸한다.
 @freezed
-class CommunityFeedState with _$CommunityFeedState {
+abstract class CommunityFeedState with _$CommunityFeedState {
   const factory CommunityFeedState({
     required List<CommunityPostEntity> items,
 

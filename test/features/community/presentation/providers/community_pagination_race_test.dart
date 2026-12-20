@@ -120,7 +120,7 @@ ProviderContainer _container(_Http http) {
   return container;
 }
 
-final _feed = communityFeedNotifierProvider(
+final _feed = communityFeedProvider(
   CommunityScope.all,
   CommunitySortOption.latest,
   null,
@@ -250,7 +250,7 @@ void main() {
           '${fail ? 'failure' : 'success'}', () async {
         final http = _Http();
         final c = _container(http);
-        final provider = communityNotificationNotifierProvider;
+        final provider = communityNotificationProvider;
         final sub = c.listen(provider, (_, _) {});
         addTearDown(sub.close);
         final initial = c.read(provider.future);
@@ -294,7 +294,7 @@ void main() {
   test('notifications_can_finish_pagination_when_refresh_fails', () async {
     final http = _Http();
     final c = _container(http);
-    final provider = communityNotificationNotifierProvider;
+    final provider = communityNotificationProvider;
     final sub = c.listen(provider, (_, _) {});
     addTearDown(sub.close);
     final initial = c.read(provider.future);
@@ -320,7 +320,7 @@ void main() {
         '${fail ? 'fails' : 'succeeds'}', () async {
       final http = _Http();
       final c = _container(http);
-      final provider = communityNotificationNotifierProvider;
+      final provider = communityNotificationProvider;
       final sub = c.listen(provider, (_, _) {});
       addTearDown(sub.close);
       final initial = c.read(provider.future);
@@ -344,7 +344,7 @@ void main() {
         final http = _Http();
         final c = _container(http);
         if (notifications) {
-          final provider = communityNotificationNotifierProvider;
+          final provider = communityNotificationProvider;
           final sub = c.listen(provider, (_, _) {});
           final initial = c.read(provider.future);
           (await http.next()).complete([3, 2], next: 2);

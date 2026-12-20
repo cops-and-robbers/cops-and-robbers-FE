@@ -6,30 +6,69 @@ part of 'community_recent_keyword_storage.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$communityRecentKeywordStorageHash() =>
-    r'84036b3e52f78628a0f21176d133b764bb5b9a48';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// 최근 검색어 저장소 Provider
+///
+/// SharedPreferences는 시스템 경계라 여기서 한 번 갈라 둔다 — 테스트는 이
+/// provider만 갈아끼우면 플랫폼 채널을 건드리지 않는다.
+
+@ProviderFor(communityRecentKeywordStorage)
+final communityRecentKeywordStorageProvider =
+    CommunityRecentKeywordStorageProvider._();
 
 /// 최근 검색어 저장소 Provider
 ///
 /// SharedPreferences는 시스템 경계라 여기서 한 번 갈라 둔다 — 테스트는 이
 /// provider만 갈아끼우면 플랫폼 채널을 건드리지 않는다.
-///
-/// Copied from [communityRecentKeywordStorage].
-@ProviderFor(communityRecentKeywordStorage)
-final communityRecentKeywordStorageProvider =
-    AutoDisposeProvider<CommunityRecentKeywordStorage>.internal(
-      communityRecentKeywordStorage,
-      name: r'communityRecentKeywordStorageProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$communityRecentKeywordStorageHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef CommunityRecentKeywordStorageRef =
-    AutoDisposeProviderRef<CommunityRecentKeywordStorage>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class CommunityRecentKeywordStorageProvider
+    extends
+        $FunctionalProvider<
+          CommunityRecentKeywordStorage,
+          CommunityRecentKeywordStorage,
+          CommunityRecentKeywordStorage
+        >
+    with $Provider<CommunityRecentKeywordStorage> {
+  /// 최근 검색어 저장소 Provider
+  ///
+  /// SharedPreferences는 시스템 경계라 여기서 한 번 갈라 둔다 — 테스트는 이
+  /// provider만 갈아끼우면 플랫폼 채널을 건드리지 않는다.
+  CommunityRecentKeywordStorageProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'communityRecentKeywordStorageProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$communityRecentKeywordStorageHash();
+
+  @$internal
+  @override
+  $ProviderElement<CommunityRecentKeywordStorage> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CommunityRecentKeywordStorage create(Ref ref) {
+    return communityRecentKeywordStorage(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CommunityRecentKeywordStorage value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CommunityRecentKeywordStorage>(
+        value,
+      ),
+    );
+  }
+}
+
+String _$communityRecentKeywordStorageHash() =>
+    r'84036b3e52f78628a0f21176d133b764bb5b9a48';

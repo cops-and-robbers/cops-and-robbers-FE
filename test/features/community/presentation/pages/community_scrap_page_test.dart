@@ -187,6 +187,7 @@ Future<CommunityScrapNotifier> _pumpScrapPage(
   CommunityRepository? repository,
 }) async {
   final container = ProviderContainer(
+    retry: (_, _) => null, // 앱(main.dart)과 같이 자동 재시도를 끈다
     overrides: [
       communityRepositoryProvider.overrideWithValue(
         repository ??
@@ -203,7 +204,7 @@ Future<CommunityScrapNotifier> _pumpScrapPage(
     ],
   );
   addTearDown(container.dispose);
-  final notifier = container.read(communityScrapNotifierProvider.notifier);
+  final notifier = container.read(communityScrapProvider.notifier);
 
   await tester.pumpWidget(
     UncontrolledProviderScope(
@@ -267,6 +268,7 @@ Future<void> _pumpScrapPageWithRouter(
   addTearDown(router.dispose);
 
   final container = ProviderContainer(
+    retry: (_, _) => null, // 앱(main.dart)과 같이 자동 재시도를 끈다
     overrides: [
       communityRepositoryProvider.overrideWithValue(
         _FakeCommunityRepository(posts: posts),

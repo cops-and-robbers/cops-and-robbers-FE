@@ -15,7 +15,7 @@ part 'community_notification_provider.g.dart';
 /// 스크랩 목록(`CommunityScrapState`)과 같은 이유로 `fetchedAt`이 없다 —
 /// 화면을 나가면 provider가 폐기되므로 유효 시간을 잴 대상이 없다.
 @freezed
-class CommunityNotificationState with _$CommunityNotificationState {
+abstract class CommunityNotificationState with _$CommunityNotificationState {
   const factory CommunityNotificationState({
     required List<CommunityNotificationEntity> items,
     required int? nextCursor,
@@ -80,7 +80,7 @@ class CommunityNotificationNotifier extends _$CommunityNotificationNotifier {
 
   /// 다음 페이지를 이어붙인다. 실패해도 보이는 목록은 지우지 않고 다시 던진다.
   Future<void> loadMore() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || !current.hasMore || current.isLoadingMore) return;
 
     final generation = _generation;
@@ -90,7 +90,7 @@ class CommunityNotificationNotifier extends _$CommunityNotificationNotifier {
           .read(communityRepositoryProvider)
           .getNotifications(cursor: current.nextCursor, size: _pageSize);
       if (generation != _generation) return;
-      final latest = state.valueOrNull ?? current;
+      final latest = state.value ?? current;
       state = AsyncData(
         latest.copyWith(
           items: [...latest.items, ...page.items],
@@ -102,7 +102,7 @@ class CommunityNotificationNotifier extends _$CommunityNotificationNotifier {
     } catch (_) {
       if (generation != _generation) return;
       state = AsyncData(
-        (state.valueOrNull ?? current).copyWith(isLoadingMore: false),
+        (state.value ?? current).copyWith(isLoadingMore: false),
       );
       rethrow;
     }

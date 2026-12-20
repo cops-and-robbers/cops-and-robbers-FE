@@ -6,212 +6,69 @@ part of 'community_chat_rooms_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$communityChatRepositoryHash() =>
-    r'af9491ce99359b03fe704c5a5b545e1d9fc3e13a';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// 채팅 저장소 Provider — REST(Retrofit) + STOMP를 합친 실서버 구현
+///
+/// 소켓은 이 provider의 수명을 따른다. 방을 오갈 때마다 새로 만들지 않는 이유는
+/// 계약 01 — 소켓은 앱당 하나다(DEC-0026).
+
+@ProviderFor(communityChatRepository)
+final communityChatRepositoryProvider = CommunityChatRepositoryProvider._();
 
 /// 채팅 저장소 Provider — REST(Retrofit) + STOMP를 합친 실서버 구현
 ///
 /// 소켓은 이 provider의 수명을 따른다. 방을 오갈 때마다 새로 만들지 않는 이유는
 /// 계약 01 — 소켓은 앱당 하나다(DEC-0026).
-///
-/// Copied from [communityChatRepository].
-@ProviderFor(communityChatRepository)
-final communityChatRepositoryProvider =
-    Provider<CommunityChatRepository>.internal(
-      communityChatRepository,
-      name: r'communityChatRepositoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$communityChatRepositoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef CommunityChatRepositoryRef = ProviderRef<CommunityChatRepository>;
-String _$communityChatPostHash() => r'e514fda22ff2e0b5cb253f572b06c2822082741b';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-/// 채팅방이 보는 모집글 — 상단 모임 카드와 모임 정보 화면이 쓴다
-///
-/// 상세 화면의 provider를 같이 쓰지 않는 이유: 그쪽은 글·좋아요·댓글 셋을
-/// 한 번에 받아 하나라도 실패하면 전부 에러가 된다. 채팅방에 필요한 건 글
-/// 하나뿐인데 댓글 조회가 실패했다고 모임 카드가 사라지면 안 된다.
-///
-/// Copied from [communityChatPost].
-@ProviderFor(communityChatPost)
-const communityChatPostProvider = CommunityChatPostFamily();
-
-/// 채팅방이 보는 모집글 — 상단 모임 카드와 모임 정보 화면이 쓴다
-///
-/// 상세 화면의 provider를 같이 쓰지 않는 이유: 그쪽은 글·좋아요·댓글 셋을
-/// 한 번에 받아 하나라도 실패하면 전부 에러가 된다. 채팅방에 필요한 건 글
-/// 하나뿐인데 댓글 조회가 실패했다고 모임 카드가 사라지면 안 된다.
-///
-/// Copied from [communityChatPost].
-class CommunityChatPostFamily extends Family<AsyncValue<CommunityPostEntity>> {
-  /// 채팅방이 보는 모집글 — 상단 모임 카드와 모임 정보 화면이 쓴다
+final class CommunityChatRepositoryProvider
+    extends
+        $FunctionalProvider<
+          CommunityChatRepository,
+          CommunityChatRepository,
+          CommunityChatRepository
+        >
+    with $Provider<CommunityChatRepository> {
+  /// 채팅 저장소 Provider — REST(Retrofit) + STOMP를 합친 실서버 구현
   ///
-  /// 상세 화면의 provider를 같이 쓰지 않는 이유: 그쪽은 글·좋아요·댓글 셋을
-  /// 한 번에 받아 하나라도 실패하면 전부 에러가 된다. 채팅방에 필요한 건 글
-  /// 하나뿐인데 댓글 조회가 실패했다고 모임 카드가 사라지면 안 된다.
-  ///
-  /// Copied from [communityChatPost].
-  const CommunityChatPostFamily();
-
-  /// 채팅방이 보는 모집글 — 상단 모임 카드와 모임 정보 화면이 쓴다
-  ///
-  /// 상세 화면의 provider를 같이 쓰지 않는 이유: 그쪽은 글·좋아요·댓글 셋을
-  /// 한 번에 받아 하나라도 실패하면 전부 에러가 된다. 채팅방에 필요한 건 글
-  /// 하나뿐인데 댓글 조회가 실패했다고 모임 카드가 사라지면 안 된다.
-  ///
-  /// Copied from [communityChatPost].
-  CommunityChatPostProvider call(int postId) {
-    return CommunityChatPostProvider(postId);
-  }
-
-  @override
-  CommunityChatPostProvider getProviderOverride(
-    covariant CommunityChatPostProvider provider,
-  ) {
-    return call(provider.postId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'communityChatPostProvider';
-}
-
-/// 채팅방이 보는 모집글 — 상단 모임 카드와 모임 정보 화면이 쓴다
-///
-/// 상세 화면의 provider를 같이 쓰지 않는 이유: 그쪽은 글·좋아요·댓글 셋을
-/// 한 번에 받아 하나라도 실패하면 전부 에러가 된다. 채팅방에 필요한 건 글
-/// 하나뿐인데 댓글 조회가 실패했다고 모임 카드가 사라지면 안 된다.
-///
-/// Copied from [communityChatPost].
-class CommunityChatPostProvider
-    extends AutoDisposeFutureProvider<CommunityPostEntity> {
-  /// 채팅방이 보는 모집글 — 상단 모임 카드와 모임 정보 화면이 쓴다
-  ///
-  /// 상세 화면의 provider를 같이 쓰지 않는 이유: 그쪽은 글·좋아요·댓글 셋을
-  /// 한 번에 받아 하나라도 실패하면 전부 에러가 된다. 채팅방에 필요한 건 글
-  /// 하나뿐인데 댓글 조회가 실패했다고 모임 카드가 사라지면 안 된다.
-  ///
-  /// Copied from [communityChatPost].
-  CommunityChatPostProvider(int postId)
-    : this._internal(
-        (ref) => communityChatPost(ref as CommunityChatPostRef, postId),
-        from: communityChatPostProvider,
-        name: r'communityChatPostProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$communityChatPostHash,
-        dependencies: CommunityChatPostFamily._dependencies,
-        allTransitiveDependencies:
-            CommunityChatPostFamily._allTransitiveDependencies,
-        postId: postId,
+  /// 소켓은 이 provider의 수명을 따른다. 방을 오갈 때마다 새로 만들지 않는 이유는
+  /// 계약 01 — 소켓은 앱당 하나다(DEC-0026).
+  CommunityChatRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'communityChatRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
       );
 
-  CommunityChatPostProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.postId,
-  }) : super.internal();
+  @override
+  String debugGetCreateSourceHash() => _$communityChatRepositoryHash();
 
-  final int postId;
+  @$internal
+  @override
+  $ProviderElement<CommunityChatRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
-  Override overrideWith(
-    FutureOr<CommunityPostEntity> Function(CommunityChatPostRef provider)
-    create,
-  ) {
-    return ProviderOverride(
+  CommunityChatRepository create(Ref ref) {
+    return communityChatRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CommunityChatRepository value) {
+    return $ProviderOverride(
       origin: this,
-      override: CommunityChatPostProvider._internal(
-        (ref) => create(ref as CommunityChatPostRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        postId: postId,
-      ),
+      providerOverride: $SyncValueProvider<CommunityChatRepository>(value),
     );
   }
-
-  @override
-  AutoDisposeFutureProviderElement<CommunityPostEntity> createElement() {
-    return _CommunityChatPostProviderElement(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is CommunityChatPostProvider && other.postId == postId;
-  }
-
-  @override
-  int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, postId.hashCode);
-
-    return _SystemHash.finish(hash);
-  }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin CommunityChatPostRef
-    on AutoDisposeFutureProviderRef<CommunityPostEntity> {
-  /// The parameter `postId` of this provider.
-  int get postId;
-}
-
-class _CommunityChatPostProviderElement
-    extends AutoDisposeFutureProviderElement<CommunityPostEntity>
-    with CommunityChatPostRef {
-  _CommunityChatPostProviderElement(super.provider);
-
-  @override
-  int get postId => (origin as CommunityChatPostProvider).postId;
-}
-
-String _$communityChatRoomsHash() =>
-    r'e111222c4b75ad2dbb589cfdec40bd9373ff5a67';
+String _$communityChatRepositoryHash() =>
+    r'af9491ce99359b03fe704c5a5b545e1d9fc3e13a';
 
 /// 내가 참여 중인 채팅방 목록 (`GET /chat/rooms`)
 ///
@@ -219,101 +76,99 @@ String _$communityChatRoomsHash() =>
 /// 유저당 알림 채널(DEC-0045)로 모든 방의 새 메시지가 이리로 오고, 연결이 (다시)
 /// 성립될 때마다 서버 기준선(`unreadCount`)을 한 번 다시 받는다. 사용자 동작은
 /// 당겨서 새로고침과 에러 재시도뿐이다.
-///
-/// Copied from [CommunityChatRooms].
+
 @ProviderFor(CommunityChatRooms)
-final communityChatRoomsProvider =
-    AsyncNotifierProvider<
-      CommunityChatRooms,
-      List<CommunityChatRoomEntity>
-    >.internal(
-      CommunityChatRooms.new,
-      name: r'communityChatRoomsProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$communityChatRoomsHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final communityChatRoomsProvider = CommunityChatRoomsProvider._();
 
-typedef _$CommunityChatRooms = AsyncNotifier<List<CommunityChatRoomEntity>>;
-String _$communityChatMembersNotifierHash() =>
-    r'ad92c1af0a72c01a28466e0c04944ae1f35fb2e3';
-
-abstract class _$CommunityChatMembersNotifier
-    extends BuildlessAutoDisposeAsyncNotifier<CommunityChatMembersEntity> {
-  late final int postId;
-
-  FutureOr<CommunityChatMembersEntity> build(int postId);
-}
-
-/// 채팅방 멤버 목록 + 내 알림 수신 여부 — 사이드바를 열 때마다 새로 받는다(autoDispose)
+/// 내가 참여 중인 채팅방 목록 (`GET /chat/rooms`)
 ///
-/// 종 아이콘 토글은 낙관적이다: 먼저 뒤집고 서버에 저장하며, 실패하면 되돌리고
-/// 화면이 알린다. 서버 값은 멤버 목록 응답 최상위 `notificationEnabled`로 온다.
-///
-/// Copied from [CommunityChatMembersNotifier].
-@ProviderFor(CommunityChatMembersNotifier)
-const communityChatMembersNotifierProvider =
-    CommunityChatMembersNotifierFamily();
-
-/// 채팅방 멤버 목록 + 내 알림 수신 여부 — 사이드바를 열 때마다 새로 받는다(autoDispose)
-///
-/// 종 아이콘 토글은 낙관적이다: 먼저 뒤집고 서버에 저장하며, 실패하면 되돌리고
-/// 화면이 알린다. 서버 값은 멤버 목록 응답 최상위 `notificationEnabled`로 온다.
-///
-/// Copied from [CommunityChatMembersNotifier].
-class CommunityChatMembersNotifierFamily
-    extends Family<AsyncValue<CommunityChatMembersEntity>> {
-  /// 채팅방 멤버 목록 + 내 알림 수신 여부 — 사이드바를 열 때마다 새로 받는다(autoDispose)
-  ///
-  /// 종 아이콘 토글은 낙관적이다: 먼저 뒤집고 서버에 저장하며, 실패하면 되돌리고
-  /// 화면이 알린다. 서버 값은 멤버 목록 응답 최상위 `notificationEnabled`로 온다.
-  ///
-  /// Copied from [CommunityChatMembersNotifier].
-  const CommunityChatMembersNotifierFamily();
-
-  /// 채팅방 멤버 목록 + 내 알림 수신 여부 — 사이드바를 열 때마다 새로 받는다(autoDispose)
-  ///
-  /// 종 아이콘 토글은 낙관적이다: 먼저 뒤집고 서버에 저장하며, 실패하면 되돌리고
-  /// 화면이 알린다. 서버 값은 멤버 목록 응답 최상위 `notificationEnabled`로 온다.
-  ///
-  /// Copied from [CommunityChatMembersNotifier].
-  CommunityChatMembersNotifierProvider call(int postId) {
-    return CommunityChatMembersNotifierProvider(postId);
-  }
-
-  @override
-  CommunityChatMembersNotifierProvider getProviderOverride(
-    covariant CommunityChatMembersNotifierProvider provider,
-  ) {
-    return call(provider.postId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'communityChatMembersNotifierProvider';
-}
-
-/// 채팅방 멤버 목록 + 내 알림 수신 여부 — 사이드바를 열 때마다 새로 받는다(autoDispose)
-///
-/// 종 아이콘 토글은 낙관적이다: 먼저 뒤집고 서버에 저장하며, 실패하면 되돌리고
-/// 화면이 알린다. 서버 값은 멤버 목록 응답 최상위 `notificationEnabled`로 온다.
-///
-/// Copied from [CommunityChatMembersNotifier].
-class CommunityChatMembersNotifierProvider
+/// `keepAlive`: 내 모임 탭을 오갈 때마다 다시 받지 않는다. 갱신은 소켓이 한다 —
+/// 유저당 알림 채널(DEC-0045)로 모든 방의 새 메시지가 이리로 오고, 연결이 (다시)
+/// 성립될 때마다 서버 기준선(`unreadCount`)을 한 번 다시 받는다. 사용자 동작은
+/// 당겨서 새로고침과 에러 재시도뿐이다.
+final class CommunityChatRoomsProvider
     extends
-        AutoDisposeAsyncNotifierProviderImpl<
+        $AsyncNotifierProvider<
+          CommunityChatRooms,
+          List<CommunityChatRoomEntity>
+        > {
+  /// 내가 참여 중인 채팅방 목록 (`GET /chat/rooms`)
+  ///
+  /// `keepAlive`: 내 모임 탭을 오갈 때마다 다시 받지 않는다. 갱신은 소켓이 한다 —
+  /// 유저당 알림 채널(DEC-0045)로 모든 방의 새 메시지가 이리로 오고, 연결이 (다시)
+  /// 성립될 때마다 서버 기준선(`unreadCount`)을 한 번 다시 받는다. 사용자 동작은
+  /// 당겨서 새로고침과 에러 재시도뿐이다.
+  CommunityChatRoomsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'communityChatRoomsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$communityChatRoomsHash();
+
+  @$internal
+  @override
+  CommunityChatRooms create() => CommunityChatRooms();
+}
+
+String _$communityChatRoomsHash() =>
+    r'99ceb0a10c285f60a1bfb66c8b9a18a2650c6570';
+
+/// 내가 참여 중인 채팅방 목록 (`GET /chat/rooms`)
+///
+/// `keepAlive`: 내 모임 탭을 오갈 때마다 다시 받지 않는다. 갱신은 소켓이 한다 —
+/// 유저당 알림 채널(DEC-0045)로 모든 방의 새 메시지가 이리로 오고, 연결이 (다시)
+/// 성립될 때마다 서버 기준선(`unreadCount`)을 한 번 다시 받는다. 사용자 동작은
+/// 당겨서 새로고침과 에러 재시도뿐이다.
+
+abstract class _$CommunityChatRooms
+    extends $AsyncNotifier<List<CommunityChatRoomEntity>> {
+  FutureOr<List<CommunityChatRoomEntity>> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref
+            as $Ref<
+              AsyncValue<List<CommunityChatRoomEntity>>,
+              List<CommunityChatRoomEntity>
+            >;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<
+                AsyncValue<List<CommunityChatRoomEntity>>,
+                List<CommunityChatRoomEntity>
+              >,
+              AsyncValue<List<CommunityChatRoomEntity>>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// 채팅방 멤버 목록 + 내 알림 수신 여부 — 사이드바를 열 때마다 새로 받는다(autoDispose)
+///
+/// 종 아이콘 토글은 낙관적이다: 먼저 뒤집고 서버에 저장하며, 실패하면 되돌리고
+/// 화면이 알린다. 서버 값은 멤버 목록 응답 최상위 `notificationEnabled`로 온다.
+
+@ProviderFor(CommunityChatMembersNotifier)
+final communityChatMembersProvider = CommunityChatMembersNotifierFamily._();
+
+/// 채팅방 멤버 목록 + 내 알림 수신 여부 — 사이드바를 열 때마다 새로 받는다(autoDispose)
+///
+/// 종 아이콘 토글은 낙관적이다: 먼저 뒤집고 서버에 저장하며, 실패하면 되돌리고
+/// 화면이 알린다. 서버 값은 멤버 목록 응답 최상위 `notificationEnabled`로 온다.
+final class CommunityChatMembersNotifierProvider
+    extends
+        $AsyncNotifierProvider<
           CommunityChatMembersNotifier,
           CommunityChatMembersEntity
         > {
@@ -321,101 +176,218 @@ class CommunityChatMembersNotifierProvider
   ///
   /// 종 아이콘 토글은 낙관적이다: 먼저 뒤집고 서버에 저장하며, 실패하면 되돌리고
   /// 화면이 알린다. 서버 값은 멤버 목록 응답 최상위 `notificationEnabled`로 온다.
-  ///
-  /// Copied from [CommunityChatMembersNotifier].
-  CommunityChatMembersNotifierProvider(int postId)
-    : this._internal(
-        () => CommunityChatMembersNotifier()..postId = postId,
-        from: communityChatMembersNotifierProvider,
-        name: r'communityChatMembersNotifierProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$communityChatMembersNotifierHash,
-        dependencies: CommunityChatMembersNotifierFamily._dependencies,
-        allTransitiveDependencies:
-            CommunityChatMembersNotifierFamily._allTransitiveDependencies,
-        postId: postId,
-      );
-
-  CommunityChatMembersNotifierProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.postId,
-  }) : super.internal();
-
-  final int postId;
+  CommunityChatMembersNotifierProvider._({
+    required CommunityChatMembersNotifierFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'communityChatMembersProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
-  FutureOr<CommunityChatMembersEntity> runNotifierBuild(
-    covariant CommunityChatMembersNotifier notifier,
-  ) {
-    return notifier.build(postId);
-  }
+  String debugGetCreateSourceHash() => _$communityChatMembersNotifierHash();
 
   @override
-  Override overrideWith(CommunityChatMembersNotifier Function() create) {
-    return ProviderOverride(
-      origin: this,
-      override: CommunityChatMembersNotifierProvider._internal(
-        () => create()..postId = postId,
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        postId: postId,
-      ),
-    );
+  String toString() {
+    return r'communityChatMembersProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  AutoDisposeAsyncNotifierProviderElement<
-    CommunityChatMembersNotifier,
-    CommunityChatMembersEntity
-  >
-  createElement() {
-    return _CommunityChatMembersNotifierProviderElement(this);
-  }
+  CommunityChatMembersNotifier create() => CommunityChatMembersNotifier();
 
   @override
   bool operator ==(Object other) {
     return other is CommunityChatMembersNotifierProvider &&
-        other.postId == postId;
+        other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, postId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin CommunityChatMembersNotifierRef
-    on AutoDisposeAsyncNotifierProviderRef<CommunityChatMembersEntity> {
-  /// The parameter `postId` of this provider.
-  int get postId;
-}
+String _$communityChatMembersNotifierHash() =>
+    r'245e59428a087eb29f039c0913a1921096c090e5';
 
-class _CommunityChatMembersNotifierProviderElement
-    extends
-        AutoDisposeAsyncNotifierProviderElement<
+/// 채팅방 멤버 목록 + 내 알림 수신 여부 — 사이드바를 열 때마다 새로 받는다(autoDispose)
+///
+/// 종 아이콘 토글은 낙관적이다: 먼저 뒤집고 서버에 저장하며, 실패하면 되돌리고
+/// 화면이 알린다. 서버 값은 멤버 목록 응답 최상위 `notificationEnabled`로 온다.
+
+final class CommunityChatMembersNotifierFamily extends $Family
+    with
+        $ClassFamilyOverride<
           CommunityChatMembersNotifier,
-          CommunityChatMembersEntity
-        >
-    with CommunityChatMembersNotifierRef {
-  _CommunityChatMembersNotifierProviderElement(super.provider);
+          AsyncValue<CommunityChatMembersEntity>,
+          CommunityChatMembersEntity,
+          FutureOr<CommunityChatMembersEntity>,
+          int
+        > {
+  CommunityChatMembersNotifierFamily._()
+    : super(
+        retry: null,
+        name: r'communityChatMembersProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// 채팅방 멤버 목록 + 내 알림 수신 여부 — 사이드바를 열 때마다 새로 받는다(autoDispose)
+  ///
+  /// 종 아이콘 토글은 낙관적이다: 먼저 뒤집고 서버에 저장하며, 실패하면 되돌리고
+  /// 화면이 알린다. 서버 값은 멤버 목록 응답 최상위 `notificationEnabled`로 온다.
+
+  CommunityChatMembersNotifierProvider call(int postId) =>
+      CommunityChatMembersNotifierProvider._(argument: postId, from: this);
 
   @override
-  int get postId => (origin as CommunityChatMembersNotifierProvider).postId;
+  String toString() => r'communityChatMembersProvider';
 }
 
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+/// 채팅방 멤버 목록 + 내 알림 수신 여부 — 사이드바를 열 때마다 새로 받는다(autoDispose)
+///
+/// 종 아이콘 토글은 낙관적이다: 먼저 뒤집고 서버에 저장하며, 실패하면 되돌리고
+/// 화면이 알린다. 서버 값은 멤버 목록 응답 최상위 `notificationEnabled`로 온다.
+
+abstract class _$CommunityChatMembersNotifier
+    extends $AsyncNotifier<CommunityChatMembersEntity> {
+  late final _$args = ref.$arg as int;
+  int get postId => _$args;
+
+  FutureOr<CommunityChatMembersEntity> build(int postId);
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref
+            as $Ref<
+              AsyncValue<CommunityChatMembersEntity>,
+              CommunityChatMembersEntity
+            >;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<
+                AsyncValue<CommunityChatMembersEntity>,
+                CommunityChatMembersEntity
+              >,
+              AsyncValue<CommunityChatMembersEntity>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
+}
+
+/// 채팅방이 보는 모집글 — 상단 모임 카드와 모임 정보 화면이 쓴다
+///
+/// 상세 화면의 provider를 같이 쓰지 않는 이유: 그쪽은 글·좋아요·댓글 셋을
+/// 한 번에 받아 하나라도 실패하면 전부 에러가 된다. 채팅방에 필요한 건 글
+/// 하나뿐인데 댓글 조회가 실패했다고 모임 카드가 사라지면 안 된다.
+
+@ProviderFor(communityChatPost)
+final communityChatPostProvider = CommunityChatPostFamily._();
+
+/// 채팅방이 보는 모집글 — 상단 모임 카드와 모임 정보 화면이 쓴다
+///
+/// 상세 화면의 provider를 같이 쓰지 않는 이유: 그쪽은 글·좋아요·댓글 셋을
+/// 한 번에 받아 하나라도 실패하면 전부 에러가 된다. 채팅방에 필요한 건 글
+/// 하나뿐인데 댓글 조회가 실패했다고 모임 카드가 사라지면 안 된다.
+
+final class CommunityChatPostProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<CommunityPostEntity>,
+          CommunityPostEntity,
+          FutureOr<CommunityPostEntity>
+        >
+    with
+        $FutureModifier<CommunityPostEntity>,
+        $FutureProvider<CommunityPostEntity> {
+  /// 채팅방이 보는 모집글 — 상단 모임 카드와 모임 정보 화면이 쓴다
+  ///
+  /// 상세 화면의 provider를 같이 쓰지 않는 이유: 그쪽은 글·좋아요·댓글 셋을
+  /// 한 번에 받아 하나라도 실패하면 전부 에러가 된다. 채팅방에 필요한 건 글
+  /// 하나뿐인데 댓글 조회가 실패했다고 모임 카드가 사라지면 안 된다.
+  CommunityChatPostProvider._({
+    required CommunityChatPostFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'communityChatPostProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$communityChatPostHash();
+
+  @override
+  String toString() {
+    return r'communityChatPostProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<CommunityPostEntity> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<CommunityPostEntity> create(Ref ref) {
+    final argument = this.argument as int;
+    return communityChatPost(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is CommunityChatPostProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$communityChatPostHash() => r'e514fda22ff2e0b5cb253f572b06c2822082741b';
+
+/// 채팅방이 보는 모집글 — 상단 모임 카드와 모임 정보 화면이 쓴다
+///
+/// 상세 화면의 provider를 같이 쓰지 않는 이유: 그쪽은 글·좋아요·댓글 셋을
+/// 한 번에 받아 하나라도 실패하면 전부 에러가 된다. 채팅방에 필요한 건 글
+/// 하나뿐인데 댓글 조회가 실패했다고 모임 카드가 사라지면 안 된다.
+
+final class CommunityChatPostFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<CommunityPostEntity>, int> {
+  CommunityChatPostFamily._()
+    : super(
+        retry: null,
+        name: r'communityChatPostProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// 채팅방이 보는 모집글 — 상단 모임 카드와 모임 정보 화면이 쓴다
+  ///
+  /// 상세 화면의 provider를 같이 쓰지 않는 이유: 그쪽은 글·좋아요·댓글 셋을
+  /// 한 번에 받아 하나라도 실패하면 전부 에러가 된다. 채팅방에 필요한 건 글
+  /// 하나뿐인데 댓글 조회가 실패했다고 모임 카드가 사라지면 안 된다.
+
+  CommunityChatPostProvider call(int postId) =>
+      CommunityChatPostProvider._(argument: postId, from: this);
+
+  @override
+  String toString() => r'communityChatPostProvider';
+}

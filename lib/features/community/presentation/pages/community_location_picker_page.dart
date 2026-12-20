@@ -128,7 +128,7 @@ class _CommunityLocationPickerPageState
 
   void _confirm() {
     final target = _target;
-    final address = _address?.valueOrNull;
+    final address = _address?.value;
     if (target == null) return;
 
     Navigator.of(context).pop<CommunityPickedLocation>((

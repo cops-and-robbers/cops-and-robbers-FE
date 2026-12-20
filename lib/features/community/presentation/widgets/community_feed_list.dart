@@ -99,11 +99,7 @@ class _CommunityFeedListState extends ConsumerState<CommunityFeedList> {
 
   /// 지금 보고 있는 목록. 스코프·정렬·검색어마다 인스턴스가 따로라 동작마다 짚어 줘야 한다.
   CommunityFeedNotifier get _feed => ref.read(
-    communityFeedNotifierProvider(
-      widget.scope,
-      widget.sort,
-      widget.keyword,
-    ).notifier,
+    communityFeedProvider(widget.scope, widget.sort, widget.keyword).notifier,
   );
 
   void _onScroll() {
@@ -213,7 +209,7 @@ class _CommunityFeedListState extends ConsumerState<CommunityFeedList> {
     final l10n = AppLocalizations.of(context);
 
     final feed = ref.watch(
-      communityFeedNotifierProvider(widget.scope, widget.sort, widget.keyword),
+      communityFeedProvider(widget.scope, widget.sort, widget.keyword),
     );
     // 좌표 없이 최신순으로 조회한 경우에는 빈 결과여도 실제 정렬을 표시한다.
     final shownSort =

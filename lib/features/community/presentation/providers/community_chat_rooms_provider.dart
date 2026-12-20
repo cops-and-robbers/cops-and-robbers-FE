@@ -79,7 +79,7 @@ class CommunityChatRooms extends _$CommunityChatRooms {
 
   /// 방을 열어 읽었다 — 서버 커서가 옮겨졌으니 로컬 배지도 내린다.
   void clearUnread(int postId) {
-    final rooms = state.valueOrNull;
+    final rooms = state.value;
     if (rooms == null) return;
     state = AsyncData([
       for (final r in rooms)
@@ -98,7 +98,7 @@ class CommunityChatRooms extends _$CommunityChatRooms {
   /// 아직 목록에 없는 방(방금 참여)은 건드리지 않는다 — 없는 칸을 만들어 내면
   /// 제목·정원 같은 나머지 값을 지어내야 한다. 그건 다음 조회가 채운다.
   void applyIncoming(int postId, CommunityChatMessageEntity message) {
-    final rooms = state.valueOrNull;
+    final rooms = state.value;
     if (rooms == null) return;
     final index = rooms.indexWhere((r) => r.postId == postId);
     if (index == -1) return;
@@ -187,7 +187,7 @@ class CommunityChatMembersNotifier extends _$CommunityChatMembersNotifier {
   /// 실패는 되돌린 뒤 호출자에게 던진다(스낵바). 사이드바가 닫혀 dispose됐으면
   /// 상태를 건드리지 않는다.
   Future<void> toggleNotification() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
     final next = !current.notificationEnabled;
     final repo = ref.read(communityChatRepositoryProvider);

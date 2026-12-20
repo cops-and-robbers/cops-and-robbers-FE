@@ -39,7 +39,7 @@ class CommunityChatNoticePage extends ConsumerWidget {
     final notice = ref.watch(communityChatNoticeProvider(postId));
     // 방장 판정은 모집글 작성자와 로그인 사용자 비교 하나뿐이다 — 상단 카드의
     // "게임 시작" 버튼과 같은 기준이다.
-    final post = ref.watch(communityChatPostProvider(postId)).valueOrNull;
+    final post = ref.watch(communityChatPostProvider(postId)).value;
     final isHost =
         post != null && post.writerId == ref.watch(currentUserIdProvider);
 
@@ -57,7 +57,7 @@ class CommunityChatNoticePage extends ConsumerWidget {
           if (isHost && notice.hasValue)
             _WriteAction(
               tooltip: l10n.communityChatNoticeWriteTitle,
-              onTap: () => _openEditor(context, notice.valueOrNull),
+              onTap: () => _openEditor(context, notice.value),
             ),
         ],
       ),
@@ -196,9 +196,8 @@ class CommunityChatNoticePage extends ConsumerWidget {
       await ref.read(communityChatNoticeProvider(postId).notifier).delete();
     } on AppException catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.errorByException(e))));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.errorByException(e))));
     }
   }
 }

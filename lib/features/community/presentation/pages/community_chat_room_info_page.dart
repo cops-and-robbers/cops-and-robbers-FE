@@ -38,17 +38,14 @@ class CommunityChatRoomInfoPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final post = ref
-        .watch(communityDetailNotifierProvider(postId))
-        .valueOrNull
-        ?.post;
-    final members = ref.watch(communityChatMembersNotifierProvider(postId));
-    final freshMembers = members.valueOrNull?.members;
+    final post = ref.watch(communityDetailProvider(postId)).value?.post;
+    final members = ref.watch(communityChatMembersProvider(postId));
+    final freshMembers = members.value?.members;
     // 방 notifier는 매 빌드 무조건 watch한다 — 조건부로 watch하면 멤버 목록이
     // 채워지는 순간 이 provider를 놓아버려 소켓이 조기 disconnect된다.
     final roomMemberCount = ref
-        .watch(communityChatRoomNotifierProvider(postId))
-        .valueOrNull
+        .watch(communityChatRoomProvider(postId))
+        .value
         ?.memberCount;
     // 멤버 목록이 있으면 그게 정본이다(사이드바를 열 때마다 새로 받는다). 서버가
     // 아직 멤버 API를 안 주면 빈 목록이 오므로 그때만 목록 응답의 인원수로 물러선다.
@@ -63,7 +60,7 @@ class CommunityChatRoomInfoPage extends ConsumerWidget {
     );
 
     // 서버 값이 오기 전에는 기본값(받음)으로 그린다 — 스웨거 기본값과 같다.
-    final isNotificationOn = members.valueOrNull?.notificationEnabled ?? true;
+    final isNotificationOn = members.value?.notificationEnabled ?? true;
 
     return Scaffold(
       backgroundColor: AppColors.white,
@@ -167,7 +164,7 @@ class CommunityChatRoomInfoPage extends ConsumerWidget {
   ) async {
     try {
       await ref
-          .read(communityChatMembersNotifierProvider(postId).notifier)
+          .read(communityChatMembersProvider(postId).notifier)
           .toggleNotification();
     } on AppException catch (e) {
       if (!context.mounted) return;
@@ -196,7 +193,7 @@ class CommunityChatRoomInfoPage extends ConsumerWidget {
 
     try {
       await ref
-          .read(communityChatMembersNotifierProvider(postId).notifier)
+          .read(communityChatMembersProvider(postId).notifier)
           .kick(member.userId);
     } on AppException catch (e) {
       if (!context.mounted) return;
@@ -220,9 +217,7 @@ class CommunityChatRoomInfoPage extends ConsumerWidget {
     if (confirmed != true || !context.mounted) return;
 
     try {
-      await ref
-          .read(communityChatRoomNotifierProvider(postId).notifier)
-          .leave();
+      await ref.read(communityChatRoomProvider(postId).notifier).leave();
     } on AppException catch (e) {
       if (!context.mounted) return;
       AppSnackbar.show(context, message: l10n.errorByException(e));
