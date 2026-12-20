@@ -1,7 +1,33 @@
 # Changelog
 
-**현재 버전:** 4.3.7  
-**마지막 업데이트:** 2026-12-05T15:58:10Z  
+**현재 버전:** 4.3.9  
+**마지막 업데이트:** 2026-12-20T17:24:42Z  
+
+---
+
+## [4.3.9] - 2026-12-20
+
+**PR:** #766  
+
+**개선**
+- gal 3 권한 요청 API로 결과 이미지 저장 수정 #742
+- flutter_local_notifications 23 명명 인자로 알림 호출 수정 #742
+- google_sign_in 7 API로 구글 로그인 전환 #742
+- 공지·마이페이지·사용자 기능을 riverpod 3으로 전환 #742
+- 커뮤니티 기능을 riverpod 3으로 전환 #742
+- 게임·무전·채팅 기능을 riverpod 3으로 전환 #742
+- 세션·대기방 기능을 riverpod 3으로 전환 #742
+- 인증 기능을 riverpod 3으로 전환 #742
+- retrofit_generator 10으로 API 클라이언트 재생성 #742
+- freezed 4·json_serializable에 맞춰 모델·엔티티 재생성 #742
+- 코어·라우터를 riverpod 3으로 전환 #742
+
+**기타**
+- Merge pull request #765 from cops-and-robbers/20261130_#742_의존성_패키지_업데이트_및_코드_유지보수
+- chore : 리포트 문서 및 gitignore 추가 #742
+- iOS 프로젝트를 Swift Package Manager 연동으로 전환 #742
+- Android 빌드를 AGP 9·Gradle 9.3.1·Kotlin 2.4로 올림 #742
+- Flutter 3.47.9·Dart 3.13 SDK와 의존성 패키지 일괄 업데이트 #742
 
 ---
 
