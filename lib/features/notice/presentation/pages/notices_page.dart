@@ -88,13 +88,13 @@ class _NoticesPageState extends ConsumerState<NoticesPage> {
 
   void _onPageChanged(int newPage) {
     // 이전 fetch가 진행 중이면 무시 (중복 요청 방지).
-    if (ref.read(noticesNotifierProvider).isLoading) return;
-    ref.read(noticesNotifierProvider.notifier).fetchPage(newPage);
+    if (ref.read(noticesProvider).isLoading) return;
+    ref.read(noticesProvider.notifier).fetchPage(newPage);
   }
 
   /// 카테고리 필터 전환.
   void _onCategorySelected(NoticeCategory category) {
-    final state = ref.read(noticesNotifierProvider);
+    final state = ref.read(noticesProvider);
     // 이전 fetch가 진행 중이면 무시 (중복 요청 방지).
     if (state.isLoading) return;
 
@@ -104,7 +104,7 @@ class _NoticesPageState extends ConsumerState<NoticesPage> {
       // 같은 enum 값은 알림이 나가지 않아 NoticesNotifier가 재빌드되지 않는다.
       // provider를 직접 무효화해 재조회를 강제한다.
       if (!state.hasError) return;
-      ref.invalidate(noticesNotifierProvider);
+      ref.invalidate(noticesProvider);
       return;
     }
 
@@ -116,15 +116,15 @@ class _NoticesPageState extends ConsumerState<NoticesPage> {
   @override
   Widget build(BuildContext context) {
     ref.listen<AsyncValue<NoticePageEntity>>(
-      noticesNotifierProvider,
+      noticesProvider,
       _handleStateChange,
     );
 
-    final asyncState = ref.watch(noticesNotifierProvider);
+    final asyncState = ref.watch(noticesProvider);
     // valueOrNull을 쓰는 이유: 첫 로드 실패처럼 이전 값이 없는 AsyncError에서
     // .value는 예외를 rethrow해 화면이 ErrorWidget으로 깨진다.
     // 여기서는 "데이터 없음"으로 받아 _buildBody의 null 분기가 처리하게 한다.
-    final pageData = asyncState.valueOrNull;
+    final pageData = asyncState.value;
 
     return Scaffold(
       // AppBar만 흰색이고 그 아래 본문은 홈과 같은 연하늘 배경.

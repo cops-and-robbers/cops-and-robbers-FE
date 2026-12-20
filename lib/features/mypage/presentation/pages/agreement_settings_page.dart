@@ -61,7 +61,7 @@ class _AgreementSettingsPageState extends ConsumerState<AgreementSettingsPage> {
   }
 
   bool get _hasChanges {
-    final current = _status.valueOrNull;
+    final current = _status.value;
     if (current == null) return false;
     return _newMarketing != current.marketing;
   }
@@ -91,7 +91,7 @@ class _AgreementSettingsPageState extends ConsumerState<AgreementSettingsPage> {
       if (!mounted) return;
 
       // 로컬 상태도 동기화
-      final current = _status.valueOrNull;
+      final current = _status.value;
       if (current != null) {
         setState(() {
           _status = AsyncValue.data(current.copyWith(marketing: _newMarketing));

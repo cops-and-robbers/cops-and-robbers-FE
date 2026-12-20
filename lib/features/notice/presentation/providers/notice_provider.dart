@@ -54,7 +54,7 @@ class SelectedNoticeCategory extends _$SelectedNoticeCategory {
 
 /// 공지사항 목록 페이지 상태 관리 Notifier
 ///
-/// 페이지 사이즈는 10으로 고정. 페이지 변경 시 `copyWithPrevious`로 이전
+/// 페이지 사이즈는 10으로 고정. 페이지 변경 시 loading 상태가 이전
 /// 데이터를 보존해 화면 깜빡임을 방지한다.
 @riverpod
 class NoticesNotifier extends _$NoticesNotifier {
@@ -84,8 +84,8 @@ class NoticesNotifier extends _$NoticesNotifier {
   /// [page]는 0-based. 카테고리는 현재 선택값을 그대로 유지한다.
   /// 호출 측에서 로딩 팝업/스낵바를 트리거한다(`ref.listen` 패턴).
   Future<void> fetchPage(int page) async {
-    state = AsyncValue<NoticePageEntity>.loading().copyWithPrevious(state);
-    state = await AsyncValue.guard(
+    state = AsyncLoading<NoticePageEntity>(); // riverpod 3은 이전 값을 자동으로 이어 붙인다
+    final result = await AsyncValue.guard(
       () => ref
           .read(noticeRepositoryProvider)
           .getNotices(
@@ -95,6 +95,9 @@ class NoticesNotifier extends _$NoticesNotifier {
             category: ref.read(selectedNoticeCategoryProvider),
           ),
     );
+    // 응답 전에 화면을 떠났으면 버린다 (riverpod 3은 폐기 뒤 state 접근을 던진다)
+    if (!ref.mounted) return;
+    state = result;
   }
 }
 
