@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:cops_and_robbers/core/constants/game_mode.dart';
 import 'package:cops_and_robbers/core/network/dio_client.dart';
 import 'package:cops_and_robbers/core/widgets/buttons/previous_button.dart';
 import 'package:cops_and_robbers/core/widgets/map/zone_draw_layer.dart';
 import 'package:cops_and_robbers/core/widgets/indicators/step_indicator.dart';
 import 'package:cops_and_robbers/features/session/presentation/pages/session_creation_flow_page.dart';
+import 'package:cops_and_robbers/router/route_paths.dart';
 import 'package:cops_and_robbers/features/session/presentation/providers/game_participant_provider.dart';
 import 'package:cops_and_robbers/features/session/presentation/pages/setup_playground_page.dart';
 import 'package:cops_and_robbers/features/session/presentation/pages/setup_prison_page.dart';
@@ -13,6 +16,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:go_router/go_router.dart';
 // ignore: depend_on_referenced_packages
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,6 +29,7 @@ Future<void> _openFlowAndPickMode(
   String mode = '경찰과 도둑',
   FakeCreateGameServer? server,
   Dio? dio,
+  bool fromEventModal = false,
 }) async {
   final serverDio = dio ?? server?.dio;
   await pumpCreationFlow(
@@ -33,7 +38,16 @@ Future<void> _openFlowAndPickMode(
       if (serverDio != null) dioProvider.overrideWithValue(serverDio),
     ],
   );
-  await tester.tap(find.text('start'));
+  if (fromEventModal) {
+    // 행사 모달 버튼은 경로를 바로 열어 임시 저장이 남는다
+    unawaited(
+      GoRouter.of(
+        tester.element(find.text('start')),
+      ).push(RoutePaths.sessionCreationFlow),
+    );
+  } else {
+    await tester.tap(find.text('start'));
+  }
   await tester.pumpAndSettle();
   await tester.tap(find.text(mode));
   await tester.tap(find.text('다음'));
@@ -292,9 +306,14 @@ void main() {
   Future<Map<String, dynamic>> createRoom(
     WidgetTester tester, {
     required bool turnRadioOn,
+    bool fromEventModal = false,
   }) async {
     final server = FakeCreateGameServer();
-    await _openFlowAndPickMode(tester, server: server);
+    await _openFlowAndPickMode(
+      tester,
+      server: server,
+      fromEventModal: fromEventModal,
+    );
     await tester.tap(find.text('완료'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('완료'));
@@ -326,6 +345,24 @@ void main() {
     final settings = await createRoom(tester, turnRadioOn: false);
 
     expect(settings['radioEnabled'], isFalse);
+  });
+
+  // 예전 앱에서 90분 방을 만들다 만 방장이 행사 모달 버튼으로 다시 들어온다.
+  // 이 길은 임시 저장을 지우지 않는다
+  testWidgets('create_request_sends_sixty_minutes_when_old_draft_had_ninety', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'session_creation_draft': '{"roundDurationMinutes": 90}',
+    });
+
+    final settings = await createRoom(
+      tester,
+      turnRadioOn: false,
+      fromEventModal: true,
+    );
+
+    expect(settings['roundDurationMinutes'], 60);
   });
 
   // 핀으로 그린 뒤에야 잠긴 걸 알면 다시 그려야 하니 고르는 순간 알려 준다 (#668)

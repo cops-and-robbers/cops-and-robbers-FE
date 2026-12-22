@@ -528,7 +528,7 @@
       }
     }
   },
-  "warnRoundDurationRange": "ゲーム時間は10分から180分まで設定できます",
+  "warnRoundDurationRange": "ゲーム時間は{min}分から{max}分まで設定できます",
   "warnShorterThanRoundDuration": "ゲーム時間より短く設定してください",
   "warnPoliceWaitMin": "警察スタート時間は1分から設定できます",
   "warnPoliceWaitMinTag": "鬼のスタート時間は1分から設定できます",

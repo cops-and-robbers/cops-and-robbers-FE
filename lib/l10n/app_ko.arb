@@ -1438,9 +1438,17 @@
       }
     }
   },
-  "warnRoundDurationRange": "게임 시간은 10분부터 180분까지 설정할 수 있어요",
+  "warnRoundDurationRange": "게임 시간은 {min}분부터 {max}분까지 설정할 수 있어요",
   "@warnRoundDurationRange": {
-    "description": "방 생성 — 게임 시간 범위 경고"
+    "description": "방 생성 — 게임 시간 범위 경고",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "warnShorterThanRoundDuration": "게임 시간보다 짧게 설정해 주세요",
   "@warnShorterThanRoundDuration": {

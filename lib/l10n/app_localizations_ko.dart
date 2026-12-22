@@ -1460,7 +1460,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get warnRoundDurationRange => '게임 시간은 10분부터 180분까지 설정할 수 있어요';
+  String warnRoundDurationRange(int min, int max) {
+    return '게임 시간은 $min분부터 $max분까지 설정할 수 있어요';
+  }
 
   @override
   String get warnShorterThanRoundDuration => '게임 시간보다 짧게 설정해 주세요';

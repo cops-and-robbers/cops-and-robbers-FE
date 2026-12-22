@@ -207,10 +207,9 @@ void main() {
     test('following_digits_append', () {
       final v = _defaults();
       v.activate(GameSettingField.roundDuration);
-      v.inputDigit(1);
-      v.inputDigit(2);
-      v.inputDigit(0);
-      expect(v[GameSettingField.roundDuration], 120);
+      v.inputDigit(4);
+      v.inputDigit(5);
+      expect(v[GameSettingField.roundDuration], 45);
     });
 
     test('ignores_append_beyond_max', () {
@@ -342,12 +341,63 @@ void main() {
     });
   });
 
+  group('five minute round', () {
+    test('round_accepts_five_minutes_when_host_sets_up_a_quick_game', () {
+      // 쉬는 시간에 5분짜리 짧은 판을 여는 상황. 추천값 5분인 위치 공유와
+      // 경찰 시작은 게임 시간보다 짧게 줄여야 방을 만들 수 있다.
+      final v = _defaults()..activate(GameSettingField.roundDuration);
+      v.inputDigit(5);
+      expect(v.isValid(GameSettingField.roundDuration), isTrue);
+      expect(v.violatesRoundDuration(GameSettingField.locationShare), isTrue);
+      expect(v.violatesRoundDuration(GameSettingField.policeWait), isTrue);
+
+      v.activate(GameSettingField.locationShare);
+      v.inputDigit(1);
+      v.activate(GameSettingField.policeWait);
+      v.inputDigit(1);
+      expect(v.allValid, isTrue);
+    });
+
+    test('hint_shows_the_allowed_range_when_round_is_four_minutes', () {
+      // 5분보다 짧은 판을 열려고 4를 입력한 상황
+      final v = _defaults()..activate(GameSettingField.roundDuration);
+      v.inputDigit(4);
+      expect(
+        settingFieldHint(
+          ko,
+          v,
+          GameSettingField.roundDuration,
+          gameMode: GameMode.copsAndRobbers,
+        ),
+        ('게임 시간은 5분부터 60분까지 설정할 수 있어요', true),
+      );
+    });
+  });
+
+  test('hint_says_max_reached_when_host_types_a_ninety_minute_round', () {
+    // 예전처럼 90분짜리 긴 판을 열려고 9, 0을 차례로 누른 상황
+    final v = _defaults()..activate(GameSettingField.roundDuration);
+    v.inputDigit(9);
+    v.inputDigit(0); // 90 > 60 → 무시
+    expect(v[GameSettingField.roundDuration], 9);
+    expect(
+      settingFieldHint(
+        ko,
+        v,
+        GameSettingField.roundDuration,
+        gameMode: GameMode.copsAndRobbers,
+      ),
+      ('최대 60분까지 설정할 수 있어요', true),
+    );
+  });
+
   test('spec_matches_server_constraints', () {
-    // GameSettingsRequest 의 @Min/@Max 와 같아야 한다
+    // GameSettingsRequest 의 @Min/@Max 안에 있어야 한다. 게임 시간 상한만
+    // 앱이 서버(180분)보다 좁다
     expect(GameSettingField.participants.min, 2);
     expect(GameSettingField.participants.max, 50);
-    expect(GameSettingField.roundDuration.min, 10);
-    expect(GameSettingField.roundDuration.max, 180);
+    expect(GameSettingField.roundDuration.min, 5);
+    expect(GameSettingField.roundDuration.max, 60);
     expect(GameSettingField.locationShare.min, 0);
     expect(GameSettingField.policeWait.min, 1);
   });
