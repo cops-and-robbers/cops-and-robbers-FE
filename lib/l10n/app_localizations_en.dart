@@ -2741,6 +2741,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A temporary error occurred. Please try again later';
 
   @override
+  String get errorCodeLockTimeout =>
+      'Too many requests at once. Please try again later';
+
+  @override
   String get errorCodeFirebaseInitError =>
       'A temporary error occurred. Please try again later';
 

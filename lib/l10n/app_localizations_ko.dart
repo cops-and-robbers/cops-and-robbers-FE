@@ -2568,6 +2568,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get errorCodeInternalServerError => '일시적인 오류가 생겼어요. 잠시 후 다시 시도해주세요';
 
   @override
+  String get errorCodeLockTimeout => '요청이 몰려 처리하지 못했어요. 잠시 후 다시 시도해주세요';
+
+  @override
   String get errorCodeFirebaseInitError => '일시적인 오류가 생겼어요. 잠시 후 다시 시도해주세요';
 
   @override

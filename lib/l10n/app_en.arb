@@ -865,6 +865,7 @@
   "errorCodeInvalidSocketSession": "Session not found. Please reconnect",
   "errorCodeUnauthorizedSubscription": "You don't have permission to subscribe to this team's channel",
   "errorCodeInternalServerError": "A temporary error occurred. Please try again later",
+  "errorCodeLockTimeout": "Too many requests at once. Please try again later",
   "errorCodeFirebaseInitError": "A temporary error occurred. Please try again later",
   "errorCodeFirebaseConfigNotFound": "A temporary error occurred. Please try again later",
   "errorCodeEncryptionFailed": "A temporary error occurred. Please try again later",

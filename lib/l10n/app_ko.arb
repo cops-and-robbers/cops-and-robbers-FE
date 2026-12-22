@@ -2890,6 +2890,10 @@
   "@errorCodeInternalServerError": {
     "description": "의도적으로 백엔드 detail과 다름. INTERNAL_SERVER_ERROR·FIREBASE_INIT_ERROR·FIREBASE_CONFIG_NOT_FOUND·ENCRYPTION_FAILED·DECRYPTION_FAILED·INVALID_ENCRYPTION_KEY·FIREBASE_SERVER_ERROR·NICKNAME_GENERATION_FAILED·INVITE_CODE_GENERATION_FAILED 등 서버 내부/인프라성 5xx 코드는 내부 기술 정보(암호화 키 규격, Firebase 설정 경로, 관리자 문의 안내 등) 노출을 막기 위해 공통 문구로 collapse한다. 신규 5xx 코드도 동일 정책 적용."
   },
+  "errorCodeLockTimeout": "요청이 몰려 처리하지 못했어요. 잠시 후 다시 시도해주세요",
+  "@errorCodeLockTimeout": {
+    "description": "LOCK_TIMEOUT(409) — 같은 방에 요청이 몰려 서버가 3초 안에 처리하지 못한 경우. 다시 누르면 된다."
+  },
   "errorCodeFirebaseInitError": "일시적인 오류가 생겼어요. 잠시 후 다시 시도해주세요",
   "errorCodeFirebaseConfigNotFound": "일시적인 오류가 생겼어요. 잠시 후 다시 시도해주세요",
   "errorCodeEncryptionFailed": "일시적인 오류가 생겼어요. 잠시 후 다시 시도해주세요",

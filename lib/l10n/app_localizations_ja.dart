@@ -2564,6 +2564,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '一時的なエラーが発生しました。しばらくしてからもう一度お試しください';
 
   @override
+  String get errorCodeLockTimeout =>
+      'リクエストが集中したため処理できませんでした。しばらくしてからもう一度お試しください';
+
+  @override
   String get errorCodeFirebaseInitError => '一時的なエラーが発生しました。しばらくしてからもう一度お試しください';
 
   @override
