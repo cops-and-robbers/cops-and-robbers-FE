@@ -116,6 +116,8 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
       // ── 서버 내부 에러 ──────────────────────────────────────────────
       case 'INTERNAL_SERVER_ERROR':
         return errorCodeInternalServerError;
+      case 'LOCK_TIMEOUT':
+        return errorCodeLockTimeout;
       case 'FIREBASE_INIT_ERROR':
         return errorCodeFirebaseInitError;
       case 'FIREBASE_CONFIG_NOT_FOUND':

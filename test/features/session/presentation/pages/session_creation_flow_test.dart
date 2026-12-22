@@ -9,6 +9,7 @@ import 'package:cops_and_robbers/features/session/presentation/pages/setup_playg
 import 'package:cops_and_robbers/features/session/presentation/pages/setup_prison_page.dart';
 import 'package:cops_and_robbers/features/session/presentation/widgets/radio_toggle_card.dart';
 import 'package:cops_and_robbers/features/session/presentation/widgets/shrink_toggle_card.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
@@ -23,10 +24,14 @@ Future<void> _openFlowAndPickMode(
   WidgetTester tester, {
   String mode = '경찰과 도둑',
   FakeCreateGameServer? server,
+  Dio? dio,
 }) async {
+  final serverDio = dio ?? server?.dio;
   await pumpCreationFlow(
     tester,
-    overrides: [if (server != null) dioProvider.overrideWithValue(server.dio)],
+    overrides: [
+      if (serverDio != null) dioProvider.overrideWithValue(serverDio),
+    ],
   );
   await tester.tap(find.text('start'));
   await tester.pumpAndSettle();
@@ -415,6 +420,48 @@ void main() {
 
     expect(find.text('이대로 방을 만들까요?'), findsOneWidget);
     expect(server.requestBodies, isEmpty);
+  });
+
+  Future<void> createRoomOnRejectingServer(
+    WidgetTester tester,
+    FakeRejectingGameServer server,
+  ) async {
+    await _openFlowAndPickMode(tester, mode: '술래잡기', dio: server.dio);
+    await tester.tap(find.text('완료'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('방 생성하기'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('만들기')); // 확인 모달
+    await tester.pumpAndSettle();
+  }
+
+  // 방을 만드는 순간 서버가 오류를 내면 앱 내부 영어 문구(server error)가 아니라
+  // 번역된 안내가 뜨고, 확인 화면에 남아 다시 누를 수 있다 (#769)
+  testWidgets('create_shows_translated_message_when_server_fails', (
+    tester,
+  ) async {
+    await createRoomOnRejectingServer(
+      tester,
+      FakeRejectingGameServer(status: 500, errorCode: 'INTERNAL_SERVER_ERROR'),
+    );
+
+    expect(find.text('일시적인 오류가 생겼어요. 잠시 후 다시 시도해주세요'), findsOneWidget);
+    expect(find.text('최종 설정을 확인해요'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 3)); // 스낵바가 사라질 때까지
+    await tester.pumpAndSettle();
+  });
+
+  // 다른 기기에서 이미 대기방에 들어가 있는 방장이 방을 또 만들면 그 방으로 보낸다
+  testWidgets('create_moves_to_active_room_when_host_already_participates', (
+    tester,
+  ) async {
+    await createRoomOnRejectingServer(
+      tester,
+      FakeRejectingGameServer(status: 409, errorCode: 'ALREADY_PARTICIPATING'),
+    );
+
+    expect(find.text('waiting-room'), findsOneWidget);
   });
 
   // 모달에서 닫기를 누르면 방을 만들지 않고 확인 화면에 남아 설정을 고칠 수 있다

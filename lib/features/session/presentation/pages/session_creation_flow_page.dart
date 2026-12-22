@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,6 +18,7 @@ import '../../../../core/constants/game_team.dart';
 import '../../../../core/constants/spacing_and_radius.dart';
 import '../../../../core/constants/text_styles.dart';
 import '../../../../core/errors/app_exception.dart';
+import '../../../../core/i18n/error_message_mapper.dart';
 import '../../../../core/services/analytics/analytics_service.dart';
 import '../../../../core/utils/agreement_error_handler.dart';
 import '../../../../core/services/loading_message_service.dart';
@@ -554,8 +554,12 @@ class _SessionCreationFlowPageState
         return;
       }
 
-      // 409: 이미 참가 중인 게임 → 해당 게임으로 자동 이동 시도
-      if (_is409Conflict(sessionState.error) && mounted) {
+      // 이미 참가 중인 게임 → 해당 게임으로 자동 이동 시도.
+      // 409는 다른 이유로도 오므로 상태 코드가 아니라 errorCode로 가린다 (#769)
+      final error = sessionState.error;
+      if (error is AppException &&
+          error.code == 'ALREADY_PARTICIPATING' &&
+          mounted) {
         await _redirectToActiveGame();
         return;
       }
@@ -578,25 +582,12 @@ class _SessionCreationFlowPageState
 
   /// 에러 타입별 사용자 메시지 반환
   ///
-  /// [AppException]인 경우 백엔드의 RFC 7807 `detail` 메시지를 그대로 보여준다.
-  /// (예: 409 → "이미 게임에 참가하고 있습니다.")
+  /// [AppException.message]는 내부용 영어 문구라 노출하지 않고 번역 문구로 바꾼다.
   String _getErrorMessage(AppLocalizations l10n, Object error) {
     if (error is AppException) {
-      return error.message;
+      return l10n.errorByException(error);
     }
     return l10n.errorCreateRoomFailed;
-  }
-
-  /// 에러가 409 Conflict인지 확인
-  ///
-  /// DioExceptionHandler가 변환한 AppException의 originalException에서
-  /// HTTP 상태 코드를 꺼낸다.
-  bool _is409Conflict(Object? error) {
-    if (error is AppException && error.originalException is DioException) {
-      final dioError = error.originalException as DioException;
-      return dioError.response?.statusCode == 409;
-    }
-    return false;
   }
 
   /// 409 에러 시 활성 게임으로 자동 이동
