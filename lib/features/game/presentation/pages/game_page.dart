@@ -29,6 +29,7 @@ import '../../../../core/services/analytics/analytics_service.dart';
 import '../../../../core/services/review/review_prompt_service.dart';
 import '../../../../core/services/background/background_service.dart';
 import '../../../../core/services/background/background_service_provider.dart';
+import '../../../../core/services/server_clock.dart';
 import '../../../../core/services/lifecycle/app_lifecycle_service.dart';
 import '../../../../core/services/lifecycle/lifecycle_provider.dart';
 import '../../../../core/services/location/device_location_service.dart';
@@ -350,6 +351,9 @@ class _GamePageState extends ConsumerState<GamePage>
   Timer? _policeReleaseTimer;
   Timer? _dispatchCountdownTimer;
   DateTime? _introStartTime;
+
+  /// 역할 배너를 다 함께 띄울 시각까지 감춰 둔다
+  Timer? _roleBannerTimer;
   DateTime? _policeReleaseAt;
   int _introWaitMinutes = 0;
   int _introRevealMinutes = 5;
@@ -636,6 +640,7 @@ class _GamePageState extends ConsumerState<GamePage>
     WidgetsBinding.instance.removeObserver(this);
     _radioSession?.shutdown();
     _gameStateSyncRetryTimer?.cancel();
+    _roleBannerTimer?.cancel();
     _policeReleaseTimer?.cancel();
     _dispatchCountdownTimer?.cancel();
     _rulesHintTimer?.cancel();
@@ -678,8 +683,10 @@ class _GamePageState extends ConsumerState<GamePage>
     // 위치 권한을 다시 허용하면 _initGameConnections가 한 번 더 돈다 — 흐름은 한 번만 만든다
     if (widget.isDummy || _intro != null) return;
     final info = ref.read(gameParticipantProvider);
-    final start = IsoTimestampParser.parse(info?.gameStartTime);
-    if (start == null) return;
+    final serverStart = IsoTimestampParser.parse(info?.gameStartTime);
+    if (serverStart == null) return;
+    // 폰 시계가 틀려도 모두 같은 순간에 출동하도록 이 폰 시계 기준으로 옮긴다
+    final start = ServerClock.instance.toDevice(serverStart);
     final wait = info?.policeWaitMinutes ?? 0;
     final now = clock.now();
     final releaseAt = policeReleaseAt(
@@ -701,6 +708,12 @@ class _GamePageState extends ConsumerState<GamePage>
       hasPoliceWait: wait > 0,
     )..addListener(_onIntroChanged);
     _intro = intro;
+    final bannerAt = start.add(roleBannerLead);
+    if (intro.showRoleBanner && now.isBefore(bannerAt)) {
+      _roleBannerTimer = Timer(bannerAt.difference(now), () {
+        if (mounted) setState(() {});
+      });
+    }
     if (now.isBefore(releaseAt)) {
       _policeReleaseTimer = Timer(releaseAt.difference(now), _onPoliceReleased);
       final countdownAt = releaseAt.subtract(dispatchOverlayLead);
@@ -932,9 +945,13 @@ class _GamePageState extends ConsumerState<GamePage>
     if (waitMinutes == null || waitMinutes <= 0) return null;
 
     final startTimeStr = info?.gameStartTime;
-    final startTime = IsoTimestampParser.parse(startTimeStr);
+    final serverStart = IsoTimestampParser.parse(startTimeStr);
+    final startTime = serverStart == null
+        ? null
+        : ServerClock.instance.toDevice(serverStart);
     // 더미 모드 시 _dummyStartTime 사용
-    final effectiveStartTime = _dummyStartTime ?? startTime;
+    // 흐름이 만들어진 뒤에는 장면·카운팅과 같은 값을 쓴다
+    final effectiveStartTime = _dummyStartTime ?? _introStartTime ?? startTime;
     if (effectiveStartTime == null) return null;
 
     return effectiveStartTime.add(Duration(minutes: waitMinutes));
@@ -3806,7 +3823,9 @@ class _GamePageState extends ConsumerState<GamePage>
 
               /// index 11: 역할 배너·출동 카운팅 (가장 위, if/else로 개수 고정)
               /// 카운팅은 장면·지도를 모두 덮는다. 뜰 때 위에 열린 다이얼로그는 닫는다([_clearForDispatch]).
-              if (intro != null && intro.showRoleBanner)
+              if (intro != null &&
+                  intro.showRoleBanner &&
+                  !(_roleBannerTimer?.isActive ?? false))
                 Positioned.fill(
                   child: RoleBanner(
                     key: const ValueKey('roleBanner'),

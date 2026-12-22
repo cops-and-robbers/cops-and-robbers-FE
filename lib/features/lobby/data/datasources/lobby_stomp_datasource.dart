@@ -6,6 +6,8 @@ import 'package:stomp_dart_client/stomp_dart_client.dart';
 
 import '../../../../core/network/websocket/base_stomp_datasource.dart';
 import '../../../../core/network/server_term_compat.dart';
+import '../../../../core/services/server_clock.dart';
+import '../../../../core/utils/iso_timestamp_parser.dart';
 import '../models/lobby_event_dto.dart';
 
 export '../../../../core/network/websocket/base_stomp_datasource.dart'
@@ -67,6 +69,9 @@ class LobbyStompDatasource extends BaseStompDatasource {
       final dto = LobbyEventDto.fromJson(json);
       debugPrint(
         '[$logTag] 📩 이벤트 파싱 완료: type=${dto.type}, gameId=${dto.gameId}',
+      );
+      ServerClock.instance.observeEvent(
+        IsoTimestampParser.parse(dto.timestamp),
       );
       _eventController.add(dto);
     } catch (e) {

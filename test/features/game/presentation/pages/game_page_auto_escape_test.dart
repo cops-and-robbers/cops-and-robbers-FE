@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:clock/clock.dart';
+import 'package:cops_and_robbers/core/services/server_clock.dart';
+import 'package:cops_and_robbers/features/game/domain/start_flow.dart';
+import 'package:cops_and_robbers/core/utils/iso_timestamp_parser.dart';
 import 'package:cops_and_robbers/features/radio/data/datasources/radio_api_datasource.dart';
 import 'package:cops_and_robbers/features/radio/data/datasources/radio_room_port.dart';
 import 'package:cops_and_robbers/features/radio/data/models/radio_token_model.dart';
@@ -610,7 +613,9 @@ void main() {
   }
 
   /// 방금 시작한 게임 — 설정은 재접속처럼 서버에서 불러온다.
+  /// 기본은 역할 배너가 바로 뜨는 시점([roleBannerLead])만큼 지난 상태다.
   void setFreshGame({
+    Duration startedAgo = roleBannerLead,
     required String team,
     required int policeWaitMinutes,
     bool isEventGame = false,
@@ -626,7 +631,10 @@ void main() {
       maxParticipants: 10,
       isEventGame: isEventGame,
       radioEnabled: radioEnabled,
-      gameStartTime: DateTime.now().toUtc().toIso8601String(),
+      gameStartTime: DateTime.now()
+          .subtract(startedAgo)
+          .toUtc()
+          .toIso8601String(),
     );
   }
 
@@ -667,6 +675,52 @@ void main() {
     });
   });
 
+  // 경찰 폰 시계가 서버보다 3초 느리다 — 장면·카운팅은 보정한 시작 시각으로 센다
+  testWidgets('start_time_is_moved_to_device_clock_when_device_is_behind', (
+    tester,
+  ) async {
+    addTearDown(ServerClock.instance.reset);
+    await withClock(gameClock(tester), () async {
+      setFreshGame(team: 'POLICE', policeWaitMinutes: 5);
+      ServerClock.instance.observeEvent(
+        clock.now().add(const Duration(seconds: 3)),
+      );
+      await mount(tester, team: 'POLICE');
+      await advance(tester, const Duration(seconds: 6));
+
+      final server = IsoTimestampParser.parse(session.settings.gameStartTime)!;
+      expect(
+        tester.widget<ChaseScene>(find.byType(ChaseScene)).gameStartTime,
+        server.subtract(ServerClock.instance.offset),
+      );
+      expect(
+        ServerClock.instance.offset,
+        greaterThan(const Duration(seconds: 2)),
+      );
+      await tester.pump(const Duration(seconds: 40));
+    });
+  });
+
+  // 방금 시작 — 폰마다 준비 시간이 달라도 배너는 시작 1.5초 뒤에 함께 뜬다
+  testWidgets(
+    'role_banner_waits_for_the_shared_moment_when_game_just_started',
+    (tester) async {
+      await withClock(gameClock(tester), () async {
+        setFreshGame(
+          team: 'ROBBER',
+          policeWaitMinutes: 5,
+          startedAgo: Duration.zero,
+        );
+        await mount(tester);
+        expect(find.byType(RoleBanner), findsNothing);
+
+        await advance(tester, const Duration(milliseconds: 1200));
+        expect(find.byType(RoleBanner), findsOneWidget);
+        await tester.pump(const Duration(seconds: 40));
+      });
+    },
+  );
+
   // 일반 게임도 시작 10초 "잠시 후 게임이 시작돼요"·30초 "게임 시작!"을 공지 배너로 띄운다
   // (DEC-0096을 대체 — 대기 장면에서는 카드 줄 공지 칸에 보인다)
   testWidgets('normal_game_shows_start_ready_and_go_notices_when_game_starts', (
@@ -705,7 +759,11 @@ void main() {
     'police_sees_screen_close_in_then_five_over_wait_screen_when_dispatch_nears',
     (tester) async {
       await withClock(gameClock(tester), () async {
-        setFreshGame(team: 'POLICE', policeWaitMinutes: 1);
+        setFreshGame(
+          team: 'POLICE',
+          policeWaitMinutes: 1,
+          startedAgo: Duration.zero,
+        );
         session.participants = const InGameParticipantsResponse(
           police: [
             InGameParticipant(
@@ -803,7 +861,8 @@ void main() {
         expect(find.text(l10n.gameLeaveConfirmTitle), findsNothing);
         expect(find.byType(ChaseScene), findsOneWidget);
 
-        await tester.pump(const Duration(seconds: 55)); // 출동 시각(시작 후 60초)을 지나도록
+        // 출동 시각(시작 후 60초)을 지나도록 — 시작은 [roleBannerLead]만큼 앞서 있다
+        await tester.pump(const Duration(seconds: 55) - roleBannerLead);
         await advance(tester, const Duration(seconds: 1));
         expect(find.byType(ChaseScene), findsNothing);
         expect(find.byType(DispatchCountdown), findsOneWidget);
@@ -856,7 +915,8 @@ void main() {
         expect(find.byType(RoleBanner), findsNothing);
         expect(find.byType(ChaseScene), findsOneWidget);
 
-        await tester.pump(const Duration(seconds: 55)); // 출동 시각(시작 후 60초)을 지나도록
+        // 출동 시각(시작 후 60초)을 지나도록 — 시작은 [roleBannerLead]만큼 앞서 있다
+        await tester.pump(const Duration(seconds: 55) - roleBannerLead);
         await advance(tester, const Duration(seconds: 1));
         expect(find.byType(ChaseScene), findsNothing);
         expect(find.byType(DispatchCountdown), findsOneWidget);
@@ -2820,7 +2880,7 @@ void main() {
       seedParticipant(
         team: 'ROBBER',
         mode: GameMode.zombie,
-        startedAgo: Duration.zero,
+        startedAgo: roleBannerLead,
         rosterTeam: 'POLICE',
       );
       await mount(tester, team: 'POLICE', size: const Size(393, 852));
