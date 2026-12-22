@@ -49,10 +49,13 @@ class SoundService {
   AudioPlayer get _sirenPlayer =>
       _siren ??= AudioPlayer()..audioCache = AudioCache(prefix: '');
 
-  /// 사이렌을 미리 꺼내 둔다 — 첫 재생이 에셋을 꺼내느라 "출동!"보다 늦지 않게
+  /// 사이렌을 재생 직전 상태까지 준비한다 — 준비하느라 "출동!"보다 늦지 않게.
+  /// 같은 음원이면 [siren]의 play가 다시 준비하지 않는다.
   Future<void> preloadSiren() async {
     try {
-      await _sirenPlayer.audioCache.load(AppSounds.siren);
+      await _sirenPlayer.setAudioContext(_context);
+      await _sirenPlayer.setReleaseMode(ReleaseMode.stop);
+      await _sirenPlayer.setSource(AssetSource(AppSounds.siren));
     } catch (e) {
       debugPrint('[Sound] ❌ 사이렌 미리 불러오기 실패: $e');
     }
