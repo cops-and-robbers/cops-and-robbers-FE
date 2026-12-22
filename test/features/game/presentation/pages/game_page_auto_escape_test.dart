@@ -721,6 +721,28 @@ void main() {
     },
   );
 
+  // 시작하자마자 규칙이 궁금해 ⓘ를 누른 도둑
+  testWidgets('role_banner_stays_visible_when_info_is_tapped_while_waiting', (
+    tester,
+  ) async {
+    await withClock(gameClock(tester), () async {
+      setFreshGame(
+        team: 'ROBBER',
+        policeWaitMinutes: 5,
+        startedAgo: Duration.zero,
+      );
+      await mount(tester);
+      final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
+
+      await tester.tap(find.byTooltip(l10n.titleGameRules));
+      await advance(tester, const Duration(milliseconds: 1500));
+
+      expect(find.byType(ChaseScene), findsNothing);
+      expect(find.byType(RoleBanner), findsOneWidget);
+      await tester.pump(const Duration(seconds: 40));
+    });
+  });
+
   // 일반 게임도 시작 10초 "잠시 후 게임이 시작돼요"·30초 "게임 시작!"을 공지 배너로 띄운다
   // (DEC-0096을 대체 — 대기 장면에서는 카드 줄 공지 칸에 보인다)
   testWidgets('normal_game_shows_start_ready_and_go_notices_when_game_starts', (

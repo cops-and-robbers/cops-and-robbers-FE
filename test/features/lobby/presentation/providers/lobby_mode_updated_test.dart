@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:cops_and_robbers/core/constants/game_mode.dart';
+import 'package:cops_and_robbers/core/services/server_clock.dart';
 import 'package:cops_and_robbers/features/auth/presentation/providers/token_provider.dart';
 import 'package:cops_and_robbers/features/lobby/data/datasources/lobby_stomp_datasource.dart';
 import 'package:cops_and_robbers/features/lobby/data/models/lobby_event_dto.dart';
@@ -35,6 +37,27 @@ class _FakeTokenProvider implements TokenProvider {
 void main() {
   // connectAndSubscribe가 .env의 소켓 주소를 읽으므로 dotenv 초기화
   setUpAll(() => dotenv.loadFromString(envString: '', isOptional: true));
+
+  // 게임 시작 직전 앱을 내렸다 올린 참가자
+  test('clock_offset_survives_when_lobby_reconnects_after_resume', () async {
+    final container = ProviderContainer(
+      overrides: [
+        lobbyStompDatasourceProvider.overrideWithValue(_FakeLobbyDatasource()),
+        tokenProviderProvider.overrideWithValue(_FakeTokenProvider()),
+      ],
+    );
+    addTearDown(container.dispose);
+    addTearDown(ServerClock.instance.reset);
+    final notifier = container.read(lobbyProvider.notifier);
+    await notifier.connectAndSubscribe(gameId: 7);
+    ServerClock.instance.observeEvent(
+      clock.now().add(const Duration(seconds: 3)),
+    );
+
+    await notifier.connectAndSubscribe(gameId: 7);
+
+    expect(ServerClock.instance.offset.inSeconds, greaterThanOrEqualTo(2));
+  });
 
   test(
     'participant_sees_hide_and_seek_when_host_changes_mode_in_waiting_room',

@@ -13,7 +13,6 @@ import '../../../../core/constants/api_endpoints.dart';
 import '../../../../core/constants/game_mode.dart';
 import '../../../../core/i18n/error_message_mapper.dart';
 import '../../../../core/i18n/locale_provider.dart';
-import '../../../../core/services/server_clock.dart';
 import '../../../../core/services/vibration_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/datasources/lobby_stomp_datasource.dart';
@@ -155,8 +154,6 @@ class LobbyNotifier extends _$LobbyNotifier {
     _isHandlingError = false;
     _reconnectCount = 0;
     _authRetryCount = 0;
-    // 대기실에 새로 들어갈 때만 지운다 — 재연결 때 지우면 게임 중 보정값이 사라진다
-    ServerClock.instance.reset();
 
     // Access Token 획득
     final tokenProvider = ref.read(tokenProviderProvider);

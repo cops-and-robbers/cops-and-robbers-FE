@@ -20,12 +20,15 @@ class ServerClock {
   Duration get offset {
     final event = _event;
     final http = _http;
-    if (event != null) {
-      // 화면이 꺼져 있다 늦게 받은 이벤트는 HTTP 값이 걸러 준다
-      return http != null && http > event ? http : event;
-    }
-    if (http == null) return Duration.zero;
-    // 버려진 초의 가운데로 본다. 1초 안쪽은 맞는 시계로 보고 건드리지 않는다
+    if (event == null) return http == null ? Duration.zero : _fromHttp(http);
+    if (http == null || http <= event) return event;
+    // 1초 넘게 벌어지면 이벤트가 늦게 온 것이다 (화면이 꺼져 있던 폰 등)
+    return http - event > const Duration(seconds: 1) ? _fromHttp(http) : http;
+  }
+
+  /// 늦지 않은 이벤트가 없을 때. 버려진 초의 가운데로 보고,
+  /// 1초 안쪽은 맞는 시계로 보고 건드리지 않는다.
+  static Duration _fromHttp(Duration http) {
     final middle = http + const Duration(milliseconds: 500);
     return middle.abs() > const Duration(seconds: 1) ? middle : Duration.zero;
   }
