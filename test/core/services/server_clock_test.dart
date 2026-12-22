@@ -56,6 +56,35 @@ void main() {
     expect(serverClock.offset, Duration.zero);
   });
 
+  // 시계가 맞는 폰: 이벤트는 10초 늦고 Date는 버려진 초 때문에 0.9초 작다
+  test('offset_stays_zero_when_stale_event_loses_to_http_within_a_second', () {
+    atDeviceTime(() {
+      serverClock.observeHttpDate(httpDate(-900));
+      serverClock.observeEvent(serverAt(-10000));
+    });
+
+    expect(serverClock.offset, Duration.zero);
+  });
+
+  test('offset_uses_the_middle_of_the_date_second_when_event_is_stale', () {
+    atDeviceTime(() {
+      serverClock.observeHttpDate(httpDate(5000));
+      serverClock.observeEvent(serverAt(-10000));
+    });
+
+    expect(serverClock.offset, const Duration(milliseconds: 5500));
+  });
+
+  // 평소의 지터: Date가 이벤트보다 조금 클 때 0.5초를 더하면 더 틀어진다
+  test('offset_takes_http_as_is_when_it_is_barely_above_the_event', () {
+    atDeviceTime(() {
+      serverClock.observeEvent(serverAt(2950));
+      serverClock.observeHttpDate(httpDate(3000));
+    });
+
+    expect(serverClock.offset, const Duration(seconds: 3));
+  });
+
   test('offset_is_zero_again_when_reset', () {
     atDeviceTime(() => serverClock.observeEvent(serverAt(3000)));
 

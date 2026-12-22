@@ -149,18 +149,22 @@ class DioClient {
     // 호환만은 여기에도 건다 (없으면 재발급 직후 응답이 새 이름 그대로 호출부에 간다).
     plainDio.interceptors.add(ServerTermCompatInterceptor());
 
+    // 서버 시계와의 차이 — 실시간 이벤트를 못 받은 재접속에서 쓴다.
+    // 재발급 뒤 재시도 응답도 봐야 해서 두 Dio에 건다.
+    final serverClockInterceptor = InterceptorsWrapper(
+      onResponse: (response, handler) {
+        ServerClock.instance.observeHttpDate(response.headers.value('date'));
+        handler.next(response);
+      },
+    );
+    plainDio.interceptors.add(serverClockInterceptor);
+
     // 인터셉터 추가
     dio.interceptors.addAll([
       // 0. 서버 팀 용어 호환 — 뒤 인터셉터와 호출부가 앱 이름만 보게 맨 앞에 둔다
       ServerTermCompatInterceptor(),
 
-      // 서버 시계와의 차이 — 실시간 이벤트를 못 받은 재접속에서 쓴다
-      InterceptorsWrapper(
-        onResponse: (response, handler) {
-          ServerClock.instance.observeHttpDate(response.headers.value('date'));
-          handler.next(response);
-        },
-      ),
+      serverClockInterceptor,
 
       // 1. 언어 인터셉터 (Accept-Language 주입)
       //

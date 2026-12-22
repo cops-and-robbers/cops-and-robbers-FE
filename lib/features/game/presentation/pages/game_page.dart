@@ -945,10 +945,7 @@ class _GamePageState extends ConsumerState<GamePage>
     if (waitMinutes == null || waitMinutes <= 0) return null;
 
     final startTimeStr = info?.gameStartTime;
-    final serverStart = IsoTimestampParser.parse(startTimeStr);
-    final startTime = serverStart == null
-        ? null
-        : ServerClock.instance.toDevice(serverStart);
+    final startTime = _toDeviceTime(IsoTimestampParser.parse(startTimeStr));
     // 더미 모드 시 _dummyStartTime 사용
     // 흐름이 만들어진 뒤에는 장면·카운팅과 같은 값을 쓴다
     final effectiveStartTime = _dummyStartTime ?? _introStartTime ?? startTime;
@@ -1690,16 +1687,23 @@ class _GamePageState extends ConsumerState<GamePage>
     );
   }
 
+  /// 서버가 내려준 시각을 이 폰 시계 기준으로 옮긴다. 시각을 모르면 null.
+  DateTime? _toDeviceTime(DateTime? serverTime) =>
+      serverTime == null ? null : ServerClock.instance.toDevice(serverTime);
+
   /// 게임 규칙 (앱바 우측 info 버튼)
   ///
   /// 시작 때 본 장면을 내 팀 테마로 다시 띄운다. 시작 시각을 모르면 예전 다이얼로그.
   void _showGameRulesDialog() {
+    // 역할 배너를 기다리는 동안 다이얼로그를 열면 배너가 그 뒤에 깔린다
+    if (_roleBannerTimer?.isActive ?? false) return;
     // 다이얼로그 열기 전 포커스 해제 — 다이얼로그 닫힘 시
     // 채팅 입력 TextField로 포커스가 복원되어 시트가 올라오는 현상 방지
     FocusScope.of(context).unfocus();
     final info = ref.read(gameParticipantProvider);
     final start =
-        _introStartTime ?? IsoTimestampParser.parse(info?.gameStartTime);
+        _introStartTime ??
+        _toDeviceTime(IsoTimestampParser.parse(info?.gameStartTime));
     if (start == null) {
       GameRulesContent.showAsDialog(
         context,
