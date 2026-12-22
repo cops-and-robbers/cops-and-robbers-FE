@@ -18,8 +18,8 @@ enum GameSettingField {
   /// 시작 좀비 수 (좀비 모드 전용, 1~49명 — 상한은 참여 인원 − 1)
   startZombies(min: 1, max: 49, quickAmounts: [1, 2, 3]),
 
-  /// 게임 시간 (10~180분)
-  roundDuration(min: 10, max: 180, quickAmounts: [5, 10, 30]),
+  /// 게임 시간 (5~60분). 서버는 180분까지 받지만 앱에서 더 좁게 막는다
+  roundDuration(min: 5, max: 60, quickAmounts: [5, 10, 30]),
 
   /// 도둑 위치 공유 간격 (0~30분, 0이면 공유하지 않음)
   locationShare(min: 0, max: 30, quickAmounts: [3, 5, 10]),
@@ -253,7 +253,9 @@ String settingFieldUnit(AppLocalizations l10n, GameSettingField field) {
           ? (l10n.warnStartZombieRange(values.effectiveMax(field)), true)
           : null;
     case GameSettingField.roundDuration:
-      return invalid ? (l10n.warnRoundDurationRange, true) : null;
+      return invalid
+          ? (l10n.warnRoundDurationRange(field.min, field.max), true)
+          : null;
     case GameSettingField.locationShare:
       if (values.violatesRoundDuration(field)) {
         return (l10n.warnShorterThanRoundDuration, true);

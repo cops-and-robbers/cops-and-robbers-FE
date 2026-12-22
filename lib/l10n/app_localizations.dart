@@ -2759,8 +2759,8 @@ abstract class AppLocalizations {
   /// 방 생성 — 게임 시간 범위 경고
   ///
   /// In ko, this message translates to:
-  /// **'게임 시간은 10분부터 180분까지 설정할 수 있어요'**
-  String get warnRoundDurationRange;
+  /// **'게임 시간은 {min}분부터 {max}분까지 설정할 수 있어요'**
+  String warnRoundDurationRange(int min, int max);
 
   /// 방 생성 — 위치 공유·경찰 시작이 게임 시간 이상일 때 경고
   ///

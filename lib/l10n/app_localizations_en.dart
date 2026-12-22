@@ -1559,8 +1559,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get warnRoundDurationRange =>
-      'Game time must be between 10 and 180 minutes';
+  String warnRoundDurationRange(int min, int max) {
+    return 'Game time must be between $min and $max minutes';
+  }
 
   @override
   String get warnShorterThanRoundDuration =>

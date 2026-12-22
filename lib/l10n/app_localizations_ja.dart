@@ -1461,7 +1461,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get warnRoundDurationRange => 'ゲーム時間は10分から180分まで設定できます';
+  String warnRoundDurationRange(int min, int max) {
+    return 'ゲーム時間は$min分から$max分まで設定できます';
+  }
 
   @override
   String get warnShorterThanRoundDuration => 'ゲーム時間より短く設定してください';

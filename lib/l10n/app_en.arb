@@ -528,7 +528,7 @@
       }
     }
   },
-  "warnRoundDurationRange": "Game time must be between 10 and 180 minutes",
+  "warnRoundDurationRange": "Game time must be between {min} and {max} minutes",
   "warnShorterThanRoundDuration": "Set this shorter than the game time",
   "warnPoliceWaitMin": "Cop start time must be at least 1 minute",
   "warnPoliceWaitMinTag": "Seeker start time must be at least 1 minute",
