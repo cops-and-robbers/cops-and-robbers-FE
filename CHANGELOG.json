@@ -1,11 +1,30 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-21T05:13:24Z",
-    "currentVersion": "4.3.10",
+    "lastUpdated": "2026-12-22T05:03:46Z",
+    "currentVersion": "4.3.11",
     "projectType": "flutter",
-    "totalReleases": 167
+    "totalReleases": 168
   },
   "releases": [
+    {
+      "version": "4.3.11",
+      "project_type": "flutter",
+      "date": "2026-12-22",
+      "pr_number": 771,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **기타**\n\n  * Merge pull request #770 from cops-and-robbers/20261222_#769_방_참가_409를_모두_참가_중으로_안내\n  * docs : 방 참가 409 안내 작업 리포트 추가 #769\n  * docs : 방 참가 409 안내 이슈 문서 추가 #769\n  * fix : 방 참가 409를 errorCode로 구분해 안내 #769\n\n> 💡 더 정확한 릴리스 노트를 원한다면 Claude Code에서 `/github` 스킬로 PR 릴리스 노트를 업데이트할 수 있습니다.",
+      "parsed_changes": {
+        "기타": {
+          "title": "기타",
+          "items": [
+            "Merge pull request #770 from cops-and-robbers/20261222_#769_방_참가_409를_모두_참가_중으로_안내",
+            "docs : 방 참가 409 안내 작업 리포트 추가 #769",
+            "docs : 방 참가 409 안내 이슈 문서 추가 #769",
+            "fix : 방 참가 409를 errorCode로 구분해 안내 #769"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "4.3.10",
       "project_type": "flutter",
