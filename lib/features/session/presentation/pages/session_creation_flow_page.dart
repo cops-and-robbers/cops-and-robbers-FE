@@ -209,9 +209,14 @@ class _SessionCreationFlowPageState
         _prisonRadiusMeters = draft.jailRadiusInMeters;
         _maxParticipants =
             draft.maxParticipants ?? GameSettingValues.recommendedParticipants;
+        // 예전 앱이 남긴 값이 범위를 벗어날 수 있다. 행사 모달로 들어오면 초안이 남는다
         _roundDurationMinutes =
-            draft.roundDurationMinutes ??
-            GameSettingValues.recommendedRoundDuration;
+            (draft.roundDurationMinutes ??
+                    GameSettingValues.recommendedRoundDuration)
+                .clamp(
+                  GameSettingField.roundDuration.min,
+                  GameSettingField.roundDuration.max,
+                );
         _locationShareMinutes =
             draft.locationShareMinutes ??
             GameSettingValues.recommendedLocationShare;
