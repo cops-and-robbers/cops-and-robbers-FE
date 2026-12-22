@@ -865,6 +865,7 @@
   "errorCodeInvalidSocketSession": "セッション情報が見つかりません。再接続してください",
   "errorCodeUnauthorizedSubscription": "このチーム専用チャンネルを購読する権限がありません",
   "errorCodeInternalServerError": "一時的なエラーが発生しました。しばらくしてからもう一度お試しください",
+  "errorCodeLockTimeout": "リクエストが集中したため処理できませんでした。しばらくしてからもう一度お試しください",
   "errorCodeFirebaseInitError": "一時的なエラーが発生しました。しばらくしてからもう一度お試しください",
   "errorCodeFirebaseConfigNotFound": "一時的なエラーが発生しました。しばらくしてからもう一度お試しください",
   "errorCodeEncryptionFailed": "一時的なエラーが発生しました。しばらくしてからもう一度お試しください",

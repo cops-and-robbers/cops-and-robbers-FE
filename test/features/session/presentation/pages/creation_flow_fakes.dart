@@ -2,6 +2,7 @@
 // 네이티브 지도와 GPS만 대체한다. 구역 설정과 저장소 로직은 실제 객체를 사용한다.
 import 'dart:convert';
 
+import 'package:cops_and_robbers/core/constants/api_endpoints.dart';
 import 'package:cops_and_robbers/core/constants/app_colors.dart';
 import 'package:cops_and_robbers/core/widgets/map/zone_vertex_handle_icon.dart';
 import 'package:cops_and_robbers/features/auth/data/datasources/firebase_auth_datasource.dart';
@@ -80,6 +81,62 @@ class FakeCreateGameServer implements HttpClientAdapter {
         'createdAt': '2026-11-14T10:00:00+09:00',
       }),
       200,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+/// 게임 요청(POST)은 [errorCode]로 거절하고, 활성 게임 조회(GET)에는 대기 중인
+/// 42번 방을 돌려주는 HTTP 경계 페이크.
+class FakeRejectingGameServer implements HttpClientAdapter {
+  FakeRejectingGameServer({required this.status, required this.errorCode});
+
+  final int status;
+  final String errorCode;
+
+  Dio get dio =>
+      Dio(BaseOptions(contentType: Headers.jsonContentType))
+        ..httpClientAdapter = this;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<List<int>>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    final (code, body) = switch ((options.method, options.path)) {
+      ('GET', ApiEndpoints.myActiveGame) => (
+        200,
+        {
+          'isParticipating': true,
+          'participationInfo': {
+            'gameId': 42,
+            'participantId': 3,
+            'gameStatus': 'WAITING',
+            'team': 'ROBBER',
+          },
+        },
+      ),
+      ('POST', _) => (
+        status,
+        {
+          'errorCode': errorCode,
+          'title': '서버 제목',
+          'status': status,
+          'detail': '서버 상세 문구',
+          'instance': options.path,
+        },
+      ),
+      _ => (404, <String, Object>{}),
+    };
+    return ResponseBody.fromString(
+      jsonEncode(body),
+      code,
       headers: {
         Headers.contentTypeHeader: [Headers.jsonContentType],
       },

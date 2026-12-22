@@ -407,15 +407,16 @@ class _HomePageState extends ConsumerState<HomePage> {
       if (isRequiredTermsMissingError(e)) {
         return;
       }
-      // 409: 이미 참가 중인 게임 → 해당 게임으로 자동 이동 시도
-      if (e.response?.statusCode == 409 && mounted) {
+      final ex = DioExceptionHandler.handle(e);
+      // 이미 참가 중인 게임 → 해당 게임으로 자동 이동 시도.
+      // 409에는 LOCK_TIMEOUT(요청 몰림)도 있어 상태 코드로는 가릴 수 없다 (#769)
+      if (ex.code == 'ALREADY_PARTICIPATING' && mounted) {
         await _redirectToActiveGame();
         return;
       }
       if (mounted) {
         final l10n = AppLocalizations.of(context);
         // 백엔드 한국어 detail 대신 i18n 메시지 사용 (errorCode 기반)
-        final ex = DioExceptionHandler.handle(e);
         final message = l10n.errorByException(ex);
         AppSnackbar.show(
           context,

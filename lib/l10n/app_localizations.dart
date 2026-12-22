@@ -4825,6 +4825,12 @@ abstract class AppLocalizations {
   /// **'일시적인 오류가 생겼어요. 잠시 후 다시 시도해주세요'**
   String get errorCodeInternalServerError;
 
+  /// LOCK_TIMEOUT(409) — 같은 방에 요청이 몰려 서버가 3초 안에 처리하지 못한 경우. 다시 누르면 된다.
+  ///
+  /// In ko, this message translates to:
+  /// **'요청이 몰려 처리하지 못했어요. 잠시 후 다시 시도해주세요'**
+  String get errorCodeLockTimeout;
+
   /// No description provided for @errorCodeFirebaseInitError.
   ///
   /// In ko, this message translates to:

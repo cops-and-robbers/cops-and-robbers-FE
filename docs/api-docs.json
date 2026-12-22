@@ -2,8 +2,8 @@
   "openapi": "3.0.1",
   "info": {
     "title": "👮 경찰과 도둑 API 🥷",
-    "description": "## v4.6.0 업데이트 내역\n\n### ✨ 추가 — 좀비 모드\n- ⚠️ 게임 모드 gameMode 에 ZOMBIE 추가\n  - 잡히면 수감 대신 감염돼 쫓는 쪽(POLICE)으로 팀이 바뀐다. 감옥·탈옥·채팅이 없다\n  - 이벤트 게임은 좀비 모드로 바꿀 수 없다 (EVENT_GAME_NOT_SUPPORTED_IN_MODE)\n- 시작 좀비 수 startChaserCount 추가 (선택, 없으면 1)\n  - 요청: POST /api/games, PUT /api/games/{gameId}/settings 의 settings\n  - 응답: POST /api/games, GET /api/games/{gameId}, PUT /api/games/{gameId}/settings, 로비 SETTINGS_UPDATED\n  - ⚠️ 에러코드 추가 — INVALID_START_CHASER_COUNT(400). 1 미만이거나 최대 참가 인원 이상일 때\n- 좀비 모드 대기실\n  - ⚠️ 팀 변경 PATCH /api/games/{gameId}/lobby/team 거절 — TEAM_CHANGE_NOT_ALLOWED_IN_MODE(400)\n  - 게임 시작 POST /api/games/{gameId}/lobby/start 때 서버가 랜덤으로 좀비를 뽑는다. 내 팀은 시작 후 GET /api/games/{gameId}/state 의 participants 로 확인한다\n  - ⚠️ 에러코드 추가 — TOO_MANY_START_CHASERS(400). 시작 좀비 수가 참가자 수 이상일 때 (참가자 1명이면 INVALID_TEAM_COMPOSITION)\n- 감염 — 체포 POST /api/games/{gameId}/system/arrest, 강제 체포 POST /api/games/{gameId}/system/force-arrest\n  - ⚠️ 좀비 모드에서는 잡힌 사람의 status 가 JAILED 가 아니라 ALIVE 로 남고 team 이 POLICE 로 바뀐다 (좀비 출발 대기 중이면 POLICE_WAITING)\n  - 시스템 이벤트는 기존 ARREST 를 그대로 쓴다\n- 게임 상태 조회 GET /api/games/{gameId}/state\n  - runnerLocations[].team 추가. 좀비 모드는 좀비 위치도 들어간다\n  - chaserVisionRadiusInMeters, runnerVisionRadiusInMeters 추가. null 이면 구역 전체, 좀비 모드가 아니면 항상 null\n- ⚠️ 좀비 모드 채팅 거절 — CHAT_NOT_ALLOWED_IN_MODE. 서버가 메시지를 버린다\n- FCM 시스템 알림 문구에 좀비·인간·감염 문구 추가\n- 어드민 GraphQL — AdminGameHistoryParticipant 에 isMvp, infectedAt 추가, GameMode 에 ZOMBIE 추가\n- **앱 영향** — 좀비 모드를 모르는 이전 앱은 좀비 방에서 정상 동작하지 않는다. 출시할 때 강제 업데이트를 같이 한다\n\n## v4.5.0 업데이트 내역\n\n### 🔁 변경 — 경찰·도둑 용어를 모드 공통 용어로 변경\n- 쫓는 쪽은 CHASER, 쫓기는 쪽은 RUNNER 로 부른다. 화면 문구(경찰/술래/좀비)는 앱이 gameMode 를 보고 정한다\n- 응답 필드에 새 이름을 추가한다. 옛 이름도 같은 값으로 그대로 내려간다 (deprecated)\n  - policeWaitMinutes → chaserWaitMinutes (게임 생성·조회·설정 변경, 로비 SETTINGS_UPDATED)\n  - policeMvp / robberMvp / remainingRobberCount → chaserMvp / runnerMvp / remainingRunnerCount (게임 결과)\n  - police / robbers → chasers / runners (참가자 목록)\n  - robberLocations → runnerLocations (게임 상태)\n  - robberNickname / remainingThieves → runnerNickname / remainingRunners (체포 응답)\n  - police / robber / remainingThieves → chaser / runner / remainingRunners (시스템 ARREST)\n  - escapedThief / remainingThieves → escapedRunner / remainingRunners (시스템 ESCAPE)\n- 요청은 옛 이름과 새 이름을 모두 받는다\n  - policeWaitMinutes → chaserWaitMinutes (게임 생성·설정 변경)\n  - robberParticipantId → runnerParticipantId (체포)\n  - 팀 변경 targetTeam 은 POLICE / ROBBER 와 CHASER / RUNNER 를 모두 받는다\n- 구독 경로를 추가한다. 옛 경로에도 같은 메시지가 같이 발행된다\n  - /subscribe/game/{gameId}/chat/chaser, /chat/runner\n  - /subscribe/game/{gameId}/ping/chaser, /ping/runner\n- 응답 enum 값, 시스템 이벤트 type, FCM type, 에러 코드는 아직 옛 이름 그대로다\n  - 이후 버전에서 CHASER / RUNNER, CHASER_WAITING, CHASER_FORFEITED, CHASER_MOVE_START, RUNNER_LOCATION_REVEAL, ONLY_CHASER_CAN_ARREST 등으로 바뀐다\n- **앱 영향** — 새 앱은 새 필드와 새 구독 경로를 쓰고, enum 값과 에러 코드는 옛 이름과 새 이름을 둘 다 처리한다. 이전 앱은 그대로 동작한다\n\n## v4.4.0 업데이트 내역\n\n### ✨ 추가 — 방 설정 무전 켜기 (기본 꺼짐)\n- 방 설정에 radioEnabled(boolean) 추가\n  - 요청 — 방 생성 POST /api/games, 설정 변경 PUT /api/games/{gameId}/settings. 보내지 않으면 false\n  - 응답 — 방 생성, 방 정보 GET /api/games/{gameId}, 설정 변경, 대기방 설정 변경 알림\n- 무전이 꺼진 방의 무전 토큰 발급은 400 RADIO_DISABLED_IN_GAME 으로 거절한다\n- 이벤트 게임은 값과 상관없이 지금처럼 무전을 쓸 수 없다\n- **앱 영향** — radioEnabled 를 모르는 이전 앱이 만든 방은 무전이 꺼진다\n\n### ✨ 추가 — 무전 서버 혼잡 시 신규 입장 거절\n- 무전 토큰 발급 POST /api/games/{gameId}/radio/token 에 503 RADIO_SERVER_BUSY 추가\n  - 무전 서버 CPU가 높을 때 아직 무전이 시작되지 않은 판만 거절한다\n  - 이미 무전이 돌고 있는 판은 늦게 합류한 경찰까지 그대로 성공한다\n- 혼잡이 풀리면 같은 요청이 다시 성공한다. 별도로 상태를 조회할 필요는 없다\n- **앱 영향** — RADIO_SERVER_BUSY 를 받으면 혼잡 문구를 띄우고 무전 버튼을 잠시 막는다. 처리하지 않은 이전 앱에서는 일반 에러로 보인다\n",
-    "version": "4.6.0"
+    "description": "## v4.8.0 업데이트 내역\n\n### 🛠 변경 — 같은 게임에 요청이 몰릴 때 처리 순서 보장\n- 게임 상태를 바꾸는 요청은 한 게임씩 차례로 처리한다. 동시에 눌러도 상태가 어긋나지 않는다\n- ⚠️ 에러코드 추가 — LOCK_TIMEOUT(409). 같은 게임의 다른 요청을 처리하느라 3초 안에 처리하지 못했을 때\n  - 대기실: 게임 참가, 방 설정·모드·구역 변경, 팀 변경, 게임 시작, 강제 퇴장\n  - 게임 중: 체포, 강제 체포, 탈옥, 게임 나가기\n  - 그 외: 참여 중인 게임 조회 GET /api/user/me/game, 웹 회원 탈퇴 전 계정 확인\n- **앱 영향** — LOCK_TIMEOUT 을 받으면 \"잠시 후 다시 시도\" 로 안내한다. 평소에는 나오지 않는다\n\n## v4.7.0 업데이트 내역\n\n### 🛠 변경 — API 변경 이력을 각 API 설명으로 옮김\n- 각 API 의 스웨거 설명 안에 「API 변경 이력」 표(날짜·작성자·설명·이슈)를 넣었다.\n  그 API 를 펼치면 언제 누가 왜 바꿨는지 바로 보인다\n- v2.6.0 ~ v4.6.0 을 소급했다. 어느 API 인지 확실하지 않은 항목은 배정하지 않았다\n- 이 화면의 버전별 내역은 최근 3개만 남긴다. 지난 내역은 각 API 의 표에서 본다\n- 앱이 같이 고쳐야 하는 변경에는 ⚠️ 를 붙이고, 이 화면에도 함께 적는다\n- **앱 영향** — 없음. 문서만 바뀌었고 요청·응답은 그대로다\n\n## v4.6.0 업데이트 내역\n\n### ✨ 추가 — 좀비 모드\n- ⚠️ 게임 모드 gameMode 에 ZOMBIE 추가\n  - 잡히면 수감 대신 감염돼 쫓는 쪽(POLICE)으로 팀이 바뀐다. 감옥·탈옥·채팅이 없다\n  - 이벤트 게임은 좀비 모드로 바꿀 수 없다 (EVENT_GAME_NOT_SUPPORTED_IN_MODE)\n- 시작 좀비 수 startChaserCount 추가 (선택, 없으면 1)\n  - 요청: POST /api/games, PUT /api/games/{gameId}/settings 의 settings\n  - 응답: POST /api/games, GET /api/games/{gameId}, PUT /api/games/{gameId}/settings, 로비 SETTINGS_UPDATED\n  - ⚠️ 에러코드 추가 — INVALID_START_CHASER_COUNT(400). 1 미만이거나 최대 참가 인원 이상일 때\n- 좀비 모드 대기실\n  - ⚠️ 팀 변경 PATCH /api/games/{gameId}/lobby/team 거절 — TEAM_CHANGE_NOT_ALLOWED_IN_MODE(400)\n  - 게임 시작 POST /api/games/{gameId}/lobby/start 때 서버가 랜덤으로 좀비를 뽑는다. 내 팀은 시작 후 GET /api/games/{gameId}/state 의 participants 로 확인한다\n  - ⚠️ 에러코드 추가 — TOO_MANY_START_CHASERS(400). 시작 좀비 수가 참가자 수 이상일 때 (참가자 1명이면 INVALID_TEAM_COMPOSITION)\n- 감염 — 체포 POST /api/games/{gameId}/system/arrest, 강제 체포 POST /api/games/{gameId}/system/force-arrest\n  - ⚠️ 좀비 모드에서는 잡힌 사람의 status 가 JAILED 가 아니라 ALIVE 로 남고 team 이 POLICE 로 바뀐다 (좀비 출발 대기 중이면 POLICE_WAITING)\n  - 시스템 이벤트는 기존 ARREST 를 그대로 쓴다\n- 게임 상태 조회 GET /api/games/{gameId}/state\n  - runnerLocations[].team 추가. 좀비 모드는 좀비 위치도 들어간다\n  - chaserVisionRadiusInMeters, runnerVisionRadiusInMeters 추가. null 이면 구역 전체, 좀비 모드가 아니면 항상 null\n- ⚠️ 좀비 모드 채팅 거절 — CHAT_NOT_ALLOWED_IN_MODE. 서버가 메시지를 버린다\n- FCM 시스템 알림 문구에 좀비·인간·감염 문구 추가\n- 어드민 GraphQL — AdminGameHistoryParticipant 에 isMvp, infectedAt 추가, GameMode 에 ZOMBIE 추가\n- **앱 영향** — 좀비 모드를 모르는 이전 앱은 좀비 방에서 정상 동작하지 않는다. 출시할 때 강제 업데이트를 같이 한다\n",
+    "version": "4.8.0"
   },
   "servers": [
     {
@@ -274,7 +274,7 @@
           "User"
         ],
         "summary": "게임 푸시 알림 수신 동의 여부 조회",
-        "description": "로그인한 사용자의 게임 푸시 알림 수신 동의 여부를 조회합니다.",
+        "description": "로그인한 사용자의 게임 푸시 알림 수신 동의 여부를 조회합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-05-12 | HyerimH | 엔드포인트 신규 추가 | [#101](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/101) |\n",
         "operationId": "getGamePushAgreement",
         "responses": {
           "200": {
@@ -338,7 +338,7 @@
           "User"
         ],
         "summary": "게임 푸시 알림 수신 동의 여부 업데이트",
-        "description": "로그인한 사용자의 게임 푸시 알림 수신 동의 여부를 업데이트합니다.",
+        "description": "로그인한 사용자의 게임 푸시 알림 수신 동의 여부를 업데이트합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-05-12 | HyerimH | 엔드포인트 신규 추가 | [#101](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/101) |\n",
         "operationId": "updateGamePushAgreement",
         "requestBody": {
           "content": {
@@ -429,7 +429,7 @@
           "User"
         ],
         "summary": "커뮤니티 푸시 알림 수신 동의 여부 조회",
-        "description": "로그인한 사용자의 커뮤니티 푸시 알림 수신 동의 여부를 조회합니다. 가입 시 기본값은 수신 동의입니다.",
+        "description": "로그인한 사용자의 커뮤니티 푸시 알림 수신 동의 여부를 조회합니다. 가입 시 기본값은 수신 동의입니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 엔드포인트 신규 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n",
         "operationId": "getCommunityPushAgreement",
         "responses": {
           "200": {
@@ -493,7 +493,7 @@
           "User"
         ],
         "summary": "커뮤니티 푸시 알림 수신 동의 여부 업데이트",
-        "description": "로그인한 사용자의 커뮤니티 푸시 알림 수신 동의 여부를 업데이트합니다. 끄면 푸시만 오지 않고 알림함에는 그대로 쌓입니다.",
+        "description": "로그인한 사용자의 커뮤니티 푸시 알림 수신 동의 여부를 업데이트합니다. 끄면 푸시만 오지 않고 알림함에는 그대로 쌓입니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 엔드포인트 신규 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n",
         "operationId": "updateCommunityPushAgreement",
         "requestBody": {
           "content": {
@@ -584,7 +584,7 @@
           "Notice"
         ],
         "summary": "공지사항 단건 조회",
-        "description": "특정 공지사항을 조회합니다. 언어 대체 규칙은 목록 조회와 같습니다.",
+        "description": "특정 공지사항을 조회합니다. 언어 대체 규칙은 목록 조회와 같습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | INSANE-P | `language` 쿼리 파라미터 추가. 응답에 `language`·`requestedLanguage` 추가 | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n| 2026-05-12 | HyerimH | ⚠️ `createdAt`·`updatedAt` 이 `+09:00` 을 포함한 형식으로 변경 | [#101](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/101) |\n",
         "operationId": "getNotice",
         "parameters": [
           {
@@ -692,7 +692,7 @@
           "Notice"
         ],
         "summary": "공지사항 수정",
-        "description": "특정 공지사항 전체를 수정합니다. translations 는 기존 번역을 통째로 대체합니다.",
+        "description": "특정 공지사항 전체를 수정합니다. translations 는 기존 번역을 통째로 대체합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | INSANE-P | ⚠️ 본문이 `translations` 배열로 변경 (수정은 통째 교체) | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n| 2026-08-05 | SANGHEEJEONG | `category` 필드 추가 (생략·null 이면 `NOTICE`) | [#136](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/136) |\n",
         "operationId": "updateNotice",
         "parameters": [
           {
@@ -923,7 +923,7 @@
           "Game"
         ],
         "summary": "게임 설정 수정 (방장 전용)",
-        "description": "대기실에서 게임 규칙을 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 모든 설정 필드를 세트로 전송 (부분 수정 불가)\n- 위치 공개 주기 < 라운드 시간\n- 경찰 대기 시간 < 라운드 시간\n- 1 ≤ 시작 좀비 수 < 최대 참가 인원 (보내지 않으면 1)\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `SETTINGS_UPDATED` 이벤트가 브로드캐스트됩니다.\n",
+        "description": "대기실에서 게임 규칙을 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 모든 설정 필드를 세트로 전송 (부분 수정 불가)\n- 위치 공개 주기 < 라운드 시간\n- 경찰 대기 시간 < 라운드 시간\n- 1 ≤ 시작 좀비 수 < 최대 참가 인원 (보내지 않으면 1)\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `SETTINGS_UPDATED` 이벤트가 브로드캐스트됩니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n| 2026-11-26 | SANGHEEJEONG | `policeWaitMinutes` → `chaserWaitMinutes` 추가. 요청은 둘 다 받고 응답은 둘 다 내려간다 (옛 이름 deprecated) | [#254](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/254) |\n| 2026-11-23 | HyerimH | ⚠️ 응답 `gameMode` 에 `ZOMBIE` 추가. `startChaserCount` 추가 (요청·응답). 에러코드 `INVALID_START_CHASER_COUNT` 추가 | [#257](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/257) |\n| 2026-11-23 | SANGHEEJEONG | `radioEnabled` 추가 (요청·응답). 보내지 않으면 `false` | [#260](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/260) |\n| 2026-11-10 | SANGHEEJEONG | 응답에 `gameMode` 추가 | [#232](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/232) |\n| 2026-11-09 | HyerimH | ⚠️ `maxParticipants` 상한 150 → 50 | [#235](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/235) |\n| 2026-11-07 | HyerimH | ⚠️ `shrinkFinalRadiusInMeters` 추가. 에러코드 `SHRINK_REQUIRES_CIRCLE_AREA`·`INVALID_SHRINK_FINAL_RADIUS` 추가, 구역을 함께 조회해 `GAME_AREA_NOT_FOUND`(404) 도 발생 | [#226](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/226) |\n",
         "operationId": "updateGameSettings",
         "parameters": [
           {
@@ -1085,6 +1085,28 @@
               }
             }
           },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
+                      "instance": "/api/games/{gameId}/settings"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": {
             "description": "401 Error",
             "content": {
@@ -1138,7 +1160,7 @@
           "Game"
         ],
         "summary": "게임 모드 변경 (방장 전용)",
-        "description": "대기실에서 게임 모드를 바꾸고, 새 모드에 맞는 영역으로 함께 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 영역은 `PUT /area` 와 같은 형식으로 전체를 전송 (모드와 무관한 플레이그라운드도 다시 전송)\n- 경찰과도둑은 감옥 필수, 술래잡기·좀비는 감옥을 보내지 않음\n- 저장된 축소 최종 반경은 새 감옥 반경 기준으로 다시 검증\n- 이벤트 게임은 술래잡기·좀비로 바꿀 수 없음\n- 게임 설정은 바꾸지 않음\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `MODE_UPDATED` 이벤트가 브로드캐스트됩니다. (gameMode + 영역)\n",
+        "description": "대기실에서 게임 모드를 바꾸고, 새 모드에 맞는 영역으로 함께 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 영역은 `PUT /area` 와 같은 형식으로 전체를 전송 (모드와 무관한 플레이그라운드도 다시 전송)\n- 경찰과도둑은 감옥 필수, 술래잡기·좀비는 감옥을 보내지 않음\n- 저장된 축소 최종 반경은 새 감옥 반경 기준으로 다시 검증\n- 이벤트 게임은 술래잡기·좀비로 바꿀 수 없음\n- 게임 설정은 바꾸지 않음\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `MODE_UPDATED` 이벤트가 브로드캐스트됩니다. (gameMode + 영역)\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n| 2026-11-23 | HyerimH | ⚠️ `ZOMBIE` 추가. 이벤트 게임은 좀비 모드로 바꿀 수 없다 (`EVENT_GAME_NOT_SUPPORTED_IN_MODE`) | [#257](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/257) |\n| 2026-11-10 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#232](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/232) |\n",
         "operationId": "updateGameMode",
         "parameters": [
           {
@@ -1298,6 +1320,28 @@
               }
             }
           },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
+                      "instance": "/api/games/{gameId}/mode"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": {
             "description": "401 Error",
             "content": {
@@ -1351,7 +1395,7 @@
           "Game Area"
         ],
         "summary": "게임 맵 정보 조회",
-        "description": "플레이그라운드 및 감옥 영역 정보를 조회합니다.\n\n- 게임이 대기 중(WAITING) 또는 진행 중(IN_PROGRESS) 상태에서만 조회 가능\n- 해당 게임의 참가자만 조회 가능\n",
+        "description": "플레이그라운드 및 감옥 영역 정보를 조회합니다.\n\n- 게임이 대기 중(WAITING) 또는 진행 중(IN_PROGRESS) 상태에서만 조회 가능\n- 해당 게임의 참가자만 조회 가능\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-10 | SANGHEEJEONG | ⚠️ 감옥 필드가 선택 값으로 바뀜 (술래잡기는 `null`). 구역 평면 필드 삭제 | [#232](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/232) |\n| 2026-07-22 | SANGHEEJEONG | ⚠️ 응답이 플랫 구조에서 `areaType` + `circle`/`polygon` 중첩 구조로 변경 | [#114](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/114) |\n",
         "operationId": "getGameArea",
         "parameters": [
           {
@@ -1492,7 +1536,7 @@
           "Game"
         ],
         "summary": "게임 영역 수정 (방장 전용)",
-        "description": "대기실에서 플레이그라운드·감옥 영역을 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 영역 전체를 전송 (부분 수정 불가)\n- 경찰과도둑은 감옥 필수, 술래잡기·좀비는 감옥을 보내지 않음\n- 감옥은 플레이그라운드 내부에 완전히 포함되어야 함\n- 감옥 반경 < 플레이그라운드 반경\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `AREA_UPDATED` 이벤트가 브로드캐스트됩니다.\n",
+        "description": "대기실에서 플레이그라운드·감옥 영역을 수정합니다.\n\n**제약 조건**\n- 방장만 호출 가능\n- 게임이 WAITING 상태일 때만 가능\n- 영역 전체를 전송 (부분 수정 불가)\n- 경찰과도둑은 감옥 필수, 술래잡기·좀비는 감옥을 보내지 않음\n- 감옥은 플레이그라운드 내부에 완전히 포함되어야 함\n- 감옥 반경 < 플레이그라운드 반경\n\n**WebSocket**\n성공 시 대기실 구독자 전체에게 `AREA_UPDATED` 이벤트가 브로드캐스트됩니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n| 2026-11-10 | SANGHEEJEONG | ⚠️ 감옥 필드가 선택 값으로 바뀜, 에러코드 `JAIL_AREA_REQUIRED`·`JAIL_AREA_NOT_ALLOWED` 추가. 구역 평면 필드 삭제, `areaType` 필수 | [#232](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/232) |\n| 2026-11-07 | HyerimH | ⚠️ 에러코드 `SHRINK_REQUIRES_CIRCLE_AREA`·`INVALID_SHRINK_FINAL_RADIUS` 추가. 저장된 최종 반경이 조건에 안 맞으면 400 | [#226](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/226) |\n| 2026-07-22 | SANGHEEJEONG | ⚠️ `areaType` 추가 (`CIRCLE` / `POLYGON`). `POLYGON` 은 `polygon` 객체를 쓴다 | [#114](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/114) |\n",
         "operationId": "updateGameArea",
         "parameters": [
           {
@@ -1642,6 +1686,28 @@
               }
             }
           },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
+                      "instance": "/api/games/{gameId}/area"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": {
             "description": "401 Error",
             "content": {
@@ -1695,7 +1761,7 @@
           "CommunityPost"
         ],
         "summary": "게시글 단건 조회 (로그인 불필요)",
-        "description": "특정 모집 게시글을 조회합니다.\n\nlocation.region은 동 단위(예: 서울특별시 광진구 군자동), location.address는 번지까지 포함한 지번 주소입니다(예: 서울특별시 광진구 군자동 98). 화면에는 region을 쓰고 주소 복사에는 address를 쓰세요.\n\n토큰을 보내면 chatJoined에 내가 이 게시글 채팅방에 참여 중인지, isLikedByRequester·isScrappedByRequester에 내가 좋아요·스크랩했는지 반영한다. 토큰 없이 조회하면 chatJoined·isLikedByRequester·isScrappedByRequester는 항상 false.",
+        "description": "특정 모집 게시글을 조회합니다.\n\nlocation.region은 동 단위(예: 서울특별시 광진구 군자동), location.address는 번지까지 포함한 지번 주소입니다(예: 서울특별시 광진구 군자동 98). 화면에는 region을 쓰고 주소 복사에는 address를 쓰세요.\n\n토큰을 보내면 chatJoined에 내가 이 게시글 채팅방에 참여 중인지, isLikedByRequester·isScrappedByRequester에 내가 좋아요·스크랩했는지 반영한다. 토큰 없이 조회하면 chatJoined·isLikedByRequester·isScrappedByRequester는 항상 false.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-29 | SANGHEEJEONG | `likeCount`·`scrapCount`·`isLikedByRequester`·`isScrappedByRequester` 추가 | [#181](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/181) |\n| 2026-08-28 | HyerimH | `notificationSettings` 추가 (비로그인 조회는 `null`) | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n| 2026-08-27 | SANGHEEJEONG | `chatJoined` 추가 | [#173](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/173) |\n| 2026-08-26 | SANGHEEJEONG | `writerProfileIcon` 추가 | [#172](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/172) |\n| 2026-08-26 | HyerimH | ⚠️ 탈퇴한 작성자의 `writerNickname` 이 `null` 에서 `\"알수없음\"` 으로 변경 | [#168](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/168) |\n| 2026-08-21 | HyerimH | `location.address` 추가 | [#160](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/160) |\n| 2026-08-16 | HyerimH | `writerNickname`·`location.region`·`placeName`·`countryCode` 추가 | [#152](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/152) |\n| 2026-08-12 | HyerimH | 로그인 없이 호출 가능하도록 전환 | [#148](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/148) |\n| 2026-08-08 | HyerimH | 엔드포인트 신규 추가 | [#139](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/139) |\n",
         "operationId": "getPost",
         "parameters": [
           {
@@ -1793,7 +1859,7 @@
           "CommunityPost"
         ],
         "summary": "게시글 수정",
-        "description": "특정 모집 게시글을 수정합니다. 좌표가 바뀌었거나 지역 정보가 비어 있으면 주소를 다시 변환합니다.",
+        "description": "특정 모집 게시글을 수정합니다. 좌표가 바뀌었거나 지역 정보가 비어 있으면 주소를 다시 변환합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-16 | SANGHEEJEONG | `title`·`content`·`placeName` 의 금칙어를 같은 길이의 `*` 로 바꿔 저장 | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n| 2026-08-29 | SANGHEEJEONG | `likeCount`·`scrapCount`·`isLikedByRequester`·`isScrappedByRequester` 추가 | [#181](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/181) |\n| 2026-08-27 | SANGHEEJEONG | `chatJoined` 추가 | [#173](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/173) |\n| 2026-08-26 | SANGHEEJEONG | `writerProfileIcon` 추가 | [#172](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/172) |\n| 2026-08-26 | HyerimH | ⚠️ 탈퇴한 작성자의 `writerNickname` 이 `null` 에서 `\"알수없음\"` 으로 변경 | [#168](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/168) |\n| 2026-08-21 | HyerimH | `location.address` 추가 | [#160](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/160) |\n| 2026-08-16 | HyerimH | ⚠️ `location.placeName` 필수 입력 추가. `location.region`·`countryCode` 추가 | [#152](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/152) |\n| 2026-08-08 | HyerimH | 엔드포인트 신규 추가 | [#139](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/139) |\n",
         "operationId": "updatePost",
         "parameters": [
           {
@@ -1964,7 +2030,7 @@
           "CommunityPost"
         ],
         "summary": "게시글 삭제",
-        "description": "특정 모집 게시글을 삭제합니다.",
+        "description": "특정 모집 게시글을 삭제합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 게시글을 지우면 그 글의 알림과 알림 설정도 함께 지워진다 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n| 2026-08-22 | SANGHEEJEONG | 게시글을 지우면 채팅 대화 내역도 함께 지워진다 | [#159](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/159) |\n| 2026-08-08 | HyerimH | 엔드포인트 신규 추가 | [#139](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/139) |\n",
         "operationId": "deletePost",
         "parameters": [
           {
@@ -2078,7 +2144,7 @@
           "CommunityPostNotificationSetting"
         ],
         "summary": "게시글 알림 켜기/끄기",
-        "description": "이 글에서 알림을 받을지 여부를 저장합니다. 토글을 건드린 글만 설정이 남고, 건드리지 않은 글은 아래 기본값을 따릅니다.\n\n| 상황 | commentNotificationsEnabled | replyNotificationsEnabled |\n|---|---|---|\n| 내가 쓴 글 | true | false |\n| 내가 답글의 부모 댓글을 쓴 글 | true | true |\n| 그 외 (댓글만 단 글 등) | false | false |\n\n이미 쌓인 알림에는 영향을 주지 않습니다. 켜더라도 켜기 전에 달린 댓글이 알림함에 소급되지 않습니다.\n",
+        "description": "이 글에서 알림을 받을지 여부를 저장합니다. 토글을 건드린 글만 설정이 남고, 건드리지 않은 글은 아래 기본값을 따릅니다.\n\n| 상황 | commentNotificationsEnabled | replyNotificationsEnabled |\n|---|---|---|\n| 내가 쓴 글 | true | false |\n| 내가 답글의 부모 댓글을 쓴 글 | true | true |\n| 그 외 (댓글만 단 글 등) | false | false |\n\n이미 쌓인 알림에는 영향을 주지 않습니다. 켜더라도 켜기 전에 달린 댓글이 알림함에 소급되지 않습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 엔드포인트 신규 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n",
         "operationId": "updateNotificationSetting",
         "parameters": [
           {
@@ -2182,7 +2248,7 @@
           "CommunityChatPin"
         ],
         "summary": "고정 채팅 조회",
-        "description": "채팅방에 고정된 공지를 조회합니다. 해당 방 멤버만 조회할 수 있습니다. 등록된 고정 채팅이 없으면 200과 함께 content 등이 null인 응답을 내려줍니다(예외 아님).",
+        "description": "채팅방에 고정된 공지를 조회합니다. 해당 방 멤버만 조회할 수 있습니다. 등록된 고정 채팅이 없으면 200과 함께 content 등이 null인 응답을 내려줍니다(예외 아님).\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-30 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#186](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/186) |\n",
         "operationId": "get",
         "parameters": [
           {
@@ -2281,7 +2347,7 @@
           "CommunityChatPin"
         ],
         "summary": "고정 채팅 수정",
-        "description": "등록된 고정 채팅 내용을 수정합니다. 방장만 가능합니다.",
+        "description": "등록된 고정 채팅 내용을 수정합니다. 방장만 가능합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-16 | SANGHEEJEONG | 금칙어를 같은 길이의 `*` 로 바꿔 저장 | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n| 2026-08-30 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#186](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/186) |\n",
         "operationId": "update",
         "parameters": [
           {
@@ -2422,7 +2488,7 @@
           "CommunityChatPin"
         ],
         "summary": "고정 채팅 등록",
-        "description": "채팅방 상단에 고정할 공지를 등록합니다. 방장만 가능합니다.\n\n방마다 고정 채팅은 최대 1개이며, 다시 등록하면 이전 내용은 이력 없이 사라집니다.\n등록·수정·삭제는 방 참여자에게 실시간(웹소켓)으로 반영되고, 채팅 대화창에도 시스템 메시지로 남으며, 참여자에게 푸시 알림이 발송됩니다.\n",
+        "description": "채팅방 상단에 고정할 공지를 등록합니다. 방장만 가능합니다.\n\n방마다 고정 채팅은 최대 1개이며, 다시 등록하면 이전 내용은 이력 없이 사라집니다.\n등록·수정·삭제는 방 참여자에게 실시간(웹소켓)으로 반영되고, 채팅 대화창에도 시스템 메시지로 남으며, 참여자에게 푸시 알림이 발송됩니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-16 | SANGHEEJEONG | 금칙어를 같은 길이의 `*` 로 바꿔 저장 | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n| 2026-08-30 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#186](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/186) |\n",
         "operationId": "register",
         "parameters": [
           {
@@ -2553,7 +2619,7 @@
           "CommunityChatPin"
         ],
         "summary": "고정 채팅 삭제",
-        "description": "등록된 고정 채팅을 삭제합니다. 방장만 가능합니다.",
+        "description": "등록된 고정 채팅을 삭제합니다. 방장만 가능합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-30 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#186](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/186) |\n",
         "operationId": "delete",
         "parameters": [
           {
@@ -2679,7 +2745,7 @@
           "CommunityChatMember"
         ],
         "summary": "채팅방 알림 켜기/끄기",
-        "description": "이 채팅방의 푸시 알림을 받을지 정합니다. 기본값은 받음입니다.\n\n끄면 푸시만 오지 않고 메시지는 그대로 저장되며 안 읽은 개수도 그대로 올라갑니다. 읽음 처리와는 관계가 없습니다.\n현재 상태는 멤버 목록 응답의 `notificationEnabled`로 내려가므로 따로 조회할 필요가 없습니다.\n",
+        "description": "이 채팅방의 푸시 알림을 받을지 정합니다. 기본값은 받음입니다.\n\n끄면 푸시만 오지 않고 메시지는 그대로 저장되며 안 읽은 개수도 그대로 올라갑니다. 읽음 처리와는 관계가 없습니다.\n현재 상태는 멤버 목록 응답의 `notificationEnabled`로 내려가므로 따로 조회할 필요가 없습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 엔드포인트 신규 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n",
         "operationId": "updateNotification",
         "parameters": [
           {
@@ -2783,7 +2849,7 @@
           "CommunityComment"
         ],
         "summary": "댓글 알림 켜기/끄기",
-        "description": "내가 쓴 댓글에 답글이 달렸을 때 알림을 받을지 정합니다. 기본값은 받음입니다.\n\n게시글 알림 설정과 독립입니다. 그 글의 알림을 꺼도 내 댓글의 답글 알림은 이 값만 따릅니다.\n현재 상태는 댓글 목록 응답의 `replyNotificationsEnabled`로 내려갑니다.\n",
+        "description": "내가 쓴 댓글에 답글이 달렸을 때 알림을 받을지 정합니다. 기본값은 받음입니다.\n\n게시글 알림 설정과 독립입니다. 그 글의 알림을 꺼도 내 댓글의 답글 알림은 이 값만 따릅니다.\n현재 상태는 댓글 목록 응답의 `replyNotificationsEnabled`로 내려갑니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 엔드포인트 신규 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n",
         "operationId": "updateCommentNotification",
         "parameters": [
           {
@@ -2909,7 +2975,7 @@
           "Report"
         ],
         "summary": "커뮤니티 모집글 신고",
-        "description": "커뮤니티 모집 게시글을 신고합니다.",
+        "description": "커뮤니티 모집 게시글을 신고합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-26 | HyerimH | 엔드포인트 신규 추가 | [#168](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/168) |\n",
         "operationId": "reportCommunityPost",
         "requestBody": {
           "content": {
@@ -3054,7 +3120,7 @@
           "Report"
         ],
         "summary": "커뮤니티 채팅 신고",
-        "description": "커뮤니티 모집 채팅방의 메시지를 신고합니다.",
+        "description": "커뮤니티 모집 채팅방의 메시지를 신고합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-26 | HyerimH | 엔드포인트 신규 추가 | [#168](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/168) |\n",
         "operationId": "reportCommunityChat",
         "requestBody": {
           "content": {
@@ -3364,7 +3430,7 @@
           "Notice"
         ],
         "summary": "공지사항 목록 조회",
-        "description": "공지사항 목록을 조회합니다. 고정 공지가 먼저, 이후 최신순으로 정렬됩니다. 요청한 언어의 번역이 없으면 원문 언어 → 아무 번역 순으로 대체되며, 실제 내려간 언어는 응답의 language 필드로 확인할 수 있습니다.",
+        "description": "공지사항 목록을 조회합니다. 고정 공지가 먼저, 이후 최신순으로 정렬됩니다. 요청한 언어의 번역이 없으면 원문 언어 → 아무 번역 순으로 대체되며, 실제 내려간 언어는 응답의 language 필드로 확인할 수 있습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | INSANE-P | `language` 쿼리 파라미터 추가. 응답에 `language`·`requestedLanguage` 추가 | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n| 2026-08-05 | SANGHEEJEONG | `category` 필터 파라미터 추가 (생략 시 전체) | [#136](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/136) |\n| 2026-05-12 | HyerimH | ⚠️ `createdAt`·`updatedAt` 이 `+09:00` 을 포함한 형식으로 변경 | [#101](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/101) |\n",
         "operationId": "getNoticeList",
         "parameters": [
           {
@@ -3480,7 +3546,7 @@
           "Notice"
         ],
         "summary": "공지사항 생성",
-        "description": "새로운 공지사항을 생성합니다. 언어별 제목·내용을 translations 배열로 함께 저장하며, originalLanguage 언어의 번역이 반드시 포함되어야 합니다.",
+        "description": "새로운 공지사항을 생성합니다. 언어별 제목·내용을 translations 배열로 함께 저장하며, originalLanguage 언어의 번역이 반드시 포함되어야 합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | INSANE-P | ⚠️ 본문이 `translations` 배열로 변경. `originalLanguage` 필수 | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n| 2026-08-05 | SANGHEEJEONG | `category` 필드 추가 (생략·null 이면 `NOTICE`) | [#136](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/136) |\n",
         "operationId": "createNotice",
         "requestBody": {
           "content": {
@@ -3588,7 +3654,7 @@
           "Game"
         ],
         "summary": "게임 방 생성",
-        "description": "새로운 게임 방을 생성하고 초대 코드를 발급받습니다. 게임 영역(플레이그라운드, 경찰과도둑은 감옥 포함)과 게임 규칙을 설정할 수 있습니다. 방을 생성한 사용자는 자동으로 방장이 됩니다.",
+        "description": "새로운 게임 방을 생성하고 초대 코드를 발급받습니다. 게임 영역(플레이그라운드, 경찰과도둑은 감옥 포함)과 게임 규칙을 설정할 수 있습니다. 방을 생성한 사용자는 자동으로 방장이 됩니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-26 | SANGHEEJEONG | `policeWaitMinutes` → `chaserWaitMinutes` 추가. 요청은 둘 다 받고 응답은 둘 다 내려간다 (옛 이름 deprecated) | [#254](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/254) |\n| 2026-11-23 | HyerimH | ⚠️ `gameMode` 에 `ZOMBIE` 추가. `startChaserCount` 추가 (선택, 없으면 1). 에러코드 `INVALID_START_CHASER_COUNT` 추가 | [#257](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/257) |\n| 2026-11-23 | SANGHEEJEONG | `radioEnabled` 추가 (요청·응답). 보내지 않으면 `false` | [#260](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/260) |\n| 2026-11-10 | SANGHEEJEONG | ⚠️ `gameMode` 추가 (선택, 없으면 `COPS_AND_ROBBERS`). 감옥 필드가 선택 값으로 바뀜, 에러코드 `JAIL_AREA_REQUIRED`·`JAIL_AREA_NOT_ALLOWED` 추가. 구역 평면 필드 삭제, `areaType` 필수 | [#232](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/232) |\n| 2026-11-09 | HyerimH | ⚠️ `maxParticipants` 상한 150 → 50 | [#235](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/235) |\n| 2026-11-07 | HyerimH | ⚠️ `shrinkFinalRadiusInMeters` 추가. 에러코드 `SHRINK_REQUIRES_CIRCLE_AREA`·`INVALID_SHRINK_FINAL_RADIUS` 추가 | [#226](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/226) |\n| 2026-05-12 | HyerimH | ⚠️ `createdAt` 이 `+09:00` 을 포함한 형식으로 변경 | [#101](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/101) |\n",
         "operationId": "createGame",
         "requestBody": {
           "content": {
@@ -3808,7 +3874,7 @@
           "System"
         ],
         "summary": "도둑 강제 체포",
-        "description": "구역 밖에 오래 머문 도둑이 스스로 체포됩니다.\n\n- 구역 이탈 판정과 경고 횟수는 앱이 처리하고, 서버는 위치를 검증하지 않음\n- 로그인한 도둑 본인이 체포 대상이므로 요청 본문 없음\n- 이미 수감된 도둑은 체포 불가\n- 이벤트 게임에서는 체포 불가\n- 경찰 대기 시간 중에도 요청 가능\n- 경찰의 체포 수는 올라가지 않고, ARREST 이벤트의 chaser 가 null 로 전송됨\n- 좀비 모드는 감염으로 처리. 좀비 출발 대기 중이면 감염자도 POLICE_WAITING 으로 같이 기다림\n",
+        "description": "구역 밖에 오래 머문 도둑이 스스로 체포됩니다.\n\n- 구역 이탈 판정과 경고 횟수는 앱이 처리하고, 서버는 위치를 검증하지 않음\n- 로그인한 도둑 본인이 체포 대상이므로 요청 본문 없음\n- 이미 수감된 도둑은 체포 불가\n- 이벤트 게임에서는 체포 불가\n- 경찰 대기 시간 중에도 요청 가능\n- 경찰의 체포 수는 올라가지 않고, ARREST 이벤트의 chaser 가 null 로 전송됨\n- 좀비 모드는 감염으로 처리. 좀비 출발 대기 중이면 감염자도 POLICE_WAITING 으로 같이 기다림\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n| 2026-11-26 | SANGHEEJEONG | 응답 `robberNickname`·`remainingThieves` → `runnerNickname`·`remainingRunners` 추가 (옛 이름 deprecated) | [#254](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/254) |\n| 2026-11-23 | HyerimH | ⚠️ 좀비 모드에서는 잡힌 사람의 `status` 가 `JAILED` 가 아니라 `ALIVE` 로 남고 `team` 이 `POLICE` 로 바뀐다 | [#257](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/257) |\n| 2026-11-08 | SANGHEEJEONG | ⚠️ 에러코드 `FORCE_ARREST_NOT_ALLOWED_IN_EVENT_GAME` 추가. 이벤트 게임에서 호출하면 400 | [#226](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/226) |\n| 2026-11-07 | HyerimH | 엔드포인트 신규 추가 | [#226](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/226) |\n",
         "operationId": "forceArrestRunner",
         "parameters": [
           {
@@ -3928,6 +3994,28 @@
               }
             }
           },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
+                      "instance": "/api/games/{gameId}/system/force-arrest"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": {
             "description": "401 Error",
             "content": {
@@ -3981,7 +4069,7 @@
           "System"
         ],
         "summary": "도둑 탈옥",
-        "description": "수감된 도둑이 탈옥합니다.\n\n- 도둑만 요청 가능\n- 수감된 상태(JAILED)에서만 탈옥 가능\n- 술래잡기에서는 탈옥할 수 없음\n",
+        "description": "수감된 도둑이 탈옥합니다.\n\n- 도둑만 요청 가능\n- 수감된 상태(JAILED)에서만 탈옥 가능\n- 술래잡기에서는 탈옥할 수 없음\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n| 2026-11-10 | SANGHEEJEONG | ⚠️ 술래잡기에서 거절 (`ESCAPE_NOT_ALLOWED_IN_MODE`) | [#232](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/232) |\n",
         "operationId": "escapeFromPrison",
         "parameters": [
           {
@@ -4084,6 +4172,28 @@
               }
             }
           },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
+                      "instance": "/api/games/{gameId}/system/escape"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": {
             "description": "401 Error",
             "content": {
@@ -4137,7 +4247,7 @@
           "System"
         ],
         "summary": "도둑 체포",
-        "description": "경찰이 도둑을 체포합니다.\n\n- 경찰만 요청 가능\n- 도둑만 체포 대상이 될 수 있음\n- 이미 체포된 도둑은 체포 불가\n- 같은 게임 내 참가자끼리만 상호작용 가능\n- 좀비 모드는 수감 대신 감염: team 이 POLICE 로 바뀌고 status 는 ALIVE 로 남음\n",
+        "description": "경찰이 도둑을 체포합니다.\n\n- 경찰만 요청 가능\n- 도둑만 체포 대상이 될 수 있음\n- 이미 체포된 도둑은 체포 불가\n- 같은 게임 내 참가자끼리만 상호작용 가능\n- 좀비 모드는 수감 대신 감염: team 이 POLICE 로 바뀌고 status 는 ALIVE 로 남음\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n| 2026-11-26 | SANGHEEJEONG | 요청 `robberParticipantId` → `runnerParticipantId` 도 받음. 응답 `robberNickname`·`remainingThieves` → `runnerNickname`·`remainingRunners` 추가 (옛 이름 deprecated) | [#254](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/254) |\n| 2026-11-23 | HyerimH | ⚠️ 좀비 모드에서는 잡힌 사람의 `status` 가 `JAILED` 가 아니라 `ALIVE` 로 남고 `team` 이 `POLICE` 로 바뀐다 | [#257](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/257) |\n",
         "operationId": "arrestRunner",
         "parameters": [
           {
@@ -4287,6 +4397,28 @@
               }
             }
           },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
+                      "instance": "/api/games/{gameId}/system/arrest"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": {
             "description": "401 Error",
             "content": {
@@ -4340,7 +4472,7 @@
           "Radio"
         ],
         "summary": "무전 접속 토큰 발급",
-        "description": "경찰이 무전 서버에 접속할 토큰을 발급받습니다.\n\n- 경찰만 요청 가능\n- 경찰 대기 시간이 끝난 뒤에만 사용 가능\n- 이벤트 게임에서는 사용 불가\n- 방장이 방 설정에서 무전을 켠 게임(radioEnabled true)에서만 사용 가능\n- 토큰 수명은 2분입니다. 수명의 70~90% 지점에서 다시 호출해 재발급받습니다\n- 재발급 때마다 자격을 다시 검증하므로 게임이 끝났거나 나갔으면 거절됩니다\n- 음성은 서버를 거치지 않고 무전 서버와 앱 사이에서만 흐릅니다\n- 무전 서버가 혼잡하면 아직 무전이 시작되지 않은 판은 503 RADIO_SERVER_BUSY로 거절됩니다 (이미 무전이 돌고 있는 판은 늦게 합류한 경찰도 발급 가능)\n",
+        "description": "경찰이 무전 서버에 접속할 토큰을 발급받습니다.\n\n- 경찰만 요청 가능\n- 경찰 대기 시간이 끝난 뒤에만 사용 가능\n- 이벤트 게임에서는 사용 불가\n- 방장이 방 설정에서 무전을 켠 게임(radioEnabled true)에서만 사용 가능\n- 토큰 수명은 2분입니다. 수명의 70~90% 지점에서 다시 호출해 재발급받습니다\n- 재발급 때마다 자격을 다시 검증하므로 게임이 끝났거나 나갔으면 거절됩니다\n- 음성은 서버를 거치지 않고 무전 서버와 앱 사이에서만 흐릅니다\n- 무전 서버가 혼잡하면 아직 무전이 시작되지 않은 판은 503 RADIO_SERVER_BUSY로 거절됩니다 (이미 무전이 돌고 있는 판은 늦게 합류한 경찰도 발급 가능)\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-23 | SANGHEEJEONG | ⚠️ 무전이 꺼진 방은 `RADIO_DISABLED_IN_GAME`(400) 으로 거절 | [#260](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/260) |\n| 2026-11-21 | SANGHEEJEONG | ⚠️ 에러코드 `RADIO_SERVER_BUSY`(503) 추가. 혼잡할 때 아직 무전이 시작되지 않은 판만 거절 | [#252](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/252) |\n| 2026-11-09 | HyerimH | 엔드포인트 신규 추가 | [#235](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/235) |\n",
         "operationId": "issueToken",
         "parameters": [
           {
@@ -4557,7 +4689,7 @@
           "Lobby"
         ],
         "summary": "게임 시작",
-        "description": "대기 중인 게임을 시작합니다.\n\n- 방장(Host)만 시작 가능\n- 경찰/도둑 팀 각각 1명 이상 필요\n- 좀비 모드는 참가자 2명 이상, 시작 좀비 수 < 참가자 수. 시작할 때 서버가 시작 좀비 수만큼 랜덤으로 좀비(POLICE)를 뽑고 나머지는 인간(ROBBER)으로 정한다\n",
+        "description": "대기 중인 게임을 시작합니다.\n\n- 방장(Host)만 시작 가능\n- 경찰/도둑 팀 각각 1명 이상 필요\n- 좀비 모드는 참가자 2명 이상, 시작 좀비 수 < 참가자 수. 시작할 때 서버가 시작 좀비 수만큼 랜덤으로 좀비(POLICE)를 뽑고 나머지는 인간(ROBBER)으로 정한다\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n| 2026-11-23 | HyerimH | ⚠️ 좀비 모드는 시작할 때 서버가 랜덤으로 좀비를 뽑는다. 에러코드 `TOO_MANY_START_CHASERS` 추가 | [#257](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/257) |\n| 2026-11-05 | SANGHEEJEONG | 준비 여부를 보지 않고 방장 권한과 팀 구성만 확인. 에러코드 `NOT_ALL_READY` 삭제 | [#226](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/226) |\n",
         "operationId": "startGame",
         "parameters": [
           {
@@ -4682,6 +4814,28 @@
               }
             }
           },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
+                      "instance": "/api/games/{gameId}/lobby/start"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": {
             "description": "401 Error",
             "content": {
@@ -4735,7 +4889,7 @@
           "Game Participant"
         ],
         "summary": "게임 방 참여",
-        "description": "초대 코드를 사용하여 게임 방에 참여합니다.\n\n- **일반 게임**: 게임이 WAITING 상태일 때만 입장 가능하며, 최대 인원 초과 시 참여 불가\n- **이벤트 게임** (`isEventGame: true`): 게임이 IN_PROGRESS 상태에서도 자유롭게 입장 가능하며 인원 제한 없음. 항상 경찰 팀으로 배정됨.\n\n응답의 `isEventGame` 필드가 `true`이면 클라이언트는 로비 화면 없이 인게임 화면으로 직접 진입해야 합니다.\n",
+        "description": "초대 코드를 사용하여 게임 방에 참여합니다.\n\n- **일반 게임**: 게임이 WAITING 상태일 때만 입장 가능하며, 최대 인원 초과 시 참여 불가\n- **이벤트 게임** (`isEventGame: true`): 게임이 IN_PROGRESS 상태에서도 자유롭게 입장 가능하며 인원 제한 없음. 항상 경찰 팀으로 배정됨.\n\n응답의 `isEventGame` 필드가 `true`이면 클라이언트는 로비 화면 없이 인게임 화면으로 직접 진입해야 합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n| 2026-11-23 | HyerimH | ⚠️ 응답 `gameMode` 에 `ZOMBIE` 추가 | [#257](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/257) |\n| 2026-11-10 | SANGHEEJEONG | 응답에 `gameMode` 추가 | [#232](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/232) |\n| 2026-06-22 | HyerimH | 이벤트 게임 QR 입장 지원. 응답에 `isEventGame` 추가 | [#109](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/109) |\n",
         "operationId": "joinGame",
         "requestBody": {
           "content": {
@@ -4773,6 +4927,16 @@
                       "title": "이미 참가 중인 게임",
                       "status": 409,
                       "detail": "이미 해당 게임에 참가하고 있습니다.",
+                      "instance": "/api/games/join"
+                    }
+                  },
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
                       "instance": "/api/games/join"
                     }
                   }
@@ -4905,7 +5069,7 @@
           "CommunityPost"
         ],
         "summary": "게시글 목록 조회 (로그인 불필요)",
-        "description": "모집 게시글 목록을 국가별로 나눠 최신순 커서 방식으로 조회합니다. 웹뷰 지원을 위해 인증 없이 호출할 수 있습니다. countryCode 또는 excludeCountryCodes 중 하나는 필수입니다. 단일 국가를 볼 때는 countryCode를 쓰고, GET /api/community-posts/country 로 먼저 조회하세요. 특정 국가를 뺀 전부가 필요하면 excludeCountryCodes를 씁니다(웹 영어 목록용). 둘을 함께 보내면 400입니다.\n\n지원하지 않는 쿼리 파라미터가 포함되면 400을 반환합니다.\n\n토큰을 보내면 isLikedByRequester·isScrappedByRequester에 내가 좋아요·스크랩했는지를 반영합니다. 토큰 없이 조회하면 isLikedByRequester·isScrappedByRequester는 항상 false이고, likeCount·scrapCount는 로그인 여부와 무관하게 항상 실제 값입니다.",
+        "description": "모집 게시글 목록을 국가별로 나눠 최신순 커서 방식으로 조회합니다. 웹뷰 지원을 위해 인증 없이 호출할 수 있습니다. countryCode 또는 excludeCountryCodes 중 하나는 필수입니다. 단일 국가를 볼 때는 countryCode를 쓰고, GET /api/community-posts/country 로 먼저 조회하세요. 특정 국가를 뺀 전부가 필요하면 excludeCountryCodes를 씁니다(웹 영어 목록용). 둘을 함께 보내면 400입니다.\n\n지원하지 않는 쿼리 파라미터가 포함되면 400을 반환합니다.\n\n토큰을 보내면 isLikedByRequester·isScrappedByRequester에 내가 좋아요·스크랩했는지를 반영합니다. 토큰 없이 조회하면 isLikedByRequester·isScrappedByRequester는 항상 false이고, likeCount·scrapCount는 로그인 여부와 무관하게 항상 실제 값입니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-30 | HyerimH | `excludeCountryCodes` 추가 (쉼표 구분). `countryCode` 와 함께 보내면 400 | [#188](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/188) |\n| 2026-08-29 | SANGHEEJEONG | `likeCount`·`scrapCount`·`isLikedByRequester`·`isScrappedByRequester` 추가. 옵셔널 인증 적용, `Cache-Control: no-store` | [#181](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/181) |\n| 2026-08-27 | SANGHEEJEONG | `chatJoined` 추가 | [#173](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/173) |\n| 2026-08-26 | SANGHEEJEONG | `writerProfileIcon` 추가. `sort=POPULAR` 지원 | [#172](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/172) |\n| 2026-08-26 | HyerimH | ⚠️ 탈퇴한 작성자의 `writerNickname` 이 `null` 에서 `\"알수없음\"` 으로 변경 | [#168](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/168) |\n| 2026-08-22 | HyerimH | ⚠️ `status` 에 `ENDED` 추가. `sort=DEADLINE`·`DISTANCE`, `keyword` 검색 추가. 마감된 글은 항상 맨 뒤 | [#165](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/165) |\n| 2026-08-21 | HyerimH | `location.address` 추가 | [#160](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/160) |\n| 2026-08-21 | HyerimH | ⚠️ `latitude`·`longitude` 파라미터 제거(보내면 400), 응답 최상위 `countryCode` 제거 | [#152](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/152) |\n| 2026-08-16 | HyerimH | ⚠️ `countryCode` 필수화. `page` 제거 후 `cursor` 전환, 응답 `page` → `cursor`. `scope`·`sort` 추가 | [#152](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/152) |\n| 2026-08-12 | HyerimH | 로그인 없이 호출 가능하도록 전환 | [#148](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/148) |\n| 2026-08-08 | HyerimH | 엔드포인트 신규 추가 | [#139](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/139) |\n",
         "operationId": "getPostList",
         "parameters": [
           {
@@ -5126,7 +5290,7 @@
           "CommunityPost"
         ],
         "summary": "게시글 생성",
-        "description": "새로운 모집 게시글을 생성합니다. 좌표는 서버에서 동 단위 지역으로 변환해 저장하며, 주소를 찾을 수 없는 위치는 400을 반환합니다. 만나는 곳(placeName)은 작성자가 직접 입력합니다.",
+        "description": "새로운 모집 게시글을 생성합니다. 좌표는 서버에서 동 단위 지역으로 변환해 저장하며, 주소를 찾을 수 없는 위치는 400을 반환합니다. 만나는 곳(placeName)은 작성자가 직접 입력합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-16 | SANGHEEJEONG | `title`·`content`·`placeName` 의 금칙어를 같은 길이의 `*` 로 바꿔 저장 | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n| 2026-08-29 | SANGHEEJEONG | `likeCount`·`scrapCount`·`isLikedByRequester`·`isScrappedByRequester` 추가 (생성 직후 0/false) | [#181](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/181) |\n| 2026-08-27 | SANGHEEJEONG | `chatJoined` 추가 | [#173](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/173) |\n| 2026-08-26 | SANGHEEJEONG | `writerProfileIcon` 추가 | [#172](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/172) |\n| 2026-08-26 | HyerimH | ⚠️ 탈퇴한 작성자의 `writerNickname` 이 `null` 에서 `\"알수없음\"` 으로 변경 | [#168](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/168) |\n| 2026-08-22 | SANGHEEJEONG | 작성자가 채팅방 멤버로 자동 등록된다 | [#159](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/159) |\n| 2026-08-21 | HyerimH | `location.address` 추가 | [#160](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/160) |\n| 2026-08-21 | HyerimH | ⚠️ 역지오코딩이 완전히 실패하면 생성하지 않는다 (500 `ADDRESS_LOOKUP_FAILED`) | [#152](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/152) |\n| 2026-08-16 | HyerimH | ⚠️ `location.placeName` 필수 입력 추가 (최대 50자). `location.region`·`countryCode` 추가 | [#152](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/152) |\n| 2026-08-08 | HyerimH | 엔드포인트 신규 추가 | [#139](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/139) |\n",
         "operationId": "createPost",
         "requestBody": {
           "content": {
@@ -5244,7 +5408,7 @@
           "CommunityPostReaction"
         ],
         "summary": "게시글 스크랩",
-        "description": "게시글을 스크랩합니다. 이미 스크랩한 게시글이면 409를 반환합니다.",
+        "description": "게시글을 스크랩합니다. 이미 스크랩한 게시글이면 409를 반환합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-26 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#167](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/167) |\n",
         "operationId": "scrapPost",
         "parameters": [
           {
@@ -5358,7 +5522,7 @@
           "CommunityPostReaction"
         ],
         "summary": "게시글 스크랩 취소",
-        "description": "게시글 스크랩을 취소합니다. 스크랩한 적이 없으면 404를 반환합니다.",
+        "description": "게시글 스크랩을 취소합니다. 스크랩한 적이 없으면 404를 반환합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-26 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#167](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/167) |\n",
         "operationId": "unscrapPost",
         "parameters": [
           {
@@ -5452,7 +5616,7 @@
           "CommunityPostReaction"
         ],
         "summary": "게시글 좋아요",
-        "description": "게시글에 좋아요를 누릅니다. 이미 좋아요한 게시글이면 409를 반환합니다.",
+        "description": "게시글에 좋아요를 누릅니다. 이미 좋아요한 게시글이면 409를 반환합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-26 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#167](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/167) |\n",
         "operationId": "likePost",
         "parameters": [
           {
@@ -5566,7 +5730,7 @@
           "CommunityPostReaction"
         ],
         "summary": "게시글 좋아요 취소",
-        "description": "게시글 좋아요를 취소합니다. 좋아요한 적이 없으면 404를 반환합니다.",
+        "description": "게시글 좋아요를 취소합니다. 좋아요한 적이 없으면 404를 반환합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-26 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#167](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/167) |\n",
         "operationId": "unlikePost",
         "parameters": [
           {
@@ -5660,7 +5824,7 @@
           "CommunityComment"
         ],
         "summary": "댓글 목록 조회",
-        "description": "게시글의 댓글을 오래된 순으로 조회합니다. 로그인 없이 조회할 수 있습니다.\n\n커서 페이징은 1depth 댓글에만 적용되고, 그 페이지에 속한 답글은 각 댓글의 `replies`에 전부 담깁니다.\n`deleted`가 `true`인 댓글은 답글이 남아 자리만 지키고 있는 것으로, `content`와 작성자가 `null`입니다.\n클라이언트에서 '삭제된 댓글입니다'로 표시해주세요.\n",
+        "description": "게시글의 댓글을 오래된 순으로 조회합니다. 로그인 없이 조회할 수 있습니다.\n\n커서 페이징은 1depth 댓글에만 적용되고, 그 페이지에 속한 답글은 각 댓글의 `replies`에 전부 담깁니다.\n`deleted`가 `true`인 댓글은 답글이 남아 자리만 지키고 있는 것으로, `content`와 작성자가 `null`입니다.\n클라이언트에서 '삭제된 댓글입니다'로 표시해주세요.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 응답에 `replyNotificationsEnabled` 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n| 2026-08-26 | SANGHEEJEONG | `writerProfileIcon` 추가 | [#172](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/172) |\n| 2026-08-26 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#167](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/167) |\n",
         "operationId": "getComments",
         "parameters": [
           {
@@ -5760,7 +5924,7 @@
           "CommunityComment"
         ],
         "summary": "댓글 작성",
-        "description": "댓글을 작성합니다. `parentId`를 함께 보내면 그 댓글의 답글이 됩니다.\n\n댓글은 2depth까지만 허용해서, 답글에 다시 답글을 달 수 없습니다.\n이미 답글인 댓글의 ID를 `parentId`로 보내면 `INVALID_COMMENT_DEPTH`로 거절합니다.\n",
+        "description": "댓글을 작성합니다. `parentId`를 함께 보내면 그 댓글의 답글이 됩니다.\n\n댓글은 2depth까지만 허용해서, 답글에 다시 답글을 달 수 없습니다.\n이미 답글인 댓글의 ID를 `parentId`로 보내면 `INVALID_COMMENT_DEPTH`로 거절합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-16 | SANGHEEJEONG | 금칙어를 같은 길이의 `*` 로 바꿔 저장 | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n| 2026-08-26 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#167](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/167) |\n",
         "operationId": "createComment",
         "parameters": [
           {
@@ -5933,7 +6097,7 @@
           "CommunityChatMember"
         ],
         "summary": "채팅방 읽음 처리",
-        "description": "이 방을 어디까지 읽었는지 기록합니다. 화면에 보인 가장 최신 메시지의 id를 보내주세요.\n\n채팅 내역 조회(GET)만으로는 읽음 처리되지 않습니다. 읽은 위치는 앞으로만 이동하므로 과거 id를 보내도 뒤로 밀리지 않습니다.\n",
+        "description": "이 방을 어디까지 읽었는지 기록합니다. 화면에 보인 가장 최신 메시지의 id를 보내주세요.\n\n채팅 내역 조회(GET)만으로는 읽음 처리되지 않습니다. 읽은 위치는 앞으로만 이동하므로 과거 id를 보내도 뒤로 밀리지 않습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 엔드포인트 신규 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n",
         "operationId": "read",
         "parameters": [
           {
@@ -6037,7 +6201,7 @@
           "CommunityChatMember"
         ],
         "summary": "채팅방 참여하기",
-        "description": "모집 게시글의 채팅방에 참여합니다. 모집 중인 게시글에만 참여할 수 있습니다.",
+        "description": "모집 게시글의 채팅방에 참여합니다. 모집 중인 게시글에만 참여할 수 있습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-22 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#159](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/159) |\n",
         "operationId": "join",
         "parameters": [
           {
@@ -6195,7 +6359,7 @@
           "CommunityNotification"
         ],
         "summary": "알림 읽음 처리",
-        "description": "읽음 커서를 현재 시각으로 옮겨 지금까지의 알림을 모두 읽음으로 만듭니다.\n알림을 개별로 읽음 처리하지는 않습니다.\n",
+        "description": "읽음 커서를 현재 시각으로 옮겨 지금까지의 알림을 모두 읽음으로 만듭니다.\n알림을 개별로 읽음 처리하지는 않습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 엔드포인트 신규 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n",
         "operationId": "readNotifications",
         "responses": {
           "204": {
@@ -6323,7 +6487,7 @@
           "Auth"
         ],
         "summary": "웹 회원 탈퇴",
-        "description": "Firebase ID 토큰으로 본인을 확인한 뒤 회원 탈퇴를 진행합니다. 처리 내용은 `DELETE /api/user/me` 와 같습니다.",
+        "description": "Firebase ID 토큰으로 본인을 확인한 뒤 회원 탈퇴를 진행합니다. 처리 내용은 `DELETE /api/user/me` 와 같습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-12 | INSANE-P | 엔드포인트 신규 추가 | [#236](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/236) |\n",
         "operationId": "withdraw",
         "requestBody": {
           "content": {
@@ -6475,7 +6639,7 @@
           "Auth"
         ],
         "summary": "웹 회원 탈퇴 전 계정 확인",
-        "description": "Firebase ID 토큰으로 탈퇴할 계정을 확인합니다. 회원가입을 하지 않고 JWT도 발급하지 않습니다.\n\n`inActiveGame` 이 `true` 면 대기 중이거나 진행 중인 게임이 있어 탈퇴할 수 없습니다.",
+        "description": "Firebase ID 토큰으로 탈퇴할 계정을 확인합니다. 회원가입을 하지 않고 JWT도 발급하지 않습니다.\n\n`inActiveGame` 이 `true` 면 대기 중이거나 진행 중인 게임이 있어 탈퇴할 수 없습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n| 2026-11-12 | INSANE-P | 엔드포인트 신규 추가 | [#236](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/236) |\n",
         "operationId": "previewWithdrawal",
         "requestBody": {
           "content": {
@@ -6567,6 +6731,28 @@
                       "title": "유효하지 않은 입력값",
                       "status": 400,
                       "detail": "입력값이 유효성 검사를 통과하지 못했습니다.",
+                      "instance": "/api/auth/withdrawal/preview"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
                       "instance": "/api/auth/withdrawal/preview"
                     }
                   }
@@ -7027,7 +7213,7 @@
           "User"
         ],
         "summary": "프로필 아이콘 변경",
-        "description": "로그인한 사용자의 프로필 아이콘 번호를 변경합니다. 아이콘 번호는 앱에 내장된 SVG 에셋 번호와 1:1로 대응하며, 서버는 값의 범위를 검증하지 않습니다.",
+        "description": "로그인한 사용자의 프로필 아이콘 번호를 변경합니다. 아이콘 번호는 앱에 내장된 SVG 에셋 번호와 1:1로 대응하며, 서버는 값의 범위를 검증하지 않습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-26 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#172](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/172) |\n",
         "operationId": "updateProfileIcon",
         "requestBody": {
           "content": {
@@ -7118,7 +7304,7 @@
           "User"
         ],
         "summary": "닉네임 변경",
-        "description": "로그인한 사용자의 닉네임을 변경합니다. (최대 20자, 중복 불가)",
+        "description": "로그인한 사용자의 닉네임을 변경합니다. (최대 20자, 중복 불가)\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-16 | SANGHEEJEONG | ⚠️ 금칙어가 있으면 400 `INVALID_INPUT_VALUE` | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n| 2026-08-30 | HyerimH | 닉네임 최대 길이 10자 → 20자 | [#188](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/188) |\n",
         "operationId": "updateNickname",
         "requestBody": {
           "content": {
@@ -7231,7 +7417,7 @@
           "Lobby"
         ],
         "summary": "로비 팀 변경",
-        "description": "대기 상태(WAITING)에서만 팀을 변경할 수 있습니다. 좀비 모드는 시작할 때 서버가 팀을 정하므로 팀을 바꿀 수 없습니다.",
+        "description": "대기 상태(WAITING)에서만 팀을 변경할 수 있습니다. 좀비 모드는 시작할 때 서버가 팀을 정하므로 팀을 바꿀 수 없습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n| 2026-11-26 | SANGHEEJEONG | `targetTeam` 에 `CHASER` / `RUNNER` 도 받음 | [#254](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/254) |\n| 2026-11-23 | HyerimH | ⚠️ 좀비 모드에서 거절 (`TEAM_CHANGE_NOT_ALLOWED_IN_MODE`) | [#257](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/257) |\n",
         "operationId": "changeTeam",
         "parameters": [
           {
@@ -7344,6 +7530,28 @@
               }
             }
           },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
+                      "instance": "/api/games/{gameId}/lobby/team"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": {
             "description": "401 Error",
             "content": {
@@ -7397,7 +7605,7 @@
           "CommunityPost"
         ],
         "summary": "모집 상태 변경",
-        "description": "모집 게시글의 모집 상태를 변경합니다.",
+        "description": "모집 게시글의 모집 상태를 변경합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-29 | SANGHEEJEONG | `likeCount`·`scrapCount`·`isLikedByRequester`·`isScrappedByRequester` 추가 | [#181](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/181) |\n| 2026-08-26 | HyerimH | 작성자가 탈퇴하면 모집중 글이 `COMPLETED` 로 바뀐다 | [#168](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/168) |\n| 2026-08-08 | HyerimH | 엔드포인트 신규 추가 | [#139](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/139) |\n",
         "operationId": "updateStatus",
         "parameters": [
           {
@@ -7528,7 +7736,7 @@
           "User"
         ],
         "summary": "내 정보 조회",
-        "description": "로그인한 사용자의 상세 정보를 조회합니다. (일단은 테스트용)",
+        "description": "로그인한 사용자의 상세 정보를 조회합니다. (일단은 테스트용)\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | `allowCommunityPush` 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n| 2026-08-26 | SANGHEEJEONG | `profileIcon` 추가 (기본값 1) | [#172](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/172) |\n",
         "operationId": "myPage",
         "responses": {
           "200": {
@@ -7680,7 +7888,7 @@
           "User"
         ],
         "summary": "참여 중인 게임 정보 조회",
-        "description": "로그인한 사용자가 현재 참여 중인 게임 정보를 조회합니다. isParticipating으로 참여 여부를 확인할 수 있으며, 참여 중인 게임이 없으면 participation이 null로 반환됩니다. 생성 후 24시간이 지난 대기 중(WAITING) 로비는 자동으로 삭제되며 isParticipating=false로 응답합니다.",
+        "description": "로그인한 사용자가 현재 참여 중인 게임 정보를 조회합니다. isParticipating으로 참여 여부를 확인할 수 있으며, 참여 중인 게임이 없으면 participation이 null로 반환됩니다. 생성 후 24시간이 지난 대기 중(WAITING) 로비는 자동으로 삭제되며 isParticipating=false로 응답합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n",
         "operationId": "getUserGameInfo",
         "responses": {
           "200": {
@@ -7689,6 +7897,28 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/UserGameInfoResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
+                      "instance": "/api/user/me/game"
+                    }
+                  }
                 }
               }
             }
@@ -7746,7 +7976,7 @@
           "User"
         ],
         "summary": "닉네임 중복 확인",
-        "description": "닉네임 변경 전, 해당 닉네임이 이미 사용 중이거나 부적절한 표현을 포함하는지 확인합니다. (쿼리 파라미터로 요청)",
+        "description": "닉네임 변경 전, 해당 닉네임이 이미 사용 중이거나 부적절한 표현을 포함하는지 확인합니다. (쿼리 파라미터로 요청)\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-18 | EM-H20 | `code` 추가 (`AVAILABLE` / `DUPLICATED_NICKNAME` / `BANNED_WORD_NICKNAME`). 금칙어 검사가 중복 검사보다 먼저 | [#248](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/248) |\n| 2026-11-16 | SANGHEEJEONG | 금칙어가 있으면 `isAvailable` `false`, 금칙어 안내 `message` | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n",
         "operationId": "checkDuplicate",
         "parameters": [
           {
@@ -7853,7 +8083,7 @@
           "Notice"
         ],
         "summary": "공지사항 번역 전체 조회 (관리자)",
-        "description": "어드민 편집 화면용. 언어 대체 없이 저장된 번역 전체를 내려줍니다. 관리자만 호출할 수 있습니다.",
+        "description": "어드민 편집 화면용. 언어 대체 없이 저장된 번역 전체를 내려줍니다. 관리자만 호출할 수 있습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | INSANE-P | 엔드포인트 신규 추가 (관리자 전용, 어드민 편집 화면용) | [#174](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/174) |\n",
         "operationId": "getNoticeTranslations",
         "parameters": [
           {
@@ -7974,7 +8204,7 @@
           "Game"
         ],
         "summary": "게임 기본 설정 조회",
-        "description": "게임의 기본 설정 정보를 조회합니다.\n\n- 대기 중(WAITING) 또는 진행 중(IN_PROGRESS) 상태에서만 조회 가능\n- 해당 게임의 참가자만 조회 가능\n",
+        "description": "게임의 기본 설정 정보를 조회합니다.\n\n- 대기 중(WAITING) 또는 진행 중(IN_PROGRESS) 상태에서만 조회 가능\n- 해당 게임의 참가자만 조회 가능\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-26 | SANGHEEJEONG | `policeWaitMinutes` → `chaserWaitMinutes` 추가 (옛 이름도 같은 값, deprecated) | [#254](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/254) |\n| 2026-11-23 | HyerimH | ⚠️ `gameMode` 에 `ZOMBIE` 추가. `startChaserCount` 추가 | [#257](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/257) |\n| 2026-11-23 | SANGHEEJEONG | `radioEnabled` 추가 | [#260](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/260) |\n| 2026-11-10 | SANGHEEJEONG | `gameMode` 추가 | [#232](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/232) |\n| 2026-11-07 | HyerimH | `shrinkFinalRadiusInMeters` 추가 | [#226](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/226) |\n| 2026-06-28 | SANGHEEJEONG | `isEventGame` 추가 | [PR #112](https://github.com/cops-and-robbers/cops-and-robbers-BE/pull/112) |\n| 2026-05-12 | HyerimH | ⚠️ `gameStartTime` 이 `+09:00` 을 포함한 형식으로 변경 | [#101](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/101) |\n",
         "operationId": "getGameInfo",
         "parameters": [
           {
@@ -8107,7 +8337,7 @@
           "Location"
         ],
         "summary": "게임 현재 상태 조회",
-        "description": "현재 게임 상태를 조회합니다. 소켓 재연결 시 게임 화면(상태) 복원에 활용됩니다.\n\n- 가장 최근 도둑 위치 공개 시점의 위치를 기준으로 목록을 응답합니다.\n\n**응답 내용**\n- `runnerLocations`: 마지막 위치 공개 주기에 찍힌 생존 도둑들의 위치\n- `participants`: 전체 참가자의 팀·상태 현황\n- `chaserVisionRadiusInMeters`, `runnerVisionRadiusInMeters`: 좀비 모드의 현재 시야 반경(m). null 이면 구역 전체, 좀비 모드가 아니면 항상 null\n\n**좀비 모드**\n- `runnerLocations`에 좀비 위치도 들어가고, 각 위치의 `team`으로 구분한다\n- 시작할 때 서버가 팀을 정하므로, 게임 시작 후 `participants`에서 내 팀을 확인한다\n\n**runnerLocations 반환 조건**\n\n| 게임 단계 | runnerLocations |\n|---|---|\n| 경찰 대기 시간 중 (POLICE_WAITING) | 빈 배열 |\n| 경찰 출동 후 첫 위치 공개 전 | 빈 배열 |\n| 첫 위치 공개 이후 | 생존 도둑 위치 목록 (JAILED 제외) |\n\n> 경찰 대기 시간 중에는 경찰·도둑 구분 없이 모두 빈 배열이 반환됩니다.\n",
+        "description": "현재 게임 상태를 조회합니다. 소켓 재연결 시 게임 화면(상태) 복원에 활용됩니다.\n\n- 가장 최근 도둑 위치 공개 시점의 위치를 기준으로 목록을 응답합니다.\n\n**응답 내용**\n- `runnerLocations`: 마지막 위치 공개 주기에 찍힌 생존 도둑들의 위치\n- `participants`: 전체 참가자의 팀·상태 현황\n- `chaserVisionRadiusInMeters`, `runnerVisionRadiusInMeters`: 좀비 모드의 현재 시야 반경(m). null 이면 구역 전체, 좀비 모드가 아니면 항상 null\n\n**좀비 모드**\n- `runnerLocations`에 좀비 위치도 들어가고, 각 위치의 `team`으로 구분한다\n- 시작할 때 서버가 팀을 정하므로, 게임 시작 후 `participants`에서 내 팀을 확인한다\n\n**runnerLocations 반환 조건**\n\n| 게임 단계 | runnerLocations |\n|---|---|\n| 경찰 대기 시간 중 (POLICE_WAITING) | 빈 배열 |\n| 경찰 출동 후 첫 위치 공개 전 | 빈 배열 |\n| 첫 위치 공개 이후 | 생존 도둑 위치 목록 (JAILED 제외) |\n\n> 경찰 대기 시간 중에는 경찰·도둑 구분 없이 모두 빈 배열이 반환됩니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-26 | SANGHEEJEONG | `robberLocations` → `runnerLocations` 추가 (옛 이름도 같은 값, deprecated) | [#254](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/254) |\n| 2026-11-23 | HyerimH | ⚠️ `gameMode` 에 `ZOMBIE` 추가. `runnerLocations[].team` 추가 (좀비 모드는 좀비 위치도 포함). `chaserVisionRadiusInMeters`·`runnerVisionRadiusInMeters` 추가 | [#257](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/257) |\n| 2026-11-10 | SANGHEEJEONG | `gameMode` 추가 | [#232](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/232) |\n| 2026-05-09 | chxghee | 엔드포인트 신규 추가. 앱 재접속·소켓 재연결 시 화면 복원용 | [#98](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/98) |\n",
         "operationId": "getGameState",
         "parameters": [
           {
@@ -8330,7 +8560,7 @@
           "Game Participant"
         ],
         "summary": "게임 참가자 인게임 상태 목록 조회",
-        "description": "경찰/도둑 팀별 참가자 목록과 상태를 조회합니다.\n\n- 게임이 진행 중(IN_PROGRESS) 상태에서만 조회 가능\n- 해당 게임의 참가자만 조회 가능\n- 경찰 상태: POLICE_WAITING(대기 중), ALIVE(활성)\n- 도둑 상태: ALIVE(생존), JAILED(잡힘)\n",
+        "description": "경찰/도둑 팀별 참가자 목록과 상태를 조회합니다.\n\n- 게임이 진행 중(IN_PROGRESS) 상태에서만 조회 가능\n- 해당 게임의 참가자만 조회 가능\n- 경찰 상태: POLICE_WAITING(대기 중), ALIVE(활성)\n- 도둑 상태: ALIVE(생존), JAILED(잡힘)\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-26 | SANGHEEJEONG | `police`·`robbers` → `chasers`·`runners` 추가 (옛 이름도 같은 값, deprecated) | [#254](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/254) |\n",
         "operationId": "getParticipantList",
         "parameters": [
           {
@@ -8463,7 +8693,7 @@
           "Lobby"
         ],
         "summary": "로비 조회",
-        "description": "대기 상태(WAITING)인 게임의 로비 정보를 조회합니다. 요청자의 참가자 ID, 방장 ID, 전체 참가자 목록을 반환합니다.",
+        "description": "대기 상태(WAITING)인 게임의 로비 정보를 조회합니다. 요청자의 참가자 ID, 방장 ID, 전체 참가자 목록을 반환합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-10 | SANGHEEJEONG | ⚠️ 참가자 `isReady` 삭제 | [#232](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/232) |\n| 2026-11-05 | SANGHEEJEONG | 참가자 `isReady` 가 항상 `true` (deprecated) | [#226](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/226) |\n",
         "operationId": "getLobbyInfo",
         "parameters": [
           {
@@ -8596,7 +8826,7 @@
           "Game Result"
         ],
         "summary": "게임 결과 조회",
-        "description": "게임 종료 후 결과(승리 팀, 진행 시간, 총 체포 횟수, 남은 도둑 수)와 팀별 MVP 를 조회합니다.\n\n`chaserMvp` 는 체포 많은 순 → 이동 거리 긴 순 → 먼저 참가한 순으로 뽑습니다.\n`runnerMvp` 는 잡힌 횟수 적은 순 → 종료 시점 감옥 밖 우선 → 이동 거리 긴 순 → 먼저 참가한 순입니다.\n\n중도 퇴장자는 후보에서 빠지며, 팀에 남은 사람이 없으면 `null` 입니다.\n이벤트 게임과 이 기능이 추가되기 전에 끝난 게임도 `null` 입니다.\nMVP 가 탈퇴한 사용자면 `nickname` 은 `\"알수없음\"` 입니다.\n",
+        "description": "게임 종료 후 결과(승리 팀, 진행 시간, 총 체포 횟수, 남은 도둑 수)와 팀별 MVP 를 조회합니다.\n\n`chaserMvp` 는 체포 많은 순 → 이동 거리 긴 순 → 먼저 참가한 순으로 뽑습니다.\n`runnerMvp` 는 잡힌 횟수 적은 순 → 종료 시점 감옥 밖 우선 → 이동 거리 긴 순 → 먼저 참가한 순입니다.\n\n중도 퇴장자는 후보에서 빠지며, 팀에 남은 사람이 없으면 `null` 입니다.\n이벤트 게임과 이 기능이 추가되기 전에 끝난 게임도 `null` 입니다.\nMVP 가 탈퇴한 사용자면 `nickname` 은 `\"알수없음\"` 입니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-11-26 | SANGHEEJEONG | `policeMvp`·`robberMvp`·`remainingRobberCount` → `chaserMvp`·`runnerMvp`·`remainingRunnerCount` 추가 (옛 이름도 같은 값, deprecated) | [#254](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/254) |\n| 2026-11-23 | HyerimH | ⚠️ `gameMode` 에 `ZOMBIE` 추가 | [#257](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/257) |\n| 2026-11-10 | SANGHEEJEONG | `gameMode` 추가 | [#232](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/232) |\n| 2026-10-21 | SANGHEEJEONG | 탈퇴한 사용자가 MVP 면 `nickname` 이 `\"알수없음\"` | [#220](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/220) |\n| 2026-10-18 | HyerimH | `policeMvp`, `robberMvp` 추가 (팀에 남은 사람이 없으면 `null`) | [#212](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/212) |\n",
         "operationId": "getGameResult",
         "parameters": [
           {
@@ -8712,7 +8942,7 @@
           "Game Result"
         ],
         "summary": "내 개인 기록 조회",
-        "description": "그 게임에서 본인의 개인 기록(팀, 종료 시점 상태, 체포 횟수, 잡힌 횟수, MVP 여부, 퇴장 시각)을 조회합니다.\n\n요청한 사용자 자신의 기록만 반환하므로 participantId 를 넘기지 않습니다.\n명단에 없으면 그 게임 참가자가 아니므로 `GAME_RESULT_NOT_FOUND` 입니다.\n\n`arrestCount` 는 도둑과 이 기능이 추가되기 전에 끝난 게임에서는 `0` 입니다.\n`arrestedCount` 는 경찰과 이 컬럼이 추가되기 전에 끝난 게임에서는 `0` 입니다.\n두 필드를 모두 주므로 앱은 `team` 으로 골라 씁니다.\n\n`isMvp` 는 본인이 자기 팀 MVP 인지입니다. 이벤트 게임과 이 기능이 추가되기 전에\n끝난 게임에서는 항상 `false` 입니다.\n\n게임을 나갔다가 같은 방에 다시 들어온 경우, 재입장 이후의 기록만 반환합니다.\n나가기 전에 잡은 수는 이어지지 않습니다.\n",
+        "description": "그 게임에서 본인의 개인 기록(팀, 종료 시점 상태, 체포 횟수, 잡힌 횟수, MVP 여부, 퇴장 시각)을 조회합니다.\n\n요청한 사용자 자신의 기록만 반환하므로 participantId 를 넘기지 않습니다.\n명단에 없으면 그 게임 참가자가 아니므로 `GAME_RESULT_NOT_FOUND` 입니다.\n\n`arrestCount` 는 도둑과 이 기능이 추가되기 전에 끝난 게임에서는 `0` 입니다.\n`arrestedCount` 는 경찰과 이 컬럼이 추가되기 전에 끝난 게임에서는 `0` 입니다.\n두 필드를 모두 주므로 앱은 `team` 으로 골라 씁니다.\n\n`isMvp` 는 본인이 자기 팀 MVP 인지입니다. 이벤트 게임과 이 기능이 추가되기 전에\n끝난 게임에서는 항상 `false` 입니다.\n\n게임을 나갔다가 같은 방에 다시 들어온 경우, 재입장 이후의 기록만 반환합니다.\n나가기 전에 잡은 수는 이어지지 않습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-10-18 | HyerimH | `isMvp` 추가 | [#212](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/212) |\n| 2026-09-16 | INSANE-P | `arrestedCount` 추가 | [#208](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/208) |\n| 2026-09-16 | HyerimH | 엔드포인트 신규 추가 | [#205](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/205) |\n",
         "operationId": "getMyGameRecord",
         "parameters": [
           {
@@ -8818,7 +9048,7 @@
           "CommunityChatMember"
         ],
         "summary": "채팅 내역 조회",
-        "description": "커서 기반으로 최신 메시지부터 조회합니다. cursor를 생략하면 가장 최근부터 조회합니다.",
+        "description": "커서 기반으로 최신 메시지부터 조회합니다. cursor를 생략하면 가장 최근부터 조회합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-27 | SANGHEEJEONG | 응답에 `senderProfileIcon` 추가 | [#173](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/173) |\n| 2026-08-22 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#159](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/159) |\n",
         "operationId": "getChatHistory",
         "parameters": [
           {
@@ -8942,7 +9172,7 @@
           "CommunityChatMember"
         ],
         "summary": "채팅방 멤버 목록 조회",
-        "description": "채팅방 사이드바용 멤버 목록을 조회합니다. 해당 방 멤버만 조회할 수 있습니다. 닉네임·프로필 아이콘은 조회 시점 현재 값을 내려주며, 탈퇴한 유저는 닉네임 \"알수없음\"과 기본 아이콘 번호로 내려줍니다. 채팅 내역과 달리 발신 시점 스냅샷은 없습니다. notificationEnabled는 요청한 사용자 본인의 이 방 알림 수신 여부입니다.",
+        "description": "채팅방 사이드바용 멤버 목록을 조회합니다. 해당 방 멤버만 조회할 수 있습니다. 닉네임·프로필 아이콘은 조회 시점 현재 값을 내려주며, 탈퇴한 유저는 닉네임 \"알수없음\"과 기본 아이콘 번호로 내려줍니다. 채팅 내역과 달리 발신 시점 스냅샷은 없습니다. notificationEnabled는 요청한 사용자 본인의 이 방 알림 수신 여부입니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 응답에 `notificationEnabled` 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n| 2026-08-27 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#173](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/173) |\n",
         "operationId": "getMembers",
         "parameters": [
           {
@@ -9043,7 +9273,7 @@
           "CommunityPostReaction"
         ],
         "summary": "내 스크랩 목록 조회",
-        "description": "로그인한 사용자가 스크랩한 게시글 목록을 스크랩한 순서(최신순)로 조회합니다.",
+        "description": "로그인한 사용자가 스크랩한 게시글 목록을 스크랩한 순서(최신순)로 조회합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-29 | SANGHEEJEONG | `likeCount`·`scrapCount`·`isLikedByRequester`·`isScrappedByRequester` 추가 | [#181](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/181) |\n| 2026-08-27 | SANGHEEJEONG | `chatJoined` 추가 | [#173](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/173) |\n| 2026-08-26 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#167](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/167) |\n",
         "operationId": "getMyScraps",
         "parameters": [
           {
@@ -9134,7 +9364,7 @@
           "CommunityNotification"
         ],
         "summary": "알림함 목록 조회",
-        "description": "내 알림을 최신순으로 조회합니다. 최근 60일 이내 알림만 내려갑니다.\n\n조회만으로는 읽음 처리되지 않습니다. 읽음은 `POST /api/community-posts/notifications/read`로 따로 보내주세요.\n`read`는 알림마다 저장하는 값이 아니라 유저당 하나인 읽음 커서로 판정한 결과입니다.\n",
+        "description": "내 알림을 최신순으로 조회합니다. 최근 60일 이내 알림만 내려갑니다.\n\n조회만으로는 읽음 처리되지 않습니다. 읽음은 `POST /api/community-posts/notifications/read`로 따로 보내주세요.\n`read`는 알림마다 저장하는 값이 아니라 유저당 하나인 읽음 커서로 판정한 결과입니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 엔드포인트 신규 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n",
         "operationId": "getNotifications",
         "parameters": [
           {
@@ -9225,7 +9455,7 @@
           "CommunityNotification"
         ],
         "summary": "안 읽은 알림 개수 조회",
-        "description": "알림함 배지에 쓸 개수입니다. 최근 60일 이내 알림 중 읽음 커서보다 나중에 생긴 것만 셉니다.\n",
+        "description": "알림함 배지에 쓸 개수입니다. 최근 60일 이내 알림 중 읽음 커서보다 나중에 생긴 것만 셉니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 엔드포인트 신규 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n",
         "operationId": "getUnreadCount",
         "responses": {
           "200": {
@@ -9291,7 +9521,7 @@
           "CommunityPost"
         ],
         "summary": "좌표 국가 조회 (로그인 불필요)",
-        "description": "좌표가 속한 국가 코드를 반환합니다. 목록 조회 전에 한 번 호출해 countryCode를 얻는 용도입니다. 주소는 만들지 않으므로 표기 언어를 맞추는 추가 호출을 하지 않습니다.",
+        "description": "좌표가 속한 국가 코드를 반환합니다. 목록 조회 전에 한 번 호출해 countryCode를 얻는 용도입니다. 주소는 만들지 않으므로 표기 언어를 맞추는 추가 호출을 하지 않습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-21 | HyerimH | 로그인 없이 호출 가능함을 문서에 명시 | [#152](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/152) |\n| 2026-08-16 | HyerimH | 엔드포인트 신규 추가 | [#152](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/152) |\n",
         "operationId": "getCountry",
         "parameters": [
           {
@@ -9382,7 +9612,7 @@
           "CommunityChatRoom"
         ],
         "summary": "내 채팅방 목록 조회",
-        "description": "참여 중인 채팅방을 마지막 대화가 최근인 순으로 조회합니다. 참여 방 수에 상한이 있으므로 굳이 페이징하지 않습니다.",
+        "description": "참여 중인 채팅방을 마지막 대화가 최근인 순으로 조회합니다. 참여 방 수에 상한이 있으므로 굳이 페이징하지 않습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-28 | HyerimH | 응답에 `unreadCount` 추가 | [#176](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/176) |\n| 2026-08-27 | SANGHEEJEONG | `lastMessage` 에 `senderProfileIcon`·`senderNickname` 추가 | [#173](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/173) |\n| 2026-08-22 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#159](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/159) |\n",
         "operationId": "getChatRooms",
         "responses": {
           "200": {
@@ -9448,7 +9678,7 @@
           "CommunityPost"
         ],
         "summary": "좌표 주소 조회",
-        "description": "좌표에 해당하는 주소를 조회합니다. 저장하지 않으며, 작성 화면에서 위치를 확인시켜 주기 위한 용도입니다. 게시글에는 region이 저장되고 address는 작성자 확인용입니다.",
+        "description": "좌표에 해당하는 주소를 조회합니다. 저장하지 않으며, 작성 화면에서 위치를 확인시켜 주기 위한 용도입니다. 게시글에는 region이 저장되고 address는 작성자 확인용입니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-16 | HyerimH | 엔드포인트 신규 추가 (작성 화면에서 위치 확인용, 저장하지 않음) | [#152](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/152) |\n",
         "operationId": "getAddress",
         "parameters": [
           {
@@ -9538,7 +9768,7 @@
           "Lobby"
         ],
         "summary": "멤버 강제 퇴장",
-        "description": "방장이 대기실의 특정 참가자를 강제 퇴장합니다. 방장 본인은 강제 퇴장할 수 없습니다.",
+        "description": "방장이 대기실의 특정 참가자를 강제 퇴장합니다. 방장 본인은 강제 퇴장할 수 없습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n",
         "operationId": "kickMember",
         "parameters": [
           {
@@ -9664,6 +9894,28 @@
               }
             }
           },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
+                      "instance": "/api/games/{gameId}/lobby/{participantId}"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": {
             "description": "401 Error",
             "content": {
@@ -9717,7 +9969,7 @@
           "Game Participant"
         ],
         "summary": "게임 방 퇴장",
-        "description": "게임 상태(로비 / 인게임)에 따라 퇴장 처리가 다르게 동작합니다.\n\n---\n\n**[로비 상태 (WAITING)]**\n\n- 방장이 퇴장하면 가장 먼저 참여한 참여자에게 방장이 이전됩니다.\n  → `/subscribe/game/{gameId}/lobby` 채널로 `HOST_CHANGED` 이벤트 수신\n- 마지막 참여자가 퇴장하면 게임 방이 삭제됩니다. (이벤트 없음)\n- 그 외 일반 퇴장: `/subscribe/game/{gameId}/lobby` 채널로 `EXIT` 이벤트 수신\n\n---\n\n**[인게임 상태 (IN_PROGRESS)]**\n\n퇴장자의 팀과 상태에 따라 아래 네 가지 케이스로 분기됩니다.\n\n■ 경찰 퇴장 & 경찰이 아직 남아 있는 경우\n→ `/subscribe/game/{gameId}/system` 채널로 `PLAYER_LEFT` 이벤트 수신\n\n■ 경찰 퇴장 & 마지막 경찰인 경우 (도둑팀 몰수(forfeit) 승리)\n→ `/subscribe/game/{gameId}/system` 채널로 `GAME_OVER` 이벤트 수신\n```json\n{ \"winnerTeam\": \"ROBBER\", \"reason\": \"POLICE_FORFEITED\" }\n```\n\n■ 생존(ALIVE) 도둑 퇴장 & 생존 도둑이 아직 남아 있는 경우\n→ `/subscribe/game/{gameId}/system` 채널로 `PLAYER_LEFT` 이벤트 수신\n\n■ 생존(ALIVE) 도둑 퇴장 & 마지막 생존 도둑인 경우 (경찰팀 forfeit 승리)\n→ `/subscribe/game/{gameId}/system` 채널로 `GAME_OVER` 이벤트 수신\n```json\n{ \"winnerTeam\": \"POLICE\", \"reason\": \"ROBBER_FORFEITED\" }\n```\n\n■ JAILED 도둑 퇴장 (게임 종료 조건 무관)\n→ `/subscribe/game/{gameId}/system` 채널로 `PLAYER_LEFT` 이벤트 수신\n(JAILED 상태의 도둑은 생존 도둑 카운트에 포함되지 않으므로 forfeit 조건을 체크하지 않습니다.)\n\n---\n\n**[PLAYER_LEFT 이벤트 페이로드]**\n```json\n{\n  \"eventId\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"gameId\": 1,\n  \"type\": \"PLAYER_LEFT\",\n  \"timestamp\": \"2026-06-15T10:00:00+09:00\",\n  \"data\": {\n    \"participantId\": 42,\n    \"nickname\": \"닉네임\",\n    \"team\": \"POLICE 또는 ROBBER\"\n  }\n}\n```\n\n**[GAME_OVER 이벤트 페이로드]**\n```json\n{\n  \"eventId\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"gameId\": 1,\n  \"type\": \"GAME_OVER\",\n  \"timestamp\": \"2026-06-15T10:00:05+09:00\",\n  \"data\": {\n    \"gameResultId\": 1,\n    \"winnerTeam\": \"POLICE 또는 ROBBER\",\n    \"reason\": \"POLICE_FORFEITED 또는 ROBBER_FORFEITED\"\n  }\n}\n```\n\n---\n\n**[방장 위임]**\n\n방장이 퇴장하는 경우, 게임 상태(로비/인게임)와 무관하게 다음 참여자에게 방장이 이전됩니다.\n→ `/subscribe/game/{gameId}/lobby` 채널로 `HOST_CHANGED` 이벤트 추가 수신\n",
+        "description": "게임 상태(로비 / 인게임)에 따라 퇴장 처리가 다르게 동작합니다.\n\n---\n\n**[로비 상태 (WAITING)]**\n\n- 방장이 퇴장하면 가장 먼저 참여한 참여자에게 방장이 이전됩니다.\n  → `/subscribe/game/{gameId}/lobby` 채널로 `HOST_CHANGED` 이벤트 수신\n- 마지막 참여자가 퇴장하면 게임 방이 삭제됩니다. (이벤트 없음)\n- 그 외 일반 퇴장: `/subscribe/game/{gameId}/lobby` 채널로 `EXIT` 이벤트 수신\n\n---\n\n**[인게임 상태 (IN_PROGRESS)]**\n\n퇴장자의 팀과 상태에 따라 아래 네 가지 케이스로 분기됩니다.\n\n■ 경찰 퇴장 & 경찰이 아직 남아 있는 경우\n→ `/subscribe/game/{gameId}/system` 채널로 `PLAYER_LEFT` 이벤트 수신\n\n■ 경찰 퇴장 & 마지막 경찰인 경우 (도둑팀 몰수(forfeit) 승리)\n→ `/subscribe/game/{gameId}/system` 채널로 `GAME_OVER` 이벤트 수신\n```json\n{ \"winnerTeam\": \"ROBBER\", \"reason\": \"POLICE_FORFEITED\" }\n```\n\n■ 생존(ALIVE) 도둑 퇴장 & 생존 도둑이 아직 남아 있는 경우\n→ `/subscribe/game/{gameId}/system` 채널로 `PLAYER_LEFT` 이벤트 수신\n\n■ 생존(ALIVE) 도둑 퇴장 & 마지막 생존 도둑인 경우 (경찰팀 forfeit 승리)\n→ `/subscribe/game/{gameId}/system` 채널로 `GAME_OVER` 이벤트 수신\n```json\n{ \"winnerTeam\": \"POLICE\", \"reason\": \"ROBBER_FORFEITED\" }\n```\n\n■ JAILED 도둑 퇴장 (게임 종료 조건 무관)\n→ `/subscribe/game/{gameId}/system` 채널로 `PLAYER_LEFT` 이벤트 수신\n(JAILED 상태의 도둑은 생존 도둑 카운트에 포함되지 않으므로 forfeit 조건을 체크하지 않습니다.)\n\n---\n\n**[PLAYER_LEFT 이벤트 페이로드]**\n```json\n{\n  \"eventId\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"gameId\": 1,\n  \"type\": \"PLAYER_LEFT\",\n  \"timestamp\": \"2026-06-15T10:00:00+09:00\",\n  \"data\": {\n    \"participantId\": 42,\n    \"nickname\": \"닉네임\",\n    \"team\": \"POLICE 또는 ROBBER\"\n  }\n}\n```\n\n**[GAME_OVER 이벤트 페이로드]**\n```json\n{\n  \"eventId\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"gameId\": 1,\n  \"type\": \"GAME_OVER\",\n  \"timestamp\": \"2026-06-15T10:00:05+09:00\",\n  \"data\": {\n    \"gameResultId\": 1,\n    \"winnerTeam\": \"POLICE 또는 ROBBER\",\n    \"reason\": \"POLICE_FORFEITED 또는 ROBBER_FORFEITED\"\n  }\n}\n```\n\n---\n\n**[방장 위임]**\n\n방장이 퇴장하는 경우, 게임 상태(로비/인게임)와 무관하게 다음 참여자에게 방장이 이전됩니다.\n→ `/subscribe/game/{gameId}/lobby` 채널로 `HOST_CHANGED` 이벤트 추가 수신\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-12-13 | HyerimH | ⚠️ 에러코드 `LOCK_TIMEOUT` 추가. 같은 게임의 다른 요청을 처리하느라 3초 안에 게임을 잡지 못하면 409 | [#246](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/246) |\n| 2026-06-14 | chxghee | 인게임 중도 퇴장 분기 처리 추가 | [#107](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/107) |\n",
         "operationId": "leaveGame",
         "parameters": [
           {
@@ -9768,6 +10020,28 @@
                       "title": "참가자를 찾을 수 없음",
                       "status": 404,
                       "detail": "해당 게임에 참가하지 않은 사용자입니다.",
+                      "instance": "/api/games/{gameId}/leave"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409 Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "요청 처리 지연": {
+                    "summary": "요청 처리 지연",
+                    "value": {
+                      "errorCode": "LOCK_TIMEOUT",
+                      "title": "요청 처리 지연",
+                      "status": 409,
+                      "detail": "다른 요청을 처리하고 있어 요청을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.",
                       "instance": "/api/games/{gameId}/leave"
                     }
                   }
@@ -9828,7 +10102,7 @@
           "CommunityChatMember"
         ],
         "summary": "채팅방 멤버 강퇴",
-        "description": "방장이 특정 멤버를 채팅방에서 내보냅니다. 강퇴된 유저는 다시 참여할 수 있습니다(재입장 제한 없음). 서버가 웹소켓 세션을 직접 끊지는 않으며, 강퇴 시스템 메시지를 받은 앱이 스스로 구독을 해제해야 합니다.",
+        "description": "방장이 특정 멤버를 채팅방에서 내보냅니다. 강퇴된 유저는 다시 참여할 수 있습니다(재입장 제한 없음). 서버가 웹소켓 세션을 직접 끊지는 않으며, 강퇴 시스템 메시지를 받은 앱이 스스로 구독을 해제해야 합니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-27 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#173](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/173) |\n",
         "operationId": "kick",
         "parameters": [
           {
@@ -9987,7 +10261,7 @@
           "CommunityChatMember"
         ],
         "summary": "채팅방 나가기",
-        "description": "채팅방에서 나갑니다. 나가면 대화 내역을 볼 수 없으며, 작성자는 나갈 수 없습니다.",
+        "description": "채팅방에서 나갑니다. 나가면 대화 내역을 볼 수 없으며, 작성자는 나갈 수 없습니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-22 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#159](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/159) |\n",
         "operationId": "leave",
         "parameters": [
           {
@@ -10125,7 +10399,7 @@
           "CommunityComment"
         ],
         "summary": "댓글 삭제",
-        "description": "작성자만 삭제할 수 있습니다.\n\n답글이 남아 있는 댓글은 목록에서 완전히 사라지지 않고 `deleted: true`로 남습니다.\n남의 답글이 매달릴 자리를 없앨 수 없기 때문입니다. 마지막 답글까지 지워지면 그때 함께 사라집니다.\n",
+        "description": "작성자만 삭제할 수 있습니다.\n\n답글이 남아 있는 댓글은 목록에서 완전히 사라지지 않고 `deleted: true`로 남습니다.\n남의 답글이 매달릴 자리를 없앨 수 없기 때문입니다. 마지막 답글까지 지워지면 그때 함께 사라집니다.\n\n**API 변경 이력**\n\n| 날짜 | 작성자 | 설명 | 이슈 |\n|---|---|---|---|\n| 2026-08-26 | SANGHEEJEONG | 엔드포인트 신규 추가 | [#167](https://github.com/cops-and-robbers/cops-and-robbers-BE/issues/167) |\n",
         "operationId": "deleteComment",
         "parameters": [
           {
