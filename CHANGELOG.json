@@ -1,11 +1,28 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-23T01:29:12Z",
-    "currentVersion": "4.3.14",
+    "lastUpdated": "2026-12-23T12:19:44Z",
+    "currentVersion": "4.3.16",
     "projectType": "flutter",
-    "totalReleases": 169
+    "totalReleases": 170
   },
   "releases": [
+    {
+      "version": "4.3.16",
+      "project_type": "flutter",
+      "date": "2026-12-23",
+      "pr_number": 783,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **버그 수정**\n  * 아이폰 결과 창에서 기록과 버튼이 사라지던 문제를 고쳤습니다\n  * 안드로이드에서 앱이 켜자마자 꺼지던 문제를 고쳤습니다",
+      "parsed_changes": {
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "아이폰 결과 창에서 기록과 버튼이 사라지던 문제를 고쳤습니다",
+            "안드로이드에서 앱이 켜자마자 꺼지던 문제를 고쳤습니다"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "4.3.14",
       "project_type": "flutter",
