@@ -50,6 +50,7 @@ class RecordRouteMap extends StatefulWidget {
     required this.markerPoints,
     required this.lineColor,
     required this.isDarkMode,
+    required this.cardColor,
   });
 
   /// 내 이동 경로 (누적 순서)
@@ -65,6 +66,9 @@ class RecordRouteMap extends StatefulWidget {
   final Color lineColor;
 
   final bool isDarkMode;
+
+  /// 지도가 놓인 카드의 배경색 — 지도 모서리를 이 색으로 덮어 둥글게 보이게 한다
+  final Color cardColor;
 
   @override
   State<RecordRouteMap> createState() => RecordRouteMapState();
@@ -170,8 +174,14 @@ class RecordRouteMapState extends State<RecordRouteMap> {
       );
     }
 
-    return ClipRRect(
-      borderRadius: AppRadius.large,
+    // 지도를 ClipRRect로 자르지 않는다. Flutter 3.47 iOS 엔진은 둥글게 자른 플랫폼 뷰
+    // 뒤에 그리는 것까지 그 모양으로 잘라, 결과 창의 통계와 버튼이 사라진다 (#780).
+    // 둥근 모서리는 네 귀퉁이를 카드 색으로 덮어 만든다.
+    return CustomPaint(
+      foregroundPainter: _CornerCoverPainter(
+        color: widget.cardColor,
+        borderRadius: AppRadius.large,
+      ),
       child: SizedBox(
         height: _mapHeight.h,
         child: Stack(
@@ -232,4 +242,26 @@ class RecordRouteMapState extends State<RecordRouteMap> {
       ),
     );
   }
+}
+
+/// 사각형에서 둥근 사각형을 뺀 네 귀퉁이만 [color]로 칠한다.
+class _CornerCoverPainter extends CustomPainter {
+  const _CornerCoverPainter({required this.color, required this.borderRadius});
+
+  final Color color;
+  final BorderRadius borderRadius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.drawDRRect(
+      RRect.fromRectAndRadius(rect, Radius.zero),
+      borderRadius.toRRect(rect),
+      Paint()..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_CornerCoverPainter old) =>
+      old.color != color || old.borderRadius != borderRadius;
 }
