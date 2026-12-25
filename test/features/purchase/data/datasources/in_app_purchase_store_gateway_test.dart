@@ -1,18 +1,40 @@
+import 'dart:async';
+
 import 'package:cops_and_robbers/core/errors/app_exception.dart';
 import 'package:cops_and_robbers/features/purchase/data/datasources/in_app_purchase_store_gateway.dart';
 import 'package:cops_and_robbers/features/purchase/domain/entities/store_purchase.dart';
+import 'package:cops_and_robbers/features/purchase/domain/repositories/store_gateway.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
 
 /// 플러그인 자리. iOS 구현의 실제 제약(autoConsume이 꺼져 있으면 assert)을 흉내 낸다.
 class _FakeInAppPurchase implements InAppPurchase {
   bool opensPaymentSheet = true;
+  Object? buyError;
+  PurchaseDetails? completed;
+  final _restored = StreamController<List<PurchaseDetails>>.broadcast();
+  List<PurchaseDetails> leftovers = [];
   bool? lastAutoConsume;
   List<PurchaseDetails> updates = [];
 
   @override
-  Stream<List<PurchaseDetails>> get purchaseStream => Stream.value(updates);
+  Stream<List<PurchaseDetails>> get purchaseStream =>
+      updates.isEmpty ? _restored.stream : Stream.value(updates);
+
+  @override
+  Future<void> restorePurchases({String? applicationUserName}) async {
+    // iOS의 restorePurchases는 소모성 상품을 돌려주지 않는다
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      _restored.add(leftovers);
+    }
+  }
+
+  @override
+  Future<void> completePurchase(PurchaseDetails purchase) async =>
+      completed = purchase;
 
   @override
   Future<bool> buyConsumable({
@@ -21,6 +43,7 @@ class _FakeInAppPurchase implements InAppPurchase {
   }) async {
     assert(autoConsume || defaultTargetPlatform == TargetPlatform.android);
     lastAutoConsume = autoConsume;
+    if (buyError != null) throw buyError!;
     return opensPaymentSheet;
   }
 
@@ -102,6 +125,100 @@ void main() {
       ];
 
       expect((await gateway.purchases.first).purchaseToken, isNull);
+    },
+  );
+
+  // 지난번에 산 5장 팩이 확인되지 않은 채 남아 있는데 같은 팩을 또 산 경우
+  test('buy_throws_unfinished_when_storekit_reports_duplicate', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    iap.buyError = PlatformException(code: 'storekit_duplicate_product_object');
+
+    await expectLater(buy(), throwsA(isA<UnfinishedPurchaseException>()));
+  });
+
+  // 같은 상황을 Play는 결제 오류로 알려 준다. 카드 거절과 구분해야 한다.
+  test('purchases_report_already_owned_when_play_says_so', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    PurchaseDetails playError(String message) =>
+        PurchaseDetails(
+            purchaseID: '',
+            productID: '',
+            status: PurchaseStatus.error,
+            transactionDate: null,
+            verificationData: PurchaseVerificationData(
+              localVerificationData: '',
+              serverVerificationData: '',
+              source: 'google_play',
+            ),
+          )
+          ..error = IAPError(
+            source: 'google_play',
+            code: 'purchase_error',
+            message: message,
+          );
+    iap.updates = [
+      playError('BillingResponse.itemAlreadyOwned'),
+      playError('BillingResponse.error'),
+    ];
+
+    expect(await gateway.purchases.map((p) => p.status).take(2).toList(), [
+      StorePurchaseStatus.alreadyOwned,
+      StorePurchaseStatus.failed,
+    ]);
+  });
+
+  // 결제 직후 앱이 꺼진 아이폰. 다시 켜면 남은 거래가 올라오고,
+  // 서버 확인 뒤 그 거래 번호로 마무리할 수 있어야 한다.
+  test('requestUnfinished_delivers_finishable_purchase_when_on_ios', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    gateway = InAppPurchaseStoreGateway(
+      iap,
+      () async => [
+        SK2Transaction(
+          id: '2000000123456789',
+          originalId: '2000000123456789',
+          productId: 'ticket_5',
+          purchaseDate: '1766620800000',
+          appAccountToken: null,
+        ),
+      ],
+    );
+    final next = gateway.purchases.first;
+
+    await gateway.requestUnfinished();
+    final purchase = await next;
+    await gateway.finish(purchase);
+
+    expect(purchase.status, StorePurchaseStatus.purchased);
+    expect(purchase.transactionId, '2000000123456789');
+    expect(iap.completed!.purchaseID, '2000000123456789');
+  });
+
+  // 안드로이드는 남은 구매를 조회로 되찾는다. 결제 대기 건도 "복원됨"으로 오므로
+  // 앱이 지급을 판단하지 않고 서버에 물어볼 구매로 넘긴다.
+  test(
+    'requestUnfinished_delivers_restored_purchase_when_on_android',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      iap.leftovers = [
+        PurchaseDetails(
+          purchaseID: 'GPA.1',
+          productID: 'ticket_5',
+          status: PurchaseStatus.restored,
+          transactionDate: null,
+          verificationData: PurchaseVerificationData(
+            localVerificationData: '',
+            serverVerificationData: 'tok-1',
+            source: 'google_play',
+          ),
+        ),
+      ];
+      final next = gateway.purchases.first;
+
+      await gateway.requestUnfinished();
+
+      expect((await next).status, StorePurchaseStatus.purchased);
+      expect((await next).purchaseToken, 'tok-1');
     },
   );
 }

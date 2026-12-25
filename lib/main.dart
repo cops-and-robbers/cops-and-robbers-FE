@@ -24,7 +24,9 @@ import 'package:cops_and_robbers/core/storage/secure_token_storage.dart';
 import 'package:cops_and_robbers/core/widgets/snackbars/app_snackbar.dart';
 import 'package:cops_and_robbers/features/auth/domain/entities/auth_result_entity.dart';
 import 'package:cops_and_robbers/features/auth/presentation/providers/auth_provider.dart';
+import 'package:cops_and_robbers/core/constants/dev_flags.dart';
 import 'package:cops_and_robbers/features/community/presentation/providers/community_chat_socket_provider.dart';
+import 'package:cops_and_robbers/features/purchase/presentation/providers/purchase_session_provider.dart';
 import 'package:cops_and_robbers/features/community/presentation/providers/pending_community_post_provider.dart';
 import 'package:cops_and_robbers/features/session/presentation/providers/pending_invite_provider.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/game_chat_push_listener.dart';
@@ -260,6 +262,13 @@ class _LocalizedApp extends ConsumerWidget {
     // 커뮤니티 소켓은 화면이 아니라 로그인 수명이다(DEC-0045) — keepAlive
     // Notifier를 여기서 한 번 살려 두면 로그인·로그아웃을 스스로 따라간다.
     ref.listen(communityChatSocketProvider, (_, _) {});
+
+    // 구매도 로그인 수명이다. 결제 직후 앱이 꺼졌으면 다음 로그인 때 이어서
+    // 확인한다. 판매를 시작하면 조건을 지운다. 판매 스위치에 묶으면 판매를
+    // 멈췄을 때 이미 결제한 사람의 티켓까지 멈춘다 (#785).
+    if (kTicketShopDevOverride) {
+      ref.listen(purchaseSessionProvider, (_, _) {});
+    }
 
     // 딥링크 URI 수신 시 GoRouter 로 dispatch
     ref.listen<AsyncValue<DeeplinkEvent>>(deeplinkEventsProvider, (prev, next) {

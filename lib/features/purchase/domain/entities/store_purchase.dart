@@ -1,6 +1,14 @@
 enum StorePlatform { apple, google }
 
-enum StorePurchaseStatus { pending, purchased, canceled, failed }
+enum StorePurchaseStatus {
+  pending,
+  purchased,
+  canceled,
+
+  /// 같은 상품의 끝내지 못한 구매가 남아 있어 새로 살 수 없음 (Android)
+  alreadyOwned,
+  failed,
+}
 
 /// 스토어가 알려 준 구매 한 건
 class StorePurchase {
@@ -14,9 +22,6 @@ class StorePurchase {
   /// Google 구매 토큰. Apple이면 null
   final String? purchaseToken;
 
-  /// 스토어에 마무리 호출이 필요한지
-  final bool needsFinish;
-
   /// 게이트웨이 구현만 쓰는 원본. 다른 코드는 읽지 않는다
   final Object? raw;
 
@@ -26,7 +31,6 @@ class StorePurchase {
     required this.status,
     this.transactionId,
     this.purchaseToken,
-    this.needsFinish = false,
     this.raw,
   });
 }
