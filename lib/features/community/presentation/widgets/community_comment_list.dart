@@ -12,6 +12,7 @@ import '../../../user/presentation/providers/profile_icon_provider.dart';
 import '../../domain/entities/community_comment_entity.dart';
 import '../community_chat_time_format.dart';
 import 'community_menu_button.dart';
+import '../../../../core/i18n/display_nickname.dart';
 
 /// 댓글 목록 (답글 한 겹 중첩)
 ///
@@ -251,7 +252,7 @@ class _CommentTile extends StatelessWidget {
                   children: [
                     Flexible(
                       child: Text(
-                        comment.writerNickname ?? '',
+                        displayNickname(l10n, comment.writerNickname ?? ''),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.paragraph14Semibold.copyWith(

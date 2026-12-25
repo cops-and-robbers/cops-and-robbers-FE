@@ -1953,6 +1953,7 @@
     "description": "게임 종료 결과 — 개인 기록 탭 라벨"
   },
   "labelNickname": "닉네임",
+  "labelUnknownUser": "알수없음",
   "@labelNickname": {
     "description": "게임 종료 결과 개인 탭 — 내 닉네임 행 라벨"
   },

@@ -653,6 +653,7 @@
   "tabResultTeam": "All",
   "tabResultMine": "Mine",
   "labelNickname": "Nickname",
+  "labelUnknownUser": "Unknown",
   "labelMyArrestCount": "My arrests",
   "labelMyArrestCountTag": "My catches",
   "labelTeamArrestShare": "Team arrest share",

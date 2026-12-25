@@ -21,6 +21,7 @@ import '../../domain/entities/game_result_entity.dart';
 import 'mvp_confetti.dart';
 import 'mvp_reveal_order.dart';
 import 'mvp_spotlight.dart';
+import '../../../../core/i18n/display_nickname.dart';
 
 /// 게임 종료 알림 + 팀 MVP 공개 모달 (DEC-0093 ⑤, FE #628).
 ///
@@ -527,7 +528,10 @@ class _MvpStageState extends State<_MvpStage>
                               SizedBox(width: AppSpacing.horizontal6),
                               Flexible(
                                 child: Text(
-                                  widget.reveal.nickname,
+                                  displayNickname(
+                                    AppLocalizations.of(context),
+                                    widget.reveal.nickname,
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: AppTextStyles.heading_24.copyWith(

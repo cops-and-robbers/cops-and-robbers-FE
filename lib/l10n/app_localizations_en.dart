@@ -1970,6 +1970,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelNickname => 'Nickname';
 
   @override
+  String get labelUnknownUser => 'Unknown';
+
+  @override
   String get labelMyArrestCount => 'My arrests';
 
   @override

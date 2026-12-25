@@ -653,6 +653,7 @@
   "tabResultTeam": "全体",
   "tabResultMine": "個人",
   "labelNickname": "ニックネーム",
+  "labelUnknownUser": "不明なユーザー",
   "labelMyArrestCount": "私の逮捕回数",
   "labelMyArrestCountTag": "私が捕まえた回数",
   "labelTeamArrestShare": "チーム逮捕貢献度",

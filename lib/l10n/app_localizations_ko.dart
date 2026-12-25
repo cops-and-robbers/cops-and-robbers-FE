@@ -1846,6 +1846,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labelNickname => '닉네임';
 
   @override
+  String get labelUnknownUser => '알수없음';
+
+  @override
   String get labelMyArrestCount => '내 체포 횟수';
 
   @override

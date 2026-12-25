@@ -3506,6 +3506,12 @@ abstract class AppLocalizations {
   /// **'닉네임'**
   String get labelNickname;
 
+  /// No description provided for @labelUnknownUser.
+  ///
+  /// In ko, this message translates to:
+  /// **'알수없음'**
+  String get labelUnknownUser;
+
   /// 게임 종료 결과 개인 탭 — 경찰 본인이 체포한 횟수. 전체 탭의 팀 합계(labelArrestCount)와 구분
   ///
   /// In ko, this message translates to:

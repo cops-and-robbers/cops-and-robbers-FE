@@ -1845,6 +1845,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labelNickname => 'ニックネーム';
 
   @override
+  String get labelUnknownUser => '不明なユーザー';
+
+  @override
   String get labelMyArrestCount => '私の逮捕回数';
 
   @override

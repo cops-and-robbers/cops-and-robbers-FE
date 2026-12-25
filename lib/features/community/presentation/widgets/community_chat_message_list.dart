@@ -17,6 +17,7 @@ import '../providers/community_chat_room_provider.dart';
 import 'community_chat_avatar.dart';
 import 'community_chat_invite_card.dart';
 import 'community_chat_system_pill.dart';
+import '../../../../core/i18n/display_nickname.dart';
 
 /// 채팅방 본문 — 최신순 타임라인을 reverse 목록으로 그린다
 ///
@@ -111,20 +112,26 @@ class _CommunityChatMessageListState extends State<CommunityChatMessageList> {
             // "나갔어요"로 흘러간다(KICK이 추가됐을 때 실제로 그랬다).
             text: switch (event) {
               CommunityChatSystemEvent.join => l10n.communityChatSystemJoined(
-                m.senderNickname,
+                displayNickname(l10n, m.senderNickname),
               ),
               CommunityChatSystemEvent.leave => l10n.communityChatSystemLeft(
-                m.senderNickname,
+                displayNickname(l10n, m.senderNickname),
               ),
               CommunityChatSystemEvent.kick => l10n.communityChatSystemKicked(
-                m.senderNickname,
+                displayNickname(l10n, m.senderNickname),
               ),
               CommunityChatSystemEvent.pinRegistered =>
-                l10n.communityChatSystemPinRegistered(m.senderNickname),
+                l10n.communityChatSystemPinRegistered(
+                  displayNickname(l10n, m.senderNickname),
+                ),
               CommunityChatSystemEvent.pinUpdated =>
-                l10n.communityChatSystemPinUpdated(m.senderNickname),
+                l10n.communityChatSystemPinUpdated(
+                  displayNickname(l10n, m.senderNickname),
+                ),
               CommunityChatSystemEvent.pinDeleted =>
-                l10n.communityChatSystemPinDeleted(m.senderNickname),
+                l10n.communityChatSystemPinDeleted(
+                  displayNickname(l10n, m.senderNickname),
+                ),
             },
           ),
           CommunityChatGameInviteBody(:final inviteCode) => _buildInvite(
