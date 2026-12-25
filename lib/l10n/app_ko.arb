@@ -2097,6 +2097,12 @@
     }
   },
   "lockScreenLocationReveal": "위치 공개",
+  "lockScreenRobbersLabel": "남은 도둑",
+  "@lockScreenRobbersLabel": {
+    "description": "잠금 화면 카드의 좁은 줄에 쓰는 남은 인원 라벨 (#790)"
+  },
+  "lockScreenHidersLabel": "남은 도망자",
+  "lockScreenSurvivorsLabel": "남은 생존자",
   "lockScreenShrink": "구역 축소",
   "lockScreenShrinkAt": "{time} 구역 축소",
   "@lockScreenShrinkAt": {

@@ -1942,6 +1942,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lockScreenLocationReveal => '位置公開';
 
   @override
+  String get lockScreenRobbersLabel => '泥棒';
+
+  @override
+  String get lockScreenHidersLabel => '隠れる人';
+
+  @override
+  String get lockScreenSurvivorsLabel => '生存者';
+
+  @override
   String get lockScreenShrink => 'エリア縮小';
 
   @override

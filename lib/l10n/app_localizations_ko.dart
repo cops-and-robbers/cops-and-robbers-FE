@@ -1943,6 +1943,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockScreenLocationReveal => '위치 공개';
 
   @override
+  String get lockScreenRobbersLabel => '남은 도둑';
+
+  @override
+  String get lockScreenHidersLabel => '남은 도망자';
+
+  @override
+  String get lockScreenSurvivorsLabel => '남은 생존자';
+
+  @override
   String get lockScreenShrink => '구역 축소';
 
   @override

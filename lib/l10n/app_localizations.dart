@@ -3680,6 +3680,24 @@ abstract class AppLocalizations {
   /// **'위치 공개'**
   String get lockScreenLocationReveal;
 
+  /// 잠금 화면 카드의 좁은 줄에 쓰는 남은 인원 라벨 (#790)
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 도둑'**
+  String get lockScreenRobbersLabel;
+
+  /// No description provided for @lockScreenHidersLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 도망자'**
+  String get lockScreenHidersLabel;
+
+  /// No description provided for @lockScreenSurvivorsLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 생존자'**
+  String get lockScreenSurvivorsLabel;
+
   /// No description provided for @lockScreenShrink.
   ///
   /// In ko, this message translates to:
