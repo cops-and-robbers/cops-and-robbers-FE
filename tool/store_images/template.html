@@ -1,0 +1,154 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:500;src:url(../../assets/fonts/Pretendard-Medium.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(../../assets/fonts/Pretendard-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/Pretendard-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(fonts/Pretendard-Black.ttf)}
+body{margin:0}
+#c{position:relative;overflow:hidden;background:#4D63FF;color:#fff;font-family:P,"Hiragino Sans",sans-serif;letter-spacing:-.0032em}
+#c *{position:absolute;box-sizing:border-box;margin:0}
+#c img{display:block;max-width:none}
+#c .flow{display:block}
+#c .flow>div{position:static;white-space:pre;width:max-content}
+#c b{position:static;font-weight:800}
+.grad{background:linear-gradient(229deg,#D5F1FF,#70FF8B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title{left:0;width:100%;font-weight:500;line-height:1.3;text-align:center;white-space:pre}
+.pill{left:50%;transform:translateX(-50%);background:#fff;color:#4D63FF;font-weight:700;border-radius:999px;text-align:center;white-space:nowrap}
+.screen{overflow:hidden;background:#fff}
+.screen>img,.tilt>img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* 기울어진 폰 화면: 아이폰 캡처 크기(1206x2622)에 그린 뒤 네 귀퉁이에 맞춰 눕힌다 */
+.tilt{left:0;top:0;width:1206px;height:2622px;overflow:hidden;border-radius:165px;transform-origin:0 0;background:#fff}
+.tilt i{left:414px;top:33px;width:378px;height:111px;border-radius:56px;background:#000}
+</style>
+<div id="c"></div>
+<script src="layout.js"></script>
+<script>
+// 폰 그림 안에서 화면 네 귀퉁이(좌상, 우상, 우하, 좌하)의 원본 픽셀 좌표
+const QUAD = {
+  splash: { width: 1301, at: [[36, 105], [874, 19], [1298, 1903], [449, 2072]] },
+  map: { width: 1472, at: [[706, 12], [1444, 102], [744, 1825], [-16, 1647]] },
+};
+
+function el(tag, parent, css = {}, cls) {
+  const e = document.createElement(tag);
+  Object.assign(e.style, css);
+  if (cls) e.className = cls;
+  parent.appendChild(e);
+  return e;
+}
+const px = (v) => v + 'px';
+const box = (p, x, y, w, h, cls) => el('div', p, { left: px(x), top: px(y), width: px(w), height: h === null ? 'auto' : px(h) }, cls);
+
+// "**굵게**" 표시를 <b>로 바꾼다
+function rich(node, text) {
+  text.split('**').forEach((part, i) => node.append(i % 2 ? Object.assign(document.createElement('b'), { textContent: part }) : part));
+}
+
+// (0,0)-(w,h) 사각형을 네 점 q에 맞추는 CSS matrix3d
+function matrix(w, h, q) {
+  const A = [];
+  [[0, 0], [w, 0], [w, h], [0, h]].forEach(([x, y], i) => {
+    const [u, v] = q[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u], [0, 0, 0, x, y, 1, -v * x, -v * y, v]);
+  });
+  for (let c = 0; c < 8; c++) {
+    let p = c;
+    for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]];
+    for (let r = 0; r < 8; r++) {
+      if (r === c) continue;
+      const f = A[r][c] / A[c][c];
+      for (let k = c; k < 9; k++) A[r][k] -= f * A[c][k];
+    }
+  }
+  const [a, b, c, d, e, f, g, i] = A.map((row, n) => row[8] / row[n]);
+  return `matrix3d(${[a, d, 0, g, b, e, 0, i, 0, 0, 1, 0, c, f, 0, 1].join(',')})`;
+}
+
+window.draw = async ({ platform, index, captions, screens }) => {
+  const L = LAYOUT[platform], [W, H] = L.size, [, key, layers] = L.frames[index];
+  const root = document.getElementById('c');
+  root.replaceChildren();
+  Object.assign(root.style, { width: px(W), height: px(H) });
+  const missing = [], images = [];
+
+  const img = (parent, src, css, screen) => {
+    const e = el('img', parent, css);
+    e.src = src;
+    images.push(e.decode().catch(() => {
+      if (!screen) throw new Error('image failed: ' + src);
+      missing.push(screen);
+      e.remove();
+      parent.style.background = '#9aa0ab';
+    }));
+    return e;
+  };
+
+  const titles = [];
+  for (const [type, ...a] of layers) {
+    if (type === 'box') {
+      const [x, y, w, h, bg, opacity = 1] = a;
+      Object.assign(box(root, x, y, w, h).style, { background: bg, opacity });
+    } else if (type === 'img') {
+      const [name, x, y, w] = a;
+      img(root, `assets/${name}.webp`, { left: px(x), top: px(y), width: px(w) });
+    } else if (type === 'phones') {
+      // 2번 화면의 폰은 1번에서 (화면 너비 + 틈)만큼 왼쪽에 있어야 두 장이 이어진다
+      const shift = index === 1 ? W + L.gap : 0;
+      for (const [name, screen] of [['map', 'map'], ['splash', 'splash']]) {
+        const [x, y, w] = L.phones[name], q = QUAD[name], s = w / q.width;
+        img(root, `assets/phone-${name}.webp`, { left: px(x - shift), top: px(y), width: px(w) });
+        const wrap = el('div', root, { left: px(x - shift), top: px(y) });
+        const tilt = el('div', wrap, { transform: matrix(1206, 2622, q.at.map(([u, v]) => [u * s, v * s])) }, 'tilt');
+        img(tilt, `${screens}/${screen}.png`, {}, screen);
+        el('i', tilt);
+      }
+    } else if (type === 'hero') {
+      const h = L.hero, t = captions.hero;
+      const flow = el('div', root, { left: px(h.x), top: px(h.y) }, 'flow');
+      const line = (text, size, css) => {
+        const d = el('div', flow, { fontSize: px(size), ...css });
+        d.textContent = text;
+        return d;
+      };
+      titles.push({ max: h.max, maxH: h.maxH, area: flow, nodes: [
+        line(t.line1, h.size, { fontWeight: 700, lineHeight: 1.3 }),
+        line(t.line2, h.size, { fontWeight: 900, lineHeight: 1.2 }),
+        line(t.sub, h.sub, { fontWeight: 700, lineHeight: 1.34, opacity: .9, marginTop: px(h.subGap) }),
+      ] });
+      flow.children[1].className = 'grad';
+    } else if (type === 'title') {
+      const t = captions[key], p = L.pill;
+      el('div', root, { top: px(p.y), height: px(p.h), lineHeight: px(p.h), fontSize: px(p.size), padding: `0 ${p.pad}px` }, 'pill').textContent = t.pill;
+      const d = el('div', root, { top: px(L.title.y), fontSize: px(L.title.size) }, 'title');
+      rich(d, t.title);
+      titles.push({ max: L.title.max, maxH: L.title.maxH, area: d, nodes: [d] });
+    } else if (type === 'screen') {
+      // 폰 아래쪽 버튼이 주인공인 장면은 줄여서(배율) 화면 안에 넣는다
+      const k = a[1] ?? 1, o = L.screen;
+      const s = { x: (W - o.w * k) / 2, y: o.y, w: o.w * k, h: o.h * k, radius: o.radius * k, ring: o.ring };
+      const d = box(root, s.x, s.y, s.w, s.h, 'screen');
+      Object.assign(d.style, { borderRadius: px(s.radius), boxShadow: `0 0 0 ${s.ring}px ${a[0] === 'dark' ? '#333D48' : '#ECEFF3'}` });
+      img(d, `${screens}/${key}.png`, {}, key);
+    }
+  }
+
+  await Promise.all(images);
+  await Promise.all([500, 700, 800, 900].map((w) => document.fonts.load(`${w} 100px P`)));
+  // 긴 언어는 너비(max)와 높이(maxH, 폰에 가리지 않는 한계)에 들어올 때까지 묶음 전체를 줄인다
+  for (const { max, maxH, area, nodes } of titles) {
+    const widest = Math.max(...nodes.map((n) => {
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      return r.getBoundingClientRect().width;
+    }));
+    const f = Math.min(1, max / widest, maxH / area.offsetHeight);
+    if (f < 1) nodes.forEach((n) => {
+      n.style.fontSize = px(parseFloat(n.style.fontSize) * f);
+      if (n.style.marginTop) n.style.marginTop = px(parseFloat(n.style.marginTop) * f);
+    });
+  }
+  return missing;
+};
+</script>
