@@ -1846,6 +1846,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labelNickname => '닉네임';
 
   @override
+  String get labelUnknownUser => '알수없음';
+
+  @override
   String get labelMyArrestCount => '내 체포 횟수';
 
   @override
@@ -1938,6 +1941,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get lockScreenLocationReveal => '위치 공개';
+
+  @override
+  String get lockScreenRobbersLabel => '남은 도둑';
+
+  @override
+  String get lockScreenHidersLabel => '남은 도망자';
+
+  @override
+  String get lockScreenSurvivorsLabel => '남은 생존자';
 
   @override
   String get lockScreenShrink => '구역 축소';

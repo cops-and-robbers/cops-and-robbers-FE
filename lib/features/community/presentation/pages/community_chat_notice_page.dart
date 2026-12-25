@@ -22,6 +22,7 @@ import '../providers/community_chat_notice_provider.dart';
 import '../providers/community_chat_rooms_provider.dart';
 import '../widgets/community_chat_avatar.dart';
 import '../widgets/community_menu_button.dart';
+import '../../../../core/i18n/display_nickname.dart';
 
 /// 채팅방 고정 공지 — 상단 모임 카드를 누르면 열린다
 ///
@@ -107,7 +108,7 @@ class CommunityChatNoticePage extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    notice.writerNickname,
+                    displayNickname(l10n, notice.writerNickname),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.label_16.copyWith(

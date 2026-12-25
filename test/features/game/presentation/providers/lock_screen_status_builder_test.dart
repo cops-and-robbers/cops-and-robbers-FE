@@ -171,6 +171,41 @@ void main() {
     },
   );
 
+  // 영어로 설정한 사용자의 잠금 화면에서 "Remaining Ro...", "Locatio..." 로 잘리던 상황.
+  // 카드는 캐릭터 옆 좁은 한 줄이라 게임 화면보다 짧은 라벨을 쓴다.
+  test('lock_screen_uses_short_row_labels_when_app_language_is_english_or_japanese', () {
+    String labels(String language, GameMode mode) {
+      final status = buildLockScreenStatus(
+        start: start,
+        roundMinutes: 30,
+        policeWaitMinutes: 5,
+        intervalMinutes: 3,
+        now: DateTime(2026, 9, 30, 10, 12),
+        aliveRobbers: 10,
+        totalRobbers: 12,
+        isEventGame: false,
+        isRobberTeam: false,
+        gameMode: mode,
+        l10n: lookupAppLocalizations(Locale(language)),
+      );
+      return '${status.remainingRobbersLabel} / ${status.locationRevealLabel}';
+    }
+
+    const modes = [
+      GameMode.copsAndRobbers,
+      GameMode.hideAndSeek,
+      GameMode.zombie,
+    ];
+    expect(
+      [for (final mode in modes) labels('en', mode)],
+      ['Robbers / Reveal', 'Hiders / Reveal', 'Survivors / Reveal'],
+    );
+    expect(
+      [for (final mode in modes) labels('ja', mode)],
+      ['泥棒 / 位置公開', '隠れる人 / 位置公開', '生存者 / 位置公開'],
+    );
+  });
+
   group('모드별 카드 테마 (#757)', () {
     ({String label, String character, bool dark, int accent}) theme(
       GameMode mode, {

@@ -67,9 +67,9 @@ LockScreenStatus buildLockScreenStatus({
     remainingTimeLabel: l10n.lockScreenRemainingTime,
     remainingRobbersLabel: byMode(
       gameMode,
-      classic: l10n.fieldRemainingRobbers,
-      tag: l10n.fieldRemainingRobbersTag,
-      zombie: l10n.fieldRemainingRobbersZombie,
+      classic: l10n.lockScreenRobbersLabel,
+      tag: l10n.lockScreenHidersLabel,
+      zombie: l10n.lockScreenSurvivorsLabel,
     ),
     locationRevealLabel: l10n.lockScreenLocationReveal,
     gameOverLabel: l10n.lockScreenGameOver,

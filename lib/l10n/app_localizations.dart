@@ -3506,6 +3506,12 @@ abstract class AppLocalizations {
   /// **'닉네임'**
   String get labelNickname;
 
+  /// No description provided for @labelUnknownUser.
+  ///
+  /// In ko, this message translates to:
+  /// **'알수없음'**
+  String get labelUnknownUser;
+
   /// 게임 종료 결과 개인 탭 — 경찰 본인이 체포한 횟수. 전체 탭의 팀 합계(labelArrestCount)와 구분
   ///
   /// In ko, this message translates to:
@@ -3673,6 +3679,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'위치 공개'**
   String get lockScreenLocationReveal;
+
+  /// 잠금 화면 카드의 좁은 줄에 쓰는 남은 인원 라벨 (#790)
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 도둑'**
+  String get lockScreenRobbersLabel;
+
+  /// No description provided for @lockScreenHidersLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 도망자'**
+  String get lockScreenHidersLabel;
+
+  /// No description provided for @lockScreenSurvivorsLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 생존자'**
+  String get lockScreenSurvivorsLabel;
 
   /// No description provided for @lockScreenShrink.
   ///

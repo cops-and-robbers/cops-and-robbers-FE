@@ -260,6 +260,7 @@ Widget _app(
   AppException? reactionError,
   int? currentUserId = 1,
   _FakeCommentRepository? commentRepository,
+  Locale locale = const Locale('ko'),
 }) => ProviderScope(
   overrides: [
     communityRepositoryProvider.overrideWithValue(repo),
@@ -276,7 +277,7 @@ Widget _app(
   child: ScreenUtilInit(
     designSize: const Size(393, 852),
     builder: (_, _) => MaterialApp(
-      locale: const Locale('ko'),
+      locale: locale,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -801,6 +802,40 @@ void main() {
       await _closeMenu(tester);
       await _letSnackbarExpire(tester);
     });
+  });
+
+  testWidgets('translates_the_writer_name_when_a_commenter_withdrew', (
+    tester,
+  ) async {
+    // 모집글에 댓글을 달았던 사람이 탈퇴한 뒤, 일본어 사용자가 글을 여는 상황
+    await tester.pumpWidget(
+      _app(
+        _DetailRepository(_post()),
+        const CommunityDetailPage(postId: _postId),
+        locale: const Locale('ja'),
+        commentRepository: _FakeCommentRepository(
+          comments: [
+            CommunityCommentEntity(
+              id: 1,
+              writerId: 101,
+              writerNickname: '알수없음',
+              writerProfileIconId: 1,
+              content: '저도 갈게요',
+              createdAt: DateTime.now().subtract(const Duration(days: 2)),
+            ),
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('저도 갈게요'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+
+    expect(find.text('不明なユーザー'), findsOneWidget);
+    expect(find.text('알수없음'), findsNothing);
   });
 }
 

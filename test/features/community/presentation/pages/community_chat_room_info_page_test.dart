@@ -73,6 +73,7 @@ Widget _wrap(
   FakeCommunityChatRepository chatRepo, {
   required int currentUserId,
   CommunityRepository? communityRepo,
+  Locale locale = const Locale('ko'),
 }) {
   final router = _router();
   addTearDown(router.dispose);
@@ -91,7 +92,7 @@ Widget _wrap(
       designSize: const Size(393, 852),
       builder: (_, _) => MaterialApp.router(
         routerConfig: router,
-        locale: const Locale('ko'),
+        locale: locale,
         localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
@@ -118,6 +119,33 @@ FakeCommunityChatRepository _repo() => FakeCommunityChatRepository()
 
 void main() {
   group('CommunityChatRoomInfoPage', () {
+    testWidgets('translates_the_row_when_a_member_withdrew', (tester) async {
+      // 방에 있던 사람이 탈퇴한 뒤, 영어를 쓰는 방장이 참가자 목록을 여는 상황
+      final repo = _repo()
+        ..members = const CommunityChatMembersEntity(
+          members: [
+            CommunityChatMemberEntity(
+              userId: _authorId,
+              nickname: 'host',
+              isAuthor: true,
+            ),
+            CommunityChatMemberEntity(
+              userId: 2,
+              nickname: '알수없음',
+              isAuthor: false,
+            ),
+          ],
+        );
+      await tester.pumpWidget(
+        _wrap(repo, currentUserId: _authorId, locale: const Locale('en')),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Unknown'), findsOneWidget);
+      expect(find.text('알수없음'), findsNothing);
+    });
+
     testWidgets('lists_members_with_author_badge_and_hides_leave_when_author', (
       tester,
     ) async {

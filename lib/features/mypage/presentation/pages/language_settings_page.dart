@@ -13,6 +13,8 @@ import '../../../../core/services/app_icon/startup_app_icon.dart';
 import '../../../../core/widgets/navigation/app_top_bar.dart';
 import '../../../../core/widgets/dividers/solid_divider.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../user/domain/repositories/user_repository.dart';
+import '../../../user/presentation/providers/user_provider.dart';
 
 /// 언어 설정 페이지 (설정 내부)
 ///
@@ -31,6 +33,8 @@ class LanguageSettingsPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final localeState = ref.watch(appLocaleProvider);
     final notifier = ref.read(appLocaleProvider.notifier);
+    // 언어가 바뀌면 화면이 다시 만들어지므로, 비동기 작업 뒤에 ref 를 쓰지 않도록 미리 읽는다.
+    final userRepository = ref.read(userRepositoryProvider);
     final isFollowingSystem = localeState.isFollowingSystem;
     final currentCode = localeState.locale.languageCode;
 
@@ -47,25 +51,37 @@ class LanguageSettingsPage extends ConsumerWidget {
             _LanguageOptionTile(
               label: l10n.settingsLanguageOptionSystem,
               selected: isFollowingSystem,
-              onTap: () => _followSystemAndApplyIcon(notifier),
+              onTap: () => _followSystemAndApplyIcon(notifier, userRepository),
             ),
             _buildItemDivider(),
             _LanguageOptionTile(
               label: l10n.settingsLanguageOptionKorean,
               selected: !isFollowingSystem && currentCode == 'ko',
-              onTap: () => _setLocaleAndApplyIcon(notifier, const Locale('ko')),
+              onTap: () => _setLocaleAndApplyIcon(
+                notifier,
+                userRepository,
+                const Locale('ko'),
+              ),
             ),
             _buildItemDivider(),
             _LanguageOptionTile(
               label: l10n.settingsLanguageOptionEnglish,
               selected: !isFollowingSystem && currentCode == 'en',
-              onTap: () => _setLocaleAndApplyIcon(notifier, const Locale('en')),
+              onTap: () => _setLocaleAndApplyIcon(
+                notifier,
+                userRepository,
+                const Locale('en'),
+              ),
             ),
             _buildItemDivider(),
             _LanguageOptionTile(
               label: l10n.settingsLanguageOptionJapanese,
               selected: !isFollowingSystem && currentCode == 'ja',
-              onTap: () => _setLocaleAndApplyIcon(notifier, const Locale('ja')),
+              onTap: () => _setLocaleAndApplyIcon(
+                notifier,
+                userRepository,
+                const Locale('ja'),
+              ),
             ),
           ],
         ),
@@ -83,9 +99,20 @@ class LanguageSettingsPage extends ConsumerWidget {
   }
 }
 
-void _setLocaleAndApplyIcon(AppLocale notifier, Locale locale) {
+/// 서버는 요청의 Accept-Language 로 푸시 언어를 정한다. 언어를 바꾸고 바로 앱을 내려도
+/// 새 언어로 오도록 부작용 없는 조회를 한 번 보낸다. 실패해도 다음 요청이 알려 주므로 무시한다.
+void _tellServerLanguage(UserRepository userRepository) {
+  userRepository.getGamePushAgreement().ignore();
+}
+
+void _setLocaleAndApplyIcon(
+  AppLocale notifier,
+  UserRepository userRepository,
+  Locale locale,
+) {
   unawaited(() async {
     await notifier.setLocale(locale);
+    _tellServerLanguage(userRepository);
     // iOS만 즉시 적용(+시스템 알럿). Android는 백그라운드 진입/종료 시점에 reconcile.
     // Android의 아이콘 교체는 ActivityManager가 activity-alias를 토글하는 방식이라,
     // 포그라운드에서 호출하면 런처가 앱 태스크를 재시작/강제 종료시킬 수 있다.
@@ -95,9 +122,13 @@ void _setLocaleAndApplyIcon(AppLocale notifier, Locale locale) {
   }());
 }
 
-void _followSystemAndApplyIcon(AppLocale notifier) {
+void _followSystemAndApplyIcon(
+  AppLocale notifier,
+  UserRepository userRepository,
+) {
   unawaited(() async {
     await notifier.followSystem();
+    _tellServerLanguage(userRepository);
     // 시스템 추종은 app_locale_code를 삭제 → reconcile 시 OS 로케일(지원 외 시 en=기본)에서 도출.
     // iOS만 즉시 적용. Android는 포그라운드 activity-alias 토글 시 런처 재시작 위험 때문에 지연.
     if (Platform.isIOS) {

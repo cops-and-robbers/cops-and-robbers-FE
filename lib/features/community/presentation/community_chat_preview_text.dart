@@ -1,3 +1,4 @@
+import '../../../core/i18n/display_nickname.dart';
 import '../../../core/services/content_filter/profanity_filter.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/entities/community_chat_message_entity.dart';
@@ -12,7 +13,8 @@ String chatPreviewText(
   AppLocalizations l10n,
   CommunityChatLastMessageEntity last,
 ) {
-  final nickname = last.senderNickname;
+  final sender = last.senderNickname;
+  final nickname = sender == null ? null : displayNickname(l10n, sender);
   return switch (last.body) {
     CommunityChatTextBody(:final text) => ProfanityFilter.filter(text),
     CommunityChatSystemBody(event: CommunityChatSystemEvent.join) =>

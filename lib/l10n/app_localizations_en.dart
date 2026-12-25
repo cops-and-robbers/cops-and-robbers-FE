@@ -1970,6 +1970,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelNickname => 'Nickname';
 
   @override
+  String get labelUnknownUser => 'Unknown';
+
+  @override
   String get labelMyArrestCount => 'My arrests';
 
   @override
@@ -2061,7 +2064,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get lockScreenLocationReveal => 'Location reveal';
+  String get lockScreenLocationReveal => 'Reveal';
+
+  @override
+  String get lockScreenRobbersLabel => 'Robbers';
+
+  @override
+  String get lockScreenHidersLabel => 'Hiders';
+
+  @override
+  String get lockScreenSurvivorsLabel => 'Survivors';
 
   @override
   String get lockScreenShrink => 'Area shrink';
