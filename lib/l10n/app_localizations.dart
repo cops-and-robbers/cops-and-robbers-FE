@@ -6319,6 +6319,30 @@ abstract class AppLocalizations {
   /// **'잡히면 좀비가 되어 함께 쫓아요'**
   String get modeCardZombieDescription;
 
+  /// 모드 선택 카드 — 이기는 조건 소제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이기는 조건'**
+  String get modeCardWinLabel;
+
+  /// 모드 선택 카드 — 경찰과 도둑 이기는 조건
+  ///
+  /// In ko, this message translates to:
+  /// **'끝까지 한 명이라도 남으면 도둑 승리'**
+  String get modeCardCopsAndRobbersWin;
+
+  /// 모드 선택 카드 — 술래잡기 이기는 조건
+  ///
+  /// In ko, this message translates to:
+  /// **'끝까지 한 명이라도 남으면 도망자 승리'**
+  String get modeCardHideAndSeekWin;
+
+  /// 모드 선택 카드 — 좀비 이기는 조건
+  ///
+  /// In ko, this message translates to:
+  /// **'끝까지 한 명이라도 남으면 생존자 승리'**
+  String get modeCardZombieWin;
+
   /// 좀비 모드 — 게임 설정 — 시작 좀비 수 라벨
   ///
   /// In ko, this message translates to:

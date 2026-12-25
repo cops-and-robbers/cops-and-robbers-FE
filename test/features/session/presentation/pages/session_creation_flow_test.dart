@@ -41,15 +41,14 @@ Future<void> _openFlowAndPickMode(
   if (fromEventModal) {
     // 행사 모달 버튼은 경로를 바로 열어 임시 저장이 남는다
     unawaited(
-      GoRouter.of(
-        tester.element(find.text('start')),
-      ).push(RoutePaths.sessionCreationFlow),
+      GoRouter.of(tester.element(find.text('start')))
+          .push(RoutePaths.sessionCreationFlow),
     );
   } else {
     await tester.tap(find.text('start'));
   }
   await tester.pumpAndSettle();
-  await tester.tap(find.text(mode));
+  await swipeToMode(tester, mode);
   await tester.tap(find.text('다음'));
   await tester.pumpAndSettle();
 }
@@ -531,7 +530,7 @@ void main() {
 
       await tester.tap(find.text('술래잡기')); // 모드 행
       await tester.pumpAndSettle();
-      await tester.tap(find.text('경찰과 도둑'));
+      await swipeToMode(tester, '경찰과 도둑');
       await tester.tap(find.text('다음'));
       await tester.pumpAndSettle();
 
@@ -570,7 +569,7 @@ void main() {
       );
       await tester.tap(find.text('start'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('술래잡기'));
+      await swipeToMode(tester, '술래잡기');
       await tester.tap(find.text('다음'));
       await tester.pumpAndSettle();
       await _drawPolygonPlayground(tester);
@@ -617,7 +616,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('술래잡기')); // 모드 행
       await tester.pumpAndSettle();
-      await tester.tap(find.text('경찰과 도둑'));
+      await swipeToMode(tester, '경찰과 도둑');
       await tester.tap(find.text('다음'));
       await tester.pumpAndSettle();
       await _tapBack(tester); // 감옥을 그리지 않고 닫는다
@@ -625,7 +624,7 @@ void main() {
       expect(find.text('구역 정보를 먼저 설정해주세요'), findsOneWidget);
       await tester.tap(find.text('경찰과 도둑')); // 모드 행
       await tester.pumpAndSettle();
-      await tester.tap(find.text('술래잡기'));
+      await swipeToMode(tester, '술래잡기');
       await tester.tap(find.text('다음'));
       await tester.pumpAndSettle();
 
