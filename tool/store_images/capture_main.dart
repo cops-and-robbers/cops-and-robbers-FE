@@ -12,6 +12,7 @@ import 'dart:ui' as ui;
 
 import 'package:cops_and_robbers/core/config/env_config.dart';
 import 'package:cops_and_robbers/core/constants/app_icons.dart';
+import 'package:cops_and_robbers/core/constants/text_styles.dart';
 import 'package:cops_and_robbers/core/i18n/locale_provider.dart';
 import 'package:cops_and_robbers/core/network/connectivity_service.dart';
 import 'package:cops_and_robbers/core/network/dio_client.dart';
@@ -121,6 +122,7 @@ Future<void> _run() async {
     ],
   );
   await container.read(appLocaleProvider.notifier).setLocale(Locale(_lang));
+  AppTextStyles.applyLanguage(_lang); // main.dart와 같다
 
   final (page, play) = await _sceneFor(_scene);
   runApp(

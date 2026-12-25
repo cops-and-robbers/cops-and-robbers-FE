@@ -89,6 +89,20 @@ void main() {
     ]);
   });
 
+  testWidgets('tells_the_server_spanish_when_espanol_is_picked', (
+    tester,
+  ) async {
+    final server = _Server();
+    await _openPage(tester, server);
+
+    await tester.tap(find.text('Español'));
+    await tester.pumpAndSettle();
+
+    expect(server.requests, [
+      (path: '/api/user/agreements/game-push', language: 'es'),
+    ]);
+  });
+
   testWidgets('keeps_the_page_working_when_the_server_is_unreachable', (
     tester,
   ) async {

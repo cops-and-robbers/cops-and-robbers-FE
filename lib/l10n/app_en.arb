@@ -60,6 +60,7 @@
   "settingsLanguageOptionKorean": "한국어",
   "settingsLanguageOptionEnglish": "English",
   "settingsLanguageOptionJapanese": "日本語",
+  "settingsLanguageOptionSpanish": "Español",
   "asset_loading_sub_joinRoom": "If you close the app now, joining will be canceled. Please wait a moment",
   "asset_loading_sub_createRoom": "We're setting up the hideout. Please wait a moment",
   "asset_loading_sub_changeTeam": "We're issuing your new ID. Please wait a moment",

@@ -272,6 +272,8 @@ class _MyPageState extends ConsumerState<MyPage> {
         return l10n.settingsLanguageOptionEnglish;
       case 'ja':
         return l10n.settingsLanguageOptionJapanese;
+      case 'es':
+        return l10n.settingsLanguageOptionSpanish;
       case 'ko':
       default:
         return l10n.settingsLanguageOptionKorean;

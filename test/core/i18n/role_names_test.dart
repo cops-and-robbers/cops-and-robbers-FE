@@ -61,6 +61,11 @@ void main() {
     expect(modeName(_l10n('ko'), GameMode.hideAndSeek), '술래잡기');
     expect(modeName(_l10n('en'), GameMode.hideAndSeek), 'Hide and Seek');
     expect(modeName(_l10n('ja'), GameMode.copsAndRobbers), '警察と泥棒');
+    expect(
+      modeName(_l10n('es'), GameMode.copsAndRobbers),
+      'Policías y Ladrones',
+    );
+    expect(modeName(_l10n('es'), GameMode.hideAndSeek), 'Escondidas');
   });
 
   test('role_names_say_zombie_and_survivor_when_room_is_zombie_mode', () {

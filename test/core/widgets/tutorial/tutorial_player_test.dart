@@ -125,7 +125,7 @@ void main() {
 
   // 실제 좀비 문구(GameTutorialPage)를 작은 폰에서 끝까지 넘긴다.
   // 테스트 글꼴에는 가나·한자가 없어 상자로 그려지지만 폭은 전각 한 글자라 줄 수는 대략 맞는다.
-  for (final locale in const ['ja', 'en']) {
+  for (final locale in const ['ja', 'en', 'es']) {
     testWidgets(
       'zombie_tutorial_does_not_overflow_when_small_phone_shows_$locale',
       (tester) async {

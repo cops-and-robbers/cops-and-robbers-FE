@@ -9,6 +9,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cops_and_robbers/core/config/env_config.dart';
+import 'package:cops_and_robbers/core/constants/text_styles.dart';
 import 'package:cops_and_robbers/core/deeplink/deeplink_event.dart';
 import 'package:cops_and_robbers/core/deeplink/deeplink_service.dart';
 import 'package:cops_and_robbers/core/i18n/locale_provider.dart';
@@ -255,6 +256,7 @@ class _LocalizedApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(appLocaleProvider).locale;
+    AppTextStyles.applyLanguage(locale.languageCode);
     final auth = ref.watch(authProvider);
 
     // 커뮤니티 소켓은 화면이 아니라 로그인 수명이다(DEC-0045) — keepAlive
