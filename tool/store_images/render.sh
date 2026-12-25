@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 DIR=$(pwd)
-OUT=$(cd ../.. && pwd)/build/store_images
+OUT=$(cd ../.. && pwd)/store_images
 LANGS=${*:-$(ls captions | sed 's/\.json$//' | tr '\n' ' ')}
 LOG=$(mktemp)
 { printf 'const DIR = %s, OUT = %s, LANGS = %s;\n' \
@@ -43,13 +43,22 @@ JS
 } | ego-browser nodejs 2>&1 | tee "$LOG"
 grep -q '^DONE' "$LOG" || { echo "렌더링 실패"; exit 1; }
 
-# 스토어 규격 확인: 정확한 크기, 알파 없음, 8MB 이하
+# 브라우저 캡처에는 모니터 색 프로필이 붙는다. 스토어가 프로필을 떼도 색이 그대로이게 sRGB JPEG로 바꾼다
+SRGB="/System/Library/ColorSync/Profiles/sRGB Profile.icc"
+for lang in $LANGS; do
+  for f in "$OUT/$lang"/*/*.png; do
+    sips -m "$SRGB" -s format jpeg -s formatOptions 95 "$f" --out "${f%.png}.jpg" >/dev/null
+    rm "$f"
+  done
+done
+
+# 스토어 규격 확인: 정확한 크기, 알파 없음, sRGB, 8MB 이하
 bad=0
 for lang in $LANGS; do
   for pair in android:2160x3840 ios:1320x2868; do
-    for f in "$OUT/$lang/${pair%:*}"/*.png; do
-      got=$(sips -g pixelWidth -g pixelHeight -g hasAlpha "$f" | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}/hasAlpha/{a=$2}END{print w"x"h" alpha="a}')
-      [ "$got" = "${pair#*:} alpha=no" ] && [ "$(wc -c < "$f")" -le 8388608 ] || { echo "BAD $f $got $(wc -c < "$f")B"; bad=1; }
+    for f in "$OUT/$lang/${pair%:*}"/*.jpg; do
+      got=$(sips -g pixelWidth -g pixelHeight -g hasAlpha -g profile "$f" | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}/hasAlpha/{a=$2}/profile/{p=$2}END{print w"x"h" alpha="a" "p}')
+      [ "$got" = "${pair#*:} alpha=no sRGB" ] && [ "$(wc -c < "$f")" -le 8388608 ] || { echo "BAD $f $got $(wc -c < "$f")B"; bad=1; }
     done
   done
 done
