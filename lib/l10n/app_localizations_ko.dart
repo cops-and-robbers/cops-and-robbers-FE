@@ -3377,6 +3377,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modeCardZombieDescription => '잡히면 좀비가 되어 함께 쫓아요';
 
   @override
+  String get modeCardWinLabel => '이기는 조건';
+
+  @override
+  String get modeCardCopsAndRobbersWin => '끝까지 한 명이라도 남으면 도둑 승리';
+
+  @override
+  String get modeCardHideAndSeekWin => '끝까지 한 명이라도 남으면 도망자 승리';
+
+  @override
+  String get modeCardZombieWin => '끝까지 한 명이라도 남으면 생존자 승리';
+
+  @override
   String get fieldStartZombieCount => '시작 좀비 수';
 
   @override

@@ -3451,6 +3451,22 @@
   "@modeCardZombieDescription": {
     "description": "좀비 모드 — 모드 선택 카드 설명"
   },
+  "modeCardWinLabel": "이기는 조건",
+  "@modeCardWinLabel": {
+    "description": "모드 선택 카드 — 이기는 조건 소제목"
+  },
+  "modeCardCopsAndRobbersWin": "끝까지 한 명이라도 남으면 도둑 승리",
+  "@modeCardCopsAndRobbersWin": {
+    "description": "모드 선택 카드 — 경찰과 도둑 이기는 조건"
+  },
+  "modeCardHideAndSeekWin": "끝까지 한 명이라도 남으면 도망자 승리",
+  "@modeCardHideAndSeekWin": {
+    "description": "모드 선택 카드 — 술래잡기 이기는 조건"
+  },
+  "modeCardZombieWin": "끝까지 한 명이라도 남으면 생존자 승리",
+  "@modeCardZombieWin": {
+    "description": "모드 선택 카드 — 좀비 이기는 조건"
+  },
   "fieldStartZombieCount": "시작 좀비 수",
   "@fieldStartZombieCount": {
     "description": "좀비 모드 — 게임 설정 — 시작 좀비 수 라벨"
