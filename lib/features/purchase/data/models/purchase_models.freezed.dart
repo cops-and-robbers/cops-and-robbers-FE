@@ -562,7 +562,7 @@ as List<PurchaseProductModel>,
 /// @nodoc
 mixin _$PurchaseProductModel {
 
- String get productId;
+ String get productId; int? get count;
 /// Create a copy of PurchaseProductModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -576,20 +576,20 @@ $PurchaseProductModelCopyWith<PurchaseProductModel> get copyWith => _$PurchasePr
 @override
 bool operator ==(Object other) {
   final _this = this as PurchaseProductModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PurchaseProductModel&&(identical(other.productId, _this.productId) || other.productId == _this.productId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PurchaseProductModel&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PurchaseProductModel;
-  return Object.hash(runtimeType,_this.productId);
+  return Object.hash(runtimeType,_this.productId,_this.count);
 }
 
 @override
 String toString() {
   final _this = this as PurchaseProductModel;
-  return 'PurchaseProductModel(productId: ${_this.productId})';
+  return 'PurchaseProductModel(productId: ${_this.productId}, count: ${_this.count})';
 }
 
 
@@ -600,7 +600,7 @@ abstract mixin class $PurchaseProductModelCopyWith<$Res>  {
   factory $PurchaseProductModelCopyWith(PurchaseProductModel value, $Res Function(PurchaseProductModel) _then) = _$PurchaseProductModelCopyWithImpl;
 @useResult
 $Res call({
- String productId
+ String productId, int? count
 });
 
 
@@ -617,10 +617,11 @@ class _$PurchaseProductModelCopyWithImpl<$Res>
 
 /// Create a copy of PurchaseProductModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? productId = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? productId = null,Object? count = freezed,}) {
   return _then(PurchaseProductModel(
 productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
-as String,
+as String,count: freezed == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -705,10 +706,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String productId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String productId,  int? count)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PurchaseProductModel() when $default != null:
-return $default(_that.productId);case _:
+return $default(_that.productId,_that.count);case _:
   return orElse();
 
 }
@@ -726,10 +727,10 @@ return $default(_that.productId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String productId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String productId,  int? count)  $default,) {final _that = this;
 switch (_that) {
 case _PurchaseProductModel():
-return $default(_that.productId);case _:
+return $default(_that.productId,_that.count);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -746,10 +747,10 @@ return $default(_that.productId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String productId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String productId,  int? count)?  $default,) {final _that = this;
 switch (_that) {
 case _PurchaseProductModel() when $default != null:
-return $default(_that.productId);case _:
+return $default(_that.productId,_that.count);case _:
   return null;
 
 }
@@ -761,10 +762,11 @@ return $default(_that.productId);case _:
 @JsonSerializable()
 
 class _PurchaseProductModel implements PurchaseProductModel {
-  const _PurchaseProductModel({required this.productId});
+  const _PurchaseProductModel({required this.productId, this.count});
   factory _PurchaseProductModel.fromJson(Map<String, dynamic> json) => _$PurchaseProductModelFromJson(json);
 
 @override final  String productId;
+@override final  int? count;
 
 /// Create a copy of PurchaseProductModel
 /// with the given fields replaced by the non-null parameter values.
@@ -779,18 +781,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PurchaseProductModel&&(identical(other.productId, productId) || other.productId == productId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PurchaseProductModel&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,productId);
+    return Object.hash(runtimeType,productId,count);
 }
 
 @override
 String toString() {
-    return 'PurchaseProductModel(productId: $productId)';
+    return 'PurchaseProductModel(productId: $productId, count: $count)';
 }
 
 
@@ -801,7 +803,7 @@ abstract mixin class _$PurchaseProductModelCopyWith<$Res> implements $PurchasePr
   factory _$PurchaseProductModelCopyWith(_PurchaseProductModel value, $Res Function(_PurchaseProductModel) _then) = __$PurchaseProductModelCopyWithImpl;
 @override @useResult
 $Res call({
- String productId
+ String productId, int? count
 });
 
 
@@ -818,10 +820,281 @@ class __$PurchaseProductModelCopyWithImpl<$Res>
 
 /// Create a copy of PurchaseProductModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? productId = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? productId = null,Object? count = freezed,}) {
   return _then(_PurchaseProductModel(
 productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
-as String,
+as String,count: freezed == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$TicketCountResponseModel {
+
+ int get count;
+/// Create a copy of TicketCountResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TicketCountResponseModelCopyWith<TicketCountResponseModel> get copyWith => _$TicketCountResponseModelCopyWithImpl<TicketCountResponseModel>(this as TicketCountResponseModel, _$identity);
+
+  /// Serializes this TicketCountResponseModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as TicketCountResponseModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TicketCountResponseModel&&(identical(other.count, _this.count) || other.count == _this.count));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as TicketCountResponseModel;
+  return Object.hash(runtimeType,_this.count);
+}
+
+@override
+String toString() {
+  final _this = this as TicketCountResponseModel;
+  return 'TicketCountResponseModel(count: ${_this.count})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TicketCountResponseModelCopyWith<$Res>  {
+  factory $TicketCountResponseModelCopyWith(TicketCountResponseModel value, $Res Function(TicketCountResponseModel) _then) = _$TicketCountResponseModelCopyWithImpl;
+@useResult
+$Res call({
+ int count
+});
+
+
+
+
+}
+/// @nodoc
+class _$TicketCountResponseModelCopyWithImpl<$Res>
+    implements $TicketCountResponseModelCopyWith<$Res> {
+  _$TicketCountResponseModelCopyWithImpl(this._self, this._then);
+
+  final TicketCountResponseModel _self;
+  final $Res Function(TicketCountResponseModel) _then;
+
+/// Create a copy of TicketCountResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? count = null,}) {
+  return _then(TicketCountResponseModel(
+count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [TicketCountResponseModel].
+extension TicketCountResponseModelPatterns on TicketCountResponseModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TicketCountResponseModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TicketCountResponseModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TicketCountResponseModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _TicketCountResponseModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TicketCountResponseModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TicketCountResponseModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int count)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TicketCountResponseModel() when $default != null:
+return $default(_that.count);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int count)  $default,) {final _that = this;
+switch (_that) {
+case _TicketCountResponseModel():
+return $default(_that.count);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int count)?  $default,) {final _that = this;
+switch (_that) {
+case _TicketCountResponseModel() when $default != null:
+return $default(_that.count);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _TicketCountResponseModel implements TicketCountResponseModel {
+  const _TicketCountResponseModel({required this.count});
+  factory _TicketCountResponseModel.fromJson(Map<String, dynamic> json) => _$TicketCountResponseModelFromJson(json);
+
+@override final  int count;
+
+/// Create a copy of TicketCountResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TicketCountResponseModelCopyWith<_TicketCountResponseModel> get copyWith => __$TicketCountResponseModelCopyWithImpl<_TicketCountResponseModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TicketCountResponseModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TicketCountResponseModel&&(identical(other.count, count) || other.count == count));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,count);
+}
+
+@override
+String toString() {
+    return 'TicketCountResponseModel(count: $count)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$TicketCountResponseModelCopyWith<$Res> implements $TicketCountResponseModelCopyWith<$Res> {
+  factory _$TicketCountResponseModelCopyWith(_TicketCountResponseModel value, $Res Function(_TicketCountResponseModel) _then) = __$TicketCountResponseModelCopyWithImpl;
+@override @useResult
+$Res call({
+ int count
+});
+
+
+
+
+}
+/// @nodoc
+class __$TicketCountResponseModelCopyWithImpl<$Res>
+    implements _$TicketCountResponseModelCopyWith<$Res> {
+  __$TicketCountResponseModelCopyWithImpl(this._self, this._then);
+
+  final _TicketCountResponseModel _self;
+  final $Res Function(_TicketCountResponseModel) _then;
+
+/// Create a copy of TicketCountResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? count = null,}) {
+  return _then(_TicketCountResponseModel(
+count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

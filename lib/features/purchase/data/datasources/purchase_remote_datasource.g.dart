@@ -75,6 +75,33 @@ class _PurchaseRemoteDataSource implements PurchaseRemoteDataSource {
   }
 
   @override
+  Future<TicketCountResponseModel> getTicketCount() async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<TicketCountResponseModel>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/purchases/tickets',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late TicketCountResponseModel _value;
+    try {
+      _value = TicketCountResponseModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<PurchaseVerificationResponseModel> verifyApplePurchase(
     ApplePurchaseRequestModel request,
   ) async {

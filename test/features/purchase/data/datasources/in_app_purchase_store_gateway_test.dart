@@ -31,6 +31,9 @@ class _FakeInAppPurchase implements InAppPurchase {
 final _credits10 = StoreProduct(
   id: 'credits_10',
   price: r'$1.99',
+  rawPrice: 1.99,
+  currencyCode: 'USD',
+  currencySymbol: r'$',
   raw: ProductDetails(
     id: 'credits_10',
     title: '10 credits',

@@ -212,3 +212,94 @@ final class PurchaseCoordinatorProvider
 
 String _$purchaseCoordinatorHash() =>
     r'0c0e34d1d709ca7b91b879e911f21fdb0b537385';
+
+/// 상점에 놓을 티켓 팩 (적은 장수부터)
+///
+/// 장수는 서버가, 가격은 스토어가 정한다. 스토어가 돌려주지 않은 상품은
+/// 살 수 없으므로 뺀다.
+
+@ProviderFor(ticketPacks)
+final ticketPacksProvider = TicketPacksProvider._();
+
+/// 상점에 놓을 티켓 팩 (적은 장수부터)
+///
+/// 장수는 서버가, 가격은 스토어가 정한다. 스토어가 돌려주지 않은 상품은
+/// 살 수 없으므로 뺀다.
+
+final class TicketPacksProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<TicketPack>>,
+          List<TicketPack>,
+          FutureOr<List<TicketPack>>
+        >
+    with $FutureModifier<List<TicketPack>>, $FutureProvider<List<TicketPack>> {
+  /// 상점에 놓을 티켓 팩 (적은 장수부터)
+  ///
+  /// 장수는 서버가, 가격은 스토어가 정한다. 스토어가 돌려주지 않은 상품은
+  /// 살 수 없으므로 뺀다.
+  TicketPacksProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'ticketPacksProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$ticketPacksHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<TicketPack>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<TicketPack>> create(Ref ref) {
+    return ticketPacks(ref);
+  }
+}
+
+String _$ticketPacksHash() => r'cb111cfca137e8d4ee67d75c85c5f95396aa11f8';
+
+/// 남은 티켓 장수. 서버 값만 쓰고 앱에서 더하거나 빼지 않는다
+
+@ProviderFor(ticketCount)
+final ticketCountProvider = TicketCountProvider._();
+
+/// 남은 티켓 장수. 서버 값만 쓰고 앱에서 더하거나 빼지 않는다
+
+final class TicketCountProvider
+    extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
+    with $FutureModifier<int>, $FutureProvider<int> {
+  /// 남은 티켓 장수. 서버 값만 쓰고 앱에서 더하거나 빼지 않는다
+  TicketCountProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'ticketCountProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$ticketCountHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<int> create(Ref ref) {
+    return ticketCount(ref);
+  }
+}
+
+String _$ticketCountHash() => r'bce1d1b735bd3e9584e9698c4cd2a263daf4c891';

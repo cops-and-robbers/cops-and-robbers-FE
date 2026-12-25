@@ -52,7 +52,10 @@ class _FakePurchaseRepository implements PurchaseRepository {
   Future<String> getAccountToken() => throw UnimplementedError();
 
   @override
-  Future<List<String>> getProductIds() => throw UnimplementedError();
+  Future<Map<String, int>> getTicketProducts() => throw UnimplementedError();
+
+  @override
+  Future<int> getTicketCount() => throw UnimplementedError();
 }
 
 /// 스토어 자리. 마무리된 거래를 [finished]에 쌓는다.

@@ -219,6 +219,9 @@ class ApiEndpoints {
   /// 서버가 파는 상품 목록
   static const String purchaseProducts = '/api/purchases/products';
 
+  /// 내 남은 티켓 장수
+  static const String purchaseTickets = '/api/purchases/tickets';
+
   /// App Store 구매 확인
   static const String purchaseApple = '/api/purchases/apple';
 

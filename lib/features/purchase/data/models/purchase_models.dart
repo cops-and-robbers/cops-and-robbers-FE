@@ -4,8 +4,8 @@ part 'purchase_models.freezed.dart';
 part 'purchase_models.g.dart';
 
 // 서버 API는 아직 없다. 아래 모양은 앱이 제안한 안이다 (#768).
-// 무엇을 팔지와 상관없는 필드만 둔다. 잔액이나 크레딧 수 같은 값은
-// 응답에 있어도 읽지 않는다.
+// 구매 확인 응답에 잔액이 섞여 와도 읽지 않는다. 남은 장수는
+// `GET /api/purchases/tickets`로만 받는다.
 
 /// `GET /api/purchases/account-token` 응답
 @freezed
@@ -29,13 +29,27 @@ abstract class PurchaseProductsResponseModel
       _$PurchaseProductsResponseModelFromJson(json);
 }
 
+/// [count]는 이 상품을 사면 받는 티켓 장수다 (앱이 추가로 제안한 필드 #786).
+/// 상품 ID에서 장수를 읽어 내면 서버 상품표와 어긋날 수 있어 따로 받는다.
 @freezed
 abstract class PurchaseProductModel with _$PurchaseProductModel {
-  const factory PurchaseProductModel({required String productId}) =
+  const factory PurchaseProductModel({required String productId, int? count}) =
       _PurchaseProductModel;
 
   factory PurchaseProductModel.fromJson(Map<String, dynamic> json) =>
       _$PurchaseProductModelFromJson(json);
+}
+
+/// `GET /api/purchases/tickets` 응답
+///
+/// 쓴 티켓이 환불되면 [count]가 음수일 수 있다.
+@freezed
+abstract class TicketCountResponseModel with _$TicketCountResponseModel {
+  const factory TicketCountResponseModel({required int count}) =
+      _TicketCountResponseModel;
+
+  factory TicketCountResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$TicketCountResponseModelFromJson(json);
 }
 
 /// `POST /api/purchases/apple` 요청 본문
