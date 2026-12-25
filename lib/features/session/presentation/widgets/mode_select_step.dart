@@ -48,6 +48,20 @@ class _ModeSelectStepState extends State<ModeSelectStep> {
     viewportFraction: .69,
   );
 
+  // 임시 저장 복원은 첫 화면이 그려진 뒤에 도착한다 — 고른 모드의 카드를 따라 가운데로 옮긴다
+  @override
+  void didUpdateWidget(ModeSelectStep oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selected == widget.selected) return;
+    final index = _modes.indexOf(widget.selected);
+    if (index < 0 || index == _page) return;
+    _page = index;
+    // 바로 옮기면 onPageChanged가 빌드 중에 부모를 다시 그리게 한다
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _controller.jumpToPage(index);
+    });
+  }
+
   @override
   void dispose() {
     _controller.dispose();
