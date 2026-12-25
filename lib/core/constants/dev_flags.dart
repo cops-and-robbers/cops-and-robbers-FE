@@ -9,3 +9,10 @@ import 'package:flutter/foundation.dart';
 /// 배포 파이프라인 사고 방지를 위해 빌드 타입에서부터 차단한다.)
 const bool kEventGameDevOverride =
     kDebugMode && bool.fromEnvironment('EVENT_GAME_DEV');
+
+/// 티켓 상점 입구를 미리 열어 화면을 확인한다 (#786).
+/// 사용: `flutter run --dart-define=TICKET_SHOP_DEV=true`
+/// 구매 스트림과 서버 확인을 붙이기 전에는 릴리스에서 절대 열리면 안 된다.
+/// 결제를 연결할 때 이 플래그를 지우고 원격 판매 스위치로 바꾼다.
+const bool kTicketShopDevOverride =
+    kDebugMode && bool.fromEnvironment('TICKET_SHOP_DEV');

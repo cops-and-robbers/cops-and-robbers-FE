@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/constants/app_colors.dart';
 import '../core/constants/app_icons.dart';
+import '../core/constants/dev_flags.dart';
 import '../core/constants/game_mode.dart';
 import '../core/constants/legal_doc.dart';
 import '../core/constants/game_team.dart';
@@ -62,6 +63,7 @@ import '../features/session/presentation/pages/game_settings_edit_page.dart';
 import '../features/session/data/models/game_settings_response.dart';
 import '../features/game/presentation/pages/game_page.dart';
 import '../features/notice/presentation/pages/notices_page.dart';
+import '../features/purchase/presentation/pages/ticket_shop_page.dart';
 import '../features/report/domain/report_target.dart';
 import '../features/report/presentation/pages/report_category_page.dart';
 import '../features/report/presentation/pages/report_reason_page.dart';
@@ -422,6 +424,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                       isForward: true,
                     ),
                   ),
+
+                  // 결제를 연결하기 전에는 딥링크로도 들어올 수 없게 등록하지 않는다
+                  if (kTicketShopDevOverride)
+                    GoRoute(
+                      path: 'tickets',
+                      parentNavigatorKey: rootNavigatorKey,
+                      pageBuilder: (context, state) => buildDirectionalSlide(
+                        key: state.pageKey,
+                        child: TicketShopPage(
+                          isDarkMode: false,
+                          onBack: context.pop,
+                          onBuy: (_) {}, // 구매 스트림을 붙인 뒤 연결한다 (#785)
+                        ),
+                        isForward: true,
+                      ),
+                    ),
 
                   // ======================================================
                   // Session Creation Flow (Single PageView Page) - NEW
