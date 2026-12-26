@@ -13,6 +13,7 @@ part 'purchase_remote_datasource.g.dart';
 /// **엔드포인트** (모두 JWT 필요):
 /// - `GET /api/purchases/account-token` - 결제용 UUID
 /// - `GET /api/purchases/products` - 판매 상품 목록
+/// - `GET /api/purchases/tickets` - 남은 티켓 장수
 /// - `POST /api/purchases/apple` - App Store 구매 확인
 /// - `POST /api/purchases/google` - Google Play 구매 확인
 @RestApi()
@@ -24,6 +25,9 @@ abstract class PurchaseRemoteDataSource {
 
   @GET(ApiEndpoints.purchaseProducts)
   Future<PurchaseProductsResponseModel> getProducts();
+
+  @GET(ApiEndpoints.purchaseTickets)
+  Future<TicketCountResponseModel> getTicketCount();
 
   @POST(ApiEndpoints.purchaseApple)
   Future<PurchaseVerificationResponseModel> verifyApplePurchase(

@@ -18,11 +18,17 @@ class PurchaseRepositoryImpl implements PurchaseRepository {
       _call(() async => (await _dataSource.getAccountToken()).accountToken);
 
   @override
-  Future<List<String>> getProductIds() => _call(
-    () async => (await _dataSource.getProducts()).products
-        .map((p) => p.productId)
-        .toList(),
+  Future<Map<String, int>> getTicketProducts() => _call(
+    () async => {
+      // 몇 장인지 모르는 상품은 화면에 팔 수 없다
+      for (final p in (await _dataSource.getProducts()).products)
+        if (p.count case final count? when count > 0) p.productId: count,
+    },
   );
+
+  @override
+  Future<int> getTicketCount() =>
+      _call(() async => (await _dataSource.getTicketCount()).count);
 
   @override
   Future<PurchaseVerification> verifyApplePurchase({

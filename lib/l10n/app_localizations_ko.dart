@@ -3595,4 +3595,61 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get radioPttLabel => '무전';
+
+  @override
+  String get ticketShopTitle => '티켓';
+
+  @override
+  String ticketShopBalance(int count) {
+    return '남은 티켓 $count장';
+  }
+
+  @override
+  String get ticketShopAsk => '몇 판 놀까요?';
+
+  @override
+  String ticketShopGames(int count) {
+    return '$count판 더 놀 수 있어요';
+  }
+
+  @override
+  String ticketPackName(int count) {
+    return '티켓 $count장';
+  }
+
+  @override
+  String ticketPackUnitPrice(String price) {
+    return '1장당 $price';
+  }
+
+  @override
+  String ticketPackSavePercent(int percent) {
+    return '$percent% 절약';
+  }
+
+  @override
+  String ticketPackStepUp(String price, int count) {
+    return '+$price에 $count장 더';
+  }
+
+  @override
+  String ticketShopSaved(String price) {
+    return '$price 절약';
+  }
+
+  @override
+  String ticketShopSingles(int count) {
+    return '1장씩 $count번';
+  }
+
+  @override
+  String get ticketShopPickPack => '팩을 골라 주세요';
+
+  @override
+  String ticketShopBuy(int count) {
+    return '$count장 받기';
+  }
+
+  @override
+  String get ticketShopLoadFailed => '티켓을 불러오지 못했어요';
 }

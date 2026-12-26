@@ -20,6 +20,7 @@ class EmptyState extends StatelessWidget {
     this.iconWidth = 80,
     this.actionText,
     this.onAction,
+    this.isDarkMode = false,
   });
 
   final String message;
@@ -31,6 +32,9 @@ class EmptyState extends StatelessWidget {
   /// 버튼 라벨. [onAction]이 없으면 무시한다 — 눌리지 않는 버튼을 그리지 않는다.
   final String? actionText;
   final VoidCallback? onAction;
+
+  /// 도둑 팀 화면이면 true
+  final bool isDarkMode;
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +52,18 @@ class EmptyState extends StatelessWidget {
             message,
             textAlign: TextAlign.center,
             style: AppTextStyles.paragraph_14.copyWith(
-              color: AppColors.black600,
+              color: isDarkMode ? AppColors.black400 : AppColors.black600,
             ),
           ),
           if (label != null && action != null) ...[
             SizedBox(height: AppSpacing.vertical16),
-            AppButton(width: double.infinity, text: label, onPressed: action),
+            AppButton(
+              width: double.infinity,
+              text: label,
+              onPressed: action,
+              backgroundColor: isDarkMode ? AppColors.green : null,
+              foregroundColor: isDarkMode ? AppColors.black : null,
+            ),
           ],
         ],
       ),

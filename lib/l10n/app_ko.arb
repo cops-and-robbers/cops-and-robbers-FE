@@ -3776,5 +3776,105 @@
   "@startAlarmTapeBottomZombie": {
     "description": "좀비 모드 — 좀비로 뽑힌 사람의 역할 공개 — 경보 장면 아래쪽 경고 띠에 반복되는 문구 (초안)"
   },
-  "radioPttLabel": "무전"
+  "radioPttLabel": "무전",
+  "ticketShopTitle": "티켓",
+  "@ticketShopTitle": {
+    "description": "티켓 상점 화면 제목"
+  },
+  "ticketShopBalance": "남은 티켓 {count}장",
+  "@ticketShopBalance": {
+    "description": "티켓 상점 — 남은 티켓 장수",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketShopAsk": "몇 판 놀까요?",
+  "@ticketShopAsk": {
+    "description": "티켓 상점 — 아직 팩을 고르지 않았을 때 캐릭터 아래 문구"
+  },
+  "ticketShopGames": "{count}판 더 놀 수 있어요",
+  "@ticketShopGames": {
+    "description": "티켓 상점 — 고른 팩으로 더 할 수 있는 판 수. 아낀 돈이 없는 팩에만 나온다",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketPackName": "티켓 {count}장",
+  "@ticketPackName": {
+    "description": "티켓 팩 이름",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketPackUnitPrice": "1장당 {price}",
+  "@ticketPackUnitPrice": {
+    "description": "티켓 팩 — 한 장 값",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketPackSavePercent": "{percent}% 절약",
+  "@ticketPackSavePercent": {
+    "description": "티켓 팩 — 낱장으로 살 때 대비 절약률",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketPackStepUp": "+{price}에 {count}장 더",
+  "@ticketPackStepUp": {
+    "description": "가장 큰 티켓 팩 — 지금 고른 팩에서 더 내는 돈과 더 받는 장수",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketShopSaved": "{price} 절약",
+  "@ticketShopSaved": {
+    "description": "티켓 상점 — 고른 팩으로 아낀 돈. 화면에서 가장 큰 문구",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketShopSingles": "1장씩 {count}번",
+  "@ticketShopSingles": {
+    "description": "티켓 상점 막대 비교 — 낱장으로 같은 장수를 살 때",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketShopPickPack": "팩을 골라 주세요",
+  "@ticketShopPickPack": {
+    "description": "티켓 상점 — 팩을 고르기 전 비활성 버튼"
+  },
+  "ticketShopBuy": "{count}장 받기",
+  "@ticketShopBuy": {
+    "description": "티켓 상점 — 구매 버튼",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketShopLoadFailed": "티켓을 불러오지 못했어요",
+  "@ticketShopLoadFailed": {
+    "description": "티켓 상점 — 상품을 불러오지 못했을 때"
+  }
 }

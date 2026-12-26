@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 class _FakePurchaseRemoteDataSource implements PurchaseRemoteDataSource {
   Map<String, dynamic>? accountTokenResponse;
   Map<String, dynamic>? productsResponse;
+  Map<String, dynamic>? ticketCountResponse;
   Map<String, dynamic>? verifyResponse;
   Object? errorToThrow;
 
@@ -27,6 +28,12 @@ class _FakePurchaseRemoteDataSource implements PurchaseRemoteDataSource {
   Future<PurchaseProductsResponseModel> getProducts() async {
     if (errorToThrow != null) throw errorToThrow!;
     return PurchaseProductsResponseModel.fromJson(productsResponse!);
+  }
+
+  @override
+  Future<TicketCountResponseModel> getTicketCount() async {
+    if (errorToThrow != null) throw errorToThrow!;
+    return TicketCountResponseModel.fromJson(ticketCountResponse!);
   }
 
   @override
@@ -153,16 +160,31 @@ void main() {
   });
 
   group('상품과 결제용 토큰', () {
-    test('getProductIds_returns_ids_in_server_order', () async {
-      fake.productsResponse = {
-        'products': [
-          {'productId': 'credits_3', 'credits': 3},
-          {'productId': 'credits_10', 'credits': 10},
-        ],
-      };
+    // 서버가 장수 없이 상품만 먼저 등록한 경우. 몇 장인지 모르는 상품은 팔 수 없다
+    test(
+      'getTicketProducts_skips_product_when_ticket_count_is_missing',
+      () async {
+        fake.productsResponse = {
+          'products': [
+            {'productId': 'ticket_1', 'count': 1},
+            {'productId': 'ticket_5', 'count': 5},
+            {'productId': 'ticket_10'},
+          ],
+        };
 
-      expect(await repo.getProductIds(), ['credits_3', 'credits_10']);
-    });
+        expect(await repo.getTicketProducts(), {'ticket_1': 1, 'ticket_5': 5});
+      },
+    );
+
+    // 산 티켓을 쓴 뒤 환불받아 장수가 모자란 방장
+    test(
+      'getTicketCount_returns_negative_when_used_ticket_was_refunded',
+      () async {
+        fake.ticketCountResponse = {'count': -1};
+
+        expect(await repo.getTicketCount(), -1);
+      },
+    );
 
     test('getAccountToken_returns_token_when_server_responds', () async {
       fake.accountTokenResponse = {

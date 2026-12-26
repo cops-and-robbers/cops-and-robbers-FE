@@ -38,8 +38,22 @@ class StoreProduct {
   /// 스토어가 준 현지 통화 표시 가격 (예: "₩1,500")
   final String price;
 
+  /// 계산용 숫자 가격 (₩1,000이면 1000)
+  final double rawPrice;
+
+  /// 통화 코드와 기호. 앱이 계산한 금액을 [price]와 같은 통화로 적을 때 쓴다
+  final String currencyCode;
+  final String currencySymbol;
+
   /// 게이트웨이 구현만 쓰는 원본
   final Object? raw;
 
-  const StoreProduct({required this.id, required this.price, this.raw});
+  const StoreProduct({
+    required this.id,
+    required this.price,
+    required this.rawPrice,
+    required this.currencyCode,
+    required this.currencySymbol,
+    this.raw,
+  });
 }

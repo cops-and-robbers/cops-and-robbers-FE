@@ -39,7 +39,16 @@ class InAppPurchaseStoreGateway implements StoreGateway {
       );
     }
     return response.productDetails
-        .map((p) => StoreProduct(id: p.id, price: p.price, raw: p))
+        .map(
+          (p) => StoreProduct(
+            id: p.id,
+            price: p.price,
+            rawPrice: p.rawPrice,
+            currencyCode: p.currencyCode,
+            currencySymbol: p.currencySymbol,
+            raw: p,
+          ),
+        )
         .toList();
   }
 

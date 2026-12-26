@@ -46,6 +46,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../router/current_branch_index_provider.dart';
 import '../../../../router/route_paths.dart';
 import '../../../notice/presentation/providers/notice_provider.dart';
+import '../../../purchase/presentation/providers/purchase_provider.dart';
+import '../../../purchase/presentation/widgets/home_ticket_button.dart';
 import '../game_creation_entry.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../game/presentation/widgets/qr_scanner_page.dart';
@@ -651,6 +653,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     ref.listen(currentBranchIndexProvider, (previous, next) {
       if (previous == next || next != RoutePaths.homeBranchIndex) return;
       ref.invalidate(hasNewNoticeProvider);
+      ref.invalidate(ticketCountProvider);
     });
     ref.listen(lifecycleStateProvider, (previous, next) {
       if (next.value != AppLifecycleState.resumed) return;
@@ -659,6 +662,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         return;
       }
       ref.invalidate(hasNewNoticeProvider);
+      ref.invalidate(ticketCountProvider);
     });
 
     return Scaffold(
@@ -675,6 +679,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           height: locale.languageCode == 'en' ? 36.h : AppSpacing.vertical18,
         ),
         actions: [
+          if (kTicketShopDevOverride) const HomeTicketButton(),
           // 다색 SVG라 iconColor를 주지 않는다(원본 색 유지).
           // 배지만 Consumer로 감싼다 — 홈 build 전체가 공지 조회마다 다시 그려지지 않게.
           Consumer(

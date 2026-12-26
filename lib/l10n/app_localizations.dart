@@ -6693,6 +6693,84 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'무전'**
   String get radioPttLabel;
+
+  /// 티켓 상점 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'티켓'**
+  String get ticketShopTitle;
+
+  /// 티켓 상점 — 남은 티켓 장수
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 티켓 {count}장'**
+  String ticketShopBalance(int count);
+
+  /// 티켓 상점 — 아직 팩을 고르지 않았을 때 캐릭터 아래 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'몇 판 놀까요?'**
+  String get ticketShopAsk;
+
+  /// 티켓 상점 — 고른 팩으로 더 할 수 있는 판 수. 아낀 돈이 없는 팩에만 나온다
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}판 더 놀 수 있어요'**
+  String ticketShopGames(int count);
+
+  /// 티켓 팩 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'티켓 {count}장'**
+  String ticketPackName(int count);
+
+  /// 티켓 팩 — 한 장 값
+  ///
+  /// In ko, this message translates to:
+  /// **'1장당 {price}'**
+  String ticketPackUnitPrice(String price);
+
+  /// 티켓 팩 — 낱장으로 살 때 대비 절약률
+  ///
+  /// In ko, this message translates to:
+  /// **'{percent}% 절약'**
+  String ticketPackSavePercent(int percent);
+
+  /// 가장 큰 티켓 팩 — 지금 고른 팩에서 더 내는 돈과 더 받는 장수
+  ///
+  /// In ko, this message translates to:
+  /// **'+{price}에 {count}장 더'**
+  String ticketPackStepUp(String price, int count);
+
+  /// 티켓 상점 — 고른 팩으로 아낀 돈. 화면에서 가장 큰 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'{price} 절약'**
+  String ticketShopSaved(String price);
+
+  /// 티켓 상점 막대 비교 — 낱장으로 같은 장수를 살 때
+  ///
+  /// In ko, this message translates to:
+  /// **'1장씩 {count}번'**
+  String ticketShopSingles(int count);
+
+  /// 티켓 상점 — 팩을 고르기 전 비활성 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'팩을 골라 주세요'**
+  String get ticketShopPickPack;
+
+  /// 티켓 상점 — 구매 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}장 받기'**
+  String ticketShopBuy(int count);
+
+  /// 티켓 상점 — 상품을 불러오지 못했을 때
+  ///
+  /// In ko, this message translates to:
+  /// **'티켓을 불러오지 못했어요'**
+  String get ticketShopLoadFailed;
 }
 
 class _AppLocalizationsDelegate

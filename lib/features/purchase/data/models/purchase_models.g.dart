@@ -32,11 +32,25 @@ Map<String, dynamic> _$PurchaseProductsResponseModelToJson(
 
 _PurchaseProductModel _$PurchaseProductModelFromJson(
   Map<String, dynamic> json,
-) => _PurchaseProductModel(productId: json['productId'] as String);
+) => _PurchaseProductModel(
+  productId: json['productId'] as String,
+  count: (json['count'] as num?)?.toInt(),
+);
 
 Map<String, dynamic> _$PurchaseProductModelToJson(
   _PurchaseProductModel instance,
-) => <String, dynamic>{'productId': instance.productId};
+) => <String, dynamic>{
+  'productId': instance.productId,
+  'count': instance.count,
+};
+
+_TicketCountResponseModel _$TicketCountResponseModelFromJson(
+  Map<String, dynamic> json,
+) => _TicketCountResponseModel(count: (json['count'] as num).toInt());
+
+Map<String, dynamic> _$TicketCountResponseModelToJson(
+  _TicketCountResponseModel instance,
+) => <String, dynamic>{'count': instance.count};
 
 _ApplePurchaseRequestModel _$ApplePurchaseRequestModelFromJson(
   Map<String, dynamic> json,
