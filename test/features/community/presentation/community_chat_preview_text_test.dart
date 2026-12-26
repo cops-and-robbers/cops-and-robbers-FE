@@ -19,6 +19,23 @@ void main() {
   final l10n = lookupAppLocalizations(const Locale('ko'));
 
   group('chatPreviewText', () {
+    test('shows_translated_name_when_kicked_member_already_withdrew', () {
+      // 탈퇴한 사람을 방장이 내보낸 기록을 영어 사용자가 목록에서 보는 상황.
+      // 서버는 탈퇴자의 닉네임을 '알수없음'으로 내려준다.
+      expect(
+        chatPreviewText(
+          lookupAppLocalizations(const Locale('en')),
+          _last(
+            const CommunityChatMessageBody.system(
+              CommunityChatSystemEvent.kick,
+            ),
+            nickname: '알수없음',
+          ),
+        ),
+        allOf(contains('Unknown'), isNot(contains('알수없음'))),
+      );
+    });
+
     test('returns_text_when_text_message', () {
       expect(
         chatPreviewText(l10n, _last(const CommunityChatMessageBody.text('안녕'))),

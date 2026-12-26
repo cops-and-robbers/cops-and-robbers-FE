@@ -292,7 +292,7 @@ void main() {
 
       await tester.tap(find.text('경찰과 도둑'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('술래잡기'));
+      await swipeToMode(tester, '술래잡기');
       await tester.pump();
       await tester.tap(find.text('저장'));
       await tester.pumpAndSettle();
@@ -325,7 +325,7 @@ void main() {
 
       await tester.tap(find.text('경찰과 도둑'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('술래잡기'));
+      await swipeToMode(tester, '술래잡기');
       await tester.pump();
       await tester.tap(find.text('저장'));
       await tester.pumpAndSettle();
@@ -364,7 +364,7 @@ void main() {
 
     await tester.tap(find.text('경찰과 도둑'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('술래잡기'));
+    await swipeToMode(tester, '술래잡기');
     await tester.pump();
     await tester.tap(find.byType(PreviousButton));
     await tester.pumpAndSettle();

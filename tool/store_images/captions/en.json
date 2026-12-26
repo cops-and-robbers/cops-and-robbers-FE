@@ -1,0 +1,19 @@
+{
+  "hero": { "line1": "Cops and Robbers,", "line2": "A chase of\ndifferent views", "sub": "Heart-tightening real-time location service\nLet's get started right now!" },
+  "modes": { "pill": "Game Modes", "title": "A new chase every time\n**Pick from three modes**" },
+  "rules": { "pill": "Custom Rules", "title": "**You set your own rules**\nLet's start the chase" },
+  "lobby": { "pill": "Lobby", "title": "**When all the players**\n**come together**\nAnd the tracking starts right away" },
+  "radio": { "pill": "Radio", "title": "**Talk on the radio**\nChase the thief as a team" },
+  "chat": { "pill": "Live Chat", "title": "**In real-time chat**\nShare and track the situation" },
+  "teamchat": { "pill": "Team Chat", "title": "The same game,\n**A different perspective**" },
+  "location": { "pill": "Location Sharing", "title": "At regular intervals\n**The location of the thief**\n**will be revealed**" },
+  "qr": { "pill": "QR Arrest", "title": "Quickly with QR\n**Please arrest the thief**" },
+  "app": {
+    "police": ["CozyBear", "ChubbyRaccoon", "ChaseExpert", "OnPatrol", "PatrolBunny"],
+    "robbers": ["RunawayMouse", "AlleyBoss", "EscapeArtist"],
+    "chat": [{"from": "police:1", "text": "Is everyone ready?"}, {"from": "robber:1", "text": "So excited!!"}, {"from": "police:0", "text": "I'll check the main gate first"}, {"from": "robber:2", "text": "Catch me if you can!"}, {"from": "police:2", "text": "Don't get hurt! Stay safe!"}],
+    "draft": "Not much time left!!",
+    "teamchat": [{"from": "robber:1", "text": "Two cops went to the main gate"}, {"from": "robber:0", "text": "I'm hiding behind the library"}, {"from": "robber:2", "text": "Reveal is coming, let's move"}, {"from": "robber:1", "text": "The back gate is clear!"}],
+    "teamDraft": "Run now!!"
+  }
+}

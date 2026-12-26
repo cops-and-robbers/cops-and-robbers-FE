@@ -58,6 +58,7 @@ flutter test && flutter analyze                                  # 테스트 / �
 | `timer-architecture` | 타이머 로직 |
 | `cicd-guide` | 배포 파이프라인·Secrets |
 | `google-maps-setup` | 지도 API Key 설정 |
+| `store-images` | 스토어 이미지(스크린샷+문구) 다시 만들기 |
 
 **그 외**
 

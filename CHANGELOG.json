@@ -1,11 +1,96 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-21T05:13:24Z",
-    "currentVersion": "4.3.10",
+    "lastUpdated": "2026-12-25T18:43:30Z",
+    "currentVersion": "4.3.20",
     "projectType": "flutter",
-    "totalReleases": 167
+    "totalReleases": 171
   },
   "releases": [
+    {
+      "version": "4.3.20",
+      "project_type": "flutter",
+      "date": "2026-12-25",
+      "pr_number": 800,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **개선**\n  * 게임 모드를 좌우로 넘기는 카드에서 고를 수 있습니다\n  * 카드마다 모드의 분위기를 보여 주는 움직임이 나옵니다\n  * 카드에서 모드별 이기는 조건을 바로 볼 수 있습니다\n\n* **버그 수정**\n  * 영어·일본어에서 잠금 화면 글자가 잘리던 문제를 고쳤습니다\n  * 탈퇴한 사용자 이름이 한국어로 보이던 문제를 고쳤습니다",
+      "parsed_changes": {
+        "개선": {
+          "title": "개선",
+          "items": [
+            "게임 모드를 좌우로 넘기는 카드에서 고를 수 있습니다",
+            "카드마다 모드의 분위기를 보여 주는 움직임이 나옵니다",
+            "카드에서 모드별 이기는 조건을 바로 볼 수 있습니다"
+          ]
+        },
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "영어·일본어에서 잠금 화면 글자가 잘리던 문제를 고쳤습니다",
+            "탈퇴한 사용자 이름이 한국어로 보이던 문제를 고쳤습니다"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
+    {
+      "version": "4.3.16",
+      "project_type": "flutter",
+      "date": "2026-12-23",
+      "pr_number": 783,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **버그 수정**\n  * 아이폰 결과 창에서 기록과 버튼이 사라지던 문제를 고쳤습니다\n  * 안드로이드에서 앱이 켜자마자 꺼지던 문제를 고쳤습니다",
+      "parsed_changes": {
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "아이폰 결과 창에서 기록과 버튼이 사라지던 문제를 고쳤습니다",
+            "안드로이드에서 앱이 켜자마자 꺼지던 문제를 고쳤습니다"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
+    {
+      "version": "4.3.14",
+      "project_type": "flutter",
+      "date": "2026-12-23",
+      "pr_number": 778,
+      "raw_summary": "## Summary by CodeRabbit\n\n* **새 기능**\n  * 게임 시간을 5~60분 범위에서 설정할 수 있습니다. 게임 시간 안내에 현재 설정 가능한 최소·최대 시간이 표시됩니다.\n  * 출동 카운트다운과 역할 배너 표시가 서버 시각에 맞춰집니다.\n\n* **버그 수정**\n  * 게임 시작 시 역할 배너가 표시되기 전 규칙 다이얼로그가 열리지 않도록 조정했습니다.\n  * 임시 저장된 게임 시간이 허용 범위를 벗어나면 범위 안의 값으로 조정됩니다.",
+      "parsed_changes": {
+        "새_기능": {
+          "title": "새 기능",
+          "items": [
+            "게임 시간을 5~60분 범위에서 설정할 수 있습니다. 게임 시간 안내에 현재 설정 가능한 최소·최대 시간이 표시됩니다.",
+            "출동 카운트다운과 역할 배너 표시가 서버 시각에 맞춰집니다."
+          ]
+        },
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "게임 시작 시 역할 배너가 표시되기 전 규칙 다이얼로그가 열리지 않도록 조정했습니다.",
+            "임시 저장된 게임 시간이 허용 범위를 벗어나면 범위 안의 값으로 조정됩니다."
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
+    {
+      "version": "4.3.11",
+      "project_type": "flutter",
+      "date": "2026-12-22",
+      "pr_number": 771,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **기타**\n\n  * Merge pull request #770 from cops-and-robbers/20261222_#769_방_참가_409를_모두_참가_중으로_안내\n  * docs : 방 참가 409 안내 작업 리포트 추가 #769\n  * docs : 방 참가 409 안내 이슈 문서 추가 #769\n  * fix : 방 참가 409를 errorCode로 구분해 안내 #769\n\n> 💡 더 정확한 릴리스 노트를 원한다면 Claude Code에서 `/github` 스킬로 PR 릴리스 노트를 업데이트할 수 있습니다.",
+      "parsed_changes": {
+        "기타": {
+          "title": "기타",
+          "items": [
+            "Merge pull request #770 from cops-and-robbers/20261222_#769_방_참가_409를_모두_참가_중으로_안내",
+            "docs : 방 참가 409 안내 작업 리포트 추가 #769",
+            "docs : 방 참가 409 안내 이슈 문서 추가 #769",
+            "fix : 방 참가 409를 errorCode로 구분해 안내 #769"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "4.3.10",
       "project_type": "flutter",

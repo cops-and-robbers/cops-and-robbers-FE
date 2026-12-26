@@ -35,6 +35,7 @@ import '../../../../core/widgets/dividers/solid_divider.dart';
 import '../../../../core/services/storage/tutorial_prefs.dart';
 import '../../../../core/services/analytics/analytics_service.dart';
 import '../../../../core/services/loading_message_service.dart';
+import '../../../../core/services/server_clock.dart';
 import '../../../../core/services/vibration_service.dart';
 import '../../../../core/widgets/snackbars/app_snackbar.dart';
 import '../../../../core/theme/role_theme_provider.dart';
@@ -346,6 +347,10 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       }
       return;
     }
+
+    // 대기실에 새로 들어갈 때만 지운다 — 복귀 재연결(_reconnectLobbyIfNeeded)은
+    // 그동안 잰 값을 이어 쓴다
+    ServerClock.instance.reset();
 
     // STOMP 연결 시작 (초기 참가자 목록은 connected 이벤트 시 로드)
     await ref

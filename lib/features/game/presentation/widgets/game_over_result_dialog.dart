@@ -596,13 +596,14 @@ class _GameOverCardState extends ConsumerState<_GameOverCard> {
 
     // 거리·폴리라인은 승패와 무관하게 팀 컬러를 쓴다.
     final accent = isRobber ? AppColors.green : AppColors.blue;
+    final cardColor = widget.isDarkMode ? AppColors.black : AppColors.white;
     final distance = formatDistanceParts(record.distanceMeters);
 
     return RepaintBoundary(
       key: _captureKey,
       child: DialogCard(
         margin: EdgeInsets.zero,
-        color: widget.isDarkMode ? AppColors.black : AppColors.white,
+        color: cardColor,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -705,6 +706,7 @@ class _GameOverCardState extends ConsumerState<_GameOverCard> {
                         : record.arrestLocations,
                     lineColor: accent,
                     isDarkMode: widget.isDarkMode,
+                    cardColor: cardColor,
                   ),
                   SizedBox(height: AppSpacing.vertical16),
                   // 통계 3행만 한 단계 더 들여쓴다(카드 16 + 본문 8 + 8).

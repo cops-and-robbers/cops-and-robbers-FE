@@ -24,6 +24,7 @@ Future<void> openModal(
   required Future<GameResultEntity>? result,
   bool isDarkMode = false,
   GameMode gameMode = GameMode.copsAndRobbers,
+  Locale locale = const Locale('ko'),
 }) async {
   tester.view.physicalSize = const Size(375 * 3, 812 * 3);
   tester.view.devicePixelRatio = 3.0;
@@ -32,7 +33,7 @@ Future<void> openModal(
     ScreenUtilInit(
       designSize: const Size(375, 812),
       builder: (context, _) => MaterialApp(
-        locale: const Locale('ko'),
+        locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
@@ -294,6 +295,30 @@ void main() {
 
     expect(find.text('위치 권한이 꺼져 있어요'), findsOneWidget);
     expect(find.text('게임 종료!'), findsNothing);
+  });
+
+  testWidgets('translates_the_mvp_name_when_the_mvp_withdrew', (tester) async {
+    // 게임이 끝나기 전에 MVP가 탈퇴해 서버가 '알수없음'으로 내려준 상황
+    await openModal(
+      tester,
+      locale: const Locale('ja'),
+      result: Future.value(
+        const GameResultEntity(
+          winnerTeam: 'POLICE',
+          durationSeconds: 1800,
+          totalArrestCount: 12,
+          remainingRobberCount: 0,
+          policeMvpNickname: '번개경찰',
+          robberMvpNickname: '알수없음',
+        ),
+      ),
+    );
+
+    // 1.4초 흔들림 → 2.7초 첫 공개(진 팀 도둑 MVP)
+    await advance(tester, const Duration(milliseconds: 4000));
+
+    expect(find.text('不明なユーザー'), findsOneWidget);
+    expect(find.text('알수없음'), findsNothing);
   });
 }
 

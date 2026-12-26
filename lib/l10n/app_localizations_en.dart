@@ -1559,8 +1559,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get warnRoundDurationRange =>
-      'Game time must be between 10 and 180 minutes';
+  String warnRoundDurationRange(int min, int max) {
+    return 'Game time must be between $min and $max minutes';
+  }
 
   @override
   String get warnShorterThanRoundDuration =>
@@ -1969,6 +1970,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelNickname => 'Nickname';
 
   @override
+  String get labelUnknownUser => 'Unknown';
+
+  @override
   String get labelMyArrestCount => 'My arrests';
 
   @override
@@ -2060,7 +2064,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get lockScreenLocationReveal => 'Location reveal';
+  String get lockScreenLocationReveal => 'Reveal';
+
+  @override
+  String get lockScreenRobbersLabel => 'Robbers';
+
+  @override
+  String get lockScreenHidersLabel => 'Hiders';
+
+  @override
+  String get lockScreenSurvivorsLabel => 'Survivors';
 
   @override
   String get lockScreenShrink => 'Area shrink';
@@ -3627,6 +3640,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeCardZombieDescription => 'Get caught and you join the Zombies';
+
+  @override
+  String get modeCardWinLabel => 'How to win';
+
+  @override
+  String get modeCardCopsAndRobbersWin =>
+      'Robbers win if one lasts until time runs out';
+
+  @override
+  String get modeCardHideAndSeekWin =>
+      'Hiders win if one lasts until time runs out';
+
+  @override
+  String get modeCardZombieWin =>
+      'Survivors win if one lasts until time runs out';
 
   @override
   String get fieldStartZombieCount => 'Starting zombies';

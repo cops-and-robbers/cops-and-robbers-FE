@@ -12,6 +12,10 @@ enum StartIntroStep { roleBanner, policeWait, robberExplainer }
 /// (game_page `_sendGameStartSystemMessages`)과 같다.
 const startIntroFreshWindow = Duration(seconds: 20);
 
+/// 역할 배너를 띄우는 시점(시작 뒤). 폰마다 게임 화면 준비 시간이 달라,
+/// 이만큼 기다렸다가 함께 띄운다. 더 늦게 준비된 폰은 바로 띄운다.
+const roleBannerLead = Duration(milliseconds: 1500);
+
 /// 경찰 출동 시각. 대기 시간이 없으면(null 포함) 시작 시각과 같다.
 DateTime? policeReleaseAt({
   required DateTime? gameStartTime,

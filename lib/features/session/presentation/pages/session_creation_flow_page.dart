@@ -209,9 +209,14 @@ class _SessionCreationFlowPageState
         _prisonRadiusMeters = draft.jailRadiusInMeters;
         _maxParticipants =
             draft.maxParticipants ?? GameSettingValues.recommendedParticipants;
+        // 예전 앱이 남긴 값이 범위를 벗어날 수 있다. 행사 모달로 들어오면 초안이 남는다
         _roundDurationMinutes =
-            draft.roundDurationMinutes ??
-            GameSettingValues.recommendedRoundDuration;
+            (draft.roundDurationMinutes ??
+                    GameSettingValues.recommendedRoundDuration)
+                .clamp(
+                  GameSettingField.roundDuration.min,
+                  GameSettingField.roundDuration.max,
+                );
         _locationShareMinutes =
             draft.locationShareMinutes ??
             GameSettingValues.recommendedLocationShare;
@@ -257,14 +262,18 @@ class _SessionCreationFlowPageState
     _motion = motion;
   });
 
-  void _onModeSelected(GameMode mode) => setState(() {
-    _gameMode = mode;
-    // 다른 모드에서 참여 인원을 줄였다면 남아 있던 시작 좀비 수를 그 범위로 맞춘다
-    _startZombieCount = GameSettingValues.fitStartZombies(
-      _startZombieCount,
-      participants: _maxParticipants,
-    );
-  });
+  void _onModeSelected(GameMode mode) {
+    // 화면이 바뀌며 빠져나가는 카드가 늦게 알려 오는 선택은 버린다
+    if (_phase != _CreationPhase.mode) return;
+    setState(() {
+      _gameMode = mode;
+      // 다른 모드에서 참여 인원을 줄였다면 남아 있던 시작 좀비 수를 그 범위로 맞춘다
+      _startZombieCount = GameSettingValues.fitStartZombies(
+        _startZombieCount,
+        participants: _maxParticipants,
+      );
+    });
+  }
 
   /// 모드 선택 완료. 처음이면 플레이그라운드로, 확인 화면에서 열었으면 바뀐 모드에
   /// 맞게 감옥을 정리하고 확인으로 돌아간다.

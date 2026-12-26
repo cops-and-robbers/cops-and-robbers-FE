@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:cops_and_robbers/core/constants/game_mode.dart';
 import 'package:cops_and_robbers/core/network/dio_client.dart';
 import 'package:cops_and_robbers/core/widgets/buttons/previous_button.dart';
 import 'package:cops_and_robbers/core/widgets/map/zone_draw_layer.dart';
 import 'package:cops_and_robbers/core/widgets/indicators/step_indicator.dart';
 import 'package:cops_and_robbers/features/session/presentation/pages/session_creation_flow_page.dart';
+import 'package:cops_and_robbers/router/route_paths.dart';
 import 'package:cops_and_robbers/features/session/presentation/providers/game_participant_provider.dart';
 import 'package:cops_and_robbers/features/session/presentation/pages/setup_playground_page.dart';
 import 'package:cops_and_robbers/features/session/presentation/pages/setup_prison_page.dart';
@@ -13,6 +16,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:go_router/go_router.dart';
 // ignore: depend_on_referenced_packages
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,6 +29,7 @@ Future<void> _openFlowAndPickMode(
   String mode = '경찰과 도둑',
   FakeCreateGameServer? server,
   Dio? dio,
+  bool fromEventModal = false,
 }) async {
   final serverDio = dio ?? server?.dio;
   await pumpCreationFlow(
@@ -33,9 +38,17 @@ Future<void> _openFlowAndPickMode(
       if (serverDio != null) dioProvider.overrideWithValue(serverDio),
     ],
   );
-  await tester.tap(find.text('start'));
+  if (fromEventModal) {
+    // 행사 모달 버튼은 경로를 바로 열어 임시 저장이 남는다
+    unawaited(
+      GoRouter.of(tester.element(find.text('start')))
+          .push(RoutePaths.sessionCreationFlow),
+    );
+  } else {
+    await tester.tap(find.text('start'));
+  }
   await tester.pumpAndSettle();
-  await tester.tap(find.text(mode));
+  await swipeToMode(tester, mode);
   await tester.tap(find.text('다음'));
   await tester.pumpAndSettle();
 }
@@ -292,9 +305,14 @@ void main() {
   Future<Map<String, dynamic>> createRoom(
     WidgetTester tester, {
     required bool turnRadioOn,
+    bool fromEventModal = false,
   }) async {
     final server = FakeCreateGameServer();
-    await _openFlowAndPickMode(tester, server: server);
+    await _openFlowAndPickMode(
+      tester,
+      server: server,
+      fromEventModal: fromEventModal,
+    );
     await tester.tap(find.text('완료'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('완료'));
@@ -326,6 +344,61 @@ void main() {
     final settings = await createRoom(tester, turnRadioOn: false);
 
     expect(settings['radioEnabled'], isFalse);
+  });
+
+  // 예전 앱에서 90분 방을 만들다 만 방장이 행사 모달 버튼으로 다시 들어온다.
+  // 이 길은 임시 저장을 지우지 않는다
+  testWidgets('create_request_sends_sixty_minutes_when_old_draft_had_ninety', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'session_creation_draft': '{"roundDurationMinutes": 90}',
+    });
+
+    final settings = await createRoom(
+      tester,
+      turnRadioOn: false,
+      fromEventModal: true,
+    );
+
+    expect(settings['roundDurationMinutes'], 60);
+  });
+
+  // 술래잡기 방을 만들다 만 방장이 행사 모달 버튼으로 다시 들어온다 —
+  // 저장해 둔 모드의 카드가 가운데 와 있어야 고른 것과 보이는 것이 같다
+  testWidgets('mode_screen_shows_the_restored_card_when_draft_had_hide_seek', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'session_creation_draft':
+          '{"gameMode": "${GameMode.hideAndSeek.toJson()}"}',
+    });
+    await pumpCreationFlow(tester);
+    unawaited(
+      GoRouter.of(tester.element(find.text('start')))
+          .push(RoutePaths.sessionCreationFlow),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('술래잡기').hitTestable(), findsOneWidget);
+    expect(find.text('경찰과 도둑').hitTestable(), findsNothing);
+  });
+
+  // 확인 화면에서 모드를 바꾸려다 옆 카드가 넘어오는 도중에 바로 뒤로 간다
+  testWidgets('confirm_keeps_the_old_mode_when_back_is_tapped_mid_slide', (
+    tester,
+  ) async {
+    await _finishBothMaps(tester);
+    await tester.tap(find.text('경찰과 도둑')); // 모드 행
+    await tester.pumpAndSettle();
+    final pager = tester.getRect(find.byType(PageView));
+    await tester.tapAt(Offset(pager.right - 8, pager.center.dy));
+    await tester.pump(const Duration(milliseconds: 40));
+    await _tapBack(tester);
+
+    expect(find.text('최종 설정을 확인해요'), findsOneWidget);
+    expect(find.text('경찰과 도둑'), findsOneWidget);
+    expect(find.text('술래잡기'), findsNothing);
   });
 
   // 핀으로 그린 뒤에야 잠긴 걸 알면 다시 그려야 하니 고르는 순간 알려 준다 (#668)
@@ -494,7 +567,7 @@ void main() {
 
       await tester.tap(find.text('술래잡기')); // 모드 행
       await tester.pumpAndSettle();
-      await tester.tap(find.text('경찰과 도둑'));
+      await swipeToMode(tester, '경찰과 도둑');
       await tester.tap(find.text('다음'));
       await tester.pumpAndSettle();
 
@@ -533,7 +606,7 @@ void main() {
       );
       await tester.tap(find.text('start'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('술래잡기'));
+      await swipeToMode(tester, '술래잡기');
       await tester.tap(find.text('다음'));
       await tester.pumpAndSettle();
       await _drawPolygonPlayground(tester);
@@ -580,7 +653,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('술래잡기')); // 모드 행
       await tester.pumpAndSettle();
-      await tester.tap(find.text('경찰과 도둑'));
+      await swipeToMode(tester, '경찰과 도둑');
       await tester.tap(find.text('다음'));
       await tester.pumpAndSettle();
       await _tapBack(tester); // 감옥을 그리지 않고 닫는다
@@ -588,7 +661,7 @@ void main() {
       expect(find.text('구역 정보를 먼저 설정해주세요'), findsOneWidget);
       await tester.tap(find.text('경찰과 도둑')); // 모드 행
       await tester.pumpAndSettle();
-      await tester.tap(find.text('술래잡기'));
+      await swipeToMode(tester, '술래잡기');
       await tester.tap(find.text('다음'));
       await tester.pumpAndSettle();
 

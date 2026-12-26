@@ -1,4 +1,6 @@
+import 'package:clock/clock.dart';
 import 'package:cops_and_robbers/core/constants/game_mode.dart';
+import 'package:cops_and_robbers/core/services/server_clock.dart';
 import 'package:cops_and_robbers/features/lobby/data/datasources/lobby_stomp_datasource.dart';
 import 'package:cops_and_robbers/features/lobby/data/models/lobby_event_dto.dart';
 import 'package:cops_and_robbers/features/lobby/presentation/providers/lobby_provider.dart';
@@ -112,6 +114,20 @@ Future<({_FakeLobby lobby, ProviderContainer container})> _enter(
 
 void main() {
   setUpAll(loadAppFonts);
+
+  // 지난 판 뒤에 폰 시계를 고친 사람이 새 방에 들어온다
+  testWidgets('clock_offset_is_dropped_when_entering_a_waiting_room', (
+    tester,
+  ) async {
+    addTearDown(ServerClock.instance.reset);
+    ServerClock.instance.observeEvent(
+      clock.now().add(const Duration(seconds: 30)),
+    );
+
+    await _enter(tester, roomMode: GameMode.copsAndRobbers);
+
+    expect(ServerClock.instance.offset, Duration.zero);
+  });
 
   testWidgets('waiting_room_opens_force_update_when_room_mode_is_unknown', (
     tester,

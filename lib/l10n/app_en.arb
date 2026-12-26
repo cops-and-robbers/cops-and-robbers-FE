@@ -528,7 +528,7 @@
       }
     }
   },
-  "warnRoundDurationRange": "Game time must be between 10 and 180 minutes",
+  "warnRoundDurationRange": "Game time must be between {min} and {max} minutes",
   "warnShorterThanRoundDuration": "Set this shorter than the game time",
   "warnPoliceWaitMin": "Cop start time must be at least 1 minute",
   "warnPoliceWaitMinTag": "Seeker start time must be at least 1 minute",
@@ -653,6 +653,7 @@
   "tabResultTeam": "All",
   "tabResultMine": "Mine",
   "labelNickname": "Nickname",
+  "labelUnknownUser": "Unknown",
   "labelMyArrestCount": "My arrests",
   "labelMyArrestCountTag": "My catches",
   "labelTeamArrestShare": "Team arrest share",
@@ -680,7 +681,10 @@
   "lockScreenRemainingRobbers": "Robbers left {alive}/{total}",
   "lockScreenRemainingRobbersTag": "Hiders left {alive}/{total}",
   "lockScreenRevealAt": "Location reveal at {time}",
-  "lockScreenLocationReveal": "Location reveal",
+  "lockScreenLocationReveal": "Reveal",
+  "lockScreenRobbersLabel": "Robbers",
+  "lockScreenHidersLabel": "Hiders",
+  "lockScreenSurvivorsLabel": "Survivors",
   "lockScreenShrink": "Area shrink",
   "lockScreenShrinkAt": "Area shrink at {time}",
   "lockScreenGameOver": "Game over",
@@ -1125,6 +1129,10 @@
   "@modeCardZombieDescription": {
     "description": "좀비 모드 — 모드 선택 카드 설명"
   },
+  "modeCardWinLabel": "How to win",
+  "modeCardCopsAndRobbersWin": "Robbers win if one lasts until time runs out",
+  "modeCardHideAndSeekWin": "Hiders win if one lasts until time runs out",
+  "modeCardZombieWin": "Survivors win if one lasts until time runs out",
   "fieldStartZombieCount": "Starting zombies",
   "@fieldStartZombieCount": {
     "description": "좀비 모드 — 게임 설정 — 시작 좀비 수 라벨"

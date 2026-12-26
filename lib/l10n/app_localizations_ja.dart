@@ -1461,7 +1461,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get warnRoundDurationRange => 'ゲーム時間は10分から180分まで設定できます';
+  String warnRoundDurationRange(int min, int max) {
+    return 'ゲーム時間は$min分から$max分まで設定できます';
+  }
 
   @override
   String get warnShorterThanRoundDuration => 'ゲーム時間より短く設定してください';
@@ -1843,6 +1845,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labelNickname => 'ニックネーム';
 
   @override
+  String get labelUnknownUser => '不明なユーザー';
+
+  @override
   String get labelMyArrestCount => '私の逮捕回数';
 
   @override
@@ -1935,6 +1940,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get lockScreenLocationReveal => '位置公開';
+
+  @override
+  String get lockScreenRobbersLabel => '泥棒';
+
+  @override
+  String get lockScreenHidersLabel => '隠れる人';
+
+  @override
+  String get lockScreenSurvivorsLabel => '生存者';
 
   @override
   String get lockScreenShrink => 'エリア縮小';
@@ -3354,6 +3368,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get modeCardZombieDescription => '捕まるとゾンビになって一緒に追いかけます';
+
+  @override
+  String get modeCardWinLabel => '勝利条件';
+
+  @override
+  String get modeCardCopsAndRobbersWin => '最後まで一人でも残れば泥棒の勝ち';
+
+  @override
+  String get modeCardHideAndSeekWin => '最後まで一人でも残れば隠れる人の勝ち';
+
+  @override
+  String get modeCardZombieWin => '最後まで一人でも残れば生存者の勝ち';
 
   @override
   String get fieldStartZombieCount => '最初のゾンビ数';

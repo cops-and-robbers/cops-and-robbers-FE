@@ -334,3 +334,12 @@ Future<ProviderContainer> pumpCreationFlow(
   );
   return container;
 }
+
+/// 모드 고르기 화면에서 [title] 카드를 가운데로 넘겨 온다 — 옆 카드는 가장자리만 보인다
+Future<void> swipeToMode(WidgetTester tester, String title) async {
+  for (final step in const [-1, -1, 1, 1]) {
+    if (find.text(title).hitTestable().evaluate().isNotEmpty) return;
+    await tester.drag(find.byType(PageView), Offset(step * 260, 0));
+    await tester.pumpAndSettle();
+  }
+}

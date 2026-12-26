@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cops_and_robbers/core/network/dio_client.dart';
+import 'package:cops_and_robbers/core/services/server_clock.dart';
 import 'package:cops_and_robbers/core/storage/secure_token_storage.dart';
 import 'package:cops_and_robbers/features/chat/data/datasources/chat_stomp_datasource.dart';
 import 'package:cops_and_robbers/features/chat/data/models/chat_message_dto.dart';
@@ -106,6 +107,60 @@ void main() {
         );
       },
     );
+  });
+
+  group('서버 시계', () {
+    test('clock_offset_is_measured_from_the_retried_response', () async {
+      ServerClock.instance.reset();
+      addTearDown(ServerClock.instance.reset);
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      dotenv.loadFromString(
+        envString: 'API_BASE_URL=http://127.0.0.1:${server.port}',
+      );
+      // 게임에 다시 들어왔는데 access token이 만료됐고, 폰 시계는 30초 느리다
+      server.listen((request) async {
+        final reissue = request.uri.path == '/api/auth/reissue';
+        final retried =
+            request.headers.value('authorization') == 'Bearer new-access-token';
+        if (retried) {
+          request.response.headers.date = DateTime.now().add(
+            const Duration(seconds: 30),
+          );
+        }
+        request.response
+          ..statusCode = reissue || retried ? 200 : 401
+          ..headers.contentType = ContentType.json
+          ..write(
+            jsonEncode(
+              reissue
+                  ? {
+                      'tokens': {
+                        'accessToken': 'new-access-token',
+                        'refreshToken': 'new-refresh-token',
+                      },
+                    }
+                  : {if (!retried) 'errorCode': 'EXPIRED_ACCESS_TOKEN'},
+            ),
+          );
+        await request.response.close();
+      });
+      final storage = SecureTokenStorage(storage: _FakeSecureStorage());
+      await storage.saveTokens(
+        accessToken: 'expired-access-token',
+        refreshToken: 'valid-refresh-token',
+      );
+      final dio = DioClient.create(
+        tokenStorage: storage,
+        currentLanguageCode: () => 'ko',
+        onForceLogout: ({String? messageKey}) async {},
+        onRequiredTermsNotAgreed: () {},
+      );
+
+      await dio.get<Map<String, dynamic>>('/api/games/1/state');
+
+      expect(ServerClock.instance.offset.inSeconds, greaterThanOrEqualTo(29));
+    });
   });
 
   group('팀 채팅 소켓', () {

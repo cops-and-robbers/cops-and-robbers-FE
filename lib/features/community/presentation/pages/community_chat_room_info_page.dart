@@ -25,6 +25,7 @@ import '../providers/community_chat_room_provider.dart';
 import '../providers/community_chat_rooms_provider.dart';
 import '../providers/community_detail_provider.dart';
 import '../widgets/community_chat_avatar.dart';
+import '../../../../core/i18n/display_nickname.dart';
 
 /// 채팅방 사이드바 — 시안이 전체 화면이라 drawer 대신 push한다
 ///
@@ -181,7 +182,9 @@ class CommunityChatRoomInfoPage extends ConsumerWidget {
   ) async {
     final confirmed = await AppDialog.confirm(
       context: context,
-      title: l10n.dialogKickConfirmTitle(member.nickname),
+      title: l10n.dialogKickConfirmTitle(
+        displayNickname(l10n, member.nickname),
+      ),
       // 게임 로비의 dialogKickConfirmMessage를 재사용하지 않는다 — 그쪽은
       // 재입장에 초대코드가 필요하지만 채팅방은 제한이 없다 (DEC-0043).
       message: l10n.communityChatKickConfirmMessage,
@@ -283,7 +286,7 @@ class _MemberRow extends StatelessWidget {
         // 폭이 모자라면 양보하는 쪽은 닉네임이다 — 칩 둘은 고정 폭이다.
         Expanded(
           child: Text(
-            member.nickname,
+            displayNickname(AppLocalizations.of(context), member.nickname),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.label_16.copyWith(color: AppColors.black),

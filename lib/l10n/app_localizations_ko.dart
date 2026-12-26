@@ -1460,7 +1460,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get warnRoundDurationRange => '게임 시간은 10분부터 180분까지 설정할 수 있어요';
+  String warnRoundDurationRange(int min, int max) {
+    return '게임 시간은 $min분부터 $max분까지 설정할 수 있어요';
+  }
 
   @override
   String get warnShorterThanRoundDuration => '게임 시간보다 짧게 설정해 주세요';
@@ -1844,6 +1846,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labelNickname => '닉네임';
 
   @override
+  String get labelUnknownUser => '알수없음';
+
+  @override
   String get labelMyArrestCount => '내 체포 횟수';
 
   @override
@@ -1936,6 +1941,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get lockScreenLocationReveal => '위치 공개';
+
+  @override
+  String get lockScreenRobbersLabel => '남은 도둑';
+
+  @override
+  String get lockScreenHidersLabel => '남은 도망자';
+
+  @override
+  String get lockScreenSurvivorsLabel => '남은 생존자';
 
   @override
   String get lockScreenShrink => '구역 축소';
@@ -3361,6 +3375,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get modeCardZombieDescription => '잡히면 좀비가 되어 함께 쫓아요';
+
+  @override
+  String get modeCardWinLabel => '이기는 조건';
+
+  @override
+  String get modeCardCopsAndRobbersWin => '끝까지 한 명이라도 남으면 도둑 승리';
+
+  @override
+  String get modeCardHideAndSeekWin => '끝까지 한 명이라도 남으면 도망자 승리';
+
+  @override
+  String get modeCardZombieWin => '끝까지 한 명이라도 남으면 생존자 승리';
 
   @override
   String get fieldStartZombieCount => '시작 좀비 수';

@@ -2759,8 +2759,8 @@ abstract class AppLocalizations {
   /// 방 생성 — 게임 시간 범위 경고
   ///
   /// In ko, this message translates to:
-  /// **'게임 시간은 10분부터 180분까지 설정할 수 있어요'**
-  String get warnRoundDurationRange;
+  /// **'게임 시간은 {min}분부터 {max}분까지 설정할 수 있어요'**
+  String warnRoundDurationRange(int min, int max);
 
   /// 방 생성 — 위치 공유·경찰 시작이 게임 시간 이상일 때 경고
   ///
@@ -3506,6 +3506,12 @@ abstract class AppLocalizations {
   /// **'닉네임'**
   String get labelNickname;
 
+  /// No description provided for @labelUnknownUser.
+  ///
+  /// In ko, this message translates to:
+  /// **'알수없음'**
+  String get labelUnknownUser;
+
   /// 게임 종료 결과 개인 탭 — 경찰 본인이 체포한 횟수. 전체 탭의 팀 합계(labelArrestCount)와 구분
   ///
   /// In ko, this message translates to:
@@ -3673,6 +3679,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'위치 공개'**
   String get lockScreenLocationReveal;
+
+  /// 잠금 화면 카드의 좁은 줄에 쓰는 남은 인원 라벨 (#790)
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 도둑'**
+  String get lockScreenRobbersLabel;
+
+  /// No description provided for @lockScreenHidersLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 도망자'**
+  String get lockScreenHidersLabel;
+
+  /// No description provided for @lockScreenSurvivorsLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 생존자'**
+  String get lockScreenSurvivorsLabel;
 
   /// No description provided for @lockScreenShrink.
   ///
@@ -6294,6 +6318,30 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'잡히면 좀비가 되어 함께 쫓아요'**
   String get modeCardZombieDescription;
+
+  /// 모드 선택 카드 — 이기는 조건 소제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이기는 조건'**
+  String get modeCardWinLabel;
+
+  /// 모드 선택 카드 — 경찰과 도둑 이기는 조건
+  ///
+  /// In ko, this message translates to:
+  /// **'끝까지 한 명이라도 남으면 도둑 승리'**
+  String get modeCardCopsAndRobbersWin;
+
+  /// 모드 선택 카드 — 술래잡기 이기는 조건
+  ///
+  /// In ko, this message translates to:
+  /// **'끝까지 한 명이라도 남으면 도망자 승리'**
+  String get modeCardHideAndSeekWin;
+
+  /// 모드 선택 카드 — 좀비 이기는 조건
+  ///
+  /// In ko, this message translates to:
+  /// **'끝까지 한 명이라도 남으면 생존자 승리'**
+  String get modeCardZombieWin;
 
   /// 좀비 모드 — 게임 설정 — 시작 좀비 수 라벨
   ///

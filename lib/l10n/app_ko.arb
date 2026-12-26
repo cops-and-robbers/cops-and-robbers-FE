@@ -1438,9 +1438,17 @@
       }
     }
   },
-  "warnRoundDurationRange": "게임 시간은 10분부터 180분까지 설정할 수 있어요",
+  "warnRoundDurationRange": "게임 시간은 {min}분부터 {max}분까지 설정할 수 있어요",
   "@warnRoundDurationRange": {
-    "description": "방 생성 — 게임 시간 범위 경고"
+    "description": "방 생성 — 게임 시간 범위 경고",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "warnShorterThanRoundDuration": "게임 시간보다 짧게 설정해 주세요",
   "@warnShorterThanRoundDuration": {
@@ -1945,6 +1953,7 @@
     "description": "게임 종료 결과 — 개인 기록 탭 라벨"
   },
   "labelNickname": "닉네임",
+  "labelUnknownUser": "알수없음",
   "@labelNickname": {
     "description": "게임 종료 결과 개인 탭 — 내 닉네임 행 라벨"
   },
@@ -2088,6 +2097,12 @@
     }
   },
   "lockScreenLocationReveal": "위치 공개",
+  "lockScreenRobbersLabel": "남은 도둑",
+  "@lockScreenRobbersLabel": {
+    "description": "잠금 화면 카드의 좁은 줄에 쓰는 남은 인원 라벨 (#790)"
+  },
+  "lockScreenHidersLabel": "남은 도망자",
+  "lockScreenSurvivorsLabel": "남은 생존자",
   "lockScreenShrink": "구역 축소",
   "lockScreenShrinkAt": "{time} 구역 축소",
   "@lockScreenShrinkAt": {
@@ -3435,6 +3450,22 @@
   "modeCardZombieDescription": "잡히면 좀비가 되어 함께 쫓아요",
   "@modeCardZombieDescription": {
     "description": "좀비 모드 — 모드 선택 카드 설명"
+  },
+  "modeCardWinLabel": "이기는 조건",
+  "@modeCardWinLabel": {
+    "description": "모드 선택 카드 — 이기는 조건 소제목"
+  },
+  "modeCardCopsAndRobbersWin": "끝까지 한 명이라도 남으면 도둑 승리",
+  "@modeCardCopsAndRobbersWin": {
+    "description": "모드 선택 카드 — 경찰과 도둑 이기는 조건"
+  },
+  "modeCardHideAndSeekWin": "끝까지 한 명이라도 남으면 도망자 승리",
+  "@modeCardHideAndSeekWin": {
+    "description": "모드 선택 카드 — 술래잡기 이기는 조건"
+  },
+  "modeCardZombieWin": "끝까지 한 명이라도 남으면 생존자 승리",
+  "@modeCardZombieWin": {
+    "description": "모드 선택 카드 — 좀비 이기는 조건"
   },
   "fieldStartZombieCount": "시작 좀비 수",
   "@fieldStartZombieCount": {
