@@ -679,7 +679,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           height: locale.languageCode == 'en' ? 36.h : AppSpacing.vertical18,
         ),
         actions: [
-          if (kTicketShopDevOverride) const HomeTicketButton(),
+          if (ref.watch(ticketShopEnabledProvider)) const HomeTicketButton(),
           // 다색 SVG라 iconColor를 주지 않는다(원본 색 유지).
           // 배지만 Consumer로 감싼다 — 홈 build 전체가 공지 조회마다 다시 그려지지 않게.
           Consumer(

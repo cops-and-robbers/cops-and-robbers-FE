@@ -20,6 +20,7 @@ class TicketStage extends StatelessWidget {
   const TicketStage({
     super.key,
     required this.pack,
+    required this.isShort,
     required this.saving,
     required this.isBest,
     required this.seconds,
@@ -28,6 +29,9 @@ class TicketStage extends StatelessWidget {
 
   /// 아직 고르지 않았으면 null
   final TicketPack? pack;
+
+  /// 환불로 장수가 마이너스인지. 산 만큼 다 놀 수 없으니 판 수를 말하지 않는다
+  final bool isShort;
   final TicketSaving? saving;
   final bool isBest;
 
@@ -94,7 +98,9 @@ class TicketStage extends StatelessWidget {
         SizedBox(height: AppSpacing.vertical12),
         if (saving == null)
           Text(
-            AppLocalizations.of(context).ticketShopGames(pack.count),
+            isShort
+                ? AppLocalizations.of(context).ticketPackName(pack.count)
+                : AppLocalizations.of(context).ticketShopGames(pack.count),
             style: _titleStyle,
           )
         else
@@ -125,7 +131,7 @@ class TicketStage extends StatelessWidget {
         child: SvgPicture.asset(
           AppIcons.ticket,
           width: size,
-          colorMapper: _TicketColors(tone: tone, isDarkMode: isDarkMode),
+          colorMapper: TicketColors(tone: tone, isDarkMode: isDarkMode),
         ),
       ),
     );
@@ -133,8 +139,8 @@ class TicketStage extends StatelessWidget {
 }
 
 /// 티켓 색. 이웃한 티켓이 한 덩어리로 보이지 않게 노란색과 번갈아 쓴다
-class _TicketColors extends ColorMapper {
-  const _TicketColors({required this.tone, required this.isDarkMode});
+class TicketColors extends ColorMapper {
+  const TicketColors({required this.tone, required this.isDarkMode});
 
   final int tone;
   final bool isDarkMode;
@@ -170,7 +176,7 @@ class _TicketColors extends ColorMapper {
   // 색이 다른 티켓이 같은 그림 캐시를 나눠 쓰지 않게 한다
   @override
   bool operator ==(Object other) =>
-      other is _TicketColors &&
+      other is TicketColors &&
       other.tone == tone &&
       other.isDarkMode == isDarkMode;
 
