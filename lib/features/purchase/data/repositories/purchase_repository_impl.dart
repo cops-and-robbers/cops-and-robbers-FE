@@ -80,6 +80,7 @@ class PurchaseRepositoryImpl implements PurchaseRepository {
     'GRANTED_TO_OWNER' => PurchaseResult.grantedToOwner,
     'REFUNDED' => PurchaseResult.refunded,
     'PENDING' => PurchaseResult.pending,
+    'HELD' => PurchaseResult.held,
     _ => PurchaseResult.unknown,
   };
 }

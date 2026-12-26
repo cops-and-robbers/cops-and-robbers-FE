@@ -64,6 +64,7 @@ import '../features/session/data/models/game_settings_response.dart';
 import '../features/game/presentation/pages/game_page.dart';
 import '../features/notice/presentation/pages/notices_page.dart';
 import '../features/purchase/presentation/pages/ticket_shop_page.dart';
+import '../features/purchase/presentation/providers/purchase_session_provider.dart';
 import '../features/report/domain/report_target.dart';
 import '../features/report/presentation/pages/report_category_page.dart';
 import '../features/report/presentation/pages/report_reason_page.dart';
@@ -435,7 +436,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                         child: TicketShopPage(
                           isDarkMode: false,
                           onBack: context.pop,
-                          onBuy: (_) {}, // 구매 스트림을 붙인 뒤 연결한다 (#785)
+                          onBuy: (pack) => ref
+                              .read(purchaseSessionProvider.notifier)
+                              .buy(pack.product),
                         ),
                         isForward: true,
                       ),

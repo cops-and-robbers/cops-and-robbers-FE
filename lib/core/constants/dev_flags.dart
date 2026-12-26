@@ -12,7 +12,8 @@ const bool kEventGameDevOverride =
 
 /// 티켓 상점 입구를 미리 열어 화면을 확인한다 (#786).
 /// 사용: `flutter run --dart-define=TICKET_SHOP_DEV=true`
-/// 구매 스트림과 서버 확인을 붙이기 전에는 릴리스에서 절대 열리면 안 된다.
-/// 결제를 연결할 때 이 플래그를 지우고 원격 판매 스위치로 바꾼다.
+/// 켜면 구매 스트림도 함께 듣는다 (#785).
+/// 서버 구매 확인이 배포되기 전에는 릴리스에서 절대 열리면 안 된다.
+/// 그때 상점 입구만 원격 판매 스위치로 바꾸고, 구매 스트림은 항상 켠다.
 const bool kTicketShopDevOverride =
     kDebugMode && bool.fromEnvironment('TICKET_SHOP_DEV');

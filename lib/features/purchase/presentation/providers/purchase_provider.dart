@@ -11,8 +11,8 @@ import '../../domain/usecases/purchase_coordinator.dart';
 
 part 'purchase_provider.g.dart';
 
-// 아직 앱의 다른 코드와 연결하지 않았다 (#768). 서버 API가 생긴 뒤
-// 구매 스트림 구독을 붙이고 상점 화면(#786)의 입구를 연다.
+// 구매 스트림은 `purchaseSessionProvider`가 듣는다. 서버 API가 생기기 전이라
+// 상점 입구와 함께 개발 빌드에서만 켠다 (`kTicketShopDevOverride`).
 
 // ============================================================================
 // Data Layer Providers

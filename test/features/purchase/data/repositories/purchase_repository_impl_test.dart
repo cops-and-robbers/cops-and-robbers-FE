@@ -122,6 +122,16 @@ void main() {
       );
     });
 
+    // 서버가 구매 주인을 몰라 보류한 경우
+    test('verifyApplePurchase_returns_held_when_owner_is_unknown', () async {
+      fake.verifyResponse = {'result': 'HELD', 'finish': false};
+
+      final v = await repo.verifyApplePurchase(transactionId: 't1');
+
+      expect(v.result, PurchaseResult.held);
+      expect(v.finish, isFalse);
+    });
+
     // 서버가 먼저 배포돼, 이 앱 버전이 모르는 결과 값을 주는 경우.
     // 앱이 죽지 않고 마무리 여부는 서버가 준 finish를 따라야 한다.
     test('verifyApplePurchase_returns_unknown_and_keeps_finish_when_result_is_unrecognized', () async {

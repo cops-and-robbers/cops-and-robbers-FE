@@ -1,5 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
+import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
 
 import '../../../../core/errors/app_exception.dart';
 import '../../domain/entities/store_purchase.dart';
@@ -18,13 +23,48 @@ import '../../domain/repositories/store_gateway.dart';
 ///   (Apple `appAccountToken`, Google `obfuscatedAccountId`로 전달된다)
 class InAppPurchaseStoreGateway implements StoreGateway {
   final InAppPurchase _iap;
+  final Future<List<SK2Transaction>> Function() _iosUnfinished;
 
-  InAppPurchaseStoreGateway([InAppPurchase? iap])
-    : _iap = iap ?? InAppPurchase.instance;
+  /// iOS에서 되찾은 구매. Android는 플러그인 스트림으로 바로 온다
+  final _recovered = StreamController<PurchaseDetails>.broadcast();
+
+  InAppPurchaseStoreGateway([
+    InAppPurchase? iap,
+    this._iosUnfinished = SK2Transaction.unfinishedTransactions,
+  ]) : _iap = iap ?? InAppPurchase.instance;
 
   @override
-  Stream<StorePurchase> get purchases =>
-      _iap.purchaseStream.expand((list) => list.map(_toStorePurchase));
+  Stream<StorePurchase> get purchases => Stream.multi((out) {
+    void add(PurchaseDetails d) => out.add(_toStorePurchase(d));
+    final subs = [
+      _iap.purchaseStream
+          .expand((list) => list)
+          .listen(add, onError: out.addError),
+      _recovered.stream.listen(add),
+    ];
+    out.onCancel = () => Future.wait(subs.map((s) => s.cancel()));
+  }, isBroadcast: true);
+
+  @override
+  Future<void> requestUnfinished() async {
+    if (_isAndroid) return _iap.restorePurchases();
+    // iOS의 restorePurchases는 소모성 상품을 돌려주지 않는다
+    for (final t in await _iosUnfinished()) {
+      _recovered.add(
+        SK2PurchaseDetails(
+          productID: t.productId,
+          purchaseID: t.id,
+          verificationData: PurchaseVerificationData(
+            localVerificationData: '',
+            serverVerificationData: t.receiptData ?? '',
+            source: 'app_store',
+          ),
+          transactionDate: t.purchaseDate,
+          status: PurchaseStatus.purchased,
+        ),
+      );
+    }
+  }
 
   @override
   Future<List<StoreProduct>> queryProducts(Set<String> ids) async {
@@ -65,12 +105,20 @@ class InAppPurchaseStoreGateway implements StoreGateway {
     // Android 소비는 서버가 구매를 확인하면서 한다. 앱이 먼저 소비하면
     // 서버 확인이 실패했을 때 그 결제를 되찾을 수 없다.
     // iOS에는 소비 개념이 없고, 플러그인이 false를 assert로 막는다.
-    final opened = consumable
-        ? await _iap.buyConsumable(
-            purchaseParam: param,
-            autoConsume: !_isAndroid,
-          )
-        : await _iap.buyNonConsumable(purchaseParam: param);
+    final bool opened;
+    try {
+      opened = consumable
+          ? await _iap.buyConsumable(
+              purchaseParam: param,
+              autoConsume: !_isAndroid,
+            )
+          : await _iap.buyNonConsumable(purchaseParam: param);
+    } on PlatformException catch (e) {
+      if (e.code == 'storekit_duplicate_product_object') {
+        throw const UnfinishedPurchaseException();
+      }
+      rethrow;
+    }
     if (!opened) {
       // 결제 창이 안 뜨면 구매 스트림에도 아무것도 오지 않는다
       throw const ServerException(
@@ -98,12 +146,15 @@ class InAppPurchaseStoreGateway implements StoreGateway {
         PurchaseStatus.purchased ||
         PurchaseStatus.restored => StorePurchaseStatus.purchased,
         PurchaseStatus.canceled => StorePurchaseStatus.canceled,
-        PurchaseStatus.error => StorePurchaseStatus.failed,
+        // 플러그인은 Play 응답 코드를 message에 문자열로만 넣어 준다
+        PurchaseStatus.error =>
+          d.error?.message == 'BillingResponse.itemAlreadyOwned'
+              ? StorePurchaseStatus.alreadyOwned
+              : StorePurchaseStatus.failed,
       },
       transactionId: isGoogle ? null : d.purchaseID,
       // 구매 목록 없이 결과만 오면 플러그인이 빈 문자열을 채워 준다
       purchaseToken: isGoogle && token.isNotEmpty ? token : null,
-      needsFinish: d.pendingCompletePurchase,
       raw: d,
     );
   }
