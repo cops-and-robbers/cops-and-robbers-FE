@@ -4,6 +4,7 @@ import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../constants/dev_flags.dart';
 import 'remote_config_keys.dart';
 import 'unreleased_version.dart';
 
@@ -26,6 +27,7 @@ import 'unreleased_version.dart';
 /// - `banner_link_url` (String): 원격 배너 이동 링크
 /// - `event_evidence_image_1_url` ~ `event_evidence_image_3_url` (String): 이벤트 증거 사진 주소
 /// - `home_event_modal` (String, JSON): 홈 행사 모달 설정
+/// - `ticket_shop_enabled` (bool): 티켓 상점 스위치
 class RemoteConfigService {
   RemoteConfigService._([this._injectedRemoteConfig]);
 
@@ -197,6 +199,14 @@ class RemoteConfigService {
   String get homeEventModalJson => _isInitialized
       ? _remoteConfig.getString(RemoteConfigKeys.homeEventModal)
       : '';
+
+  /// 티켓 상점 입구를 열지. 값을 못 받으면 닫는다.
+  ///
+  /// 이미 결제한 구매의 확인은 이 값과 상관없이 계속된다.
+  bool get ticketShopEnabled =>
+      kTicketShopDevOverride ||
+      (_isInitialized &&
+          _remoteConfig.getBool(RemoteConfigKeys.ticketShopEnabled));
 
   /// 이벤트 증거 사진 주소 값 3개. 빈 값 처리 규칙은 게임 기능이 정한다.
   List<String> get eventEvidenceImageValues => _isInitialized

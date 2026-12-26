@@ -97,6 +97,7 @@ class _TicketShopViewState extends State<TicketShopView>
                     Expanded(
                       child: TicketStage(
                         pack: selected,
+                        isShort: (widget.balance ?? 0) < 0,
                         saving: selected == null ? null : savingOf(selected),
                         isBest: isBestSelected,
                         seconds: seconds,
@@ -135,7 +136,9 @@ class _TicketShopViewState extends State<TicketShopView>
       borderRadius: AppRadius.pill,
     ),
     child: Text(
-      AppLocalizations.of(context).ticketShopBalance(balance),
+      balance < 0
+          ? AppLocalizations.of(context).ticketShopShort(-balance)
+          : AppLocalizations.of(context).ticketShopBalance(balance),
       style: AppTextStyles.paragraph14Semibold.copyWith(
         color: widget.isDarkMode ? AppColors.white : AppColors.black,
       ),

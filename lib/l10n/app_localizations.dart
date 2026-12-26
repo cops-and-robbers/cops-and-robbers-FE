@@ -6819,6 +6819,120 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'티켓을 불러오지 못했어요'**
   String get ticketShopLoadFailed;
+
+  /// 티켓 상점 — 판매를 멈췄을 때
+  ///
+  /// In ko, this message translates to:
+  /// **'지금은 티켓을 판매하지 않아요'**
+  String get ticketShopPaused;
+
+  /// 티켓 상점 — 쓴 티켓이 환불돼 장수가 마이너스일 때
+  ///
+  /// In ko, this message translates to:
+  /// **'환불로 티켓이 {count}장 부족해요'**
+  String ticketShopShort(int count);
+
+  /// 구매 결과 — 티켓이 들어옴
+  ///
+  /// In ko, this message translates to:
+  /// **'티켓을 받았어요'**
+  String get purchaseGrantedTitle;
+
+  /// 구매 결과 — 상점을 닫고 원래 화면으로 돌아가는 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'게임하러 가기'**
+  String get purchaseGrantedPlay;
+
+  /// 구매 결과 — 보호자 승인이나 편의점 결제 대기
+  ///
+  /// In ko, this message translates to:
+  /// **'결제 승인을 기다리고 있어요'**
+  String get purchasePendingTitle;
+
+  /// 구매 결과 — 승인 대기 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'승인되면 티켓이 자동으로 들어와요'**
+  String get purchasePendingMessage;
+
+  /// 구매 결과 — 결제는 됐을 수 있지만 서버 확인이 늦음
+  ///
+  /// In ko, this message translates to:
+  /// **'티켓을 확인하고 있어요'**
+  String get purchaseDelayedTitle;
+
+  /// 구매 결과 — 확인 지연 설명. 다시 결제하지 않게 한다
+  ///
+  /// In ko, this message translates to:
+  /// **'결제했다면 티켓이 자동으로 들어와요\n다시 결제하지 않아도 돼요'**
+  String get purchaseDelayedMessage;
+
+  /// 구매 결과 — 실패
+  ///
+  /// In ko, this message translates to:
+  /// **'결제하지 못했어요'**
+  String get purchaseFailedTitle;
+
+  /// 구매 결과 — 실패 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'잠시 후 다시 시도해 주세요'**
+  String get purchaseFailedMessage;
+
+  /// 구매 결과 — 같은 기기의 다른 계정이 한 구매
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 계정에서 산 티켓이에요'**
+  String get purchaseOtherAccountTitle;
+
+  /// 구매 결과 — 다른 계정 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'결제한 계정에 티켓을 넣었어요'**
+  String get purchaseOtherAccountMessage;
+
+  /// 구매 결과 — 환불된 거래
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 환불된 구매예요'**
+  String get purchaseRefundedTitle;
+
+  /// 구매 결과 — 환불된 거래 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'그래서 티켓이 들어오지 않았어요'**
+  String get purchaseRefundedMessage;
+
+  /// 구매 결과 — 이 앱 버전이 모르는 결과
+  ///
+  /// In ko, this message translates to:
+  /// **'구매 처리가 끝났어요'**
+  String get purchaseClosedTitle;
+
+  /// 구매 결과 — 모르는 결과 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 티켓을 확인해 주세요'**
+  String get purchaseClosedMessage;
+
+  /// 대기방 — 방장에게 티켓이 없어 시작하지 못함
+  ///
+  /// In ko, this message translates to:
+  /// **'티켓이 필요해요'**
+  String get ticketRequiredTitle;
+
+  /// 대기방 — 티켓 부족 설명. 시작을 누른 방장에게만 보인다
+  ///
+  /// In ko, this message translates to:
+  /// **'게임을 시작하려면 티켓 1장이 있어야 해요'**
+  String get ticketRequiredMessage;
+
+  /// 대기방 — 상점을 여는 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'티켓 받기'**
+  String get ticketRequiredBuy;
 }
 
 class _AppLocalizationsDelegate

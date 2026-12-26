@@ -213,10 +213,59 @@ final class PurchaseCoordinatorProvider
 String _$purchaseCoordinatorHash() =>
     r'0c0e34d1d709ca7b91b879e911f21fdb0b537385';
 
+/// 티켓 상점 입구를 열지. 콘솔에서 바꾸면 앱이 켜진 채로 따라간다
+
+@ProviderFor(ticketShopEnabled)
+final ticketShopEnabledProvider = TicketShopEnabledProvider._();
+
+/// 티켓 상점 입구를 열지. 콘솔에서 바꾸면 앱이 켜진 채로 따라간다
+
+final class TicketShopEnabledProvider
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  /// 티켓 상점 입구를 열지. 콘솔에서 바꾸면 앱이 켜진 채로 따라간다
+  TicketShopEnabledProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'ticketShopEnabledProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$ticketShopEnabledHash();
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    return ticketShopEnabled(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$ticketShopEnabledHash() => r'c0f9b70b28715fbee744bc16aec536ea3830a335';
+
 /// 상점에 놓을 티켓 팩 (적은 장수부터)
 ///
 /// 장수는 서버가, 가격은 스토어가 정한다. 스토어가 돌려주지 않은 상품은
 /// 살 수 없으므로 뺀다.
+///
+/// 빈 목록은 서버가 판매를 멈췄다는 뜻이다. 파는 상품이 있는데 스토어가 하나도
+/// 돌려주지 않으면 불러오기 실패다.
 
 @ProviderFor(ticketPacks)
 final ticketPacksProvider = TicketPacksProvider._();
@@ -225,6 +274,9 @@ final ticketPacksProvider = TicketPacksProvider._();
 ///
 /// 장수는 서버가, 가격은 스토어가 정한다. 스토어가 돌려주지 않은 상품은
 /// 살 수 없으므로 뺀다.
+///
+/// 빈 목록은 서버가 판매를 멈췄다는 뜻이다. 파는 상품이 있는데 스토어가 하나도
+/// 돌려주지 않으면 불러오기 실패다.
 
 final class TicketPacksProvider
     extends
@@ -238,6 +290,9 @@ final class TicketPacksProvider
   ///
   /// 장수는 서버가, 가격은 스토어가 정한다. 스토어가 돌려주지 않은 상품은
   /// 살 수 없으므로 뺀다.
+  ///
+  /// 빈 목록은 서버가 판매를 멈췄다는 뜻이다. 파는 상품이 있는데 스토어가 하나도
+  /// 돌려주지 않으면 불러오기 실패다.
   TicketPacksProvider._()
     : super(
         from: null,
@@ -264,7 +319,7 @@ final class TicketPacksProvider
   }
 }
 
-String _$ticketPacksHash() => r'cb111cfca137e8d4ee67d75c85c5f95396aa11f8';
+String _$ticketPacksHash() => r'22a86d4a5f4650c3d092a92d940b98043acbfe22';
 
 /// 남은 티켓 장수. 서버 값만 쓰고 앱에서 더하거나 빼지 않는다
 

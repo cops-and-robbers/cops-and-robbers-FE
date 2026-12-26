@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/network/dio_client.dart';
+import '../../../../core/services/remote_config/remote_config_service.dart';
 import '../../data/datasources/in_app_purchase_store_gateway.dart';
 import '../../data/datasources/purchase_remote_datasource.dart';
 import '../../data/repositories/purchase_repository_impl.dart';
@@ -10,9 +11,6 @@ import '../../domain/repositories/purchase_repository.dart';
 import '../../domain/usecases/purchase_coordinator.dart';
 
 part 'purchase_provider.g.dart';
-
-// 구매 스트림은 `purchaseSessionProvider`가 듣는다. 서버 API가 생기기 전이라
-// 상점 입구와 함께 개발 빌드에서만 켠다 (`kTicketShopDevOverride`).
 
 // ============================================================================
 // Data Layer Providers
@@ -52,10 +50,22 @@ PurchaseCoordinator purchaseCoordinator(Ref ref) {
 // Presentation Layer Providers
 // ============================================================================
 
+/// 티켓 상점 입구를 열지. 콘솔에서 바꾸면 앱이 켜진 채로 따라간다
+@riverpod
+bool ticketShopEnabled(Ref ref) {
+  final config = RemoteConfigService.instance;
+  final sub = config.onConfigUpdated.listen((_) => ref.invalidateSelf());
+  ref.onDispose(sub.cancel);
+  return config.ticketShopEnabled;
+}
+
 /// 상점에 놓을 티켓 팩 (적은 장수부터)
 ///
 /// 장수는 서버가, 가격은 스토어가 정한다. 스토어가 돌려주지 않은 상품은
 /// 살 수 없으므로 뺀다.
+///
+/// 빈 목록은 서버가 판매를 멈췄다는 뜻이다. 파는 상품이 있는데 스토어가 하나도
+/// 돌려주지 않으면 불러오기 실패다.
 @riverpod
 Future<List<TicketPack>> ticketPacks(Ref ref) async {
   // await 뒤에 watch하면 그 사이 바뀐 의존성을 놓칠 수 있어 먼저 읽는다
@@ -65,10 +75,12 @@ Future<List<TicketPack>> ticketPacks(Ref ref) async {
       .getTicketProducts();
   if (counts.isEmpty) return const [];
   final products = await gateway.queryProducts(counts.keys.toSet());
-  return [
+  final packs = [
     for (final p in products)
       if (counts[p.id] case final count?) TicketPack(product: p, count: count),
   ]..sort((a, b) => a.count.compareTo(b.count));
+  if (packs.isEmpty) throw StateError('스토어에 티켓 상품이 없음');
+  return packs;
 }
 
 /// 남은 티켓 장수. 서버 값만 쓰고 앱에서 더하거나 빼지 않는다
