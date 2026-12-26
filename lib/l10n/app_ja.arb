@@ -1232,5 +1232,18 @@
   "mvpRevealRobberSubtitleZombie": "生存者チームで一番の活躍",
   "startAlarmTapeTopZombie": "感染者が出ました",
   "startAlarmTapeBottomZombie": "すぐに避難して",
-  "radioPttLabel": "無線"
+  "radioPttLabel": "無線",
+  "ticketShopTitle": "チケット",
+  "ticketShopBalance": "残りチケット {count}枚",
+  "ticketShopAsk": "何回遊びますか？",
+  "ticketShopGames": "あと{count}回遊べます",
+  "ticketPackName": "チケット{count}枚",
+  "ticketPackUnitPrice": "1枚あたり{price}",
+  "ticketPackSavePercent": "{percent}%お得",
+  "ticketPackStepUp": "+{price}で{count}枚追加",
+  "ticketShopSaved": "{price}お得",
+  "ticketShopSingles": "1枚ずつ{count}回",
+  "ticketShopPickPack": "パックを選んでください",
+  "ticketShopBuy": "{count}枚を購入",
+  "ticketShopLoadFailed": "チケットを読み込めませんでした"
 }

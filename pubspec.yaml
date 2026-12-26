@@ -89,6 +89,9 @@ dependencies:
   custom_refresh_indicator: ^4.1.0
   audioplayers: ^6.8.1
   livekit_client: ^2.15.0
+  # 인앱 결제 (#768). storekit 0.4.17 이상이어야 iOS 27 구매 미완료 수정이 들어온다
+  in_app_purchase: ^3.3.2
+  in_app_purchase_storekit: ^0.4.17+1 # iOS 미완료 거래 조회 (#785)
   # 로케일 기반 동적 앱 아이콘은 third-party 없이 자체 네이티브 채널(cops_and_robbers/app_icon)로 구현.
   #   iOS: AppDelegate에서 UIApplication.setAlternateIconName / Android: MainActivity activity-alias 토글
   #   (flutter_dynamic_icon=AGP8·v1 embedding 비호환, flutter_dynamic_icon_plus=iOS SwiftTryCatch 원본 삭제로 모두 제거)

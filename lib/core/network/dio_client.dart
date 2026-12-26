@@ -10,6 +10,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../config/env_config.dart';
 import '../i18n/locale_provider.dart';
 import '../storage/secure_token_storage.dart';
+import 'api_log_interceptor.dart';
 import 'auth_interceptor.dart';
 import 'required_terms_interceptor.dart';
 import 'server_term_compat.dart';
@@ -195,14 +196,7 @@ class DioClient {
 
       // 4. 로깅 인터셉터 (디버그 모드에서만)
       if (kDebugMode)
-        LogInterceptor(
-          requestHeader: true,
-          requestBody: true,
-          responseHeader: false,
-          responseBody: true,
-          error: true,
-          logPrint: (log) => debugPrint('📡 $log'),
-        ),
+        ApiLogInterceptor(logPrint: (log) => debugPrint('📡 $log')),
     ]);
 
     return dio;

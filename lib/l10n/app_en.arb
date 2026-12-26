@@ -1232,5 +1232,18 @@
   "mvpRevealRobberSubtitleZombie": "Top player on the Survivor team",
   "startAlarmTapeTopZombie": "Someone's infected",
   "startAlarmTapeBottomZombie": "Everyone, take cover",
-  "radioPttLabel": "Radio"
+  "radioPttLabel": "Radio",
+  "ticketShopTitle": "Tickets",
+  "ticketShopBalance": "{count, plural, one{1 ticket left} other{{count} tickets left}}",
+  "ticketShopAsk": "How many games?",
+  "ticketShopGames": "{count, plural, one{1 more game} other{{count} more games}}",
+  "ticketPackName": "{count, plural, one{1 ticket} other{{count} tickets}}",
+  "ticketPackUnitPrice": "{price} each",
+  "ticketPackSavePercent": "Save {percent}%",
+  "ticketPackStepUp": "+{price} for {count} more",
+  "ticketShopSaved": "Save {price}",
+  "ticketShopSingles": "{count} singles",
+  "ticketShopPickPack": "Pick a pack",
+  "ticketShopBuy": "{count, plural, one{Get 1 ticket} other{Get {count} tickets}}",
+  "ticketShopLoadFailed": "We couldn't load tickets"
 }

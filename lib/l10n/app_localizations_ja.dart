@@ -3613,4 +3613,61 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get radioPttLabel => '無線';
+
+  @override
+  String get ticketShopTitle => 'チケット';
+
+  @override
+  String ticketShopBalance(int count) {
+    return '残りチケット $count枚';
+  }
+
+  @override
+  String get ticketShopAsk => '何回遊びますか？';
+
+  @override
+  String ticketShopGames(int count) {
+    return 'あと$count回遊べます';
+  }
+
+  @override
+  String ticketPackName(int count) {
+    return 'チケット$count枚';
+  }
+
+  @override
+  String ticketPackUnitPrice(String price) {
+    return '1枚あたり$price';
+  }
+
+  @override
+  String ticketPackSavePercent(int percent) {
+    return '$percent%お得';
+  }
+
+  @override
+  String ticketPackStepUp(String price, int count) {
+    return '+$priceで$count枚追加';
+  }
+
+  @override
+  String ticketShopSaved(String price) {
+    return '$priceお得';
+  }
+
+  @override
+  String ticketShopSingles(int count) {
+    return '1枚ずつ$count回';
+  }
+
+  @override
+  String get ticketShopPickPack => 'パックを選んでください';
+
+  @override
+  String ticketShopBuy(int count) {
+    return '$count枚を購入';
+  }
+
+  @override
+  String get ticketShopLoadFailed => 'チケットを読み込めませんでした';
 }

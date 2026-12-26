@@ -3904,4 +3904,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get radioPttLabel => 'Radio';
+
+  @override
+  String get ticketShopTitle => 'Tickets';
+
+  @override
+  String ticketShopBalance(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tickets left',
+      one: '1 ticket left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ticketShopAsk => 'How many games?';
+
+  @override
+  String ticketShopGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more games',
+      one: '1 more game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ticketPackName(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tickets',
+      one: '1 ticket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ticketPackUnitPrice(String price) {
+    return '$price each';
+  }
+
+  @override
+  String ticketPackSavePercent(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String ticketPackStepUp(String price, int count) {
+    return '+$price for $count more';
+  }
+
+  @override
+  String ticketShopSaved(String price) {
+    return 'Save $price';
+  }
+
+  @override
+  String ticketShopSingles(int count) {
+    return '$count singles';
+  }
+
+  @override
+  String get ticketShopPickPack => 'Pick a pack';
+
+  @override
+  String ticketShopBuy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Get $count tickets',
+      one: 'Get 1 ticket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ticketShopLoadFailed => 'We couldn\'t load tickets';
 }
