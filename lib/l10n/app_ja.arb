@@ -1130,6 +1130,10 @@
   "@modeCardZombieDescription": {
     "description": "좀비 모드 — 모드 선택 카드 설명"
   },
+  "modeCardWinLabel": "勝利条件",
+  "modeCardCopsAndRobbersWin": "最後まで一人でも残れば泥棒の勝ち",
+  "modeCardHideAndSeekWin": "最後まで一人でも残れば隠れる人の勝ち",
+  "modeCardZombieWin": "最後まで一人でも残れば生存者の勝ち",
   "fieldStartZombieCount": "最初のゾンビ数",
   "@fieldStartZombieCount": {
     "description": "좀비 모드 — 게임 설정 — 시작 좀비 수 라벨"

@@ -27,6 +27,7 @@ class DispatchCountdown extends StatefulWidget {
     required this.onDone,
     this.now,
     this.siren,
+    this.quiet = false,
   });
 
   final DateTime releaseAt;
@@ -37,6 +38,9 @@ class DispatchCountdown extends StatefulWidget {
 
   /// 사이렌 켜기·끄기. 테스트가 스피커를 대신 넣을 때만 쓴다.
   final void Function(bool on)? siren;
+
+  /// 모드 선택 카드의 미리보기처럼 화면만 보여 줄 때 — 진동과 사이렌을 내지 않는다
+  final bool quiet;
 
   static const designWidth = 393.0;
 
@@ -76,7 +80,9 @@ class _DispatchCountdownState extends State<DispatchCountdown>
     _ticker = createTicker(_onTick)..start();
     WidgetsBinding.instance.addObserver(this);
     // 덮는 1초 동안 꺼내 두면 "출동!"과 소리가 같이 나온다
-    if (widget.siren == null) SoundService.instance().preloadSiren();
+    if (widget.siren == null && !widget.quiet) {
+      SoundService.instance().preloadSiren();
+    }
   }
 
   @override
@@ -133,7 +139,7 @@ class _DispatchCountdownState extends State<DispatchCountdown>
   /// 사이렌 음원은 "출동!"부터 원형 열기 끝까지(2.2초)에 맞춰 잘라 둬서 스스로 끝난다.
   /// 화면을 끈 채면 울리지 않는다 — 주머니 속에서 울리지 않게.
   void _cue(int? seconds) {
-    if (!_appVisible) return;
+    if (widget.quiet || !_appVisible) return;
     final vibration = VibrationService.instance();
     if (seconds == null) {
       vibration.dispatchGo();

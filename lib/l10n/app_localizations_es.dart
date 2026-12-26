@@ -3667,6 +3667,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get modeCardZombieDescription => 'Si te atrapan, te unes a los zombis';
 
   @override
+  String get modeCardWinLabel => 'Cómo se gana';
+
+  @override
+  String get modeCardCopsAndRobbersWin =>
+      'Los ladrones ganan si queda al menos uno al final';
+
+  @override
+  String get modeCardHideAndSeekWin =>
+      'Los escondidos ganan si queda al menos uno al final';
+
+  @override
+  String get modeCardZombieWin =>
+      'Los sobrevivientes ganan si queda al menos uno al final';
+
+  @override
   String get fieldStartZombieCount => 'Zombis iniciales';
 
   @override

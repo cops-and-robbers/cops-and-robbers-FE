@@ -3373,6 +3373,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modeCardZombieDescription => '捕まるとゾンビになって一緒に追いかけます';
 
   @override
+  String get modeCardWinLabel => '勝利条件';
+
+  @override
+  String get modeCardCopsAndRobbersWin => '最後まで一人でも残れば泥棒の勝ち';
+
+  @override
+  String get modeCardHideAndSeekWin => '最後まで一人でも残れば隠れる人の勝ち';
+
+  @override
+  String get modeCardZombieWin => '最後まで一人でも残れば生存者の勝ち';
+
+  @override
   String get fieldStartZombieCount => '最初のゾンビ数';
 
   @override

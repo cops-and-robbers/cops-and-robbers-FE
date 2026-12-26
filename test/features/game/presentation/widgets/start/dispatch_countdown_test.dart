@@ -20,6 +20,7 @@ Future<void> pumpCountdown(
   Locale locale = const Locale('ko'),
   bool reduceMotion = false,
   List<bool>? siren,
+  bool quiet = false,
 }) async {
   fakeNow = release.subtract(beforeRelease);
   tester.view.physicalSize = const Size(393, 852) * 3;
@@ -34,9 +35,8 @@ Future<void> pumpCountdown(
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(disableAnimations: reduceMotion),
+            data: MediaQuery.of(context)
+                .copyWith(disableAnimations: reduceMotion),
             child: Scaffold(
               body: Stack(
                 children: [
@@ -44,6 +44,7 @@ Future<void> pumpCountdown(
                     child: DispatchCountdown(
                       releaseAt: release,
                       onDone: onDone,
+                      quiet: quiet,
                       now: () => fakeNow,
                       // 스피커 자리 — 켜고 끈 순서를 남긴다 (테스트에선 늘 대신 넣는다)
                       siren: (on) => (siren ?? [])..add(on),
@@ -67,6 +68,23 @@ Future<void> advance(WidgetTester tester, Duration d) async {
 }
 
 void main() {
+  testWidgets('countdown_stays_silent_when_played_as_a_preview', (
+    tester,
+  ) async {
+    // 모드 선택 카드 안에서 도는 카운팅 — 고르는 중에 사이렌이 울리면 안 된다
+    final siren = <bool>[];
+    await pumpCountdown(
+      tester,
+      beforeRelease: const Duration(seconds: 3),
+      onDone: () {},
+      siren: siren,
+      quiet: true,
+    );
+    await advance(tester, const Duration(milliseconds: 5500));
+
+    expect(siren, isEmpty);
+  });
+
   testWidgets(
     'countdown_shows_three_when_opened_three_seconds_before_dispatch',
     (tester) async {

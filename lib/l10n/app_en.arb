@@ -1130,6 +1130,10 @@
   "@modeCardZombieDescription": {
     "description": "좀비 모드 — 모드 선택 카드 설명"
   },
+  "modeCardWinLabel": "How to win",
+  "modeCardCopsAndRobbersWin": "Robbers win if one lasts until time runs out",
+  "modeCardHideAndSeekWin": "Hiders win if one lasts until time runs out",
+  "modeCardZombieWin": "Survivors win if one lasts until time runs out",
   "fieldStartZombieCount": "Starting zombies",
   "@fieldStartZombieCount": {
     "description": "좀비 모드 — 게임 설정 — 시작 좀비 수 라벨"
