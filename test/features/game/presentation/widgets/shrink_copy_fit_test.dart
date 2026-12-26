@@ -68,7 +68,7 @@ void main() {
     }
   }
 
-  for (final locale in ['ko', 'en', 'ja']) {
+  for (final locale in ['ko', 'en', 'ja', 'es']) {
     testWidgets('reveal_and_shrink_line_fits_app_bar_in_$locale', (
       tester,
     ) async {

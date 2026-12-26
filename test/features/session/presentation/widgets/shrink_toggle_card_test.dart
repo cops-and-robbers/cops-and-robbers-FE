@@ -170,7 +170,7 @@ void main() {
   });
 
   // 375pt 폰·확인 화면 여백에서 설명이 한 줄에 다 들어가는지 (말줄임 없이)
-  for (final locale in ['ko', 'en', 'ja']) {
+  for (final locale in ['ko', 'en', 'ja', 'es']) {
     for (final (name, lock, on, fin) in [
       ('off', ShrinkLock.none, false, 200),
       ('on_1km', ShrinkLock.none, true, 200),

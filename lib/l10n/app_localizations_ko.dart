@@ -173,6 +173,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLanguageOptionJapanese => '日本語';
 
   @override
+  String get settingsLanguageOptionSpanish => 'Español';
+
+  @override
   String get asset_loading_sub_joinRoom => '지금 앱을 끄면 합류가 취소돼요. 잠시만 기다려주세요';
 
   @override

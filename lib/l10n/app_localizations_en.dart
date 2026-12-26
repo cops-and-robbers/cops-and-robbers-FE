@@ -184,6 +184,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguageOptionJapanese => '日本語';
 
   @override
+  String get settingsLanguageOptionSpanish => 'Español';
+
+  @override
   String get asset_loading_sub_joinRoom =>
       'If you close the app now, joining will be canceled. Please wait a moment';
 

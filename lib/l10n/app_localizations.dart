@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
 import 'app_localizations_ja.dart';
 import 'app_localizations_ko.dart';
 
@@ -96,6 +97,7 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
+    Locale('es'),
     Locale('ja'),
     Locale('ko'),
   ];
@@ -417,6 +419,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'日本語'**
   String get settingsLanguageOptionJapanese;
+
+  /// 언어 옵션: 스페인어 — 모든 로캘에서 자국어 표기 유지
+  ///
+  /// In ko, this message translates to:
+  /// **'Español'**
+  String get settingsLanguageOptionSpanish;
 
   /// No description provided for @asset_loading_sub_joinRoom.
   ///
@@ -6754,7 +6762,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'ja', 'ko'].contains(locale.languageCode);
+      <String>['en', 'es', 'ja', 'ko'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -6765,6 +6773,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
     case 'ja':
       return AppLocalizationsJa();
     case 'ko':

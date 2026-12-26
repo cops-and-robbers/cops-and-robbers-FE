@@ -669,10 +669,10 @@ class _HomePageState extends ConsumerState<HomePage> {
       // 아이콘이 제자리에 있으려면 높이와 정렬이 같아야 한다.
       appBar: AppTopBar(
         centerTitle: false,
-        // 로케일별 워드마크 로고 — en은 세로 비중이 커 36, ko/ja는 18
+        // 로케일별 워드마크 로고 — 영어 로고(en·es)는 세로 비중이 커 36, ko/ja는 18
         titleWidget: SvgPicture.asset(
           localizedAppLogo(locale),
-          height: locale.languageCode == 'en' ? 36.h : AppSpacing.vertical18,
+          height: usesEnglishAppLogo(locale) ? 36.h : AppSpacing.vertical18,
         ),
         actions: [
           // 다색 SVG라 iconColor를 주지 않는다(원본 색 유지).

@@ -34,7 +34,12 @@ void main() {
     expect(find.textContaining('잠시 후 다시 접속해 주세요'), findsOneWidget);
   });
 
-  for (final locale in const [Locale('ko'), Locale('en'), Locale('ja')]) {
+  for (final locale in const [
+    Locale('ko'),
+    Locale('en'),
+    Locale('ja'),
+    Locale('es'),
+  ]) {
     testWidgets('fits_a_small_phone_in_${locale.languageCode}', (tester) async {
       tester.view.physicalSize = const Size(320, 568);
       tester.view.devicePixelRatio = 1;

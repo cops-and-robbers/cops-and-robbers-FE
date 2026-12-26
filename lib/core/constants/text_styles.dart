@@ -20,6 +20,22 @@ class AppTextStyles {
   // Private 생성자 - 인스턴스화 방지
   AppTextStyles._();
 
+  /// 도둑 모드 글꼴(Moneygraphy)과 역할 배너 글꼴(SCDream)에 ñ·á 같은 글자가 없는 언어.
+  /// 한 단어에 두 글꼴이 섞여 보이지 않게 이 언어에서는 통째로 Pretendard를 쓴다.
+  static const Set<String> _plainFontLanguages = {'es'};
+
+  static bool _usesPlainFont = false;
+
+  /// 지금 언어가 특수 글꼴 대신 Pretendard를 쓰는지
+  static bool get usesPlainFont => _usesPlainFont;
+
+  /// 앱 언어가 바뀔 때 [MaterialApp] 을 만드는 곳에서 부른다 (화면 전체가 다시 만들어진다)
+  static void applyLanguage(String languageCode) =>
+      _usesPlainFont = _plainFontLanguages.contains(languageCode);
+
+  static String get _robberFont =>
+      _usesPlainFont ? 'Pretendard-SemiBold' : 'Moneygraphy';
+
   // ============================================
   // Heading Styles (SemiBold)
   // ============================================
@@ -46,7 +62,7 @@ class AppTextStyles {
   /// Line Height: 100%, Letter Spacing: -0.32px
   /// 역할 배너 제목 전용 (S-Core Dream 7 ExtraBold)
   static TextStyle get scoreDreamExtrabold_45 => TextStyle(
-    fontFamily: 'SCDream-ExtraBold',
+    fontFamily: _usesPlainFont ? 'Pretendard-Bold' : 'SCDream-ExtraBold',
     fontSize: 45.sp,
     height: 1.0,
     letterSpacing: -0.32,
@@ -250,7 +266,7 @@ class AppTextStyles {
   /// Robber Heading 24 (24px Moneygraphy)
   /// Line Height: 100%, Letter Spacing: -0.32px
   static TextStyle get robberHeading24 => TextStyle(
-    fontFamily: 'Moneygraphy',
+    fontFamily: _robberFont,
     fontSize: 24.sp,
     height: 1.0,
     letterSpacing: -0.32,
@@ -259,7 +275,7 @@ class AppTextStyles {
   /// Robber Heading (20px Moneygraphy)
   /// Line Height: 100%, Letter Spacing: -0.32px
   static TextStyle get robberHeading => TextStyle(
-    fontFamily: 'Moneygraphy',
+    fontFamily: _robberFont,
     fontSize: 20.sp,
     height: 1.0,
     letterSpacing: -0.32,
@@ -268,7 +284,7 @@ class AppTextStyles {
   /// Robber SubHeading (18px Moneygraphy)
   /// Line Height: 100%, Letter Spacing: -0.32px
   static TextStyle get robberSubHeading => TextStyle(
-    fontFamily: 'Moneygraphy',
+    fontFamily: _robberFont,
     fontSize: 18.sp,
     height: 1.0,
     letterSpacing: -0.32,
@@ -277,7 +293,7 @@ class AppTextStyles {
   /// Robber Label (16px Moneygraphy)
   /// Line Height: 100%, Letter Spacing: -0.32px
   static TextStyle get robberLabel => TextStyle(
-    fontFamily: 'Moneygraphy',
+    fontFamily: _robberFont,
     fontSize: 16.sp,
     height: 1.0,
     letterSpacing: -0.32,
@@ -286,7 +302,7 @@ class AppTextStyles {
   /// Robber Paragraph (14px Moneygraphy)
   /// Line Height: 100%, Letter Spacing: -0.32px
   static TextStyle get robberParagraph => TextStyle(
-    fontFamily: 'Moneygraphy',
+    fontFamily: _robberFont,
     fontSize: 14.sp,
     height: 1.0,
     letterSpacing: -0.32,

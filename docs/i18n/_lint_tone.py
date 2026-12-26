@@ -6,7 +6,7 @@
 
 품질 게이트가 아니라 회귀 알람이다. 어미·마침표처럼 정규식으로 확실히
 잡히는 것만 본다. 능동형/긍정형/명사+명사는 문맥 판단이라 검출하지 않는다.
-해요체·경어 규칙은 한국어 전용이고, 끝 마침표 규칙만 ko/en/ja 3개 로케일
+해요체·경어 규칙은 한국어 전용이고, 끝 마침표 규칙만 ko/en/ja/es 4개 로케일
 전부에 적용한다.
 """
 import json
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 L10N_DIR = Path(__file__).resolve().parents[2] / "lib" / "l10n"
-LOCALES = ("ko", "en", "ja")
+LOCALES = ("ko", "en", "ja", "es")
 
 # 어미 규칙 — 한국어 전용
 KO_RULES = [
@@ -24,7 +24,7 @@ KO_RULES = [
 ]
 
 # 로케일별 문장 종결 부호. '...'/'…' 로 끝나는 로딩 문구는 대상 아님
-TERMINAL_PUNCTUATION = {"ko": ".", "en": ".", "ja": "。"}
+TERMINAL_PUNCTUATION = {"ko": ".", "en": ".", "ja": "。", "es": "."}
 ELLIPSES = ("...", "…")
 
 
@@ -53,7 +53,7 @@ def main():
 
     if not found:
         total = sum(len(load_items(locale)) for locale in LOCALES)
-        print(f"✅ 톤 위반 없음 (ko/en/ja {total}개 문구 검사)")
+        print(f"✅ 톤 위반 없음 (ko/en/ja/es {total}개 문구 검사)")
         return 0
 
     print(f"❌ 톤 위반 {len(found)}건\n")

@@ -2,11 +2,14 @@ import 'dart:ui';
 
 import 'package:cops_and_robbers/core/i18n/locale_provider.dart';
 
+/// 로고·스플래시 그림이 따로 있는 언어. 스페인어처럼 그림이 없는 지원 언어는 영어 그림을 쓴다.
+const Set<String> _brandAssetLanguages = {'ko', 'en', 'ja'};
+
 /// 로케일별 인앱 브랜드 에셋 경로 해석.
 ///
 /// 네이티브 런처 아이콘(`locale_app_icon_mapper.dart`)과 별개로,
 /// 화면 안에서 직접 렌더링하는 워드마크 로고/스플래시 일러스트를 다룬다.
-/// 미지원 로케일은 [kDefaultLocale](en)로 폴백해 인앱 텍스트와 톤을 맞춘다.
+/// 그림이 없는 로케일은 [kDefaultLocale](en)로 폴백해 인앱 텍스트와 톤을 맞춘다.
 
 /// 워드마크 로고 (login, home 상단 브랜드) — SvgPicture로 렌더링
 String localizedAppLogo(Locale locale) =>
@@ -26,8 +29,10 @@ String localizedAppLogoLockup(Locale locale, {required bool isDarkMode}) =>
 String localizedAppSplash(Locale locale) =>
     'assets/app_splashs/app_splash_${_codeOrDefault(locale.languageCode)}.svg';
 
-/// 지원 목록에 없는 코드는 기본 로케일 코드로 치환
+/// 그림이 없는 언어 코드는 기본 로케일 코드로 치환
 String _codeOrDefault(String code) =>
-    kSupportedLocales.any((l) => l.languageCode == code)
-    ? code
-    : kDefaultLocale.languageCode;
+    _brandAssetLanguages.contains(code) ? code : kDefaultLocale.languageCode;
+
+/// 영어 워드마크를 쓰는 로케일인지 — 영어 로고는 두 줄이라 세로를 더 크게 잡는다
+bool usesEnglishAppLogo(Locale locale) =>
+    _codeOrDefault(locale.languageCode) == 'en';

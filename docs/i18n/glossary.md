@@ -110,11 +110,51 @@
 | 점검        | Maintenance           | メンテナンス     | 서버 점검      |
 | 알림        | Notification          | 通知             |                |
 
+## 스페인어(es) 용어 — 중남미 중립
+
+스페인과 중남미가 같은 문구를 쓴다. 지역마다 뜻이 갈리는 말은 피한다. 원어민 검수 전 초안이다 (#797).
+
+| ko | es |
+| --- | --- |
+| 경찰 | Policía / Policías |
+| 도둑 | Ladrón / Ladrones |
+| 체포 | Atrapar |
+| 술래 (임시) | Buscador |
+| 도망자 (임시) | Escondido |
+| 술래잡기 (임시) | Escondidas |
+| 좀비 | Zombi |
+| 생존자 | Sobreviviente |
+| 감염 | Infectar / Infección |
+| 좌표 | Cuadrícula |
+| 내 QR | Mi QR |
+| 증거보드 | Pruebas |
+| 탈옥 | Escapar |
+| 감옥 | Cárcel |
+| 운동장 / 플레이그라운드 | Zona de juego |
+| 방장 | Anfitrión |
+| 대기실 | Sala |
+| 초대 코드 | Código de invitación |
+| 게임 | Partida |
+| 게임 생성 | Crear sala |
+| 게임 참여 | Entrar |
+| 게임 영역 / 구역 | Zona de juego |
+| 출동 | Salir |
+| 무전 | Radio |
+| 위치 공개 | Mostrar la ubicación |
+| 신고 | Reportar |
+| 차단 | Bloquear |
+| 닉네임 | Apodo |
+| 승리 | Victoria |
+| 패배 | Derrota |
+| 공지 | Aviso |
+| 휴대폰 | Teléfono |
+
 ## 번역 톤 가이드
 
 - **ko**: 친근한 존댓말 ("~해주세요", "~예요/~이에요"), 마침표 안 찍음
 - **en**: Sentence case, friendly but not overly casual ("Please try again", not "Try again pls")
 - **ja**: です/ます체 (정중체), 마침표(。) 안 찍음, 외래어는 카타카나
+- **es**: 한 사람에게는 tú, 여럿에게는 ustedes(vosotros 금지). 물음표·느낌표는 앞뒤로 ¿? ¡!, 끝 마침표 안 찍음. '잡다'는 atrapar(`coger`는 중남미에서 비속어라 금지), 휴대폰은 teléfono(móvil·celular 금지)
 
 ## 특수 표기 규칙
 

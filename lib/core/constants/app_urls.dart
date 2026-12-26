@@ -21,7 +21,7 @@ class AppUrls {
 
   /// 사이트가 법적 문서를 제공하는 언어
   ///
-  /// 앱 지원 언어와 3:3으로 맞습니다. 그 밖의 로케일이 들어오면 한국어로 떨어뜨립니다.
+  /// 문서가 없는 언어(스페인어 등)는 영어 문서를 엽니다.
   static const Set<String> _legalLanguages = {'ko', 'ja', 'en'};
 
   /// 앱 웹뷰가 여는 법적 문서 주소
@@ -32,7 +32,7 @@ class AppUrls {
   static String legalDocument(LegalDoc doc, String languageCode) {
     final language = _legalLanguages.contains(languageCode)
         ? languageCode
-        : 'ko';
+        : 'en';
     final prefix = language == 'ko' ? '' : '/$language';
     return '$site$prefix/legal/${doc.slug}/embed';
   }

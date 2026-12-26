@@ -1,0 +1,11 @@
+/* 홈 화면 앱 이름 (스페인어) */
+"CFBundleDisplayName" = "Policías y Ladrones";
+
+/* 권한 요청 문구 (스페인어) */
+"NSLocationWhenInUseUsageDescription" = "Usamos tu ubicación para mostrar dónde están los ladrones y detectar si alguien sale de la zona durante la partida. Se usa hasta que termina la partida, aunque la pantalla esté apagada o uses otra app. Solo la ven los participantes de la misma partida y deja de compartirse en cuanto termina.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Usamos tu ubicación para mostrar dónde están los ladrones y detectar si alguien sale de la zona durante la partida. Se usa hasta que termina la partida, aunque la pantalla esté apagada o uses otra app. Solo la ven los participantes de la misma partida y deja de compartirse en cuanto termina.";
+"NSMotionUsageDescription" = "Usamos el sensor de movimiento para mover el código QR cuando giras el teléfono en el tutorial.";
+"NSCameraUsageDescription" = "Usamos la cámara para escanear el código QR de un rival y atraparlo durante la partida.";
+"NSMicrophoneUsageDescription" = "Usamos el micrófono para la radio del equipo de policías. Permanece encendido mientras estás en la radio y tu voz solo se envía mientras mantienes presionado el botón. No grabamos tu voz.";
+"NSUserNotificationsUsageDescription" = "Usamos las notificaciones para avisarte de lo que pasa en el juego, como invitaciones, el inicio de la partida y las capturas.";
+"NSPhotoLibraryAddUsageDescription" = "Guardamos la imagen de tu partida en tus fotos.";
