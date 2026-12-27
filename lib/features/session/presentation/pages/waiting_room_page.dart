@@ -1476,6 +1476,19 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     );
   }
 
+  /// 좀비 방에서 시작 버튼이 꺼진 이유. 목록을 아직 못 받았거나 좀비 방이 아니면 null.
+  String? _zombieStartBlockedReason(AppLocalizations l10n) {
+    if (!_roomMode.assignsTeamsAtStart) return null;
+    final total = ref
+        .watch(waitingRoomParticipantsProvider)
+        .participants
+        .length;
+    if (total == 0) return null;
+    if (total < 2) return l10n.errorCodeInvalidTeamCompositionZombie;
+    // 2명 이상인데 못 시작하면 시작 좀비 수가 인원 이상이다
+    return l10n.warnStartZombieRange(total - 1);
+  }
+
   Widget _buildBottomButton(bool isHost, bool isDark) {
     final l10n = AppLocalizations.of(context);
     if (isHost) {
@@ -1490,7 +1503,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
             startChaserCount: _watchStartChaserCount(ref),
           );
 
-      return AppButton(
+      final button = AppButton(
         text: l10n.buttonStartGame,
         onPressed: canStart ? _confirmStartGame : null,
         backgroundColor: isDark ? AppColors.green : AppColors.blue,
@@ -1500,6 +1513,22 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
             : AppColors.black200,
         disabledForegroundColor: isDark ? AppColors.green : AppColors.black400,
         textStyle: isDark ? AppTextStyles.robberLabel : null,
+      );
+      final reason = canStart ? null : _zombieStartBlockedReason(l10n);
+      if (reason == null) return button;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            reason,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.paragraph_14.copyWith(
+              color: AppColors.black600,
+            ),
+          ),
+          SizedBox(height: AppSpacing.vertical12),
+          button,
+        ],
       );
     }
 

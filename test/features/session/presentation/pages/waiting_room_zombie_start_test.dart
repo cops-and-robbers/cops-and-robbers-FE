@@ -73,6 +73,51 @@ void main() {
   setUpAll(loadAppFonts);
 
   testWidgets(
+    'host_reads_that_two_players_are_needed_when_alone_in_a_new_zombie_room',
+    (tester) async {
+      await _pumpRoom(tester, players: 1, startChaserCount: 1);
+      expect(find.text(_needTwo), findsOneWidget);
+    },
+  );
+
+  // 좀비 3명으로 방을 만들었는데 친구가 둘만 온 상황 — 2명 이상이라 앞 문구는 틀린 말이다
+  testWidgets(
+    'host_reads_the_allowed_zombie_count_when_zombies_would_be_everyone',
+    (tester) async {
+      await _pumpRoom(tester, players: 3, startChaserCount: 3);
+      expect(find.text('시작 좀비 수는 1명부터 2명까지 설정할 수 있어요'), findsOneWidget);
+      expect(find.text(_needTwo), findsNothing);
+    },
+  );
+
+  testWidgets('host_sees_no_reason_when_the_zombie_game_can_start', (
+    tester,
+  ) async {
+    await _pumpRoom(tester, players: 4, startChaserCount: 1);
+    expect(find.text(_needTwo), findsNothing);
+    expect(find.textContaining('시작 좀비 수는'), findsNothing);
+  });
+
+  testWidgets('guest_sees_no_reason_when_zombies_would_be_everyone', (
+    tester,
+  ) async {
+    await _pumpRoom(tester, players: 3, startChaserCount: 3, asHost: false);
+    expect(find.textContaining('시작 좀비 수는'), findsNothing);
+    expect(find.text(_needTwo), findsNothing);
+  });
+
+  testWidgets('host_sees_no_reason_when_the_room_is_not_a_zombie_room', (
+    tester,
+  ) async {
+    for (final mode in [GameMode.copsAndRobbers, GameMode.hideAndSeek]) {
+      await _pumpRoom(tester, players: 1, startChaserCount: 1, mode: mode);
+      expect(find.text('게임 시작'), findsOneWidget, reason: '$mode 방장 화면');
+      expect(find.textContaining('참가자가 2명 이상'), findsNothing, reason: '$mode');
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets(
     'waiting_room_stays_light_and_then_enters_as_survivor_when_zombie_game_starts',
     (tester) async {
       // 첫 입장 튜토리얼이 대기방 위로 열리지 않게 본 것으로 둔다
@@ -282,6 +327,77 @@ void main() {
     },
   );
 }
+
+/// [players]명이 모인 대기방을 연다. 방장은 11번이고 [asHost]면 내가 11번이다.
+Future<void> _pumpRoom(
+  WidgetTester tester, {
+  required int players,
+  required int startChaserCount,
+  GameMode mode = GameMode.zombie,
+  bool asHost = true,
+}) async {
+  SharedPreferences.setMockInitialValues({
+    'tutorial_seen_zombie': true,
+    'tutorial_seen_classic': true,
+    'tutorial_seen_tag': true,
+  });
+  final oldLocation = GeolocatorPlatform.instance;
+  GeolocatorPlatform.instance = FakeLocation();
+  addTearDown(() => GeolocatorPlatform.instance = oldLocation);
+  tester.view.physicalSize = const Size(393, 852) * 3;
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+
+  final container = ProviderContainer(
+    overrides: [
+      lobbyProvider.overrideWith(_FakeLobby.new),
+      fetchLobbyInfoProvider(7).overrideWith(
+        (ref) async => LobbyInfoResponse(
+          myParticipantId: asHost ? 11 : 12,
+          hostParticipantId: 11,
+          participants: [
+            for (var i = 0; i < players; i++)
+              LobbyParticipantInfo(
+                participantId: 11 + i,
+                nickname: 'p$i',
+                team: 'POLICE',
+              ),
+          ],
+        ),
+      ),
+      fetchGameSettingsProvider(7).overrideWith(
+        (ref) async => GameSettingsResponse(
+          roundDurationMinutes: 30,
+          locationRevealIntervalMinutes: 5,
+          policeWaitMinutes: 5,
+          maxParticipants: 30,
+          gameMode: mode,
+          startChaserCount: startChaserCount,
+        ),
+      ),
+    ],
+  );
+  addTearDown(container.dispose);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: ScreenUtilInit(
+        designSize: const Size(393, 852),
+        builder: (_, _) => MaterialApp(
+          home: const WaitingRoomPage(sessionId: '7'),
+          locale: const Locale('ko'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ),
+    ),
+  );
+  for (var i = 0; i < 20; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
+const _needTwo = '게임을 시작하려면 참가자가 2명 이상 필요해요';
 
 /// HTTP 경계 대체 — 앱 복귀 때 묻는 "내 게임 상태"만 답한다.
 class _FakeSessionRemote implements SessionRemoteDataSource {
