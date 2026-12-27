@@ -14,11 +14,11 @@ import '../../../lobby/data/models/lobby_event_dto.dart';
 import 'participant_card.dart';
 import 'team_section.dart';
 
-/// 좀비 모드 대기실의 두 칸 — "좀비"와 "참가자".
+/// 좀비 모드 대기실 — 위쪽 모드 소개와 "참가자" 한 칸(#808).
 ///
 /// 팀은 시작할 때 서버가 뽑으므로 로비의 `team` 값은 의미가 없다. 그래서 전원을 참가자 칸에
-/// 모으고, 좀비 칸에는 누가 될지 모른다는 뜻의 캐릭터 하나만 둔다. 팀을 옮기는 카드와
-/// 접기·펼치기는 없다. 대기 중에는 항상 밝은 화면이다.
+/// 모은다. 좀비 칸을 따로 두면 그 안의 캐릭터가 참가자처럼 보여, 소개 영역으로 올렸다.
+/// 팀을 옮기는 카드와 접기·펼치기는 없다. 대기 중에는 항상 밝은 화면이다.
 class ZombieLobbySections extends StatelessWidget {
   const ZombieLobbySections({
     required this.members,
@@ -56,46 +56,7 @@ class ZombieLobbySections extends StatelessWidget {
 
     return Column(
       children: [
-        _Header(
-          iconPath: AppIcons.role(
-            isPolice: true,
-            isDark: false,
-            mode: GameMode.zombie,
-          ),
-          title: l10n.lobbyZombieTitle,
-          trailing: l10n.lobbyZombieRandomCount(startChaserCount),
-          flexibleTrailing: true,
-        ),
-        _Cards(
-          children: [
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  width: 72.w,
-                  height: 84.h,
-                  child: SvgPicture.asset(
-                    modeCharacterAssetPath(GameMode.zombie, isPolice: true),
-                    fit: BoxFit.contain,
-                  ),
-                ),
-                SizedBox(height: AppSpacing.vertical4),
-                SizedBox(
-                  width: 72.w,
-                  child: Text(
-                    l10n.lobbyZombieWhoLabel,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.tag_10.copyWith(
-                      color: AppColors.black800,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
+        _ZombieIntro(startChaserCount: startChaserCount),
         Padding(
           padding: AppPadding.horizontal20,
           child: const Divider(height: 1, color: AppColors.black100),
@@ -126,29 +87,88 @@ class ZombieLobbySections extends StatelessWidget {
   }
 }
 
+/// 좀비 그림, 뽑는 방식, 감염·승리 규칙.
+class _ZombieIntro extends StatelessWidget {
+  const _ZombieIntro({required this.startChaserCount});
+
+  final int startChaserCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final ruleStyle = AppTextStyles.tag_12.copyWith(
+      height: 1.4,
+      color: AppColors.black600,
+    );
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.horizontal24,
+        AppSpacing.vertical12,
+        AppSpacing.horizontal24,
+        AppSpacing.vertical28,
+      ),
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          children: [
+            SizedBox(
+              width: 160.w,
+              height: 128.h,
+              child: SvgPicture.asset(
+                modeCharacterAssetPath(GameMode.zombie, isPolice: true),
+                fit: BoxFit.contain,
+              ),
+            ),
+            SizedBox(height: AppSpacing.vertical16),
+            Text(
+              l10n.lobbyZombieWhoLabel,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.heading_20.copyWith(
+                height: 1.3,
+                color: AppColors.black,
+              ),
+            ),
+            SizedBox(height: AppSpacing.vertical8),
+            Text(
+              '${l10n.lobbyZombieTitle} · '
+              '${l10n.lobbyZombieRandomCount(startChaserCount)}',
+              textAlign: TextAlign.center,
+              style: AppTextStyles.paragraph_14.copyWith(
+                color: AppColors.black800,
+              ),
+            ),
+            SizedBox(height: AppSpacing.vertical8),
+            Text(
+              l10n.modeCardZombieDescription,
+              textAlign: TextAlign.center,
+              style: ruleStyle,
+            ),
+            SizedBox(height: AppSpacing.vertical4),
+            Text(
+              l10n.modeCardZombieWin,
+              textAlign: TextAlign.center,
+              style: ruleStyle,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _Header extends StatelessWidget {
   const _Header({
     required this.iconPath,
     required this.title,
     required this.trailing,
-    this.flexibleTrailing = false,
   });
 
   final String iconPath;
   final String title;
   final String trailing;
 
-  /// 남는 폭에서 줄어들어야 하는 문구인지 (en·ja 가 길다)
-  final bool flexibleTrailing;
-
   @override
   Widget build(BuildContext context) {
-    final trailingText = Text(
-      trailing,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: AppTextStyles.tag_12.copyWith(color: AppColors.black600),
-    );
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
       child: Row(
@@ -160,7 +180,12 @@ class _Header extends StatelessWidget {
             style: AppTextStyles.label_16.copyWith(color: AppColors.black),
           ),
           SizedBox(width: 4.w),
-          if (flexibleTrailing) Flexible(child: trailingText) else trailingText,
+          Text(
+            trailing,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.tag_12.copyWith(color: AppColors.black600),
+          ),
         ],
       ),
     );

@@ -26,8 +26,11 @@ Future<void> _pump(
   WidgetTester tester, {
   required String locale,
   required int startChaserCount,
+  List<LobbyParticipantInfo> members = _sixMixedTeamMembers,
+  void Function(LobbyParticipantInfo)? onMemberTap,
+  Size screen = const Size(393, 852),
 }) async {
-  tester.view.physicalSize = const Size(393, 852) * 3;
+  tester.view.physicalSize = screen * 3;
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -40,10 +43,11 @@ Future<void> _pump(
         home: Scaffold(
           body: SingleChildScrollView(
             child: ZombieLobbySections(
-              members: _sixMixedTeamMembers,
+              members: members,
               startChaserCount: startChaserCount,
               hostParticipantId: 1,
               myParticipantId: 2,
+              onMemberTap: onMemberTap,
             ),
           ),
         ),
@@ -60,9 +64,12 @@ void main() {
     'zombie_lobby_puts_all_six_players_under_participants_when_lobby_teams_are_mixed',
     (tester) async {
       await _pump(tester, locale: 'ko', startChaserCount: 2);
-      expect(find.text('좀비'), findsOneWidget);
-      expect(find.text('시작할 때 무작위 2명'), findsOneWidget);
       expect(find.text('누가 될까요?'), findsOneWidget);
+      expect(find.text('좀비 · 시작할 때 무작위 2명'), findsOneWidget);
+      expect(find.text('잡히면 좀비가 되어 함께 쫓아요'), findsOneWidget);
+      expect(find.text('끝까지 한 명이라도 남으면 생존자 승리'), findsOneWidget);
+      // 좀비 칸 머리말은 없다 — 팀을 고르는 화면처럼 보이지 않게 한다
+      expect(find.text('좀비'), findsNothing);
       expect(find.text('참가자'), findsOneWidget);
       expect(find.text('현재 인원 6명'), findsOneWidget);
       expect(find.byType(ParticipantCard), findsNWidgets(6));
@@ -77,7 +84,7 @@ void main() {
     },
   );
 
-  // 좀비 칸은 "누가 될까요?" 한 장이다 — 시작 좀비 수만큼 캐릭터를 늘어놓지 않는다
+  // 좀비 그림은 위쪽에 한 번만 나온다 — 시작 좀비 수만큼 캐릭터를 늘어놓지 않는다
   testWidgets(
     'zombie_slot_shows_one_zombie_character_when_two_or_twelve_start_as_zombies',
     (tester) async {
@@ -95,26 +102,64 @@ void main() {
     },
   );
 
-  // 칸 제목 줄은 아이콘 + 제목 + "N picked at random at start"가 한 줄이다. 두 자리 수로 확인한다.
+  // 긴 언어 + 두 자리 좀비 수 + 작은 폰(iPhone SE 1세대 폭)에서도 소개 문구가 잘리지 않는다
   testWidgets(
-    'zombie_lobby_header_fits_phone_width_when_language_is_not_korean',
+    'zombie_lobby_intro_keeps_every_line_when_language_is_long_and_phone_is_small',
     (tester) async {
-      for (final locale in ['en', 'ja', 'es']) {
-        await _pump(tester, locale: locale, startChaserCount: 12);
-        expect(
-          tester.takeException(),
-          isNull,
-          reason: '$locale 제목 줄이 393 폭을 넘친다',
-        );
-        final l10n = await AppLocalizations.delegate.load(Locale(locale));
-        final count = find.text(l10n.lobbyZombieRandomCount(12));
-        expect(count, findsOneWidget);
-        expect(
-          tester.renderObject<RenderParagraph>(count).didExceedMaxLines,
-          isFalse,
-          reason: '$locale "무작위 12명" 글자가 잘린다',
-        );
+      for (final screen in const [Size(393, 852), Size(320, 568)]) {
+        for (final locale in ['ko', 'en', 'ja', 'es']) {
+          await _pump(
+            tester,
+            locale: locale,
+            startChaserCount: 12,
+            screen: screen,
+          );
+          final reason = '$locale ${screen.width}';
+          expect(tester.takeException(), isNull, reason: reason);
+          final l10n = await AppLocalizations.delegate.load(Locale(locale));
+          for (final line in [
+            l10n.lobbyZombieWhoLabel,
+            '${l10n.lobbyZombieTitle} · ${l10n.lobbyZombieRandomCount(12)}',
+            l10n.modeCardZombieDescription,
+            l10n.modeCardZombieWin,
+          ]) {
+            expect(find.text(line), findsOneWidget, reason: reason);
+            expect(
+              tester
+                  .renderObject<RenderParagraph>(find.text(line))
+                  .didExceedMaxLines,
+              isFalse,
+              reason: '$reason "$line"',
+            );
+          }
+        }
       }
+    },
+  );
+
+  // 30명이 모인 방에서 방장이 맨 아래까지 내려 마지막 사람을 내보내려 한다
+  testWidgets(
+    'host_can_tap_the_last_player_when_thirty_players_fill_the_room',
+    (tester) async {
+      final tapped = <int>[];
+      await _pump(
+        tester,
+        locale: 'ko',
+        startChaserCount: 6,
+        members: [
+          for (var i = 1; i <= 30; i++)
+            LobbyParticipantInfo(
+              participantId: i,
+              nickname: '참가$i',
+              team: 'ROBBER',
+            ),
+        ],
+        onMemberTap: (member) => tapped.add(member.participantId),
+      );
+      await tester.ensureVisible(find.text('참가30'));
+      await tester.pump();
+      await tester.tap(find.text('참가30'));
+      expect(tapped, [30]);
     },
   );
 }
