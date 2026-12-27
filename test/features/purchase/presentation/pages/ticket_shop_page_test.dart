@@ -1,5 +1,6 @@
 import 'package:cops_and_robbers/core/widgets/buttons/app_button.dart';
 import 'package:cops_and_robbers/core/widgets/mvp_confetti.dart';
+import 'package:cops_and_robbers/features/auth/presentation/providers/auth_provider.dart';
 import 'package:cops_and_robbers/features/purchase/data/datasources/purchase_remote_datasource.dart';
 import 'package:cops_and_robbers/features/purchase/data/models/purchase_models.dart';
 import 'package:cops_and_robbers/features/purchase/domain/entities/store_purchase.dart';
@@ -16,11 +17,13 @@ import 'package:flutter_test/flutter_test.dart';
 /// 서버 자리. 티켓 1장, 3장, 5장을 판다
 class _FakeServer implements PurchaseRemoteDataSource {
   bool isDown = false;
+  bool isPaused = false;
   int? tickets = 3;
 
   @override
   Future<PurchaseProductsResponseModel> getProducts() async {
     if (isDown) throw Exception('서버 점검 중');
+    if (isPaused) return const PurchaseProductsResponseModel();
     return PurchaseProductsResponseModel.fromJson({
       'products': [
         // 서버가 순서를 섞어 보내도 화면은 적은 장수부터 놓는다
@@ -100,6 +103,7 @@ void main() {
         overrides: [
           purchaseRemoteDataSourceProvider.overrideWithValue(server),
           storeGatewayProvider.overrideWithValue(_FakeStore(store ?? _korea)),
+          currentUserIdProvider.overrideWithValue(null),
         ],
         child: ScreenUtilInit(
           designSize: const Size(393, 852),
@@ -208,6 +212,40 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('티켓 5장'), findsOneWidget);
+  });
+
+  // 판매를 멈춘 동안 "다시 시도"를 계속 누르게 하지 않는다
+  testWidgets('shop_says_not_on_sale_when_server_paused_selling', (
+    tester,
+  ) async {
+    server.isPaused = true;
+    await open(tester);
+
+    expect(find.text('지금은 티켓을 판매하지 않아요'), findsOneWidget);
+    expect(find.text('다시 시도'), findsNothing);
+  });
+
+  // 서버는 파는데 스토어가 상품을 하나도 못 준 경우. 판매 중지가 아니다
+  testWidgets('shop_offers_retry_when_store_returns_no_product', (
+    tester,
+  ) async {
+    await open(tester, store: []);
+
+    expect(find.text('티켓을 불러오지 못했어요'), findsOneWidget);
+    expect(find.text('다시 시도'), findsOneWidget);
+  });
+
+  // 3장을 사서 다 쓴 뒤 2장이 환불된 방장. 1장을 더 사도 아직 시작하지 못한다
+  testWidgets('shop_explains_shortage_when_used_tickets_were_refunded', (
+    tester,
+  ) async {
+    server.tickets = -2;
+    await open(tester);
+    expect(find.text('환불로 티켓이 2장 부족해요'), findsOneWidget);
+
+    await pick(tester, '티켓 1장');
+
+    expect(find.textContaining('더 놀 수 있어요'), findsNothing);
   });
 
   // 장수를 모르는데 0장이라고 적으면 산 티켓이 사라진 줄 안다

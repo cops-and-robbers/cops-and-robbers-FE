@@ -3985,4 +3985,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ticketShopLoadFailed => 'We couldn\'t load tickets';
+
+  @override
+  String get ticketShopPaused => 'Tickets aren\'t on sale right now';
+
+  @override
+  String ticketShopShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tickets short after a refund',
+      one: '1 ticket short after a refund',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get purchaseGrantedTitle => 'You got your tickets';
+
+  @override
+  String get purchaseGrantedPlay => 'Let\'s play';
+
+  @override
+  String get purchasePendingTitle => 'Waiting for payment approval';
+
+  @override
+  String get purchasePendingMessage =>
+      'Your tickets will arrive once it is approved';
+
+  @override
+  String get purchaseDelayedTitle => 'Checking your tickets';
+
+  @override
+  String get purchaseDelayedMessage =>
+      'If you paid, your tickets will arrive automatically\nYou don\'t need to pay again';
+
+  @override
+  String get purchaseFailedTitle => 'Payment didn\'t go through';
+
+  @override
+  String get purchaseFailedMessage => 'Please try again in a moment';
+
+  @override
+  String get purchaseOtherAccountTitle =>
+      'These tickets belong to another account';
+
+  @override
+  String get purchaseOtherAccountMessage =>
+      'We added them to the account that paid';
+
+  @override
+  String get purchaseRefundedTitle => 'This purchase was refunded';
+
+  @override
+  String get purchaseRefundedMessage => 'No tickets were added';
+
+  @override
+  String get purchaseClosedTitle => 'Your purchase was processed';
+
+  @override
+  String get purchaseClosedMessage => 'Please check your ticket balance';
+
+  @override
+  String get ticketRequiredTitle => 'You need a ticket';
+
+  @override
+  String get ticketRequiredMessage => 'You need 1 ticket to start a game';
+
+  @override
+  String get ticketRequiredBuy => 'Get tickets';
 }

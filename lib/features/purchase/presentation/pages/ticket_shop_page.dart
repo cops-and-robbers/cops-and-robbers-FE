@@ -5,15 +5,18 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/navigation/app_top_bar.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/purchase_outcome.dart';
 import '../../domain/entities/ticket_pack.dart';
 import '../providers/purchase_provider.dart';
+import '../providers/purchase_session_provider.dart';
+import '../widgets/purchase_result_dialog.dart';
 import '../widgets/ticket_shop_view.dart';
 
 /// 티켓 상점 (#786)
 ///
-/// **주의**: 개발 빌드에서만 들어올 수 있다. 서버가 구매를 확인하지 못하는 동안
-/// 결제 창을 열면 돈만 나가고 티켓은 들어오지 않는다.
-class TicketShopPage extends ConsumerWidget {
+/// **주의**: 입구는 판매 스위치(`ticketShopEnabled`)로 연다. 서버가 구매를 확인하지
+/// 못하는 동안 결제 창을 열면 돈만 나가고 티켓은 들어오지 않는다.
+class TicketShopPage extends ConsumerStatefulWidget {
   const TicketShopPage({
     super.key,
     required this.isDarkMode,
@@ -27,8 +30,48 @@ class TicketShopPage extends ConsumerWidget {
   final ValueChanged<TicketPack> onBuy;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TicketShopPage> createState() => _TicketShopPageState();
+}
+
+class _TicketShopPageState extends ConsumerState<TicketShopPage> {
+  /// 이 화면에서 산 뒤 아직 결과를 알리지 않았는지
+  bool _isWaiting = false;
+
+  /// 지금 떠 있는 결과 창
+  PurchaseOutcome? _shown;
+
+  void _buy(TicketPack pack) {
+    _isWaiting = true;
+    widget.onBuy(pack);
+  }
+
+  /// 앱으로 돌아올 때마다 미완료 거래가 다시 올라온다. 산 직후가 아니면
+  /// 티켓이 들어왔을 때만 알린다. 승인 대기를 매번 알리면 성가시다.
+  Future<void> _report(PurchaseOutcome outcome) async {
+    final isGranted = outcome == PurchaseOutcome.granted;
+    if (!_isWaiting && !isGranted) return;
+    _isWaiting = false;
+    if (outcome == PurchaseOutcome.canceled || outcome == _shown) return;
+
+    // "확인 중"이 떠 있을 때 티켓이 들어오면 바꿔 띄운다
+    if (_shown != null) Navigator.of(context, rootNavigator: true).pop();
+    _shown = outcome;
+    await showPurchaseResultDialog(
+      context,
+      outcome: outcome,
+      isDarkMode: widget.isDarkMode,
+      onPlay: widget.onBack,
+    );
+    if (_shown == outcome) _shown = null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final isDarkMode = widget.isDarkMode;
+    ref.listen(purchaseSessionProvider, (_, outcome) {
+      if (outcome != null) _report(outcome);
+    });
 
     Widget failed() => Center(
       child: EmptyState(
@@ -47,7 +90,7 @@ class TicketShopPage extends ConsumerWidget {
       backgroundColor: isDarkMode ? AppColors.black900 : AppColors.white,
       appBar: AppTopBar(
         title: l10n.ticketShopTitle,
-        onBack: onBack,
+        onBack: widget.onBack,
         isDarkMode: isDarkMode,
       ),
       body: ref
@@ -62,12 +105,18 @@ class TicketShopPage extends ConsumerWidget {
             ),
             error: (_, _) => failed(),
             data: (packs) => packs.isEmpty
-                ? failed()
+                ? Center(
+                    child: EmptyState(
+                      message: l10n.ticketShopPaused,
+                      iconWidth: 110,
+                      isDarkMode: isDarkMode,
+                    ),
+                  )
                 : TicketShopView(
                     packs: packs,
                     balance: ref.watch(ticketCountProvider).value,
                     isDarkMode: isDarkMode,
-                    onBuy: onBuy,
+                    onBuy: _buy,
                   ),
           ),
     );

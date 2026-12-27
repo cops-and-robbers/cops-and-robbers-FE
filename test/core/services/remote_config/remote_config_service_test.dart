@@ -51,6 +51,18 @@ void main() {
     await signals.close();
   });
 
+  // 콘솔 값을 받기 전에 상점이 열리면 서버가 확인하지 못하는 결제가 생긴다
+  test('ticket_shop_opens_only_after_console_turns_it_on', () async {
+    when(() => remoteConfig.getBool('ticket_shop_enabled')).thenReturn(true);
+    expect(service.ticketShopEnabled, isFalse);
+
+    await service.initialize();
+    expect(service.ticketShopEnabled, isTrue);
+
+    when(() => remoteConfig.getBool('ticket_shop_enabled')).thenReturn(false);
+    expect(service.ticketShopEnabled, isFalse);
+  });
+
   test('activates_published_values_even_when_no_screen_is_listening', () async {
     await service.initialize();
 
@@ -138,9 +150,8 @@ void main() {
   });
 
   test('initialize_survives_a_failed_fetch_and_still_listens', () async {
-    when(
-      () => remoteConfig.fetchAndActivate(),
-    ).thenThrow(Exception('fetch failed'));
+    when(() => remoteConfig.fetchAndActivate())
+        .thenThrow(Exception('fetch failed'));
 
     await service.initialize();
     signals.add(_update());
@@ -165,12 +176,10 @@ void main() {
         buildSignature: '',
       );
       when(() => remoteConfig.getBool('maintenance')).thenReturn(maintenance);
-      when(
-        () => remoteConfig.getString('minimum_version'),
-      ).thenReturn(minimumVersion);
-      when(
-        () => remoteConfig.getString('latest_version'),
-      ).thenReturn(latestVersion);
+      when(() => remoteConfig.getString('minimum_version'))
+          .thenReturn(minimumVersion);
+      when(() => remoteConfig.getString('latest_version'))
+          .thenReturn(latestVersion);
     }
 
     test(

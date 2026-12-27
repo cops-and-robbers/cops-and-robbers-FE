@@ -3670,4 +3670,63 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ticketShopLoadFailed => 'チケットを読み込めませんでした';
+
+  @override
+  String get ticketShopPaused => '現在チケットは販売していません';
+
+  @override
+  String ticketShopShort(int count) {
+    return '返金でチケットが$count枚不足しています';
+  }
+
+  @override
+  String get purchaseGrantedTitle => 'チケットを受け取りました';
+
+  @override
+  String get purchaseGrantedPlay => 'ゲームへ';
+
+  @override
+  String get purchasePendingTitle => 'お支払いの承認を待っています';
+
+  @override
+  String get purchasePendingMessage => '承認されるとチケットが自動で届きます';
+
+  @override
+  String get purchaseDelayedTitle => 'チケットを確認しています';
+
+  @override
+  String get purchaseDelayedMessage => 'お支払い済みなら自動で届きます\nもう一度支払う必要はありません';
+
+  @override
+  String get purchaseFailedTitle => 'お支払いできませんでした';
+
+  @override
+  String get purchaseFailedMessage => 'しばらくしてからもう一度お試しください';
+
+  @override
+  String get purchaseOtherAccountTitle => '別のアカウントで購入したチケットです';
+
+  @override
+  String get purchaseOtherAccountMessage => 'お支払いしたアカウントにチケットを追加しました';
+
+  @override
+  String get purchaseRefundedTitle => '返金済みの購入です';
+
+  @override
+  String get purchaseRefundedMessage => 'そのためチケットは追加されていません';
+
+  @override
+  String get purchaseClosedTitle => '購入の処理が完了しました';
+
+  @override
+  String get purchaseClosedMessage => '残りのチケットをご確認ください';
+
+  @override
+  String get ticketRequiredTitle => 'チケットが必要です';
+
+  @override
+  String get ticketRequiredMessage => 'ゲームを始めるにはチケットが1枚必要です';
+
+  @override
+  String get ticketRequiredBuy => 'チケットを購入';
 }
