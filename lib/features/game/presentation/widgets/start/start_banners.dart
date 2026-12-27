@@ -491,7 +491,7 @@ class _RoleBannerText extends StatelessWidget {
         : byMode(
             gameMode,
             classic: l10n.startTitleRobberAccent,
-            tag: l10n.startTitleRobberAccent,
+            tag: l10n.startTitleRobberAccentTag,
             zombie: l10n.startTitleRobberAccentZombie,
           );
     return Column(

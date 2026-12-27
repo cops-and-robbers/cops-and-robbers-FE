@@ -2470,6 +2470,12 @@ abstract class AppLocalizations {
   /// **'경찰을 피해\n끝까지 도망쳐요!'**
   String get startTitleRobber;
 
+  /// 술래잡기용 — 도둑 역할 배너 제목에서 강조색을 넣을 부분. startTitleRobberTag 안의 글자와 같아야 한다
+  ///
+  /// In ko, this message translates to:
+  /// **'숨어요!'**
+  String get startTitleRobberAccentTag;
+
   /// 술래잡기용 — 도둑 역할 배너 제목. 줄바꿈 위치 그대로 두 줄로 보인다
   ///
   /// In ko, this message translates to:
