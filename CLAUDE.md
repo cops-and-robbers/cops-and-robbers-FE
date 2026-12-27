@@ -31,6 +31,7 @@ flutter test && flutter analyze                                  # 테스트 / �
 **코드 생성 실행 시점**: `@riverpod`·`@freezed`·`@RestApi`·`@JsonSerializable` 추가/수정 후, `.g.dart`·`.freezed.dart` 누락 시, "generated file not found" 에러 시
 **i18n 생성 실행 시점**: `lib/l10n/app_*.arb` 추가/수정 후 (hot reload로는 반영 안 됨)
 **문구 톤 검사**: ARB 문구 추가/수정 후 `python3 docs/i18n/_lint_tone.py` — 해요체·경어·마침표 위반 검출. 기준은 [docs/i18n/UX_WRITING.md](docs/i18n/UX_WRITING.md)
+**번역 검수**: `app_en`·`app_ja`·`app_es.arb`나 그 원문을 고친 뒤 `python3 docs/i18n/_review.py review` — 바뀐 문구만 한국어로 되돌려 뜻과 자연스러움을 확인한다(로그인된 `claude` CLI 필요). 지적은 사용자에게 한국어로 보여 주고, 고칠지는 사용자가 정한다. AI 없이 변수·숫자만 볼 때는 `check`
 
 ---
 
