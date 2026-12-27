@@ -25,10 +25,10 @@ void main() {
       );
     });
 
-    test('falls_back_to_korean_for_unsupported_language', () {
+    test('opens_english_document_when_language_has_no_translation', () {
       expect(
-        AppUrls.legalDocument(LegalDoc.marketing, 'fr'),
-        'https://copsandrobbers.app/legal/marketing/embed',
+        AppUrls.legalDocument(LegalDoc.marketing, 'es'),
+        'https://copsandrobbers.app/en/legal/marketing/embed',
       );
     });
 

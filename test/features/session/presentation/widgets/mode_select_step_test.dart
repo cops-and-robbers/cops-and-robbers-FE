@@ -190,7 +190,12 @@ void main() {
       );
     });
 
-    for (final locale in const [Locale('ko'), Locale('en'), Locale('ja')]) {
+    for (final locale in const [
+      Locale('ko'),
+      Locale('en'),
+      Locale('ja'),
+      Locale('es'),
+    ]) {
       testWidgets('fits_a_small_phone_in_${locale.languageCode}', (
         tester,
       ) async {
@@ -203,7 +208,12 @@ void main() {
       });
     }
 
-    for (final locale in const [Locale('ko'), Locale('en'), Locale('ja')]) {
+    for (final locale in const [
+      Locale('ko'),
+      Locale('en'),
+      Locale('ja'),
+      Locale('es'),
+    ]) {
       testWidgets(
         'fits_the_card_with_the_largest_system_text_in_${locale.languageCode}',
         (tester) async {

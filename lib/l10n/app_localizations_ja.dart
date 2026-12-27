@@ -174,6 +174,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsLanguageOptionJapanese => '日本語';
 
   @override
+  String get settingsLanguageOptionSpanish => 'Español';
+
+  @override
   String get asset_loading_sub_joinRoom => '今アプリを閉じると合流がキャンセルされます。少々お待ちください';
 
   @override

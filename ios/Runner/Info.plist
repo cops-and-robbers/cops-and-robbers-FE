@@ -19,6 +19,7 @@
 		<string>en</string>
 		<string>ko</string>
 		<string>ja</string>
+		<string>es</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>cops_and_robbers</string>

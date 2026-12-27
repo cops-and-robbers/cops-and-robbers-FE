@@ -97,9 +97,9 @@ void main() {
 
   // 칸 제목 줄은 아이콘 + 제목 + "N picked at random at start"가 한 줄이다. 두 자리 수로 확인한다.
   testWidgets(
-    'zombie_lobby_header_fits_phone_width_when_language_is_english_or_japanese',
+    'zombie_lobby_header_fits_phone_width_when_language_is_not_korean',
     (tester) async {
-      for (final locale in ['en', 'ja']) {
+      for (final locale in ['en', 'ja', 'es']) {
         await _pump(tester, locale: locale, startChaserCount: 12);
         expect(
           tester.takeException(),

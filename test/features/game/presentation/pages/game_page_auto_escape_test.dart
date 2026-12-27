@@ -1324,6 +1324,7 @@ void main() {
     (team: 'ROBBER', locale: 'ko', width: 393.0, scale: 1.0),
     (team: 'POLICE', locale: 'en', width: 320.0, scale: 1.5),
     (team: 'ROBBER', locale: 'ja', width: 320.0, scale: 1.5),
+    (team: 'POLICE', locale: 'es', width: 320.0, scale: 1.5),
   ]) {
     testWidgets(
       'chat_preview_sits_above_chat_button_and_opens_channel_$variant',
@@ -1726,6 +1727,7 @@ void main() {
     (team: 'POLICE', locale: 'ko', width: 393.0, scale: 1.0),
     (team: 'ROBBER', locale: 'en', width: 320.0, scale: 1.5),
     (team: 'POLICE', locale: 'ja', width: 320.0, scale: 1.5),
+    (team: 'ROBBER', locale: 'es', width: 320.0, scale: 1.5),
   ]) {
     testWidgets('chat_stays_readable_and_sends_in_selected_scope_$variant', (
       tester,

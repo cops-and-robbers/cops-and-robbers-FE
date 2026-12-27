@@ -507,7 +507,7 @@ class _RoleBannerText extends StatelessWidget {
         // 번역 제목이 길면 넘치지 않게 줄인다. 시안의 줄 간격은 토큰 행간과 달라 줄을 따로 놓는다.
         // S-Core Dream은 글자 왼쪽 여백이 Pretendard보다 커서 시작선을 라벨에 맞춘다
         Transform.translate(
-          offset: Offset(-5.w, 0),
+          offset: Offset(AppTextStyles.usesPlainFont ? 0 : -5.w, 0),
           child: FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,

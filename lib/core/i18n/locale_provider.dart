@@ -12,6 +12,7 @@ const List<Locale> kSupportedLocales = [
   Locale('ko'),
   Locale('en'),
   Locale('ja'),
+  Locale('es'),
 ];
 
 /// 기본 로캘 — 지원 외 시스템 로캘이거나 첫 실행 시 폴백.

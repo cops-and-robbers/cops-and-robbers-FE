@@ -178,9 +178,9 @@ void main() {
 
   // 좀비로 뽑힌 사람은 두 공개를 모두 지나므로 두 시점에서 본다
   testWidgets(
-    'role_banner_fits_phone_width_when_language_is_english_or_japanese',
+    'role_banner_fits_phone_width_when_language_is_not_korean',
     (tester) async {
-      for (final locale in ['en', 'ja']) {
+      for (final locale in ['en', 'ja', 'es']) {
         for (final isPolice in [true, false]) {
           await pumpBanner(
             tester,

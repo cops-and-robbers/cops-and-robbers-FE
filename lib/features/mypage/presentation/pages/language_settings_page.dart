@@ -18,7 +18,7 @@ import '../../../user/presentation/providers/user_provider.dart';
 
 /// 언어 설정 페이지 (설정 내부)
 ///
-/// 4개 옵션 (시스템 따름 / 한국어 / English / 日本語) 중 하나를 선택하면
+/// 5개 옵션 (시스템 따름 / 한국어 / English / 日本語 / Español) 중 하나를 선택하면
 /// 즉시 적용되고 [PreviousButton]으로 페이지를 나간다.
 /// `AgreementSettingsPage`와 동일한 AppBar 스타일로 설정 UI 일관성을 유지한다.
 ///
@@ -81,6 +81,16 @@ class LanguageSettingsPage extends ConsumerWidget {
                 notifier,
                 userRepository,
                 const Locale('ja'),
+              ),
+            ),
+            _buildItemDivider(),
+            _LanguageOptionTile(
+              label: l10n.settingsLanguageOptionSpanish,
+              selected: !isFollowingSystem && currentCode == 'es',
+              onTap: () => _setLocaleAndApplyIcon(
+                notifier,
+                userRepository,
+                const Locale('es'),
               ),
             ),
           ],

@@ -91,6 +91,10 @@
   "@settingsLanguageOptionJapanese": {
     "description": "언어 옵션: 일본어 — 모든 로캘에서 자국어 표기 유지"
   },
+  "settingsLanguageOptionSpanish": "Español",
+  "@settingsLanguageOptionSpanish": {
+    "description": "언어 옵션: 스페인어 — 모든 로캘에서 자국어 표기 유지"
+  },
   "asset_loading_sub_joinRoom": "지금 앱을 끄면 합류가 취소돼요. 잠시만 기다려주세요",
   "asset_loading_sub_createRoom": "작전 본부를 세우는 중이에요. 잠시만 기다려주세요",
   "asset_loading_sub_changeTeam": "새 신분증을 발급하는 중이에요. 잠시만 기다려주세요",

@@ -18,6 +18,11 @@ void main() {
       expect(alternateIconNameFor(const Locale('ja')), AppIconIdentifiers.ja);
     });
 
+    test('mapper_uses_en_primary_when_locale_is_es', () {
+      // 스페인어 전용 아이콘은 없다 — 영어 아이콘(Primary)을 그대로 쓴다
+      expect(alternateIconNameFor(const Locale('es')), isNull);
+    });
+
     test('mapper_falls_back_to_en_primary_when_locale_unsupported', () {
       // 지원 외 로케일(프랑스어)은 기본 로케일(en=Primary)로 폴백 — 영어 앱 이름/UI와 일치
       expect(alternateIconNameFor(const Locale('fr')), isNull);

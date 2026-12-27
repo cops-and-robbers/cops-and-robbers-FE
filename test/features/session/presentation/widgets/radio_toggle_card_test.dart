@@ -98,7 +98,7 @@ void main() {
   });
 
   // 375pt 폰에서 제목·칩 줄과 설명이 잘리지 않는다
-  for (final locale in ['ko', 'en', 'ja']) {
+  for (final locale in ['ko', 'en', 'ja', 'es']) {
     testWidgets('radio_card_texts_fit_one_line_without_ellipsis_$locale', (
       tester,
     ) async {

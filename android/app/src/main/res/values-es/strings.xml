@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 홈 화면 앱 이름 (스페인어). ARB의 appTitle과 일치 -->
+    <string name="app_name">Policías y Ladrones</string>
+
+    <!-- 게임 진행 중 포그라운드 서비스 알림 (스페인어) -->
+    <string name="fgs_channel_name">Partida en curso</string>
+    <string name="fgs_channel_description">Muestra que hay una partida de Policías y Ladrones en curso</string>
+    <string name="fgs_notification_title">Policías y Ladrones</string>
+    <string name="fgs_notification_text">Hay una partida en curso</string>
+    <string name="radio_notification_text">Radio de policías conectada</string>
+</resources>

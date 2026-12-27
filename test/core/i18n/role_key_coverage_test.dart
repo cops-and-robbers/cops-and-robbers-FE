@@ -191,7 +191,7 @@ Map<String, dynamic> _arb(String locale) =>
 void main() {
   test('every_in_game_role_key_has_tag_variant_in_all_locales', () {
     expect(inGameRoleWordKeys.length, 74);
-    for (final locale in ['ko', 'en', 'ja']) {
+    for (final locale in ['ko', 'en', 'ja', 'es']) {
       final arb = _arb(locale);
       final missing = [
         for (final key in inGameRoleWordKeys)
@@ -215,14 +215,16 @@ void main() {
   );
 
   test(
-    'tag_wording_avoids_classic_role_words_in_en_and_ja_when_seeker_hider_mode',
+    'tag_wording_avoids_classic_role_words_in_other_languages_when_seeker_hider_mode',
     () {
       final leaks = <String>[];
-      for (final locale in ['en', 'ja']) {
+      for (final locale in ['en', 'ja', 'es']) {
         final arb = _arb(locale);
-        final classicWords = locale == 'en'
-            ? RegExp('cop|robber|police|arrest|jail', caseSensitive: false)
-            : RegExp('警察|泥棒|逮捕|収監|逃げる人');
+        final classicWords = switch (locale) {
+          'en' => RegExp('cop|robber|police|arrest|jail', caseSensitive: false),
+          'es' => RegExp('polic|ladr|cárcel|arrest', caseSensitive: false),
+          _ => RegExp('警察|泥棒|逮捕|収監|逃げる人'),
+        };
         for (final entry in arb.entries) {
           final value = entry.value;
           if (entry.key.endsWith('Tag') && value is String) {
@@ -245,7 +247,7 @@ void main() {
           .where((k) => !_notShownInZombie.contains(k))
           .toList();
       expect(keys.length, 63);
-      for (final locale in ['ko', 'en', 'ja']) {
+      for (final locale in ['ko', 'en', 'ja', 'es']) {
         final arb = _arb(locale);
         expect(
           [

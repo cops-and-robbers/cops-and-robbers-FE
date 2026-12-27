@@ -73,7 +73,7 @@ flutter test && flutter analyze                                  # 테스트 / �
 - **에러 처리**: try-catch + Custom Exception (Either 패턴 금지)
 - **컬러/타이포**: `AppColors`·`AppTextStyles` 직접 참조, `Theme.of(context)` 미사용 — `ui-design-system` 스킬
 - **팀 테마**: `roleThemeProvider` + `isDarkMode` prop 전파 (시스템 다크모드 아님)
-- **i18n**: 지원 로케일 `ko/en/ja` (ISO 639-1). ARB 정본 (`lib/l10n/app_*.arb`), 코드 자동 생성. Widget은 `AppLocalizations.of(context).key`, Notifier·Exception은 `messageKey` + `lookupAppLocalizations(locale)` 패턴. 용어 번역은 [docs/i18n/glossary.md](docs/i18n/glossary.md) 준수
+- **i18n**: 지원 로케일 `ko/en/ja/es` (ISO 639-1). ARB 정본 (`lib/l10n/app_*.arb`), 코드 자동 생성. Widget은 `AppLocalizations.of(context).key`, Notifier·Exception은 `messageKey` + `lookupAppLocalizations(locale)` 패턴. 용어 번역은 [docs/i18n/glossary.md](docs/i18n/glossary.md) 준수
 
 ---
 
