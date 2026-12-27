@@ -1298,6 +1298,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get startTitleRobber => '경찰을 피해\n끝까지 도망쳐요!';
 
   @override
+  String get startTitleRobberAccentTag => '숨어요!';
+
+  @override
   String get startTitleRobberTag => '술래를 피해\n끝까지 숨어요!';
 
   @override

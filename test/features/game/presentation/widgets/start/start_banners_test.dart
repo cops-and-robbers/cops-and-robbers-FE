@@ -218,6 +218,14 @@ void main() {
       final l10n = lookupAppLocalizations(locale);
       expect(l10n.startTitlePolice, contains(l10n.startTitlePoliceAccent));
       expect(l10n.startTitleRobber, contains(l10n.startTitleRobberAccent));
+      expect(
+        l10n.startTitlePoliceTag,
+        contains(l10n.startTitlePoliceAccentTag),
+      );
+      expect(
+        l10n.startTitleRobberTag,
+        contains(l10n.startTitleRobberAccentTag),
+      );
     }
   });
 

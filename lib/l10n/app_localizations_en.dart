@@ -633,7 +633,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityChatPreviewUnsupported => 'New message';
 
   @override
-  String get communityChatInviteOpened => 'The game has started!';
+  String get communityChatInviteOpened => 'A game is open!';
 
   @override
   String communityChatInviteTitle(String nickname, String roomTitle) {
@@ -867,7 +867,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pageCommunityScrapTitle => 'Scraps';
 
   @override
-  String get communityScrapEmpty => 'Nothing scrapped yet';
+  String get communityScrapEmpty => 'No saved posts yet';
 
   @override
   String get pageCommunityNotificationTitle => 'Notifications';
@@ -1195,7 +1195,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Set up the size of the total game area where the game will take place';
 
   @override
-  String get buttonDone => 'Confirm';
+  String get buttonDone => 'Done';
 
   @override
   String get setupPrisonDescription =>
@@ -1384,6 +1384,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startTitleRobber => 'Dodge the Cops,\nrun until the end!';
+
+  @override
+  String get startTitleRobberAccentTag => 'hide until the end!';
 
   @override
   String get startTitleRobberTag => 'Dodge the Seekers,\nhide until the end!';
@@ -2181,7 +2184,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chatInputBarUnreadAll(String all) {
-    return 'Total $all';
+    return 'All $all';
   }
 
   @override
@@ -2428,7 +2431,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'An error occurred while processing the report';
 
   @override
-  String get reportCategoryBait => 'Trolling/Spamming';
+  String get reportCategoryBait => 'Bait/Jump scares/Spam';
 
   @override
   String get reportCategoryAbuse => 'Profanity/Insults';
@@ -2478,11 +2481,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorGamePushFetchUnexpected =>
-      'An unexpected error occurred while retrieving push notification consent';
+      'An unexpected error occurred while retrieving game push notification consent';
 
   @override
   String get errorGamePushUpdateUnexpected =>
-      'An unexpected error occurred while updating push notification consent';
+      'An unexpected error occurred while updating game push notification consent';
 
   @override
   String get errorCommunityPushFetchUnexpected =>
@@ -2829,7 +2832,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorCodeCannotWithdraw =>
-      'You can\'t withdraw while a game session is in progress';
+      'You can\'t delete your account while a game session is in progress';
 
   @override
   String get errorCodeRequiredTermsNotAgreed =>
@@ -3270,7 +3273,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t leave the game. Please try again';
 
   @override
-  String get gameEventArrestSuccessTitle => 'Suspect Caught';
+  String get gameEventArrestSuccessTitle => 'Staff Caught';
 
   @override
   String gameEventArrestSuccessMessage(String nickname) {
@@ -3539,7 +3542,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tutorialCalloutArrestZombie => 'Infected!';
 
   @override
-  String get onboardingRunTitle => 'A game you really run';
+  String get onboardingRunTitle => 'A real outdoor running game';
 
   @override
   String get onboardingRunBody => 'Your town becomes the Playground';

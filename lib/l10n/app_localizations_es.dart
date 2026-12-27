@@ -1204,7 +1204,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elige el tamaño de toda la zona donde se va a jugar';
 
   @override
-  String get buttonDone => 'Confirmar';
+  String get buttonDone => 'Listo';
 
   @override
   String get setupPrisonDescription =>
@@ -1394,8 +1394,11 @@ class AppLocalizationsEs extends AppLocalizations {
       '¡Huye de los policías\ny aguanta hasta el final!';
 
   @override
+  String get startTitleRobberAccentTag => 'y escóndete hasta el final!';
+
+  @override
   String get startTitleRobberTag =>
-      '¡Huye de los buscadores\ny aguanta hasta el final!';
+      '¡Evita a los buscadores\ny escóndete hasta el final!';
 
   @override
   String get startTitlePoliceAccent => 'y atrápalos a todos!';
@@ -2408,7 +2411,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fieldBugReportHint =>
-      '¿Qué problema tuviste?\nCuéntanos con detalle qué pasó (incluye la hora y tu teléfono)';
+      '¿Qué problema tuviste?\nCuéntanos con detalle qué pasó (incluye la hora y el modelo de tu teléfono)';
 
   @override
   String get buttonSubmitReport => 'Enviar';
@@ -2445,7 +2448,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get errorReportGeneric => 'Hubo un problema al enviar el reporte';
 
   @override
-  String get reportCategoryBait => 'Provocar/Inundar el chat';
+  String get reportCategoryBait => 'Engaños/Sustos/Spam';
 
   @override
   String get reportCategoryAbuse => 'Groserías/Insultos';
@@ -2494,15 +2497,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorGamePushFetchUnexpected =>
-      'Hubo un problema al cargar tus ajustes de notificaciones';
+      'Hubo un problema al cargar tus ajustes de notificaciones del juego';
 
   @override
   String get errorGamePushUpdateUnexpected =>
-      'Hubo un problema al cambiar tus ajustes de notificaciones';
+      'Hubo un problema al cambiar tus ajustes de notificaciones del juego';
 
   @override
   String get errorCommunityPushFetchUnexpected =>
-      'Hubo un problema al cargar las notificaciones de la comunidad';
+      'Hubo un problema al cargar tus ajustes de notificaciones de la comunidad';
 
   @override
   String get errorCommunityPushUpdateUnexpected =>
@@ -2571,7 +2574,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorCommunityNotificationUnreadCountLoadGeneric =>
-      'No pudimos cargar las notificaciones sin leer';
+      'No pudimos cargar el número de notificaciones sin leer';
 
   @override
   String get errorCommunityNotificationReadGeneric =>
@@ -3287,7 +3290,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'No pudimos sacarte de la partida. Inténtalo de nuevo';
 
   @override
-  String get gameEventArrestSuccessTitle => 'Sospechoso atrapado';
+  String get gameEventArrestSuccessTitle => 'Staff atrapado';
 
   @override
   String gameEventArrestSuccessMessage(String nickname) {
@@ -3563,7 +3566,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tutorialCalloutArrestZombie => '¡Infectado!';
 
   @override
-  String get onboardingRunTitle => 'Un juego para correr de verdad';
+  String get onboardingRunTitle => 'Un juego para correr al aire libre';
 
   @override
   String get onboardingRunBody => 'Tu barrio se convierte en la zona de juego';
@@ -3762,7 +3765,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gameRulesLocationShareLine3Zombie =>
-      ' y los rivales aparecen cuando entran en tu visión';
+      ' y solo ves a los rivales cuando entran en tu campo de visión';
 
   @override
   String startRoleSentenceZombie(String role) {
