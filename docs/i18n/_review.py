@@ -105,7 +105,7 @@ def load_items(language=None):
     for code in [language] if language else LANGUAGES:
         translated = load_arb(code)
         for key, source in ko.items():
-            if key.startswith("@") or key in EMPTY_ON_PURPOSE[code]:
+            if key.startswith("@") or (key in EMPTY_ON_PURPOSE[code] and not translated.get(key)):
                 continue
             context = ko.get(f"@{key}", {}).get("description", "")
             items.append({"key": key, "language": code, "ko": source,
@@ -229,14 +229,17 @@ def judge(items, on_done):
         for start in range(0, len(items), BATCH_COUNT):
             batch = items[start:start + BATCH_COUNT]
             jobs[pool.submit(judge_batch, batch, glossary, style)] = batch
-        for job in as_completed(jobs):
-            try:
-                results, spent = job.result()
-            except (RuntimeError, subprocess.TimeoutExpired, KeyError, ValueError) as error:
-                errors.append(f"{len(jobs[job])}개: {error}")
-                continue
-            tokens += spent
-            on_done(jobs[job], results)
+        try:
+            for job in as_completed(jobs):
+                try:
+                    results, spent = job.result()
+                except (RuntimeError, subprocess.TimeoutExpired, KeyError, ValueError) as error:
+                    errors.append(f"{len(jobs[job])}개: {error}")
+                    continue
+                tokens += spent
+                on_done(jobs[job], results)
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)  # Ctrl+C 뒤에 남은 묶음을 부르지 않는다
     return tokens, errors
 
 
@@ -254,7 +257,9 @@ def load_reviews():
 def save_reviews(reviews):
     """한 문구를 한 줄로 적어 diff에서 바뀐 문구만 보이게 한다."""
     lines = [f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in sorted(reviews.items())]
-    REVIEWS.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+    temporary = REVIEWS.with_suffix(".tmp")  # 쓰다가 끊겨도 앞서 저장한 결과가 깨지지 않는다
+    temporary.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+    temporary.replace(REVIEWS)
 
 
 def passed(result):
@@ -328,9 +333,10 @@ def run_review(language):
     return 1 if errors or run_check(language) else 0
 
 
-def run_test():
+def run_test(language):
     """틀린 번역을 잡고 맞는 번역을 통과시키는지 잰다. 기준에 못 미치면 1을 돌려준다."""
-    cases, started, results = json.loads(CASES.read_text(encoding="utf-8")), time.monotonic(), {}
+    cases = [case for case in json.loads(CASES.read_text(encoding="utf-8")) if language in (None, case["language"])]
+    started, results = time.monotonic(), {}
     tokens, errors = judge(cases, lambda batch, rows: results.update(
         {(i["language"], i["ko"], i["text"]): row for i, row in zip(batch, rows)}))
     if errors:
@@ -364,7 +370,7 @@ def main():
     if args.command == "report":
         print_report(load_items(args.language), args.all)
         return 0
-    return run_test()
+    return run_test(args.language)
 
 
 if __name__ == "__main__":
