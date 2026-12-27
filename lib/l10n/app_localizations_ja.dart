@@ -580,7 +580,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get communityChatPreviewUnsupported => '新しいメッセージ';
 
   @override
-  String get communityChatInviteOpened => 'ゲームが始まりました!';
+  String get communityChatInviteOpened => 'ゲームの部屋が開きました!';
 
   @override
   String communityChatInviteTitle(String nickname, String roomTitle) {
@@ -835,7 +835,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get communityScopeNearby => '近所';
 
   @override
-  String get communityScopeMine => 'マイ募集';
+  String get communityScopeMine => '参加中';
 
   @override
   String get communitySortLatest => '新着順';
@@ -1299,7 +1299,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get startTitleRobber => '警察をかわして\n最後まで逃げ切ろう!';
 
   @override
-  String get startTitleRobberTag => '鬼をかわして\n最後まで逃げ切ろう!';
+  String get startTitleRobberAccentTag => '最後まで隠れきろう!';
+
+  @override
+  String get startTitleRobberTag => '鬼をかわして\n最後まで隠れきろう!';
 
   @override
   String get startTitlePoliceAccent => '全員逮捕しよう!';
@@ -1566,7 +1569,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get agreementPageTitle => 'サービス利用のために\n規約に同意してください';
 
   @override
-  String get agreementPageRequiredNotice => '必須規約にすべて同意する必要がサービスをご利用いただけます';
+  String get agreementPageRequiredNotice => '必須規約にすべて同意するとサービスをご利用いただけます';
 
   @override
   String get errorNetworkNotConnected => 'まだネットワークに接続されていません';
@@ -1671,7 +1674,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get agreementItemRequiredTag => '[必須]';
 
   @override
-  String get agreementItemOptionalTag => '[選択]';
+  String get agreementItemOptionalTag => '[任意]';
 
   @override
   String get gameOverBannerTitle => 'ゲーム終了！';
@@ -2293,7 +2296,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get errorReportGeneric => '通報処理中にエラーが発生しました';
 
   @override
-  String get reportCategoryBait => '釣り/いやがらせ/連投';
+  String get reportCategoryBait => '釣り/驚かし/連投';
 
   @override
   String get reportCategoryAbuse => '暴言/見下し';
@@ -2343,7 +2346,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get errorCommunityPushFetchUnexpected =>
-      'コミュニティプッシュ通知の同意取得中に予期しないエラーが発生しました';
+      'コミュニティプッシュ通知の同意状況を確認中に予期しないエラーが発生しました';
 
   @override
   String get errorCommunityPushUpdateUnexpected => 'コミュニティ通知の設定を変更できませんでした';
@@ -2358,7 +2361,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get errorAuthExpired => '認証の有効期限が切れました。再ログインが必要です';
 
   @override
-  String get errorNoticesLoadGeneric => '知らせを読み込む中にエラーが発生しました';
+  String get errorNoticesLoadGeneric => 'お知らせの読み込み中にエラーが発生しました';
 
   @override
   String get errorCommunityPostsLoadGeneric => '募集の読み込み中にエラーが発生しました';
@@ -3032,7 +3035,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gameLeaveFailedMessage => '退場できませんでした。しばらくしてからもう一度お試しください';
 
   @override
-  String get gameEventArrestSuccessTitle => '確保';
+  String get gameEventArrestSuccessTitle => '運営を確保';
 
   @override
   String gameEventArrestSuccessMessage(String nickname) {
@@ -3188,10 +3191,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tutorialShrinkBodyClassic =>
-      'ルームを作るときにホストが選べます\n外にいると警告のあと自動で逮捕されます';
+      'ルームを作るときにホストが選べます\nエリア外にいると警告のあと自動で逮捕されます';
 
   @override
-  String get tutorialShrinkBodyTag => 'ルームを作るときにホストが選べます\n外にいると警告のあと自動で捕まります';
+  String get tutorialShrinkBodyTag =>
+      'ルームを作るときにホストが選べます\nエリア外にいると警告のあと自動で捕まります';
 
   @override
   String get tutorialRadioTitle => '無線は警察だけが使えます';
@@ -3272,7 +3276,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tutorialInfectBody => '牢屋には行かず\nすぐに残りの生存者を追いかけます';
 
   @override
-  String get tutorialShrinkBodyZombie => 'ルームを作るときにホストが選べます\n外に長くいると警告のあと感染します';
+  String get tutorialShrinkBodyZombie =>
+      'ルームを作るときにホストが選べます\nエリア外に長くいると警告のあと感染します';
 
   @override
   String get tutorialRadioTitleZombie => '無線はゾンビだけが使えます';
