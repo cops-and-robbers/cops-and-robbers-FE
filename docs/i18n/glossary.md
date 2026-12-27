@@ -148,6 +148,8 @@
 | 패배 | Derrota |
 | 공지 | Aviso |
 | 휴대폰 | Teléfono |
+| 티켓 | Ticket / Tickets (boleto·entrada는 지역마다 갈려 쓰지 않는다) |
+| 환불 | Reembolso |
 
 ## 번역 톤 가이드
 

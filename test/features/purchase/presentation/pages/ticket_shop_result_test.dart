@@ -199,7 +199,7 @@ void main() {
     PurchaseOutcome.failed: '결제하지 못했어요',
   };
   for (final outcome in messages.keys) {
-    for (final locale in ['ko', 'en', 'ja']) {
+    for (final locale in ['ko', 'en', 'ja', 'es']) {
       testWidgets('${outcome.name}_message_fits_small_phone_in_$locale', (
         tester,
       ) async {

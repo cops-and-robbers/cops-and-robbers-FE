@@ -78,6 +78,19 @@ final _korea = [
   _krw(3, '₩2,600', 2600),
   _krw(5, '₩3,100', 3100),
 ];
+StoreProduct _eur(int n, String price, double raw) => StoreProduct(
+  id: 'ticket_$n',
+  price: price,
+  rawPrice: raw,
+  currencyCode: 'EUR',
+  currencySymbol: '€',
+);
+
+final _spain = [
+  _eur(1, '1,29 €', 1.29),
+  _eur(3, '3,19 €', 3.19),
+  _eur(5, '3,99 €', 3.99),
+];
 final _america = [_usd(1, 1.29), _usd(3, 3.19), _usd(5, 3.99)];
 
 void main() {
@@ -189,6 +202,28 @@ void main() {
     expect(find.text(r'1장당 $0.80'), findsOneWidget);
   });
 
+  // 한국 스토어를 쓰는 사람이 앱만 스페인어로 바꾼 경우. "₩3,100" 옆에 "₩1.900"이 오면 안 된다
+  testWidgets('saving_uses_store_separators_when_app_is_spanish', (
+    tester,
+  ) async {
+    await open(tester, store: _korea, locale: 'es');
+    await tester.tap(find.byKey(const ValueKey('ticket_5')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ahorra ₩1,900'), findsOneWidget);
+    expect(find.text('₩620 cada uno'), findsOneWidget);
+  });
+
+  // 스페인 스토어는 "3,99 €"처럼 쉼표와 뒤 기호를 쓴다
+  testWidgets('saving_is_written_like_store_price_when_store_is_in_spain', (
+    tester,
+  ) async {
+    await open(tester, store: _spain);
+    await pick(tester, '티켓 5장');
+
+    expect(find.text('2,46 € 절약'), findsOneWidget);
+  });
+
   // 1장짜리 상품이 아직 심사 중이라 스토어가 돌려주지 않은 경우
   testWidgets('shop_hides_saving_when_single_ticket_is_not_on_sale', (
     tester,
@@ -272,7 +307,7 @@ void main() {
   });
 
   for (final size in const [Size(320, 568), Size(375, 667), Size(820, 1180)]) {
-    for (final locale in ['ko', 'en', 'ja']) {
+    for (final locale in ['ko', 'en', 'ja', 'es']) {
       testWidgets('shop_fits_when_screen_is_${size.width.toInt()}_in_$locale', (
         tester,
       ) async {

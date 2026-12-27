@@ -95,11 +95,7 @@ class TicketPackRow extends StatelessWidget {
                       SizedBox(height: AppSpacing.vertical4),
                       Text(
                         l10n.ticketPackUnitPrice(
-                          formatTicketPrice(
-                            context,
-                            pack.product,
-                            pack.unitPrice,
-                          ),
+                          formatTicketPrice(pack.product, pack.unitPrice),
                         ),
                         style: AppTextStyles.paragraph14Semibold.copyWith(
                           color: sub,

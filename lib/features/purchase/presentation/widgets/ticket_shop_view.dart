@@ -165,7 +165,7 @@ class _TicketShopViewState extends State<TicketShopView>
       isBadgeStepUp: stepUp != null,
       badge: stepUp != null
           ? l10n.ticketPackStepUp(
-              formatTicketPrice(context, pack.product, stepUp.price),
+              formatTicketPrice(pack.product, stepUp.price),
               stepUp.count,
             )
           : saving == null

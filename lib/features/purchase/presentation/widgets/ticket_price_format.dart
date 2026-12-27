@@ -1,19 +1,24 @@
-import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
 import '../../domain/entities/store_purchase.dart';
 
-/// 앱이 계산한 금액을 스토어 가격과 같은 통화로 적는다
+/// 쉼표가 소수점인 가격 ("3,99 €", "$1.990")
 ///
-/// 소수 자릿수는 통화 코드가, 기호는 스토어가 정한다. 앱 언어의 기호를 쓰면
-/// 스토어 가격은 "$10.00"인데 계산한 값은 "US$8.00"으로 갈릴 수 있다.
-String formatTicketPrice(
-  BuildContext context,
-  StoreProduct product,
-  double amount,
-) => NumberFormat.currency(
-  locale: Localizations.localeOf(context).languageCode,
-  name: product.currencyCode,
-  symbol: product.currencySymbol,
-  customPattern: '¤#,##0.00',
-).format(amount);
+/// 한계: 소수 세 자리 통화(쿠웨이트 디나르 등)의 "1.500"은 천 단위로 잘못 읽는다.
+/// 그런 나라에서 팔게 되면 통화별 자릿수로 가른다.
+final _commaDecimal = RegExp(r'(,\d{1,2}|\.\d{3})(?!\d)');
+final _startsWithDigit = RegExp(r'^\s*\d');
+
+/// 앱이 계산한 금액을 스토어 가격과 같은 모양으로 적는다
+///
+/// 소수 자릿수는 통화 코드가, 기호와 구분 표시는 스토어 가격이 정한다. 앱 언어를
+/// 따르면 스페인어 화면에서 "₩3,100" 옆에 "₩1.900"이 나온다.
+String formatTicketPrice(StoreProduct product, double amount) =>
+    NumberFormat.currency(
+      locale: _commaDecimal.hasMatch(product.price) ? 'es' : 'en',
+      name: product.currencyCode,
+      symbol: product.currencySymbol,
+      customPattern: _startsWithDigit.hasMatch(product.price)
+          ? '#,##0.00 ¤'
+          : '¤#,##0.00',
+    ).format(amount);

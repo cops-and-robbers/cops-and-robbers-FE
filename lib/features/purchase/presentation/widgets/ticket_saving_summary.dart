@@ -30,8 +30,7 @@ class TicketSavingSummary extends StatelessWidget {
     final sub = AppTextStyles.label_16.copyWith(
       color: isDarkMode ? AppColors.black400 : AppColors.black600,
     );
-    String money(double amount) =>
-        formatTicketPrice(context, pack.product, amount);
+    String money(double amount) => formatTicketPrice(pack.product, amount);
 
     return Opacity(
       opacity: reveal,
