@@ -11,7 +11,8 @@ import '../../domain/entities/purchase_outcome.dart';
 import '../providers/purchase_provider.dart';
 import 'ticket_stage.dart';
 
-/// 구매 결과를 알린다. 티켓을 받았을 때만 [onPlay]로 이어지는 버튼이 있다
+/// 구매 결과를 알린다. 티켓을 받으면 [onPlay], 거래를 찾지 못하면
+/// [onContact]로 이어지는 버튼이 있다
 ///
 /// 돈이 나갔을 수 있는 결과를 "실패"라고 쓰지 않는다. 다시 결제하게 된다.
 Future<void> showPurchaseResultDialog(
@@ -19,6 +20,7 @@ Future<void> showPurchaseResultDialog(
   required PurchaseOutcome outcome,
   required bool isDarkMode,
   required VoidCallback onPlay,
+  required VoidCallback onContact,
 }) {
   final l10n = AppLocalizations.of(context);
   final (title, message) = switch (outcome) {
@@ -30,6 +32,14 @@ Future<void> showPurchaseResultDialog(
     PurchaseOutcome.refunded => (
       l10n.purchaseRefundedTitle,
       l10n.purchaseRefundedMessage,
+    ),
+    PurchaseOutcome.paymentCanceled => (
+      l10n.purchaseCanceledTitle,
+      l10n.purchaseCanceledMessage,
+    ),
+    PurchaseOutcome.notFound => (
+      l10n.purchaseNotFoundTitle,
+      l10n.purchaseNotFoundMessage,
     ),
     PurchaseOutcome.closed => (
       l10n.purchaseClosedTitle,
@@ -53,6 +63,11 @@ Future<void> showPurchaseResultDialog(
   if (title == null) return Future.value();
 
   final isGranted = outcome == PurchaseOutcome.granted;
+  final (actionText, onAction) = switch (outcome) {
+    PurchaseOutcome.granted => (l10n.purchaseGrantedPlay, onPlay),
+    PurchaseOutcome.notFound => (l10n.purchaseNotFoundContact, onContact),
+    _ => (null, null),
+  };
   return AppDialog.show<void>(
     context: context,
     title: title,
@@ -66,9 +81,9 @@ Future<void> showPurchaseResultDialog(
           )
         : null,
     customContent: isGranted ? _Balance(isDarkMode: isDarkMode) : null,
-    confirmText: isGranted ? l10n.purchaseGrantedPlay : null,
-    cancelText: isGranted ? l10n.buttonClose : null,
-    onConfirm: isGranted ? onPlay : null,
+    confirmText: actionText,
+    cancelText: actionText == null ? null : l10n.buttonClose,
+    onConfirm: onAction,
   );
 }
 

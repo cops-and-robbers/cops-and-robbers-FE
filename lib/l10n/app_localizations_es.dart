@@ -4071,6 +4071,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseRefundedMessage => 'Por eso no se agregaron tickets';
 
   @override
+  String get purchaseCanceledTitle => 'El pago se canceló';
+
+  @override
+  String get purchaseCanceledMessage => 'Por eso no se agregaron tickets';
+
+  @override
+  String get purchaseNotFoundTitle => 'No encontramos tu pago';
+
+  @override
+  String get purchaseNotFoundMessage =>
+      'Envíanos el número de pedido de tu recibo\ny lo revisaremos';
+
+  @override
+  String get purchaseNotFoundContact => 'Contáctanos';
+
+  @override
   String get purchaseClosedTitle => 'Tu compra se procesó';
 
   @override

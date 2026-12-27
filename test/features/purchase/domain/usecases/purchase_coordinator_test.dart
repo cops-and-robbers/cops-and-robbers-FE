@@ -85,6 +85,24 @@ void main() {
       },
     );
 
+    // 편의점 결제를 고르고 돈을 내지 않아 취소된 경우. 환불이 아니고,
+    // 결제 창을 직접 닫은 것과도 다르다.
+    test(
+      'handle_reports_payment_canceled_and_finishes_when_payment_was_canceled',
+      () async {
+        repo.next = const PurchaseVerification(
+          result: PurchaseResult.canceled,
+          finish: true,
+        );
+
+        expect(
+          await coordinator.handle(googlePurchased('tok-1')),
+          PurchaseOutcome.paymentCanceled,
+        );
+        expect(gateway.finished, hasLength(1));
+      },
+    );
+
     // 서버가 먼저 바뀌어 이 버전이 모르는 결과로 끝낸 경우.
     // 지급됐는지 알 수 없으니 "지급"이라고 하지 않는다.
     test(
@@ -212,6 +230,72 @@ void main() {
       expect(repo.verifyCalls, 0);
       expect(gateway.finished, isEmpty);
     });
+  });
+
+  group('서버가 조회하지 못한 구매', () {
+    const notFound = ServerException(
+      message: 'not found',
+      code: 'PURCHASE_NOT_FOUND',
+    );
+
+    // 스토어에 없는 거래라고 답한 뒤 앱을 여러 번 오간 경우. 다시 보내도
+    // 답이 같으니 서버를 부르지 않고, 안내도 되풀이하지 않는다.
+    test('handle_asks_server_only_once_when_purchase_is_not_found', () async {
+      repo.error = notFound;
+
+      expect(
+        await coordinator.handle(applePurchased('tx-1')),
+        PurchaseOutcome.notFound,
+      );
+      expect(await coordinator.handle(applePurchased('tx-1')), isNull);
+      expect(repo.verifyCalls, 1);
+      expect(gateway.finished, isEmpty);
+    });
+
+    // 그 상품을 다시 사려는 경우. 앞 거래가 남아 있어 스토어가 막으므로
+    // "자동으로 들어와요" 대신 문의로 보낸다. 다른 상품은 살 수 있다.
+    test('buy_reports_not_found_only_for_the_product_that_is_stuck', () async {
+      repo.error = notFound;
+      await coordinator.handle(googlePurchased('tok-1', productId: ticket5.id));
+
+      expect(await coordinator.buy(ticket5), PurchaseOutcome.notFound);
+      expect(gateway.accountTokens, isEmpty);
+
+      const ticket1 = StoreProduct(
+        id: 'ticket_1',
+        price: '₩1,000',
+        rawPrice: 1000,
+        currencyCode: 'KRW',
+        currencySymbol: '₩',
+      );
+      expect(await coordinator.buy(ticket1), isNull);
+    });
+
+    // 스토어가 잠깐 멈춘 경우와, 서버에 주소가 없어 코드 없이 404가 온 경우.
+    // 둘 다 나중에 다시 보내야 한다.
+    for (final (name, error) in [
+      (
+        'store_is_unavailable',
+        const ServerException(message: '503', code: 'STORE_UNAVAILABLE'),
+      ),
+      ('404_has_no_error_code', const ServerException(message: '404')),
+    ]) {
+      test('handle_sends_purchase_again_later_when_$name', () async {
+        repo.error = error;
+        expect(
+          await coordinator.handle(applePurchased('tx-1')),
+          PurchaseOutcome.confirmationDelayed,
+        );
+        expect(gateway.finished, isEmpty);
+
+        repo.error = null;
+        repo.next = granted;
+        expect(
+          await coordinator.handle(applePurchased('tx-1')),
+          PurchaseOutcome.granted,
+        );
+      });
+    }
   });
 
   group('결제가 되지 않은 구매', () {

@@ -3977,6 +3977,26 @@
   "@purchaseRefundedMessage": {
     "description": "구매 결과 — 환불된 거래 설명"
   },
+  "purchaseCanceledTitle": "결제가 취소됐어요",
+  "@purchaseCanceledTitle": {
+    "description": "구매 결과 — 스토어에서 결제가 취소된 거래 (환불 아님)"
+  },
+  "purchaseCanceledMessage": "그래서 티켓이 들어오지 않았어요",
+  "@purchaseCanceledMessage": {
+    "description": "구매 결과 — 취소된 결제 설명"
+  },
+  "purchaseNotFoundTitle": "결제 내역을 찾지 못했어요",
+  "@purchaseNotFoundTitle": {
+    "description": "구매 결과 — 스토어에서 조회되지 않는 거래"
+  },
+  "purchaseNotFoundMessage": "영수증의 주문 번호를 알려 주시면\n확인해 드릴게요",
+  "@purchaseNotFoundMessage": {
+    "description": "구매 결과 — 찾지 못한 거래 설명. 문의하기 버튼과 함께 보인다"
+  },
+  "purchaseNotFoundContact": "문의하기",
+  "@purchaseNotFoundContact": {
+    "description": "구매 결과 — 문의(버그 제보) 화면을 여는 버튼"
+  },
   "purchaseClosedTitle": "구매 처리가 끝났어요",
   "@purchaseClosedTitle": {
     "description": "구매 결과 — 이 앱 버전이 모르는 결과"

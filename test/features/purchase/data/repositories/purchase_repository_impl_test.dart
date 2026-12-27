@@ -132,6 +132,22 @@ void main() {
       expect(v.finish, isFalse);
     });
 
+    // 편의점 결제를 고르고 기한 안에 돈을 내지 않아 취소된 경우
+    test(
+      'verifyGooglePurchase_returns_canceled_when_payment_was_canceled',
+      () async {
+        fake.verifyResponse = {'result': 'CANCELED', 'finish': true};
+
+        final v = await repo.verifyGooglePurchase(
+          productId: 'ticket_5',
+          purchaseToken: 'tok-1',
+        );
+
+        expect(v.result, PurchaseResult.canceled);
+        expect(v.finish, isTrue);
+      },
+    );
+
     // 서버가 먼저 배포돼, 이 앱 버전이 모르는 결과 값을 주는 경우.
     // 앱이 죽지 않고 마무리 여부는 서버가 준 finish를 따라야 한다.
     test('verifyApplePurchase_returns_unknown_and_keeps_finish_when_result_is_unrecognized', () async {

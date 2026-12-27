@@ -29,15 +29,14 @@ class PurchaseSession extends _$PurchaseSession {
     if (userId == null) return null;
 
     final coordinator = ref.watch(purchaseCoordinatorProvider);
-    final sub = ref
-        .watch(storeGatewayProvider)
-        .purchases
-        .listen(
-          (purchase) async =>
-              _report(userId, await coordinator.handle(purchase)),
-          onError: (Object e) =>
-              debugPrint('[Purchase] ❌ 구매 스트림 오류: ${e.runtimeType}'),
-        );
+    final sub = ref.watch(storeGatewayProvider).purchases.listen(
+      (purchase) async {
+        final outcome = await coordinator.handle(purchase);
+        if (outcome != null) _report(userId, outcome);
+      },
+      onError: (Object e) =>
+          debugPrint('[Purchase] ❌ 구매 스트림 오류: ${e.runtimeType}'),
+    );
     ref.onDispose(sub.cancel);
 
     ref.listen(lifecycleStateProvider, (_, next) {

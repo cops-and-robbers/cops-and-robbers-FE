@@ -22,12 +22,16 @@ class TicketShopPage extends ConsumerStatefulWidget {
     required this.isDarkMode,
     required this.onBack,
     required this.onBuy,
+    required this.onContact,
   });
 
   /// 도둑 팀 방장이면 true
   final bool isDarkMode;
   final VoidCallback onBack;
   final ValueChanged<TicketPack> onBuy;
+
+  /// 스토어에서 찾지 못한 결제를 문의하러 간다
+  final VoidCallback onContact;
 
   @override
   ConsumerState<TicketShopPage> createState() => _TicketShopPageState();
@@ -46,14 +50,19 @@ class _TicketShopPageState extends ConsumerState<TicketShopPage> {
   }
 
   /// 앱으로 돌아올 때마다 미완료 거래가 다시 올라온다. 산 직후가 아니면
-  /// 티켓이 들어왔을 때만 알린다. 승인 대기를 매번 알리면 성가시다.
+  /// 기다리던 결제가 결론 났을 때만 알린다. 승인 대기를 매번 알리면 성가시다.
   Future<void> _report(PurchaseOutcome outcome) async {
-    final isGranted = outcome == PurchaseOutcome.granted;
-    if (!_isWaiting && !isGranted) return;
+    final isSettled = switch (outcome) {
+      PurchaseOutcome.granted ||
+      PurchaseOutcome.paymentCanceled ||
+      PurchaseOutcome.notFound => true,
+      _ => false,
+    };
+    if (!_isWaiting && !isSettled) return;
     _isWaiting = false;
     if (outcome == PurchaseOutcome.canceled || outcome == _shown) return;
 
-    // "확인 중"이 떠 있을 때 티켓이 들어오면 바꿔 띄운다
+    // "확인 중"이 떠 있을 때 결론이 나면 바꿔 띄운다
     if (_shown != null) Navigator.of(context, rootNavigator: true).pop();
     _shown = outcome;
     await showPurchaseResultDialog(
@@ -61,6 +70,7 @@ class _TicketShopPageState extends ConsumerState<TicketShopPage> {
       outcome: outcome,
       isDarkMode: widget.isDarkMode,
       onPlay: widget.onBack,
+      onContact: widget.onContact,
     );
     if (_shown == outcome) _shown = null;
   }

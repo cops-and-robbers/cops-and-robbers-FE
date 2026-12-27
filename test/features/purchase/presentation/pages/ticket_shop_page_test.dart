@@ -133,6 +133,7 @@ void main() {
               isDarkMode: isDarkMode,
               onBack: () {},
               onBuy: onBuy ?? (_) {},
+              onContact: () {},
             ),
           ),
         ),

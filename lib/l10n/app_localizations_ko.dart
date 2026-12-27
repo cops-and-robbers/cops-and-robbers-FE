@@ -3730,6 +3730,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get purchaseRefundedMessage => '그래서 티켓이 들어오지 않았어요';
 
   @override
+  String get purchaseCanceledTitle => '결제가 취소됐어요';
+
+  @override
+  String get purchaseCanceledMessage => '그래서 티켓이 들어오지 않았어요';
+
+  @override
+  String get purchaseNotFoundTitle => '결제 내역을 찾지 못했어요';
+
+  @override
+  String get purchaseNotFoundMessage => '영수증의 주문 번호를 알려 주시면\n확인해 드릴게요';
+
+  @override
+  String get purchaseNotFoundContact => '문의하기';
+
+  @override
   String get purchaseClosedTitle => '구매 처리가 끝났어요';
 
   @override

@@ -6918,6 +6918,36 @@ abstract class AppLocalizations {
   /// **'그래서 티켓이 들어오지 않았어요'**
   String get purchaseRefundedMessage;
 
+  /// 구매 결과 — 스토어에서 결제가 취소된 거래 (환불 아님)
+  ///
+  /// In ko, this message translates to:
+  /// **'결제가 취소됐어요'**
+  String get purchaseCanceledTitle;
+
+  /// 구매 결과 — 취소된 결제 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'그래서 티켓이 들어오지 않았어요'**
+  String get purchaseCanceledMessage;
+
+  /// 구매 결과 — 스토어에서 조회되지 않는 거래
+  ///
+  /// In ko, this message translates to:
+  /// **'결제 내역을 찾지 못했어요'**
+  String get purchaseNotFoundTitle;
+
+  /// 구매 결과 — 찾지 못한 거래 설명. 문의하기 버튼과 함께 보인다
+  ///
+  /// In ko, this message translates to:
+  /// **'영수증의 주문 번호를 알려 주시면\n확인해 드릴게요'**
+  String get purchaseNotFoundMessage;
+
+  /// 구매 결과 — 문의(버그 제보) 화면을 여는 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'문의하기'**
+  String get purchaseNotFoundContact;
+
   /// 구매 결과 — 이 앱 버전이 모르는 결과
   ///
   /// In ko, this message translates to:

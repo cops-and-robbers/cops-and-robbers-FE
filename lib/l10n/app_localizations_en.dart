@@ -4047,6 +4047,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseRefundedMessage => 'No tickets were added';
 
   @override
+  String get purchaseCanceledTitle => 'Your payment was canceled';
+
+  @override
+  String get purchaseCanceledMessage => 'No tickets were added';
+
+  @override
+  String get purchaseNotFoundTitle => 'We couldn\'t find your payment';
+
+  @override
+  String get purchaseNotFoundMessage =>
+      'Send us the order number on your receipt\nand we\'ll look into it';
+
+  @override
+  String get purchaseNotFoundContact => 'Contact us';
+
+  @override
   String get purchaseClosedTitle => 'Your purchase was processed';
 
   @override

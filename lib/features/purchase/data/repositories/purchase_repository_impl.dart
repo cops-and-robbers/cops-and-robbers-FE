@@ -79,6 +79,7 @@ class PurchaseRepositoryImpl implements PurchaseRepository {
     'ALREADY_GRANTED' => PurchaseResult.alreadyGranted,
     'GRANTED_TO_OWNER' => PurchaseResult.grantedToOwner,
     'REFUNDED' => PurchaseResult.refunded,
+    'CANCELED' => PurchaseResult.canceled,
     'PENDING' => PurchaseResult.pending,
     'HELD' => PurchaseResult.held,
     _ => PurchaseResult.unknown,

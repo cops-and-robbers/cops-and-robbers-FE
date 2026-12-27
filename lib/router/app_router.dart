@@ -443,6 +443,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                         onBuy: (pack) => ref
                             .read(purchaseSessionProvider.notifier)
                             .buy(pack.product),
+                        onContact: () => context.push(RoutePaths.bugReport),
                       ),
                       isForward: true,
                     ),

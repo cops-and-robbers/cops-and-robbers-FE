@@ -3724,6 +3724,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get purchaseRefundedMessage => 'そのためチケットは追加されていません';
 
   @override
+  String get purchaseCanceledTitle => 'お支払いがキャンセルされました';
+
+  @override
+  String get purchaseCanceledMessage => 'そのためチケットは追加されていません';
+
+  @override
+  String get purchaseNotFoundTitle => 'お支払い履歴が見つかりません';
+
+  @override
+  String get purchaseNotFoundMessage => '領収書の注文番号をお知らせいただければ\n確認いたします';
+
+  @override
+  String get purchaseNotFoundContact => 'お問い合わせ';
+
+  @override
   String get purchaseClosedTitle => '購入の処理が完了しました';
 
   @override

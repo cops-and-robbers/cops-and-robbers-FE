@@ -12,6 +12,9 @@ enum PurchaseResult {
   /// 이미 환불된 구매
   refunded,
 
+  /// 결제가 취소된 구매. 지급한 적이 없다
+  canceled,
+
   /// 스토어 쪽 결제가 아직 끝나지 않음
   pending,
 

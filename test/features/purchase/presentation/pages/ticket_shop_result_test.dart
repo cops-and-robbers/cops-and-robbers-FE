@@ -31,6 +31,7 @@ void main() {
   late FakeStoreGateway store;
   late StreamController<AppLifecycleState> lifecycle;
   late int leftShop;
+  late int openedContact;
 
   setUp(() {
     repo = FakePurchaseRepository()
@@ -40,6 +41,7 @@ void main() {
     lifecycle = StreamController<AppLifecycleState>.broadcast();
     addTearDown(lifecycle.close);
     leftShop = 0;
+    openedContact = 0;
   });
 
   Widget app(Widget home, {String locale = 'ko'}) => ProviderScope(
@@ -74,6 +76,7 @@ void main() {
           builder: (_, ref, _) => TicketShopPage(
             isDarkMode: false,
             onBack: () => leftShop++,
+            onContact: () => openedContact++,
             // app_router.dart와 같은 연결
             onBuy: (pack) =>
                 ref.read(purchaseSessionProvider.notifier).buy(pack.product),
@@ -148,6 +151,60 @@ void main() {
     expect(find.text('티켓을 받았어요'), findsOneWidget);
   });
 
+  // 스토어가 잠깐 멈춰 "확인 중"이 떠 있다가, 복귀 때 스토어에 없는 거래로
+  // 밝혀진 경우. 문의로 이어지고, 다시 복귀해도 창이 또 뜨지 않는다.
+  testWidgets(
+    'checking_message_turns_into_contact_when_purchase_is_not_found',
+    (tester) async {
+      await openShop(tester);
+      await buyFive(tester);
+      repo.error = const ServerException(
+        message: '503',
+        code: 'STORE_UNAVAILABLE',
+      );
+      final purchase = applePurchased('tx-1');
+      store.unfinished.add(purchase);
+      store.emit(purchase);
+      await tester.pumpAndSettle();
+      expect(find.text('티켓을 확인하고 있어요'), findsOneWidget);
+
+      repo.error = const ServerException(
+        message: '404',
+        code: 'PURCHASE_NOT_FOUND',
+      );
+      lifecycle.add(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(find.byType(AppDialog), findsOneWidget);
+      expect(find.text('결제 내역을 찾지 못했어요'), findsOneWidget);
+
+      await tester.tap(find.text('문의하기'));
+      await tester.pumpAndSettle();
+      expect(openedContact, 1);
+
+      lifecycle.add(AppLifecycleState.paused);
+      await tester.pump();
+      lifecycle.add(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(store.recheckCalls, greaterThanOrEqualTo(3));
+      expect(repo.verifyCalls, 2);
+      expect(find.byType(AppDialog), findsNothing);
+    },
+  );
+
+  // 승인을 기다리던 결제가 나중에 취소된 경우. 기다리지 않아도 된다고 알린다
+  testWidgets('host_learns_waiting_payment_was_canceled', (tester) async {
+    await openShop(tester);
+    repo.next = const PurchaseVerification(
+      result: PurchaseResult.canceled,
+      finish: true,
+    );
+    store.emit(applePurchased('tx-1'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('결제가 취소됐어요'), findsOneWidget);
+    expect(find.text('이미 환불된 구매예요'), findsNothing);
+  });
+
   // 어제 보호자 승인을 요청해 두고 오늘 상점만 구경하는 경우
   testWidgets('old_waiting_purchase_stays_quiet_when_host_only_looks_around', (
     tester,
@@ -193,6 +250,8 @@ void main() {
     PurchaseOutcome.granted: '티켓을 받았어요',
     PurchaseOutcome.grantedToOwner: '다른 계정에서 산 티켓이에요',
     PurchaseOutcome.refunded: '이미 환불된 구매예요',
+    PurchaseOutcome.paymentCanceled: '결제가 취소됐어요',
+    PurchaseOutcome.notFound: '결제 내역을 찾지 못했어요',
     PurchaseOutcome.closed: '구매 처리가 끝났어요',
     PurchaseOutcome.pending: '결제 승인을 기다리고 있어요',
     PurchaseOutcome.confirmationDelayed: '티켓을 확인하고 있어요',
@@ -215,6 +274,7 @@ void main() {
                   outcome: outcome,
                   isDarkMode: true,
                   onPlay: () {},
+                  onContact: () {},
                 ),
                 child: const Text('open'),
               ),

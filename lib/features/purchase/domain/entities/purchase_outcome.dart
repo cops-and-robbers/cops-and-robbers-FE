@@ -9,6 +9,9 @@ enum PurchaseOutcome {
   /// 이미 환불된 구매라 지급할 것이 없음
   refunded,
 
+  /// 스토어에서 결제가 취소된 구매라 지급할 것이 없음
+  paymentCanceled,
+
   /// 서버가 끝냈지만 이 앱 버전이 모르는 결과. 지급됐다고 단정하지 않는다
   closed,
 
@@ -19,6 +22,10 @@ enum PurchaseOutcome {
   /// 로그인하거나 앱으로 돌아올 때 다시 확인한다
   confirmationDelayed,
 
+  /// 스토어에 없는 거래. 다시 보내도 답이 같아 문의로 안내한다
+  notFound,
+
+  /// 사용자가 결제 창을 닫음
   canceled,
   failed,
 }
