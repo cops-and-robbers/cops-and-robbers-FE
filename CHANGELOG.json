@@ -1,11 +1,28 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-27T05:05:41Z",
-    "currentVersion": "4.3.23",
+    "lastUpdated": "2026-12-27T08:44:54Z",
+    "currentVersion": "4.3.24",
     "projectType": "flutter",
-    "totalReleases": 173
+    "totalReleases": 174
   },
   "releases": [
+    {
+      "version": "4.3.24",
+      "project_type": "flutter",
+      "date": "2026-12-27",
+      "pr_number": 810,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **개선**\n  * 좀비 모드 대기방이 한눈에 보이도록 바꿨습니다\n  * 게임을 시작할 수 없으면 방장에게 이유를 알려 줍니다",
+      "parsed_changes": {
+        "개선": {
+          "title": "개선",
+          "items": [
+            "좀비 모드 대기방이 한눈에 보이도록 바꿨습니다",
+            "게임을 시작할 수 없으면 방장에게 이유를 알려 줍니다"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "4.3.23",
       "project_type": "flutter",
