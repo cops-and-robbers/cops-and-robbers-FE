@@ -3293,6 +3293,10 @@
   "@gameMenuGrid": {
     "description": "플로팅 메뉴 항목: 좌표 격자 켜고 끄기"
   },
+  "gameMenuSatellite": "위성",
+  "@gameMenuSatellite": {
+    "description": "지도 위 버튼(스크린리더가 읽음): 위성 사진 지도 켜고 끄기"
+  },
   "gameMenuParticipants": "참가자",
   "@gameMenuParticipants": {
     "description": "플로팅 메뉴 항목: 참가자 목록"

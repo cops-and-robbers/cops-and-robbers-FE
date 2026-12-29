@@ -3098,6 +3098,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gameMenuGrid => '좌표';
 
   @override
+  String get gameMenuSatellite => '위성';
+
+  @override
   String get gameMenuParticipants => '참가자';
 
   @override

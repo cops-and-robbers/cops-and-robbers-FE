@@ -3,7 +3,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../../../../core/widgets/map/app_map.dart';
+import '../../../../core/widgets/map/satellite_toggle_button.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/map_styles.dart';
@@ -31,7 +33,7 @@ class ZonePreviewPage extends ConsumerStatefulWidget {
 }
 
 class _ZonePreviewPageState extends ConsumerState<ZonePreviewPage> {
-  GoogleMapController? _mapController;
+  AppMapController? _mapController;
   bool _isCentered = true;
   bool _isProgrammaticMove = true;
 
@@ -43,12 +45,6 @@ class _ZonePreviewPageState extends ConsumerState<ZonePreviewPage> {
 
   /// 플레이그라운드 외접 반경 (줌 계산)
   double get _playgroundRadius => widget.area.playground.boundingRadiusInMeters;
-
-  @override
-  void dispose() {
-    _mapController?.dispose();
-    super.dispose();
-  }
 
   /// 구역 경계 원 오버레이 (원형 구역만)
   Set<Circle> _buildCircles() {
@@ -188,12 +184,12 @@ class _ZonePreviewPageState extends ConsumerState<ZonePreviewPage> {
               child: Stack(
                 children: [
                   // Google Map
-                  GoogleMap(
+                  AppMap(
                     initialCameraPosition: CameraPosition(
                       target: _playgroundCenter,
                       zoom: _calculateZoom(_playgroundRadius),
                     ),
-                    style: isDark ? MapStyles.dark : null,
+                    style: isDark ? MapStyles.dark : MapStyles.light,
                     minMaxZoomPreference: MinMaxZoomPreference(
                       _minZoomForRadius(_playgroundRadius),
                       null,
@@ -221,26 +217,39 @@ class _ZonePreviewPageState extends ConsumerState<ZonePreviewPage> {
                       ),
                     },
                     myLocationEnabled: true,
-                    myLocationButtonEnabled: false,
-                    zoomControlsEnabled: false,
-                    compassEnabled: false,
                   ),
 
                   // 구역 중심 버튼 (우측 하단)
                   Positioned(
                     bottom: 55.h,
                     right: 20.w,
-                    child: MyLocationButton(
-                      onPressed: _moveToPlaygroundCenter,
-                      isFocused: _isCentered,
-                      containerSize: 56,
-                      iconSize: 32,
-                      focusedColor: isDark ? AppColors.green : AppColors.blue,
-                      unfocusedColor: isDark
-                          ? AppColors.green800
-                          : AppColors.blue500,
-                      backgroundColor: isDark ? AppColors.black : null,
-                      isDarkMode: isDark,
+                    child: Column(
+                      children: [
+                        SatelliteToggleButton(
+                          activeColor: isDark
+                              ? AppColors.green
+                              : AppColors.blue,
+                          containerSize: 56,
+                          iconSize: 32,
+                          borderRadius: 16,
+                          isDarkMode: isDark,
+                        ),
+                        SizedBox(height: AppSpacing.vertical8),
+                        MyLocationButton(
+                          onPressed: _moveToPlaygroundCenter,
+                          isFocused: _isCentered,
+                          containerSize: 56,
+                          iconSize: 32,
+                          focusedColor: isDark
+                              ? AppColors.green
+                              : AppColors.blue,
+                          unfocusedColor: isDark
+                              ? AppColors.green800
+                              : AppColors.blue500,
+                          backgroundColor: isDark ? AppColors.black : null,
+                          isDarkMode: isDark,
+                        ),
+                      ],
                     ),
                   ),
                 ],

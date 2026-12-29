@@ -33,9 +33,9 @@
 #
 # 📝 환경 설정 (선택):
 #   - ENV_FILE (또는 ENV)             : .env 파일 내용 (앱에서 사용하는 환경변수)
-#   - SECRETS_XCCONFIG                : ios/Flutter/Secrets.xcconfig 내용 (선택)
-#                                       iOS 네이티브 빌드 시 필요한 API 키 등
-#                                       (예: GOOGLE_MAPS_API_KEY=xxx)
+#
+# 🗺️ 지도 (필수):
+#   - MAPBOX_ACCESS_TOKEN             : Mapbox 공개 토큰 (pk.로 시작)
 #
 # ===================================================================
 # 🛠️ 초기 설정 방법
@@ -136,53 +136,24 @@ jobs:
             exit 1
           fi
 
+      # 토큰이 비었거나 임시값이면 앱은 빌드돼도 지도가 뜨지 않는다. 배포 전에 멈춘다
+      - name: Check Mapbox token
+        env:
+          MAPBOX_ACCESS_TOKEN: ${{ secrets.MAPBOX_ACCESS_TOKEN }}
+        run: |
+          case "$MAPBOX_ACCESS_TOKEN" in
+            pk.REPLACE_ME) echo "::error::MAPBOX_ACCESS_TOKEN이 임시값입니다"; exit 1 ;;
+            pk.?*) echo "✅ MAPBOX_ACCESS_TOKEN 확인" ;;
+            *) echo "::error::MAPBOX_ACCESS_TOKEN이 없거나 공개 토큰(pk.)이 아닙니다"; exit 1 ;;
+          esac
+
       - name: Create .env file
         run: |
           cat << 'EOF' > ${{ env.ENV_FILE_PATH }}
           ${{ secrets.ENV_FILE || secrets.ENV }}
           EOF
-          echo "GOOGLE_MAPS_ROBBER_MAP_ID_ANDROID=${{ secrets.GOOGLE_MAPS_ROBBER_MAP_ID_ANDROID }}" >> ${{ env.ENV_FILE_PATH }}
-          echo "GOOGLE_MAPS_ROBBER_MAP_ID_IOS=${{ secrets.GOOGLE_MAPS_ROBBER_MAP_ID_IOS }}" >> ${{ env.ENV_FILE_PATH }}
+          echo "MAPBOX_ACCESS_TOKEN=${{ secrets.MAPBOX_ACCESS_TOKEN }}" >> ${{ env.ENV_FILE_PATH }}
           echo "✅ ${{ env.ENV_FILE_PATH }} file created"
-
-      - name: Create Secrets.xcconfig file
-        run: |
-          mkdir -p ios/Flutter
-          if [ -n "${{ secrets.SECRETS_XCCONFIG }}" ]; then
-            echo "${{ secrets.SECRETS_XCCONFIG }}" > ios/Flutter/Secrets.xcconfig
-            echo "✅ Secrets.xcconfig created from SECRETS_XCCONFIG secret"
-          else
-            # SECRETS_XCCONFIG가 없으면 개별 시크릿으로 생성
-            cat > ios/Flutter/Secrets.xcconfig << 'SECRETS_EOF'
-          // Google Maps API Key
-          // iOS Google Maps SDK에서 사용
-          // Info.plist → AppDelegate를 통해 초기화
-          GOOGLE_MAPS_API_KEY=${{ secrets.GOOGLE_MAPS_API_KEY }}
-          SECRETS_EOF
-            echo "✅ Secrets.xcconfig created from individual secrets"
-          fi
-        env:
-          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
-
-      # 보안 검증 (API 키 노출 확인)
-      - name: Verify Secrets Not Exposed
-        run: |
-          echo "🔒 보안 검증: API 키가 노출되지 않았는지 확인"
-
-          # iOS Secrets.xcconfig 확인
-          if [ -f ios/Flutter/Secrets.xcconfig ]; then
-            echo "✅ ios/Flutter/Secrets.xcconfig exists"
-            if grep -q "GOOGLE_MAPS_API_KEY" ios/Flutter/Secrets.xcconfig; then
-              echo "✅ GOOGLE_MAPS_API_KEY variable found in Secrets.xcconfig"
-            else
-              echo "⚠️ GOOGLE_MAPS_API_KEY not found in Secrets.xcconfig"
-            fi
-          else
-            echo "❌ ios/Flutter/Secrets.xcconfig not created"
-            exit 1
-          fi
-
-          echo "✅ 보안 검증 완료: 설정 파일 생성됨 (API 키 값은 마스킹됨)"
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -262,7 +233,6 @@ jobs:
           name: project-files
           path: |
             ${{ env.ENV_FILE_PATH }}
-            ios/Flutter/Secrets.xcconfig
             pubspec.yaml
             lib/
             assets/
@@ -338,10 +308,8 @@ jobs:
             echo "✅ ${{ env.ENV_FILE_PATH }} file created (fallback)"
           fi
           # 아티팩트에 이미 포함된 경우 중복 추가 방지
-          grep -q "GOOGLE_MAPS_ROBBER_MAP_ID_ANDROID" ${{ env.ENV_FILE_PATH }} || \
-            echo "GOOGLE_MAPS_ROBBER_MAP_ID_ANDROID=${{ secrets.GOOGLE_MAPS_ROBBER_MAP_ID_ANDROID }}" >> ${{ env.ENV_FILE_PATH }}
-          grep -q "GOOGLE_MAPS_ROBBER_MAP_ID_IOS" ${{ env.ENV_FILE_PATH }} || \
-            echo "GOOGLE_MAPS_ROBBER_MAP_ID_IOS=${{ secrets.GOOGLE_MAPS_ROBBER_MAP_ID_IOS }}" >> ${{ env.ENV_FILE_PATH }}
+          grep -q "MAPBOX_ACCESS_TOKEN" ${{ env.ENV_FILE_PATH }} || \
+            echo "MAPBOX_ACCESS_TOKEN=${{ secrets.MAPBOX_ACCESS_TOKEN }}" >> ${{ env.ENV_FILE_PATH }}
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2

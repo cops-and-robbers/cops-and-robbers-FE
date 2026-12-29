@@ -9,7 +9,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/game_mode.dart';
 
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import '../../../../core/widgets/map/app_map.dart';
+
 import 'package:uuid/uuid.dart';
 
 import '../../../../core/constants/app_colors.dart';

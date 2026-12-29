@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../../../../core/widgets/map/app_map.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/theme/role_theme_provider.dart';

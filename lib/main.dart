@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' show MapboxOptions;
 import 'package:cops_and_robbers/core/config/env_config.dart';
 import 'package:cops_and_robbers/core/constants/text_styles.dart';
 import 'package:cops_and_robbers/core/deeplink/deeplink_event.dart';
@@ -66,6 +67,9 @@ void main() async {
   // 환경 변수 초기화 (API URL, WebSocket URL 등)
   // Initialize environment variables (API URL, WebSocket URL, etc.)
   await EnvConfig.initialize();
+
+  // 첫 지도가 뜨기 전에 토큰을 넣어야 한다
+  MapboxOptions.setAccessToken(EnvConfig.mapboxAccessToken);
 
   // 화면 방향을 세로 모드(정방향)로 고정
   // Lock screen orientation to portrait mode only

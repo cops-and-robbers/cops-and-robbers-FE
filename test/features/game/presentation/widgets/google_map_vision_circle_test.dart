@@ -7,11 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-// ignore: depend_on_referenced_packages
-import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
+import 'package:cops_and_robbers/core/widgets/map/app_map.dart';
 
 import '../../../session/presentation/pages/creation_flow_fakes.dart';
+import '../../../../helpers/fake_mapbox.dart';
 
 /// 좀비 모드 시야 안개 (#754, #759) — google_map_boundary_test.dart와 같은 방식으로 지도를 띄운다.
 /// 안개는 구역을 감싸는 자리에 고정된 그림 한 장(GroundOverlay)이다.
@@ -20,12 +19,10 @@ void main() {
 
   Future<void> pumpMap(WidgetTester tester, {bool isDarkMode = false}) async {
     final oldLocation = GeolocatorPlatform.instance;
-    final oldMap = GoogleMapsFlutterPlatform.instance;
     GeolocatorPlatform.instance = FakeLocation();
-    GoogleMapsFlutterPlatform.instance = FakeMap();
+    useFakeMapbox();
     addTearDown(() {
       GeolocatorPlatform.instance = oldLocation;
-      GoogleMapsFlutterPlatform.instance = oldMap;
     });
     tester.view.physicalSize = const Size(393, 852);
     tester.view.devicePixelRatio = 1;
@@ -47,8 +44,8 @@ void main() {
   }
 
   GoogleMapViewState mapState(WidgetTester tester) => key.currentState!;
-  GoogleMap googleMap(WidgetTester tester) =>
-      tester.widget<GoogleMap>(find.byType(GoogleMap));
+  AppMap googleMap(WidgetTester tester) =>
+      tester.widget<AppMap>(find.byType(AppMap));
 
   const me = LatLng(37.55, 127.07);
   // 반경 300m 원 구역 한가운데
@@ -82,18 +79,16 @@ void main() {
     tester,
   ) async {
     await pumpMap(tester);
-    mapState(
-      tester,
-    ).updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
+    mapState(tester)
+        .updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
     await settle(tester);
     expect(
       fog(tester).single.bounds,
       fogSpec(zone: zone, me: me, radiusMeters: 60, isDark: false)!.bounds,
     );
     expect(
-      googleMap(
-        tester,
-      ).polygons.where((p) => p.polygonId.value == 'vision_fog_outer'),
+      googleMap(tester).polygons
+          .where((p) => p.polygonId.value == 'vision_fog_outer'),
       isEmpty,
     );
     expect(
@@ -107,14 +102,12 @@ void main() {
     tester,
   ) async {
     await pumpMap(tester);
-    mapState(
-      tester,
-    ).updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
+    mapState(tester)
+        .updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
     await settle(tester);
     final before = fog(tester).single;
-    mapState(
-      tester,
-    ).updateVisionCircle(center: east(20), radiusMeters: 60, zone: zone);
+    mapState(tester)
+        .updateVisionCircle(center: east(20), radiusMeters: 60, zone: zone);
     await settle(tester);
     final after = fog(tester).single;
     expect(after.bounds, before.bounds);
@@ -126,13 +119,11 @@ void main() {
     tester,
   ) async {
     await pumpMap(tester);
-    mapState(
-      tester,
-    ).updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
+    mapState(tester)
+        .updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
     await settle(tester);
-    mapState(
-      tester,
-    ).updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
+    mapState(tester)
+        .updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
     expect(mapState(tester).fogJob, isNull);
   });
 
@@ -166,9 +157,8 @@ void main() {
     tester,
   ) async {
     await pumpMap(tester);
-    mapState(
-      tester,
-    ).updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
+    mapState(tester)
+        .updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
     await settle(tester);
     final light = fog(tester).single.image;
     await tester.pumpWidget(
@@ -192,14 +182,12 @@ void main() {
     tester,
   ) async {
     await pumpMap(tester);
-    mapState(
-      tester,
-    ).updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
+    mapState(tester)
+        .updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
     await settle(tester);
     expect(fog(tester), hasLength(1));
-    mapState(
-      tester,
-    ).updateVisionCircle(center: me, radiusMeters: null, zone: zone);
+    mapState(tester)
+        .updateVisionCircle(center: me, radiusMeters: null, zone: zone);
     await tester.pump();
     expect(fog(tester), isEmpty);
   });
@@ -209,12 +197,12 @@ void main() {
     tester,
   ) async {
     await pumpMap(tester);
-    mapState(tester).updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
+    mapState(tester)
+        .updateVisionCircle(center: me, radiusMeters: 60, zone: zone);
     await settle(tester);
     expect(fog(tester), hasLength(1));
-    mapState(
-      tester,
-    ).updateVisionCircle(center: me, radiusMeters: 60, zone: circleZone(0));
+    mapState(tester)
+        .updateVisionCircle(center: me, radiusMeters: 60, zone: circleZone(0));
     await tester.pump();
     expect(fog(tester), isEmpty);
   });

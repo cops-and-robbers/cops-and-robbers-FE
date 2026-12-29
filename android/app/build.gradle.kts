@@ -11,13 +11,6 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// local.properties에서 API 키 읽기
-val localProperties = Properties()
-val localPropertiesFile = rootProject.file("local.properties")
-if (localPropertiesFile.exists()) {
-    localProperties.load(FileInputStream(localPropertiesFile))
-}
-
 android {
     namespace = "com.elipair.copsandrobbers"
     // flutter_local_notifications 23·androidx.core 1.19가 37 이상으로 컴파일하길 요구한다 (targetSdk는 그대로)
@@ -36,10 +29,6 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-
-        // AndroidManifest.xml의 ${GOOGLE_MAPS_API_KEY} placeholder에 값 주입
-        manifestPlaceholders["GOOGLE_MAPS_API_KEY"] =
-            localProperties.getProperty("GOOGLE_MAPS_API_KEY") ?: ""
     }
 
     val keystorePropertiesFile = rootProject.file("key.properties")

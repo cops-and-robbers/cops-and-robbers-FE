@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import '../../../../core/widgets/map/app_map.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../domain/entities/area_shape.dart';

@@ -17,6 +17,7 @@
 | 생존자 | Survivor | 生存者 | 좀비 모드의 도둑 팀 표시 이름 |
 | 감염 | Infect / Infection | 感染 | 좀비에게 잡혀 좀비팀이 되는 것 |
 | 좌표 | Grid | 座標 | 플로팅 메뉴 항목 — 전체 이름은 좌표 격자 / Coordinate grid / 座標グリッド |
+| 위성 | Satellite | 衛星 | 지도 위 버튼 — 위성 사진 지도 켜고 끄기 |
 | 내 QR | My QR | マイQR | 플로팅 메뉴 항목 — QR을 보여 주는 쪽 |
 | 증거보드 | Evidence | 証拠ボード | 이벤트 게임 플로팅 메뉴 항목 |
 | 탈옥                    | Jailbreak       | 脱獄             | 단어 — 동사 표현은 escape / 脱獄する |
@@ -126,6 +127,7 @@
 | 생존자 | Sobreviviente |
 | 감염 | Infectar / Infección |
 | 좌표 | Cuadrícula |
+| 위성 | Satélite |
 | 내 QR | Mi QR |
 | 증거보드 | Pruebas |
 | 탈옥 | Escapar |

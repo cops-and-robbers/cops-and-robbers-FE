@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'dart:math' as math;
 
 import 'package:cops_and_robbers/core/utils/read_future.dart';
@@ -13,7 +14,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../../../../core/widgets/map/app_map.dart';
+import '../../../../core/widgets/map/satellite_toggle_button.dart';
 
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/character_assets.dart';
@@ -1589,10 +1592,8 @@ class _GamePageState extends ConsumerState<GamePage>
     }
     // 롱프레스 인식 즉시 1회 — offset/mounted 분기와 무관하게 발생(= "인식 시")
     VibrationService.instance().longPress();
-    final dpr = MediaQuery.of(context).devicePixelRatio;
     final offset = await _googleMapKey.currentState?.latLngToScreenOffset(
       latLng,
-      dpr,
     );
     if (!mounted || offset == null) return;
 
@@ -2166,7 +2167,6 @@ class _GamePageState extends ConsumerState<GamePage>
     }
     final offset = await _googleMapKey.currentState?.latLngToScreenOffset(
       latLng,
-      MediaQuery.of(context).devicePixelRatio,
     );
     if (!mounted || offset == null) return;
     setState(() {
@@ -3383,18 +3383,29 @@ class _GamePageState extends ConsumerState<GamePage>
               Positioned.fill(
                 child: TickerMode(
                   enabled: !_showChat && !_showParticipants,
-                  child: GoogleMapView(
-                    key: _googleMapKey,
-                    initialTarget: playgroundCenter == null
-                        ? null
-                        : LatLng(
-                            playgroundCenter.latitude,
-                            playgroundCenter.longitude,
-                          ),
-                    onCameraMoveStarted: _onMapCameraMoved,
-                    onLongPress: _onMapLongPress,
-                    isDarkMode: _isDarkMode,
-                    isArrested: isArrestedNow,
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: satelliteMap,
+                    builder: (_, isSatellite, _) => GoogleMapView(
+                      key: _googleMapKey,
+                      initialTarget: playgroundCenter == null
+                          ? null
+                          : LatLng(
+                              playgroundCenter.latitude,
+                              playgroundCenter.longitude,
+                            ),
+                      onCameraMoveStarted: _onMapCameraMoved,
+                      onLongPress: _onMapLongPress,
+                      isDarkMode: _isDarkMode,
+                      isSatellite: isSatellite,
+                      // 앱바 바로 아래. iOS 지도는 상태바 높이를 스스로 더한다
+                      logoTop:
+                          kToolbarHeight +
+                          AppSpacing.vertical8 +
+                          (Platform.isIOS
+                              ? 0
+                              : MediaQuery.viewPaddingOf(context).top),
+                      isArrested: isArrestedNow,
+                    ),
                   ),
                 ),
               ),
@@ -3581,7 +3592,7 @@ class _GamePageState extends ConsumerState<GamePage>
               else
                 const SizedBox.shrink(),
 
-              /// index 5b: 좌측 하단 내 위치 버튼 (지도 모드 한정, if/else로 개수 고정)
+              /// index 5b: 좌측 하단 위성·내 위치 버튼 (지도 모드 한정, if/else로 개수 고정)
               ///
               /// 이탈 중에도 활성화 유지 — 복귀 경로 파악에 필수적이라 차단하면 UX 저해.
               /// 참가자 모드에서는 지도가 안 보이므로 의미 없음 → 숨김.
@@ -3590,17 +3601,31 @@ class _GamePageState extends ConsumerState<GamePage>
                 Positioned(
                   left: 20.w,
                   bottom: actionButtonBottom,
-                  child: MyLocationButton(
-                    onPressed: _moveToCurrentLocation,
-                    isFocused: _isLocationFocused,
-                    focusedColor: _isDarkMode
-                        ? AppColors.green
-                        : AppColors.blue,
-                    unfocusedColor: _isDarkMode
-                        ? AppColors.green500
-                        : AppColors.blue500,
-                    backgroundColor: _isDarkMode ? AppColors.black : null,
-                    isDarkMode: _isDarkMode,
+                  child: Column(
+                    children: [
+                      SatelliteToggleButton(
+                        activeColor: _isDarkMode
+                            ? AppColors.green
+                            : AppColors.blue,
+                        containerSize: 56,
+                        iconSize: 32,
+                        borderRadius: 16,
+                        isDarkMode: _isDarkMode,
+                      ),
+                      SizedBox(height: AppSpacing.vertical8),
+                      MyLocationButton(
+                        onPressed: _moveToCurrentLocation,
+                        isFocused: _isLocationFocused,
+                        focusedColor: _isDarkMode
+                            ? AppColors.green
+                            : AppColors.blue,
+                        unfocusedColor: _isDarkMode
+                            ? AppColors.green500
+                            : AppColors.blue500,
+                        backgroundColor: _isDarkMode ? AppColors.black : null,
+                        isDarkMode: _isDarkMode,
+                      ),
+                    ],
                   ),
                 )
               else
@@ -3693,8 +3718,12 @@ class _GamePageState extends ConsumerState<GamePage>
                   visible: _showChat,
                   previewInsets: showsFloatingMenu
                       // 가운데 플로팅 버튼과 겹치지 않게 채팅 버튼 바로 위에 띄운다.
+                      // 왼쪽은 위성 버튼 자리를 비운다.
                       ? EdgeInsets.only(
-                          left: AppSpacing.horizontal20,
+                          left:
+                              AppSpacing.horizontal20 +
+                              56.w +
+                              AppSpacing.horizontal8,
                           right: AppSpacing.horizontal20,
                           bottom:
                               actionButtonBottom +

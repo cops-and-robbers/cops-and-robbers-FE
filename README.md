@@ -73,7 +73,7 @@ flowchart TB
         HTTP["REST DataSource<br/>Retrofit · Dio"]
         WS["STOMP DataSource"]
         FIREBASE["Firebase SDK<br/>Auth · FCM · Remote Config<br/>Crashlytics · Analytics"]
-        MAP["Google Maps SDK<br/>지도 · 마커 · 구역"]
+        MAP["Mapbox Maps SDK<br/>지도 · 마커 · 구역"]
         DEVICE["기기 서비스<br/>GPS · 백그라운드 위치<br/>알림 · 잠금 화면 현황"]
         UI <-->|"사용자 동작 · 상태 구독"| STATE
         UI --> MAP
@@ -174,10 +174,9 @@ cp .env.example .env
 | :--- | :--- |
 | Android Firebase | 프로젝트에 맞는 `android/app/google-services.json` 준비 |
 | iOS Firebase | 프로젝트에 맞는 `ios/Runner/GoogleService-Info.plist` 준비 |
-| Android Google Maps | `android/local.properties`에 `GOOGLE_MAPS_API_KEY` 설정 |
-| iOS Google Maps | `ios/Flutter/Secrets.xcconfig.example`을 `Secrets.xcconfig`로 복사해 키 설정 |
+| 지도(Mapbox) | `.env`의 `MAPBOX_ACCESS_TOKEN`에 공개 토큰(`pk.`) 설정. Android·iOS가 함께 쓴다 |
 
-`.env`에만 지도 키를 넣어서는 네이티브 SDK에 전달되지 않습니다. 위 플랫폼별 설정도 필요합니다. 소셜 로그인·푸시를 확인하려면 해당 Firebase 프로젝트와 앱 식별자 설정이 맞아야 합니다.
+소셜 로그인·푸시를 확인하려면 해당 Firebase 프로젝트와 앱 식별자 설정이 맞아야 합니다.
 
 ### 3. 의존성·코드 생성 후 실행
 
@@ -223,7 +222,7 @@ lib/
 | **Flutter · Dart · GoRouter** | 크로스 플랫폼 화면과 라우팅 |
 | **Riverpod · Freezed** | 상태·의존성 관리, 불변 모델 |
 | **Retrofit · Dio · STOMP** | REST 요청, 인증 인터셉터, 실시간 통신 |
-| **Google Maps · Geolocator** | 지도와 위치 수신 |
+| **Mapbox · Geolocator** | 지도와 위치 수신 |
 | **Firebase** | 소셜 인증, 푸시, 원격 설정, 오류 수집, 사용 지표 |
 | **QR Flutter · Mobile Scanner** | QR 생성·스캔 |
 | **MethodChannel · Kotlin · Swift** | 백그라운드 위치, 잠금 화면 현황, 앱 아이콘 |

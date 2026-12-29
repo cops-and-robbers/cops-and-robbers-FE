@@ -1,7 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../../../core/widgets/map/app_map.dart';
 
 import '../../../core/services/permission/game_entry_gate.dart';
 import '../../../core/services/permission/location_permission_messages.dart';

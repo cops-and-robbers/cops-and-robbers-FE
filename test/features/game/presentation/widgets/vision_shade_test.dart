@@ -6,7 +6,7 @@ import 'package:cops_and_robbers/features/game/domain/entities/area_shape.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/vision_shade.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:cops_and_robbers/core/widgets/map/app_map.dart';
 
 /// 좀비 모드 시야 안개 (#759) — 안개는 구역 모양 안에만 깔리고, 내 시야만 구멍으로 뚫린다.
 void main() {
@@ -122,18 +122,15 @@ void main() {
     });
 
     // 구역 밖 100m로 나간 생존자 — 구멍 중심이 그림 밖이다
-    test(
-      'fog_hole_falls_outside_the_picture_when_i_am_100m_outside_the_playground',
-      () {
-        final s = fogSpec(
-          zone: zone,
-          me: east(center, 400),
-          radiusMeters: 60,
-          isDark: false,
-        )!;
-        expect(s.holeX, greaterThan(fogTexturePx + s.holeRadius));
-      },
-    );
+    test('fog_hole_falls_outside_the_picture_when_i_am_100m_outside_the_playground', () {
+      final s = fogSpec(
+        zone: zone,
+        me: east(center, 400),
+        radiusMeters: 60,
+        isDark: false,
+      )!;
+      expect(s.holeX, greaterThan(fogTexturePx + s.holeRadius));
+    });
 
     // 가로 400m × 세로 200m 운동장 — 그림은 긴 변에 맞춘 400m 정사각형
     test(
@@ -211,16 +208,13 @@ void main() {
       );
 
       // 구역 경계 20m 안쪽에 선 생존자(시야 60m) — 시야 원이 경계 밖으로 나간다
-      test(
-        'fog_never_appears_outside_the_playground_when_my_sight_crosses_its_edge',
-        () async {
-          final img = await fogFor(zone, east(center, 280)); // 구멍 중심 (495,256)
-          expect(await alphaAt(img, 495, 256), 0);
-          // 구역 원 밖(중심에서 260px, 반경 256px), 구멍 경계(64px)보다 멀다
-          expect(await alphaAt(img, 505, 180), 0);
-          expect(await alphaAt(img, 420, 140), greaterThan(0)); // 구역 안 시야 밖은 안개
-        },
-      );
+      test('fog_never_appears_outside_the_playground_when_my_sight_crosses_its_edge', () async {
+        final img = await fogFor(zone, east(center, 280)); // 구멍 중심 (495,256)
+        expect(await alphaAt(img, 495, 256), 0);
+        // 구역 원 밖(중심에서 260px, 반경 256px), 구멍 경계(64px)보다 멀다
+        expect(await alphaAt(img, 505, 180), 0);
+        expect(await alphaAt(img, 420, 140), greaterThan(0)); // 구역 안 시야 밖은 안개
+      });
 
       // 구역 밖 100m로 나간 생존자 — 구멍 없이 구역 전체가 안개
       test('fog_covers_the_whole_playground_when_i_am_outside_it', () async {
@@ -246,9 +240,8 @@ void main() {
           pattern,
         );
         expect(png.sublist(0, 8), [137, 80, 78, 71, 13, 10, 26, 10]);
-        final frame = await (await ui.instantiateImageCodec(
-          png,
-        )).getNextFrame();
+        final frame = await (await ui.instantiateImageCodec(png))
+            .getNextFrame();
         expect(
           (frame.image.width, frame.image.height),
           (fogTexturePx, fogTexturePx),
@@ -265,9 +258,9 @@ void main() {
             radiusMeters: 60,
             isDark: false,
           )!;
-          Future<Uint8List> pixels(ui.Image img) async => (await img.toByteData(
-            format: ui.ImageByteFormat.rawRgba,
-          ))!.buffer.asUint8List();
+          Future<Uint8List> pixels(ui.Image img) async =>
+              (await img.toByteData(format: ui.ImageByteFormat.rawRgba))!.buffer
+                  .asUint8List();
           final want = await pixels(await renderFog(spec, pattern));
           final frame = await (await ui.instantiateImageCodec(
             await bakeFog(spec, pattern),

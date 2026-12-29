@@ -1,4 +1,4 @@
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import '../app_map.dart';
 
 /// 구역 도형 추상 인터페이스
 /// Zone shape abstract interface

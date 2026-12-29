@@ -3097,6 +3097,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gameMenuGrid => '座標';
 
   @override
+  String get gameMenuSatellite => '衛星';
+
+  @override
   String get gameMenuParticipants => '参加者';
 
   @override

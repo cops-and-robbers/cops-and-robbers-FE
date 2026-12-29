@@ -58,7 +58,8 @@ dependencies:
   path_provider: ^2.1.7 # 공유용 임시 파일 경로 (현재 transitive → 명시화)
   gal: ^3.0.2 # 결과 이미지를 Android 갤러리 / iOS 사진 보관함에 저장
   # 지도
-  google_maps_flutter: ^2.20.1 # Google Maps SDK (Flutter)
+  mapbox_maps_flutter: ^3.37.1 # 지도 (Mapbox)
+  google_maps_flutter_platform_interface: ^2.18.0 # LatLng·Marker 등 값 타입만 쓴다 (구글 지도 SDK 없음)
   # 위치 추적
   geolocator: ^14.2.0 # 위치 권한 및 실시간 위치 조회
   # 알림 & 실시간 통신

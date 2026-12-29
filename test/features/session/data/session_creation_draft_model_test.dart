@@ -2,7 +2,7 @@ import 'package:cops_and_robbers/core/constants/game_mode.dart';
 import 'package:cops_and_robbers/features/game/data/models/game_area_model.dart';
 import 'package:cops_and_robbers/features/session/data/models/session_creation_draft_model.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:cops_and_robbers/core/widgets/map/app_map.dart';
 
 void main() {
   test('draft_roundtrips_polygon_pin_fields_through_json', () {

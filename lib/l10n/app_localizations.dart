@@ -5787,6 +5787,12 @@ abstract class AppLocalizations {
   /// **'좌표'**
   String get gameMenuGrid;
 
+  /// 지도 위 버튼(스크린리더가 읽음): 위성 사진 지도 켜고 끄기
+  ///
+  /// In ko, this message translates to:
+  /// **'위성'**
+  String get gameMenuSatellite;
+
   /// 플로팅 메뉴 항목: 참가자 목록
   ///
   /// In ko, this message translates to:

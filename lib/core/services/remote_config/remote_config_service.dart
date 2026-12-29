@@ -26,6 +26,7 @@ import 'unreleased_version.dart';
 /// - `banner_link_url` (String): 원격 배너 이동 링크
 /// - `event_evidence_image_1_url` ~ `event_evidence_image_3_url` (String): 이벤트 증거 사진 주소
 /// - `home_event_modal` (String, JSON): 홈 행사 모달 설정
+/// - `mapbox_access_token` (String): 예비 Mapbox 공개 토큰
 class RemoteConfigService {
   RemoteConfigService._([this._injectedRemoteConfig]);
 
@@ -197,6 +198,18 @@ class RemoteConfigService {
   String get homeEventModalJson => _isInitialized
       ? _remoteConfig.getString(RemoteConfigKeys.homeEventModal)
       : '';
+
+  /// 앱에 든 토큰 대신 쓸 Mapbox 공개 토큰. 없으면 null
+  ///
+  /// 콘솔에 잘못 붙여 넣은 값이 멀쩡한 토큰을 덮으면 모든 지도가 사라지므로
+  /// 공개 토큰 모양(pk.)일 때만 쓴다.
+  String? get mapboxAccessToken {
+    if (!_isInitialized) return null;
+    final token = _remoteConfig
+        .getString(RemoteConfigKeys.mapboxAccessToken)
+        .trim();
+    return token.startsWith('pk.') ? token : null;
+  }
 
   /// 이벤트 증거 사진 주소 값 3개. 빈 값 처리 규칙은 게임 기능이 정한다.
   List<String> get eventEvidenceImageValues => _isInitialized

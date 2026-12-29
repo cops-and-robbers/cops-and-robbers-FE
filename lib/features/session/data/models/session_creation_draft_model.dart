@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../../../../core/widgets/map/app_map.dart';
 
 import '../../../../core/converters/latlng_converter.dart';
 import '../../../game/data/models/game_area_model.dart';

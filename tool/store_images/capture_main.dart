@@ -50,7 +50,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart'
+    show LatLng;
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart'
+    show MapboxOptions;
 
 const _gameId = 1;
 const _center = LatLng(37.5503, 127.0740); // capture.sh의 시뮬레이터 위치와 같다
@@ -98,6 +101,7 @@ void _report(String result) =>
 Future<void> _run() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EnvConfig.initialize();
+  MapboxOptions.setAccessToken(EnvConfig.mapboxAccessToken);
 
   // 처음 한 번만 뜨는 안내가 화면을 가리지 않게 본 것으로 해 둔다
   for (final mode in TutorialMode.values) {

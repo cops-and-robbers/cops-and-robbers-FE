@@ -3,7 +3,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import 'app_map.dart';
+import 'satellite_toggle_button.dart';
 
 import '../../../features/game/domain/entities/area_shape.dart';
 import '../../../features/game/domain/polygon_geometry.dart';
@@ -113,7 +115,7 @@ class PinZoneSettingWidgetState extends State<PinZoneSettingWidget> {
   /// 겹쳐 두 모양으로 보이지 않게.
   bool _isDraggingVertex = false;
 
-  GoogleMapController? _mapController;
+  AppMapController? _mapController;
   LatLng? _locationFocusTarget;
   bool _isLocationFocused = false;
   bool _isProgrammaticMove = false;
@@ -140,7 +142,6 @@ class PinZoneSettingWidgetState extends State<PinZoneSettingWidget> {
   @override
   void dispose() {
     _stroke.dispose();
-    _mapController?.dispose();
     super.dispose();
   }
 
@@ -236,23 +237,6 @@ class PinZoneSettingWidgetState extends State<PinZoneSettingWidget> {
       GeoPoint(latitude: p.latitude, longitude: p.longitude),
   ];
 
-  /// Android의 getScreenCoordinate/getLatLng는 물리 픽셀, iOS는 논리 픽셀 기준이다(#405).
-  /// await 전에 읽어 둔다(context 사용).
-  double get _screenScale => defaultTargetPlatform == TargetPlatform.android
-      ? MediaQuery.of(context).devicePixelRatio
-      : 1.0;
-
-  Future<LatLng> _toLatLng(
-    GoogleMapController controller,
-    Offset position,
-    double scale,
-  ) => controller.getLatLng(
-    ScreenCoordinate(
-      x: (position.dx * scale).round(),
-      y: (position.dy * scale).round(),
-    ),
-  );
-
   /// 꼭짓점 화면 좌표 캐시를 다시 계산한다.
   Future<void> _refreshHandles() async {
     final requestId = ++_handleRequestId;
@@ -262,9 +246,8 @@ class PinZoneSettingWidgetState extends State<PinZoneSettingWidget> {
       if (_handles.isNotEmpty) setState(() => _handles = const []);
       return;
     }
-    final scale = _screenScale;
     final coordinates = await Future.wait([
-      for (final p in points) controller.getScreenCoordinate(p),
+      for (final p in points) controller.toScreenOffset(p),
     ]);
     // 변환하는 사이 구역이 바뀌었거나 더 최신 요청이 들어왔으면 낡은 결과다 — 버린다
     // (바꾼 쪽 또는 새 요청이 다시 채운다)
@@ -273,11 +256,7 @@ class PinZoneSettingWidgetState extends State<PinZoneSettingWidget> {
         !identical(points, _points)) {
       return;
     }
-    setState(
-      () => _handles = [
-        for (final c in coordinates) Offset(c.x / scale, c.y / scale),
-      ],
-    );
+    setState(() => _handles = coordinates);
   }
 
   // ---------------------------------------------------------------------------
@@ -302,9 +281,8 @@ class PinZoneSettingWidgetState extends State<PinZoneSettingWidget> {
     );
     if (vertices.length < GameConfig.minPolygonVertexCount) return;
 
-    final scale = _screenScale;
     final latLngs = await Future.wait([
-      for (final v in vertices) _toLatLng(controller, v, scale),
+      for (final v in vertices) controller.toLatLng(v),
     ]);
     if (!mounted) return;
 
@@ -342,7 +320,7 @@ class PinZoneSettingWidgetState extends State<PinZoneSettingWidget> {
     try {
       final controller = _mapController;
       if (controller == null || index >= _points.length) return;
-      final latLng = await _toLatLng(controller, position, _screenScale);
+      final latLng = await controller.toLatLng(position);
       if (!mounted) return;
 
       final moved = moveVertex(
@@ -479,7 +457,8 @@ class PinZoneSettingWidgetState extends State<PinZoneSettingWidget> {
     return _fixedHeight(
       Stack(
         children: [
-          GoogleMap(
+          AppMap(
+            logoTop: 8,
             initialCameraPosition: CameraPosition(
               target: _initialCamera,
               zoom: _initialZoom,
@@ -487,7 +466,7 @@ class PinZoneSettingWidgetState extends State<PinZoneSettingWidget> {
             // 폴리곤이 화면 밖으로 벗어날 만큼 과도하게 축소되는 것을 막는다.
             // 꼭짓점 배치의 경계 반경으로 하한을 동적 계산 — 구역이 바뀌는 setState마다 갱신.
             minMaxZoomPreference: MinMaxZoomPreference(_minZoom, 20),
-            style: widget.isDarkMode ? MapStyles.dark : null,
+            style: widget.isDarkMode ? MapStyles.dark : MapStyles.light,
             onMapCreated: (controller) {
               _mapController = controller;
               // 생성 직후에는 onCameraIdle이 보장되지 않는다 — 복원된 구역의 손잡이 좌표를
@@ -518,9 +497,6 @@ class PinZoneSettingWidgetState extends State<PinZoneSettingWidget> {
               Factory<ScaleGestureRecognizer>(() => ScaleGestureRecognizer()),
             },
             myLocationEnabled: true,
-            myLocationButtonEnabled: false,
-            zoomControlsEnabled: false,
-            compassEnabled: false,
           ),
 
           // 그리기 레이어 — 롱프레스가 아닌 터치는 지도로 그대로 내려간다.
@@ -595,16 +571,25 @@ class PinZoneSettingWidgetState extends State<PinZoneSettingWidget> {
           Positioned(
             bottom: AppSpacing.vertical16,
             left: AppSpacing.horizontal20,
-            child: MyLocationButton(
-              onPressed: _resetToCurrentLocation,
-              isFocused: _isLocationFocused,
-              containerSize: 40,
-              iconSize: 24,
-              borderRadius: 12,
-              focusedColor: widget.locationButtonColor ?? widget.pinColor,
-              unfocusedColor: AppColors.black400,
-              backgroundColor: widget.isDarkMode ? AppColors.black : null,
-              isDarkMode: widget.isDarkMode,
+            child: Column(
+              children: [
+                SatelliteToggleButton(
+                  activeColor: widget.locationButtonColor ?? widget.pinColor,
+                  isDarkMode: widget.isDarkMode,
+                ),
+                SizedBox(height: AppSpacing.vertical8),
+                MyLocationButton(
+                  onPressed: _resetToCurrentLocation,
+                  isFocused: _isLocationFocused,
+                  containerSize: 40,
+                  iconSize: 24,
+                  borderRadius: 12,
+                  focusedColor: widget.locationButtonColor ?? widget.pinColor,
+                  unfocusedColor: AppColors.black400,
+                  backgroundColor: widget.isDarkMode ? AppColors.black : null,
+                  isDarkMode: widget.isDarkMode,
+                ),
+              ],
             ),
           ),
 

@@ -35,7 +35,7 @@ import 'package:cops_and_robbers/features/game/presentation/widgets/start/chase_
 import 'package:cops_and_robbers/features/game/presentation/widgets/start/chase_scene_rules.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/start/dispatch_countdown.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/start/start_banners.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:cops_and_robbers/core/widgets/map/app_map.dart';
 import 'package:cops_and_robbers/features/game/data/models/game_event_model.dart';
 import 'package:cops_and_robbers/core/services/lifecycle/app_lifecycle_service.dart';
 import 'package:cops_and_robbers/core/widgets/dialogs/reconnect_modal.dart';
@@ -71,9 +71,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 // 지도 플러그인의 네이티브 경계만 교체한다 (앱 로직은 실제 객체 사용).
-// ignore: depend_on_referenced_packages
-import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../../helpers/fake_mapbox.dart';
 
 class _Location extends GeolocatorPlatform {
   final positions = StreamController<Position>.broadcast();
@@ -112,17 +112,6 @@ class _Location extends GeolocatorPlatform {
     speed: 0,
     speedAccuracy: 0,
   );
-}
-
-class _Map extends GoogleMapsFlutterPlatform {
-  @override
-  Widget buildViewWithConfiguration(
-    int creationId,
-    PlatformViewCreatedCallback onPlatformViewCreated, {
-    required MapWidgetConfiguration widgetConfiguration,
-    MapConfiguration mapConfiguration = const MapConfiguration(),
-    MapObjects mapObjects = const MapObjects(),
-  }) => const SizedBox.expand();
 }
 
 class _Socket extends GameEventStompDatasource {
@@ -341,12 +330,11 @@ void main() {
     session = _SessionApi();
     radio = _RadioApi();
     final oldLocation = GeolocatorPlatform.instance;
-    final oldMap = GoogleMapsFlutterPlatform.instance;
     GeolocatorPlatform.instance = location;
-    GoogleMapsFlutterPlatform.instance = _Map();
+    // 지도 조작 없이 넘겨받은 값만 보는 테스트라 네이티브 지도는 만들지 않는다
+    useFakeMapbox().creationGate = Completer<void>();
     addTearDown(() {
       GeolocatorPlatform.instance = oldLocation;
-      GoogleMapsFlutterPlatform.instance = oldMap;
       location.positions.close();
       socket.connections.close();
       socket.events.close();
@@ -461,7 +449,7 @@ void main() {
       await tester.tap(find.byType(MyLocationButton));
       await tester.pump();
       if (dragAfterFailure) {
-        tester.widget<GoogleMap>(find.byType(GoogleMap)).onCameraMoveStarted!();
+        tester.widget<AppMap>(find.byType(AppMap)).onCameraMoveStarted!();
         await tester.pump();
       }
       expect(
@@ -480,12 +468,12 @@ void main() {
       location.failCurrentPosition = true;
       game.areaGate = Completer<GameAreaModel>();
       await mount(tester);
-      expect(find.byType(GoogleMap), findsNothing);
+      expect(find.byType(AppMap), findsNothing);
       location.failCurrentPosition = false;
       await tester.tap(find.byType(MyLocationButton));
       await tester.pump();
       await tester.pump();
-      final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+      final map = tester.widget<AppMap>(find.byType(AppMap));
       expect(map.initialCameraPosition.target, const LatLng(37.5665, 126.9780));
       if (dragAfterCreation) {
         map.onCameraMoveStarted!();
@@ -506,7 +494,7 @@ void main() {
     await mount(tester);
     await tester.tap(find.byType(MyLocationButton));
     await tester.pump();
-    final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+    final map = tester.widget<AppMap>(find.byType(AppMap));
     map.onCameraMoveStarted!();
     await tester.pump();
     expect(
@@ -549,7 +537,7 @@ void main() {
         final mapState = tester.state<GoogleMapViewState>(
           find.byType(GoogleMapView),
         );
-        expect(find.byType(GoogleMap), findsNothing);
+        expect(find.byType(AppMap), findsNothing);
         expect(
           tester
               .widget<MyLocationButton>(find.byType(MyLocationButton))
@@ -564,7 +552,7 @@ void main() {
           tester.state<GoogleMapViewState>(find.byType(GoogleMapView)),
           same(mapState),
         );
-        final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+        final map = tester.widget<AppMap>(find.byType(AppMap));
         final target = map.initialCameraPosition.target;
         expect(target.latitude, closeTo(isPolygon ? 37.565 : 37.5665, 1e-9));
         expect(target.longitude, closeTo(isPolygon ? 126.975 : 126.9780, 1e-9));
@@ -1807,7 +1795,7 @@ void main() {
       (tester) async {
         await mount(tester, size: size);
         expect(find.byType(ArrestLockOverlay), findsNothing);
-        final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+        final map = tester.widget<AppMap>(find.byType(AppMap));
         expect(map.style, MapStyles.dark);
         expect(map.scrollGesturesEnabled, isTrue);
         expect(map.zoomGesturesEnabled, isTrue);
@@ -2094,10 +2082,7 @@ void main() {
     (tester) async {
       await mount(tester, size: const Size(393, 852));
       // 지도 스타일은 교체하지 않는다 — 창살 오버레이가 수감 상태를 표현한다.
-      expect(
-        tester.widget<GoogleMap>(find.byType(GoogleMap)).style,
-        MapStyles.dark,
-      );
+      expect(tester.widget<AppMap>(find.byType(AppMap)).style, MapStyles.dark);
       expect(find.byType(JailBarsOverlay), findsOneWidget);
       final bars = find.descendant(
         of: find.byType(JailBarsOverlay),
@@ -2139,9 +2124,9 @@ void main() {
       );
       mapState.updateAreaPolygons({polygon});
       await tester.pump();
-      final before = tester.widget<GoogleMap>(find.byType(GoogleMap));
+      final before = tester.widget<AppMap>(find.byType(AppMap));
       await tester.pump(const Duration(milliseconds: 1200));
-      final after = tester.widget<GoogleMap>(find.byType(GoogleMap));
+      final after = tester.widget<AppMap>(find.byType(AppMap));
       expect(after.polygons.single.points, polygon.points);
       expect(
         after.polygons.single.strokeWidth,
@@ -2153,7 +2138,7 @@ void main() {
       );
       await container.read(gameEventProvider.notifier).escape(1, 5);
       await tester.pump();
-      final restored = tester.widget<GoogleMap>(find.byType(GoogleMap));
+      final restored = tester.widget<AppMap>(find.byType(AppMap));
       expect(restored.style, MapStyles.dark);
       expect(restored.polygons.single, polygon);
       expect(
@@ -2618,9 +2603,29 @@ void main() {
     },
   );
 
+  // 잔디밭·건물 사이에 숨은 곳을 실제 모습으로 보려고 위성을 켰다가 원래 지도로 돌아온다 (#813)
+  testWidgets(
+    'map_shows_satellite_then_returns_to_team_style_when_player_taps_satellite_twice',
+    (tester) async {
+      final mapbox = useFakeMapbox();
+      await mount(tester);
+      String style() => mapbox.single.styleUri;
+      final teamStyle = style();
+      expect(teamStyle, isNot(MapStyles.satellite));
+
+      await tester.tap(find.bySemanticsLabel('위성'));
+      await tester.pump();
+      expect(style(), MapStyles.satellite);
+
+      await tester.tap(find.bySemanticsLabel('위성'));
+      await tester.pump();
+      expect(style(), teamStyle);
+    },
+  );
+
   group('좌표 격자 (#636)', () {
-    GoogleMap map(WidgetTester tester) =>
-        tester.widget<GoogleMap>(find.byType(GoogleMap));
+    AppMap map(WidgetTester tester) =>
+        tester.widget<AppMap>(find.byType(AppMap));
 
     Iterable<Marker> gridLabels(WidgetTester tester) =>
         map(tester).markers.where((m) => m.markerId.value.startsWith('grid_'));
@@ -3214,7 +3219,7 @@ void main() {
       seedParticipant(team: 'ROBBER', mode: GameMode.zombie);
       await mount(tester, team: 'ROBBER', size: const Size(393, 852));
       await tester.pump();
-      GoogleMap map() => tester.widget<GoogleMap>(find.byType(GoogleMap));
+      AppMap map() => tester.widget<AppMap>(find.byType(AppMap));
       Marker? zombieMarker() => map().markers
           .where((m) => m.markerId.value == 'robber_11')
           .firstOrNull;
