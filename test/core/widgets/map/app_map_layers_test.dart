@@ -196,6 +196,36 @@ void main() {
     },
   );
 
+  // iPhone에서 어린이대공원역이 "Children's Grand Park"로 나왔다 (경찰·도둑·위성 지도 모두)
+  for (final style in [MapStyles.light, MapStyles.dark, MapStyles.satellite]) {
+    testWidgets(
+      'station_name_is_korean_when_app_is_korean (${style.split('/').last})',
+      (tester) async {
+        final mapbox = useFakeMapbox();
+        await tester.pumpWidget(
+          Localizations(
+            locale: const Locale('ko'),
+            delegates: const [DefaultWidgetsLocalizations.delegate],
+            child: AppMap(
+              initialCameraPosition: const CameraPosition(
+                target: school,
+                zoom: 16,
+              ),
+              style: style,
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+
+        final layers = mapbox.single.style.layers;
+        final station = layers['transit-label'] ?? layers['app-transit']!;
+        final name = jsonEncode((station['layout'] as Map)['text-field']);
+        expect(name, contains('name_ko'));
+        expect(name, isNot(contains('name_en')));
+      },
+    );
+  }
+
   // 앱의 줌 16은 Mapbox 줌 15와 같은 축척이다
   testWidgets('map_opens_at_the_same_scale_as_before_when_app_zoom_is_16', (
     tester,

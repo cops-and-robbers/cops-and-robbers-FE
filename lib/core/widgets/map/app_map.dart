@@ -313,6 +313,15 @@ class _AppMapState extends State<AppMap> {
     if (_loadedStyle == MapStyles.dark) {
       await _run('다크 지도 보강', () => _addNightDetails(map));
       await _run('교통 정보 숨김', () => _removeTraffic(map));
+    } else {
+      await _run(
+        '역 이름 언어',
+        () => map.setStyleLayerProperty(
+          'transit-label',
+          'text-field',
+          stationNameField,
+        ),
+      );
     }
     await _run('지명 언어', () => map.localizeLabels(language, null));
     await _run('오버레이 준비', () async {

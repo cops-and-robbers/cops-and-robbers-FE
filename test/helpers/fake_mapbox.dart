@@ -239,6 +239,9 @@ class FakeMapboxMap
   }
 }
 
+const _transitTextField =
+    '["step", ["zoom"], "", 13, ["match", ["get", "mode"], ["rail", "metro_rail"], ["coalesce", ["get", "name_en"], ["get", "name"]], ""], 14, ["match", ["get", "mode"], ["bus", "bicycle"], "", ["coalesce", ["get", "name_en"], ["get", "name"]]], 18, ["coalesce", ["get", "name_en"], ["get", "name"]]]';
+
 /// 지도에 실제로 올라간 소스·레이어·그림
 class FakeMapboxStyle
     with _NativeCallsSucceed
@@ -255,7 +258,15 @@ class FakeMapboxStyle
     sources['composite'] = {'type': 'vector'};
     layers['road-street'] = {'id': 'road-street', 'source': 'composite'};
     layers['poi-label'] = {'id': 'poi-label', 'source': 'composite'};
-    if (!styleUri.contains('navigation')) return;
+    if (!styleUri.contains('navigation')) {
+      // streets-v12·satellite-streets-v12의 실제 값
+      layers['transit-label'] = {
+        'id': 'transit-label',
+        'source': 'composite',
+        'layout': {'text-field': jsonDecode(_transitTextField)},
+      };
+      return;
+    }
     layers['road-label-navigation'] = {
       'id': 'road-label-navigation',
       'source': 'composite',
@@ -266,6 +277,22 @@ class FakeMapboxStyle
     ]) {
       sources[source] = {'type': 'vector'};
       layers[id] = {'id': id, 'source': source};
+    }
+  }
+
+  /// iOS SDK는 레이어마다 첫 번째 언어 이름만 바꾼다 (`updateOnceExpression`)
+  @override
+  Future<void> localizeLabels(String locale, List<String>? layerIds) async {
+    for (final layer in layers.values) {
+      final layout = layer['layout'] as Map?;
+      if (layout?['text-field'] case final List<dynamic> field) {
+        layout!['text-field'] = jsonDecode(
+          jsonEncode(field).replaceFirst(
+            RegExp(r'\["get","name_\w+"\]'),
+            '["get","name_$locale"]',
+          ),
+        );
+      }
     }
   }
 
@@ -331,6 +358,10 @@ class FakeMapboxStyle
   ) async {
     final layer = layers[layerId];
     if (layer == null) throw PlatformException(code: 'layer not found');
+    if (property == 'text-field') {
+      (layer['layout'] as Map)[property] = jsonDecode(value as String);
+      return;
+    }
     (layer['paint'] as Map)[property] = value;
   }
 

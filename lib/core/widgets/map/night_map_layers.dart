@@ -5,6 +5,17 @@
 /// 그대로 옮기고 색만 어두운 배경에 맞췄다.
 library;
 
+/// 역 이름. 약도의 표시 조건은 그대로 두고 이름만 한 번 적는다.
+///
+/// iOS SDK의 `localizeLabels`는 레이어마다 첫 번째 `name_en`만 앱 언어로 바꾼다. Mapbox 원본은
+/// 확대 단계마다 이름을 다시 적어 두어, 크게 확대하면 역 이름이 영어로 나온다
+const stationNameField =
+    '["let", "station", ["coalesce", ["get", "name_en"], ["get", "name"]], '
+    '["step", ["zoom"], "", '
+    '13, ["match", ["get", "mode"], ["rail", "metro_rail"], ["var", "station"], ""], '
+    '14, ["match", ["get", "mode"], ["bus", "bicycle"], "", ["var", "station"]], '
+    '18, ["var", "station"]]]';
+
 /// 산책로·보행자 길·계단. 찻길 옆 인도와 횡단보도는 겹쳐 보여 뺀다
 const nightFootpathLayer = '''
 {
@@ -95,7 +106,7 @@ const nightLabelLayers = [
     "text-justify": ["match", ["get", "stop_type"], "entrance", "left", "center"],
     "text-offset": ["match", ["get", "stop_type"], "entrance", ["literal", [1, 0]], ["literal", [0, 0.8]]],
     "text-anchor": ["match", ["get", "stop_type"], "entrance", "left", "top"],
-    "text-field": ["step", ["zoom"], "", 13, ["match", ["get", "mode"], ["rail", "metro_rail"], ["coalesce", ["get", "name_en"], ["get", "name"]], ""], 14, ["match", ["get", "mode"], ["bus", "bicycle"], "", ["coalesce", ["get", "name_en"], ["get", "name"]]], 18, ["coalesce", ["get", "name_en"], ["get", "name"]]],
+    "text-field": $stationNameField,
     "text-letter-spacing": 0.01,
     "text-max-width": ["match", ["get", "stop_type"], "entrance", 15, 9]
   },
