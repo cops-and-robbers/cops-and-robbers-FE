@@ -445,6 +445,40 @@ jobs:
             PROFILE_LiveActivity="$IOS_LIVEACTIVITY_PROVISIONING_PROFILE_NAME" \
             CODE_SIGN_IDENTITY="Apple Distribution"
 
+      # dSYM은 러너가 끝나면 사라진다. 아래 업로드가 실패해도 다시 올릴 수 있게 먼저 보관한다. (#811)
+      - name: Keep dSYMs as artifact
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-dsyms
+          path: ios/build/Runner.xcarchive/dSYMs
+          if-no-files-found: error
+          retention-days: 30
+
+      # dSYM이 없으면 Crashlytics에서 함수 이름과 줄 번호를 볼 수 없다.
+      # 심볼 문제로 배포까지 막히지 않도록 실패나 지연은 경고로만 남긴다.
+      - name: Upload dSYMs to Crashlytics
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          cd ios
+          DSYM_DIR="build/Runner.xcarchive/dSYMs"
+          # Firebase를 Swift Package Manager로 받아 Pods 경로에는 도구가 없다. DerivedData 폴더명은 고정값이 아니라 찾아서 쓴다.
+          UPLOADER=$(find "$HOME/Library/Developer/Xcode/DerivedData" -path "*/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols" -print -quit || true)
+          if [ -z "$UPLOADER" ]; then
+            echo "::warning::Crashlytics upload-symbols 도구를 찾지 못해 dSYM을 올리지 못했습니다"
+            exit 1
+          fi
+          if [ ! -d "$DSYM_DIR/Runner.app.dSYM" ]; then
+            echo "::warning::아카이브에 Runner.app.dSYM이 없어 dSYM을 올리지 못했습니다"
+            exit 1
+          fi
+          if ! "$UPLOADER" -gsp Runner/GoogleService-Info.plist -p ios "$DSYM_DIR"; then
+            echo "::warning::Crashlytics dSYM 업로드에 실패했습니다. ios-dsyms 산출물을 내려받아 다시 올려 주세요"
+            exit 1
+          fi
+          echo "✅ Crashlytics dSYM 업로드 완료"
+
       - name: Export IPA
         run: |
           cd ios
