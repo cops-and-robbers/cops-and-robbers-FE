@@ -38,6 +38,13 @@ final class PhoneCallWatcher: NSObject, CXCallObserverDelegate {
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
 
+    // Mapbox 사용 정보 수집은 꺼 둔 채로 시작한다 (#813). 지도 ⓘ에서 사용자가 고른 값은 덮어쓰지 않는다.
+    // 첫 지도가 만들어지기 전에 정해야 SDK가 기본값(켜짐)으로 시작하지 않는다.
+    let mapboxMetricsKey = "MGLMapboxMetricsEnabled"
+    if UserDefaults.standard.object(forKey: mapboxMetricsKey) == nil {
+      UserDefaults.standard.set(false, forKey: mapboxMetricsKey)
+    }
+
     // 진행 중인 Activity는 보존한다. 게임 복원 후 update가 같은 라운드를 이어받는다.
     if #available(iOS 16.2, *) {
       MainActor.assumeIsolated { GameStatusActivityManager.shared.restore() }

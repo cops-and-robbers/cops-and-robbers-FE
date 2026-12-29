@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import androidx.core.view.WindowCompat
+import com.mapbox.common.TelemetryUtils
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -31,6 +32,7 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        turnOffMapboxTelemetryOnce()
 
         GoogleMobileAdsPlugin.registerNativeAdFactory(
             flutterEngine, "communityNative", CommunityNativeAdFactory(this),
@@ -96,6 +98,28 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    /**
+     * Mapbox 사용 정보 수집은 꺼 둔 채로 시작한다 (#813).
+     *
+     * 지도 ⓘ에서 사용자가 다시 켠 값을 덮어쓰지 않게 설치 후 한 번만 끈다. 실패하면 다음 실행 때 다시 한다.
+     */
+    private fun turnOffMapboxTelemetryOnce() {
+        val prefs = getSharedPreferences("mapbox_telemetry", MODE_PRIVATE)
+        if (prefs.getBoolean("turned_off", false)) return
+        try {
+            TelemetryUtils.setEventsCollectionState(false) { result ->
+                if (result == null || result.isValue) {
+                    prefs.edit().putBoolean("turned_off", true).apply()
+                } else {
+                    android.util.Log.w("MapboxTelemetry", "수집 끄기 실패: ${result.error}")
+                }
+            }
+        } catch (e: Throwable) {
+            // 네이티브 라이브러리를 못 읽어도(UnsatisfiedLinkError) 앱은 켜져야 한다
+            android.util.Log.w("MapboxTelemetry", "수집 끄기 실패", e)
+        }
     }
 
     private fun startGameSessionService() {

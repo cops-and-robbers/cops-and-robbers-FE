@@ -185,7 +185,8 @@ class _AppMapState extends State<AppMap> {
     if (map == null || _loadedStyle == _style) return;
     final style = _loadedStyle = _style;
     _styleLoaded = false;
-    _overlaysReady = false;
+    // 새 지도를 못 받는 동안(오프라인)에는 이전 지도가 남는다 — 그 위의 구역·표시는 계속 갱신한다.
+    // 연결이 돌아오면 Mapbox가 새 지도를 마저 받고, 그때 [_onStyleLoaded]가 다시 얹는다
     _run('지도 종류 변경', () => map.loadStyleURI(style));
   }
 

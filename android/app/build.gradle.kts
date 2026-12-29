@@ -73,4 +73,6 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     // Live Updates(setRequestPromotedOngoing)는 1.17.0부터 있다.
     implementation("androidx.core:core:1.17.0")
+    // Mapbox 수집 끄기(MainActivity)에만 쓴다. 실제 버전은 mapbox_maps_flutter가 정한다.
+    compileOnly("com.mapbox.common:common-ndk27:24.37.1")
 }

@@ -123,6 +123,9 @@ class FakeMapboxMap
 
   CameraBoundsOptions? bounds;
   bool failCameraMove = false;
+
+  /// 오프라인처럼 새 스타일을 못 받는 동안 — 그때까지 이전 지도가 그대로 남는다
+  Completer<void>? styleLoadGate;
   late void Function(MapEvent) _emit;
   TypedInteraction? _longTap;
 
@@ -177,6 +180,7 @@ class FakeMapboxMap
   /// 새 스타일은 얹어 둔 소스·레이어·그림을 모두 지운다
   @override
   Future<void> loadStyleURI(String styleURI) async {
+    if (styleLoadGate case final gate?) await gate.future;
     styleUri = styleURI;
     style._load(styleURI);
     await Future<void>.value();

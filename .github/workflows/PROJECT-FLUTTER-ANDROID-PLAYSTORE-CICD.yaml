@@ -48,10 +48,16 @@ jobs:
           MAPBOX_ACCESS_TOKEN: ${{ secrets.MAPBOX_ACCESS_TOKEN }}
         run: |
           case "$MAPBOX_ACCESS_TOKEN" in
-            pk.REPLACE_ME) echo "::error::MAPBOX_ACCESS_TOKEN이 임시값입니다"; exit 1 ;;
-            pk.?*) echo "✅ MAPBOX_ACCESS_TOKEN 확인" ;;
+            pk.?*) ;;
             *) echo "::error::MAPBOX_ACCESS_TOKEN이 없거나 공개 토큰(pk.)이 아닙니다"; exit 1 ;;
           esac
+          # 모양만 맞는 가짜·폐기된 토큰도 걸러야 하므로 앱이 쓰는 지도를 실제로 받아 본다
+          status=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --max-time 20 \
+            "https://api.mapbox.com/styles/v1/mapbox/streets-v12?access_token=$MAPBOX_ACCESS_TOKEN") || true
+          if [ "$status" != "200" ]; then
+            echo "::error::MAPBOX_ACCESS_TOKEN으로 지도를 받지 못했습니다 (HTTP $status, 401이면 잘못되거나 폐기된 토큰)"; exit 1
+          fi
+          echo "✅ MAPBOX_ACCESS_TOKEN 확인"
 
       - name: Create .env file
         run: |

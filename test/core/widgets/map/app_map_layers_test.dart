@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:cops_and_robbers/core/constants/map_styles.dart';
@@ -150,6 +151,40 @@ void main() {
 
     expect(mapbox.single.styleUri, 'satellite');
     expect(mapbox.single.style.features('app-fills-low'), hasLength(1));
+  });
+
+  // 신호가 끊긴 골목에서 위성을 누르면 연결될 때까지 이전 지도가 남는다 — 그 위에서도 줄어드는 구역이 보여야 한다
+  testWidgets('shrinking_zone_keeps_updating_when_satellite_cannot_load', (
+    tester,
+  ) async {
+    final mapbox = useFakeMapbox();
+    Widget map(String style, {required int zones}) => Localizations(
+      locale: const Locale('ko'),
+      delegates: const [DefaultWidgetsLocalizations.delegate],
+      child: AppMap(
+        initialCameraPosition: const CameraPosition(target: school, zoom: 16),
+        style: style,
+        circles: {
+          for (var i = 0; i < zones; i++)
+            Circle(circleId: CircleId('zone$i'), center: school, radius: 300),
+        },
+      ),
+    );
+    await tester.pumpWidget(map('light', zones: 1));
+    await tester.pump(const Duration(milliseconds: 200));
+
+    final offline = mapbox.single.styleLoadGate = Completer<void>();
+    await tester.pumpWidget(map('satellite', zones: 1));
+    await tester.pumpWidget(map('satellite', zones: 2));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(mapbox.single.styleUri, 'light');
+    expect(mapbox.single.style.features('app-fills-low'), hasLength(2));
+
+    // 연결이 돌아오면 위성 위에 다시 그려진다
+    offline.complete();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(mapbox.single.styleUri, 'satellite');
+    expect(mapbox.single.style.features('app-fills-low'), hasLength(2));
   });
 
   // 경찰 지도에 보이는 산책로·장소·역은 도둑에게도 보여야 한다. 퇴근길 대로가 막히면 길이 빨갛게 칠해져 빨간 발자국·감옥 표시와 섞인다
