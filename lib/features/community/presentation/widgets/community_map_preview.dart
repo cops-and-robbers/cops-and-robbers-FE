@@ -1,9 +1,8 @@
-import 'dart:io' show Platform;
-
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../../../../core/widgets/map/app_map.dart';
+import '../../../../core/widgets/map/satellite_toggle_button.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/spacing_and_radius.dart';
@@ -15,10 +14,6 @@ import '../../../../core/widgets/navigation/app_top_bar.dart';
 /// 조작할 수 없는 정지 상태다 — 상세 화면은 세로 스크롤이라, 지도가 제스처를
 /// 먹으면 지도 위에서 스크롤이 멈춘다. 탭하면 전체 화면 지도로 넘어가 거기서
 /// 확대·이동한다.
-///
-/// Android는 lite mode(정적 이미지)를 쓴다. 목록에서 상세로 자주 드나드는
-/// 화면이라 매번 지도 엔진을 띄우면 눈에 띄게 버벅인다. iOS는 lite mode가
-/// 없어 일반 지도를 그리되 제스처만 막는다.
 class CommunityMapPreview extends StatelessWidget {
   const CommunityMapPreview({
     super.key,
@@ -49,8 +44,6 @@ class CommunityMapPreview extends StatelessWidget {
 
   /// 미리보기 지도 — 테스트에서 탭 대상을 찾는다.
   static const Key previewKey = Key('community_map_preview');
-
-  bool get _useLiteMode => !kIsWeb && Platform.isAndroid;
 
   @override
   Widget build(BuildContext context) {
@@ -101,24 +94,28 @@ class CommunityMapPreview extends StatelessWidget {
   /// `dismissed`가 풀려, 전환이 끝나기 전에 지도가 다시 붙는다.
   Widget _buildMap(LatLng target) {
     // 지도가 포인터를 못 받게 막는다 — 위의 GestureDetector는 그대로 탭을 받는다.
-    return AbsorbPointer(
-      child: GoogleMap(
-        initialCameraPosition: CameraPosition(target: target, zoom: _zoom),
-        liteModeEnabled: _useLiteMode,
-        markers: {
-          Marker(markerId: const MarkerId('meeting'), position: target),
-        },
-        // 미리보기에 필요 없는 컨트롤은 전부 끈다.
-        myLocationEnabled: false,
-        myLocationButtonEnabled: false,
-        zoomControlsEnabled: false,
-        mapToolbarEnabled: false,
-        compassEnabled: false,
-        zoomGesturesEnabled: false,
-        scrollGesturesEnabled: false,
-        rotateGesturesEnabled: false,
-        tiltGesturesEnabled: false,
-      ),
+    return Stack(
+      children: [
+        AbsorbPointer(
+          child: AppMap(
+            initialCameraPosition: CameraPosition(target: target, zoom: _zoom),
+            markers: {
+              Marker(markerId: const MarkerId('meeting'), position: target),
+            },
+            // 미리보기에 필요 없는 컨트롤은 전부 끈다.
+            myLocationEnabled: false,
+            zoomGesturesEnabled: false,
+            scrollGesturesEnabled: false,
+            rotateGesturesEnabled: false,
+            tiltGesturesEnabled: false,
+          ),
+        ),
+        Positioned(
+          top: AppSpacing.vertical8,
+          right: AppSpacing.horizontal8,
+          child: const SatelliteToggleButton(activeColor: AppColors.logo),
+        ),
+      ],
     );
   }
 }
@@ -149,17 +146,24 @@ class _CommunityMapFullscreen extends StatelessWidget {
       ),
       body: Padding(
         padding: EdgeInsets.only(bottom: AppSpacing.vertical16),
-        child: GoogleMap(
-          initialCameraPosition: CameraPosition(
-            target: target,
-            zoom: CommunityMapPreview._zoom,
-          ),
-          minMaxZoomPreference: CommunityMapPreview._zoomLimit,
-          markers: {
-            Marker(markerId: const MarkerId('meeting'), position: target),
-          },
-          myLocationButtonEnabled: false,
-          mapToolbarEnabled: false,
+        child: Stack(
+          children: [
+            AppMap(
+              initialCameraPosition: CameraPosition(
+                target: target,
+                zoom: CommunityMapPreview._zoom,
+              ),
+              minMaxZoomPreference: CommunityMapPreview._zoomLimit,
+              markers: {
+                Marker(markerId: const MarkerId('meeting'), position: target),
+              },
+            ),
+            Positioned(
+              top: AppSpacing.vertical16,
+              right: AppSpacing.horizontal20,
+              child: const SatelliteToggleButton(activeColor: AppColors.logo),
+            ),
+          ],
         ),
       ),
     );

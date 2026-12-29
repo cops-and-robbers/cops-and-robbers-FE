@@ -1,7 +1,6 @@
 import CallKit
 import Flutter
 import UIKit
-import GoogleMaps
 import google_mobile_ads
 
 /// 전화 통화 시작·종료를 Dart에 알린다 (#741).
@@ -39,17 +38,12 @@ final class PhoneCallWatcher: NSObject, CXCallObserverDelegate {
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
 
-    let apiKey = Bundle.main.object(forInfoDictionaryKey: "GOOGLE_MAPS_API_KEY") as? String ?? ""
-
-    if !apiKey.isEmpty {
-      GMSServices.provideAPIKey(apiKey)
+    // Mapbox 사용 정보 수집은 꺼 둔 채로 시작한다 (#813). 지도 ⓘ에서 사용자가 고른 값은 덮어쓰지 않는다.
+    // 첫 지도가 만들어지기 전에 정해야 SDK가 기본값(켜짐)으로 시작하지 않는다.
+    let mapboxMetricsKey = "MGLMapboxMetricsEnabled"
+    if UserDefaults.standard.object(forKey: mapboxMetricsKey) == nil {
+      UserDefaults.standard.set(false, forKey: mapboxMetricsKey)
     }
-
-    #if DEBUG
-    if apiKey.isEmpty {
-      print("⚠️ GOOGLE_MAPS_API_KEY가 비어 있습니다. Secrets.xcconfig 설정을 확인하세요.")
-    }
-    #endif
 
     // 진행 중인 Activity는 보존한다. 게임 복원 후 update가 같은 라운드를 이어받는다.
     if #available(iOS 16.2, *) {

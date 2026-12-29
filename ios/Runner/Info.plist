@@ -54,8 +54,6 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FlutterDeepLinkingEnabled</key>
 	<false/>
-	<key>GOOGLE_MAPS_API_KEY</key>
-	<string>$(GOOGLE_MAPS_API_KEY)</string>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-7675755123462739~1140574896</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

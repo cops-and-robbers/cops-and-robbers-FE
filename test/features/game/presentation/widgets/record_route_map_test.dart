@@ -1,10 +1,11 @@
 import 'package:cops_and_robbers/core/constants/app_colors.dart';
 import 'package:cops_and_robbers/features/game/data/models/game_area_model.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/record_route_map.dart';
+import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:cops_and_robbers/core/widgets/map/app_map.dart';
 
 void main() {
   testWidgets('does_not_wrap_the_map_in_a_rounded_clip_when_route_exists', (
@@ -18,6 +19,7 @@ void main() {
       ScreenUtilInit(
         designSize: const Size(393, 852),
         builder: (_, _) => const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
           home: RecordRouteMap(
             route: [
               LatLngModel(latitude: 37.5502, longitude: 127.0736),
@@ -32,10 +34,13 @@ void main() {
       ),
     );
 
-    expect(find.byType(GoogleMap), findsOneWidget);
+    // 지도가 만들어진 뒤 0.15초 뒤에 경로 전체로 카메라를 맞춘다
+    await tester.pump(const Duration(milliseconds: 150));
+
+    expect(find.byType(AppMap), findsOneWidget);
     for (final clip in [ClipRRect, ClipRSuperellipse, ClipOval, ClipPath]) {
       expect(
-        find.ancestor(of: find.byType(GoogleMap), matching: find.byType(clip)),
+        find.ancestor(of: find.byType(AppMap), matching: find.byType(clip)),
         findsNothing,
         reason: '$clip',
       );

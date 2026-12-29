@@ -10,13 +10,12 @@ import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:cops_and_robbers/core/widgets/map/app_map.dart';
 // 네이티브 지도 경계만 대체한다. 구역 설정과 저장소 로직은 실제 객체를 사용한다.
-// ignore: depend_on_referenced_packages
-import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'creation_flow_fakes.dart';
+import '../../../../helpers/fake_mapbox.dart';
 
 const _gps = fakeGps;
 const _meeting = LatLng(35, 129);
@@ -43,23 +42,19 @@ Future<void> _pumpPage(WidgetTester tester, Widget page) => pumpCreationApp(
   ),
 );
 
-LatLng _visibleCenter(WidgetTester tester) => tester
-    .widget<GoogleMap>(find.byType(GoogleMap))
-    .initialCameraPosition
-    .target;
+LatLng _visibleCenter(WidgetTester tester) =>
+    tester.widget<AppMap>(find.byType(AppMap)).initialCameraPosition.target;
 
 void main() {
   late FakeLocation location;
-  late FakeMap maps;
+  late FakeMapbox maps;
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     final oldLocation = GeolocatorPlatform.instance;
-    final oldMap = GoogleMapsFlutterPlatform.instance;
     GeolocatorPlatform.instance = location = FakeLocation();
-    GoogleMapsFlutterPlatform.instance = maps = FakeMap();
+    maps = useFakeMapbox();
     addTearDown(() {
       GeolocatorPlatform.instance = oldLocation;
-      GoogleMapsFlutterPlatform.instance = oldMap;
     });
   });
 
@@ -116,7 +111,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(_visibleCenter(tester), _edited);
     expect(
-      tester.widget<GoogleMap>(find.byType(GoogleMap)).circles.single.radius,
+      tester.widget<AppMap>(find.byType(AppMap)).circles.single.radius,
       300,
     );
   });
@@ -174,10 +169,10 @@ void main() {
         tester,
         const SetupPlaygroundPage(initialCenter: _meeting),
       );
-      expect(maps.centers.values.single, _meeting);
+      expect(maps.single.center, _meeting);
       await tester.tap(find.byType(MyLocationButton));
       await tester.pumpAndSettle();
-      expect(maps.centers.values.single, _gps);
+      expect(maps.single.center, _gps);
     });
   }
 
@@ -196,7 +191,7 @@ void main() {
       }),
     });
     await _pumpPage(tester, const SetupPlaygroundPage(initialCenter: _meeting));
-    final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+    final map = tester.widget<AppMap>(find.byType(AppMap));
     expect(
       (map.initialCameraPosition.target, map.circles.single.radius),
       (_edited, 250),
@@ -210,11 +205,11 @@ void main() {
         tester,
         const SetupPlaygroundPage(initialCenter: _meeting),
       );
-      maps.centers[maps.centers.keys.single] = _edited;
-      tester.widget<GoogleMap>(find.byType(GoogleMap)).onCameraIdle!();
+      maps.single.center = _edited;
+      tester.widget<AppMap>(find.byType(AppMap)).onCameraIdle!();
       await tester.pumpAndSettle();
       expect(
-        tester.widget<GoogleMap>(find.byType(GoogleMap)).circles.single.center,
+        tester.widget<AppMap>(find.byType(AppMap)).circles.single.center,
         _edited,
       );
 

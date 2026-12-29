@@ -1037,6 +1037,7 @@
   "gameMenuOpen": "メニューを開く",
   "gameMenuClose": "メニューを閉じる",
   "gameMenuGrid": "座標",
+  "gameMenuSatellite": "衛星",
   "gameMenuParticipants": "参加者",
   "gameMenuArrest": "逮捕",
   "gameMenuArrestTag": "捕まえる",

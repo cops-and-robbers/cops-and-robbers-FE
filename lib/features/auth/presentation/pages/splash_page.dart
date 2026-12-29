@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart'
+    show MapboxOptions;
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/game_status.dart';
@@ -168,6 +170,9 @@ class _SplashPageState extends ConsumerState<SplashPage> {
       // ================================================================
       try {
         await RemoteConfigService.instance.initialize();
+        // 앱에 든 토큰이 폐기돼도 새 버전 없이 지도를 되살린다
+        final mapboxToken = RemoteConfigService.instance.mapboxAccessToken;
+        if (mapboxToken != null) MapboxOptions.setAccessToken(mapboxToken);
         final versionResult = await AppVersionChecker.check();
 
         if (!mounted) return;

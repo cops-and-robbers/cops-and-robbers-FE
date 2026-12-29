@@ -66,6 +66,7 @@ abstract final class AppIcons {
   static const String loudspeaker = 'assets/icons/Loudspeaker.svg';
   static const String mageLocationFill = 'assets/icons/mage_location-fill.svg';
   static const String grid = 'assets/icons/icon_grid.svg';
+  static const String satellite = 'assets/icons/icon_satellite.svg';
   static const String meatballs = 'assets/icons/icon_meatballs.svg';
   static const String mypageActive = 'assets/icons/icon_mypage_active.svg';
   static const String mypageInactive = 'assets/icons/icon_mypage_inactive.svg';

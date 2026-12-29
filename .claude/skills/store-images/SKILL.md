@@ -23,7 +23,7 @@ description: App Store·Google Play 스토어 이미지(실제 앱 화면 캡처
    - iPhone 18 Pro 시뮬레이터가 켜져 있어야 한다. 꺼져 있으면 `xcrun simctl boot "iPhone 18 Pro"`.
    - 별도 앱 ID로 깔고 끝나면 지운다. 설치돼 있던 앱과 시뮬레이터 설정은 그대로 돌아온다.
    - 두 번 겹쳐 돌리지 않는다. 같은 시뮬레이터를 쓴다.
-   - 워크트리에는 `.env`와 `ios/Flutter/Secrets.xcconfig`(지도 키)가 없다. 메인 클론에서 복사한다. 커밋하지 않는다.
+   - 워크트리에는 `.env`(지도 토큰 포함)가 없다. 메인 클론에서 복사한다. 커밋하지 않는다.
 
 3. **합성한다.** ego lite(`ego-browser`)가 필요하다.
 

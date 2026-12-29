@@ -1,6 +1,6 @@
 /// Firebase Remote Config 파라미터 키 및 fail-safe 기본값.
 ///
-/// Firebase 콘솔에 아래 15개 파라미터를 동일한 키로 생성해야 한다.
+/// Firebase 콘솔에 아래 16개 파라미터를 동일한 키로 생성해야 한다.
 class RemoteConfigKeys {
   RemoteConfigKeys._();
 
@@ -48,6 +48,9 @@ class RemoteConfigKeys {
 
   /// 홈 행사 모달 설정 (String, JSON). 비면 띄우지 않는다 (#730)
   static const String homeEventModal = 'home_event_modal';
+
+  /// 예비 Mapbox 공개 토큰 (String). 평소에는 비워 두고, 앱에 든 토큰을 못 쓰게 됐을 때만 넣는다
+  static const String mapboxAccessToken = 'mapbox_access_token';
 }
 
 /// Remote Config fetch 실패 시 사용하는 fail-safe 기본값.
@@ -72,5 +75,6 @@ class RemoteConfigDefaults {
     RemoteConfigKeys.eventEvidenceImage2Url: '',
     RemoteConfigKeys.eventEvidenceImage3Url: '',
     RemoteConfigKeys.homeEventModal: '',
+    RemoteConfigKeys.mapboxAccessToken: '',
   };
 }

@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../../widgets/map/app_map.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../features/game/data/models/game_area_model.dart';

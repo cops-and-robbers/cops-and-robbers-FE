@@ -149,6 +149,31 @@ void main() {
     verify(() => remoteConfig.activate()).called(1);
   });
 
+  // 앱에 든 토큰이 폐기돼 콘솔에 새 토큰을 넣는 상황.
+  group('mapbox_access_token', () {
+    Future<String?> tokenFor(String published) async {
+      when(() => remoteConfig.getString('mapbox_access_token'))
+          .thenReturn(published);
+      await service.initialize();
+      return service.mapboxAccessToken;
+    }
+
+    test('replacement_is_used_when_a_public_token_is_published', () async {
+      expect(await tokenFor(' pk.new\n'), 'pk.new');
+    });
+
+    test('app_token_is_kept_when_nothing_is_published', () async {
+      expect(await tokenFor(''), isNull);
+    });
+
+    test(
+      'app_token_is_kept_when_a_secret_token_is_pasted_by_mistake',
+      () async {
+        expect(await tokenFor('sk.secret'), isNull);
+      },
+    );
+  });
+
   // 스토어에 4.1.21이 나가 있고 4.1.22가 심사 중인 상황.
   group('maintenance', () {
     void arrange({

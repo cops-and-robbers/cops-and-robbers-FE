@@ -27,4 +27,9 @@ class EnvConfig {
   static String get webSocketUrl {
     return dotenv.env['WS_URL'] ?? 'ws://localhost:8080/ws';
   }
+
+  /// Mapbox 공개 토큰(pk.). 환경변수 `MAPBOX_ACCESS_TOKEN` 미설정 시 지도가 뜨지 않는다.
+  static String get mapboxAccessToken {
+    return dotenv.env['MAPBOX_ACCESS_TOKEN'] ?? '';
+  }
 }

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../../../../core/widgets/map/app_map.dart';
+import '../../../../core/widgets/map/satellite_toggle_button.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_shadows.dart';
@@ -69,18 +71,10 @@ class _CommunityLocationPickerPageState
   /// 로딩·성공·실패를 한 필드로 들고 있어야 하단 카드가 세 상태를 한 곳에서 그린다.
   AsyncValue<CommunityAddressEntity>? _address;
 
-  GoogleMapController? _mapController;
-
   @override
   void initState() {
     super.initState();
     _startFromInitialTarget();
-  }
-
-  @override
-  void dispose() {
-    _mapController?.dispose();
-    super.dispose();
   }
 
   /// 시작 좌표를 정하고 곧바로 주소를 한 번 조회한다.
@@ -156,14 +150,14 @@ class _CommunityLocationPickerPageState
           ? const Center(child: CircularProgressIndicator())
           : Stack(
               children: [
-                GoogleMap(
+                AppMap(
+                  logoTop: 8,
                   key: CommunityLocationPickerPage.mapKey,
                   initialCameraPosition: CameraPosition(
                     target: target,
                     zoom: _zoom,
                   ),
                   minMaxZoomPreference: _zoomLimit,
-                  onMapCreated: (controller) => _mapController = controller,
                   onTap: _onMapTapped,
                   markers: {
                     Marker(
@@ -172,9 +166,13 @@ class _CommunityLocationPickerPageState
                     ),
                   },
                   myLocationEnabled: true,
-                  myLocationButtonEnabled: false,
-                  zoomControlsEnabled: false,
-                  mapToolbarEnabled: false,
+                ),
+                Positioned(
+                  top: AppSpacing.vertical16,
+                  right: AppSpacing.horizontal20,
+                  child: const SatelliteToggleButton(
+                    activeColor: AppColors.logo,
+                  ),
                 ),
                 Align(
                   alignment: Alignment.bottomCenter,

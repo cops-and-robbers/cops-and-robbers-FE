@@ -2,7 +2,7 @@ import 'package:cops_and_robbers/core/services/storage/session_draft_storage_ser
 import 'package:cops_and_robbers/features/game/data/models/game_area_model.dart';
 import 'package:cops_and_robbers/features/session/data/models/session_creation_draft_model.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:cops_and_robbers/core/widgets/map/app_map.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

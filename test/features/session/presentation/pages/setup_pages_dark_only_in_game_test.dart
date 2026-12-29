@@ -5,11 +5,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:cops_and_robbers/core/constants/app_colors.dart';
 import 'package:cops_and_robbers/core/constants/game_team.dart';
+import 'package:cops_and_robbers/core/constants/map_styles.dart';
 import 'package:cops_and_robbers/features/game/domain/entities/area_shape.dart';
 import 'package:cops_and_robbers/features/session/presentation/pages/setup_playground_page.dart';
 import 'package:cops_and_robbers/features/session/presentation/pages/setup_prison_page.dart';
 import 'package:cops_and_robbers/features/session/presentation/providers/game_participant_provider.dart';
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
+
+import '../../../../helpers/fake_mapbox.dart';
 
 /// 구역 설정 화면의 다크는 **대기방에서 수정하러 들어왔을 때만** 적용된다.
 ///
@@ -101,4 +104,38 @@ void main() {
       AppColors.black900,
     );
   });
+
+  // 방장이 위성으로 건물 모양을 보며 구역을 잡고, 이어서 같은 사진 위에서 감옥을 잡는다 (#813)
+  testWidgets(
+    'jail_map_opens_in_satellite_when_host_turned_it_on_for_the_playground',
+    (tester) async {
+      final mapbox = useFakeMapbox();
+      await _scaffoldBg(
+        tester,
+        const SetupPlaygroundPage(editInitialShape: _shape),
+      );
+      await tester.pumpAndSettle();
+      expect(mapbox.single.styleUri, MapStyles.light);
+
+      await tester.tap(find.bySemanticsLabel('위성'));
+      await tester.pumpAndSettle();
+      expect(mapbox.single.styleUri, MapStyles.satellite);
+      expect(mapbox.single.style.features('app-fills-low'), hasLength(1));
+
+      await _scaffoldBg(
+        tester,
+        const SetupPrisonPage(
+          editArgs: PrisonEditArgs(playground: _shape, initialJail: _shape),
+          isInGameEdit: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(mapbox.maps.last.styleUri, MapStyles.satellite);
+
+      // 끄면 원래 테마(도둑 다크)로 돌아간다
+      await tester.tap(find.bySemanticsLabel('위성'));
+      await tester.pumpAndSettle();
+      expect(mapbox.maps.last.styleUri, MapStyles.dark);
+    },
+  );
 }

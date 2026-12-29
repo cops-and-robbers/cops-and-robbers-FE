@@ -21,8 +21,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
-// ignore: depend_on_referenced_packages
-import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
+import 'package:cops_and_robbers/core/widgets/map/app_map.dart';
 
 const fakeGps = LatLng(37, 127);
 
@@ -150,69 +149,6 @@ class FakeRejectingGameServer implements HttpClientAdapter {
 class FakeFirebaseAuth extends Fake implements FirebaseAuth {
   @override
   User? get currentUser => null;
-}
-
-class FakeMap extends MethodChannelGoogleMapsFlutter {
-  final centers = <int, LatLng>{};
-
-  @override
-  Future<void> updateGroundOverlays(
-    GroundOverlayUpdates updates, {
-    required int mapId,
-  }) async {}
-
-  @override
-  Widget buildViewWithConfiguration(
-    int creationId,
-    PlatformViewCreatedCallback onPlatformViewCreated, {
-    required MapWidgetConfiguration widgetConfiguration,
-    MapConfiguration mapConfiguration = const MapConfiguration(),
-    MapObjects mapObjects = const MapObjects(),
-  }) {
-    if (!centers.containsKey(creationId)) {
-      centers[creationId] = widgetConfiguration.initialCameraPosition.target;
-      final channel = ensureChannelInitialized(creationId);
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel, (call) async {
-            if (call.method == 'camera#animate') {
-              final update = call.arguments['cameraUpdate'] as List<dynamic>;
-              final coordinates = update[0] == 'newLatLng'
-                  ? update[1] as List<dynamic>
-                  : update[1]['target'] as List<dynamic>;
-              centers[creationId] = LatLng(coordinates[0], coordinates[1]);
-            }
-            if (call.method == 'map#getScreenCoordinate') {
-              return {'x': 100, 'y': 100};
-            }
-            if (call.method == 'map#getLatLng') {
-              // 화면 한 칸을 위경도 .00001도로 보는 단순 선형 변환
-              final center = centers[creationId]!;
-              final x = (call.arguments['x'] as num).toDouble();
-              final y = (call.arguments['y'] as num).toDouble();
-              return [
-                center.latitude - (y - 100) * .00001,
-                center.longitude + (x - 100) * .00001,
-              ];
-            }
-            if (call.method == 'map#getVisibleRegion') {
-              final center = centers[creationId]!;
-              return {
-                'southwest': [center.latitude - .001, center.longitude - .001],
-                'northeast': [center.latitude + .001, center.longitude + .001],
-              };
-            }
-            return null;
-          });
-      addTearDown(
-        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(channel, null),
-      );
-      WidgetsBinding.instance.addPostFrameCallback(
-        (_) => onPlatformViewCreated(creationId),
-      );
-    }
-    return const SizedBox.expand();
-  }
 }
 
 /// 앱 글꼴(Pretendard)을 불러온다.

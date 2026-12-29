@@ -17,11 +17,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
-// ignore: depend_on_referenced_packages
-import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'creation_flow_fakes.dart';
+import '../../../../helpers/fake_mapbox.dart';
 
 /// 생성 흐름을 열어 모드 화면에서 [mode]를 고르고 다음을 누른다.
 Future<void> _openFlowAndPickMode(
@@ -98,12 +97,10 @@ void main() {
     // 생성 진입(startGameCreation)이 초안을 지우므로 늘 빈 상태에서 시작한다
     SharedPreferences.setMockInitialValues({});
     final oldLocation = GeolocatorPlatform.instance;
-    final oldMap = GoogleMapsFlutterPlatform.instance;
     GeolocatorPlatform.instance = FakeLocation();
-    GoogleMapsFlutterPlatform.instance = FakeMap();
+    useFakeMapbox();
     addTearDown(() {
       GeolocatorPlatform.instance = oldLocation;
-      GoogleMapsFlutterPlatform.instance = oldMap;
     });
   });
 

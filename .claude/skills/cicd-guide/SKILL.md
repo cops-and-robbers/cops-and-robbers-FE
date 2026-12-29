@@ -105,7 +105,7 @@ project_type: "flutter"
 | Secret | 설명 |
 |--------|------|
 | `ENV_FILE` | `.env` 파일 내용 |
-| `GOOGLE_MAPS_API_KEY` | Google Maps API Key (Android/iOS 공통) |
+| `MAPBOX_ACCESS_TOKEN` | Mapbox 공개 토큰 `pk.` (Android/iOS 공통). 비었거나 임시값이면 배포가 멈춘다 |
 
 ### Android
 | Secret | 설명 |

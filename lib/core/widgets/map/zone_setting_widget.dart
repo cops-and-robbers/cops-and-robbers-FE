@@ -3,7 +3,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import 'app_map.dart';
+import 'satellite_toggle_button.dart';
 
 import '../../constants/app_colors.dart';
 import '../../constants/map_styles.dart';
@@ -125,7 +127,7 @@ class ZoneSettingWidget extends StatefulWidget {
 }
 
 class ZoneSettingWidgetState extends State<ZoneSettingWidget> {
-  GoogleMapController? _mapController;
+  AppMapController? _mapController;
   late LatLng _currentCenter;
   late double _currentRadius;
   late ZoneShape _shape;
@@ -144,12 +146,6 @@ class ZoneSettingWidgetState extends State<ZoneSettingWidget> {
     super.initState();
     _currentRadius = widget.initialRadius;
     _initializeZone();
-  }
-
-  @override
-  void dispose() {
-    _mapController?.dispose();
-    super.dispose();
   }
 
   /// 구역 초기화 (중심점 + Shape 생성)
@@ -259,16 +255,25 @@ class ZoneSettingWidgetState extends State<ZoneSettingWidget> {
         Positioned(
           bottom: 16.h,
           left: 20.w,
-          child: MyLocationButton(
-            onPressed: resetToCurrentLocation,
-            isFocused: _isLocationFocused,
-            containerSize: 40,
-            iconSize: 24,
-            borderRadius: 12,
-            focusedColor: widget.locationButtonColor ?? AppColors.blue,
-            unfocusedColor: _unfocusedLocationColor(),
-            backgroundColor: widget.isDarkMode ? AppColors.black : null,
-            isDarkMode: widget.isDarkMode,
+          child: Column(
+            children: [
+              SatelliteToggleButton(
+                activeColor: widget.locationButtonColor ?? AppColors.blue,
+                isDarkMode: widget.isDarkMode,
+              ),
+              SizedBox(height: AppSpacing.vertical8),
+              MyLocationButton(
+                onPressed: resetToCurrentLocation,
+                isFocused: _isLocationFocused,
+                containerSize: 40,
+                iconSize: 24,
+                borderRadius: 12,
+                focusedColor: widget.locationButtonColor ?? AppColors.blue,
+                unfocusedColor: _unfocusedLocationColor(),
+                backgroundColor: widget.isDarkMode ? AppColors.black : null,
+                isDarkMode: widget.isDarkMode,
+              ),
+            ],
           ),
         ),
 
@@ -298,7 +303,8 @@ class ZoneSettingWidgetState extends State<ZoneSettingWidget> {
         return Stack(
           children: [
             // 1. Google Map (Circle 오버레이)
-            GoogleMap(
+            AppMap(
+              logoTop: 8,
               initialCameraPosition: CameraPosition(
                 target: _currentCenter,
                 zoom: _calculateZoom(_currentRadius),
@@ -309,7 +315,7 @@ class ZoneSettingWidgetState extends State<ZoneSettingWidget> {
                 _minZoomForRadius(_currentRadius),
                 20,
               ),
-              style: widget.isDarkMode ? MapStyles.dark : null,
+              style: widget.isDarkMode ? MapStyles.dark : MapStyles.light,
               onMapCreated: (controller) {
                 _mapController = controller;
                 debugPrint('✅ ZoneSettingWidget: Google Map 생성 완료');
@@ -341,9 +347,6 @@ class ZoneSettingWidgetState extends State<ZoneSettingWidget> {
 
               // 사용자 현재 위치 표시 (기본 스타일)
               myLocationEnabled: true,
-              myLocationButtonEnabled: false,
-              zoomControlsEnabled: false,
-              compassEnabled: false,
             ),
 
             // 2. 화면 중앙 고정 중심점 오버레이 (20x20)
@@ -481,17 +484,8 @@ class ZoneSettingWidgetState extends State<ZoneSettingWidget> {
     if (_mapController == null || !mounted) return;
 
     try {
-      // 현재 카메라가 보는 영역의 중심이 화면 중앙의 LatLng
-      final visibleRegion = await _mapController!.getVisibleRegion();
-      final centerLat =
-          (visibleRegion.northeast.latitude +
-              visibleRegion.southwest.latitude) /
-          2;
-      final centerLng =
-          (visibleRegion.northeast.longitude +
-              visibleRegion.southwest.longitude) /
-          2;
-      final screenCenterLatLng = LatLng(centerLat, centerLng);
+      final screenCenterLatLng = await _mapController!.getCenter();
+      if (!mounted) return;
 
       final wasProgrammatic = _isProgrammaticMove;
       if (_isProgrammaticMove) _isProgrammaticMove = false;

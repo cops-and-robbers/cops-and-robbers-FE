@@ -6,7 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart'; // SvgStringLoader + vg const re-export
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../../../../core/widgets/map/app_map.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/map_styles.dart';
@@ -40,6 +41,8 @@ class GoogleMapView extends StatefulWidget {
     this.onCameraMoveStarted,
     this.onLongPress,
     this.isDarkMode = false,
+    this.isSatellite = false,
+    this.logoTop,
     this.isArrested = false,
   });
 
@@ -48,6 +51,12 @@ class GoogleMapView extends StatefulWidget {
   final VoidCallback? onCameraMoveStarted;
   final ValueChanged<LatLng>? onLongPress;
   final bool isDarkMode;
+
+  /// 위성 지도 위인지 — 선을 사진에서도 보이는 색으로 그린다
+  final bool isSatellite;
+
+  /// 지도 로고를 위에서 띄우는 거리 — 지도 위쪽을 덮는 앱바에 가리지 않게 한다
+  final double? logoTop;
   final bool isArrested;
 
   @override
@@ -56,7 +65,7 @@ class GoogleMapView extends StatefulWidget {
 
 class GoogleMapViewState extends State<GoogleMapView>
     with WidgetsBindingObserver {
-  GoogleMapController? _controller;
+  AppMapController? _controller;
   LatLng? _initialTarget;
   LatLng? _pendingCameraTarget;
   bool _initialLocationPending = true;
@@ -206,7 +215,6 @@ class GoogleMapViewState extends State<GoogleMapView>
       pattern.dispose();
     }
     WidgetsBinding.instance.removeObserver(this);
-    _controller?.dispose();
     super.dispose();
   }
 
@@ -618,25 +626,9 @@ class GoogleMapViewState extends State<GoogleMapView>
     };
   }
 
-  /// LatLng → Flutter logical-pixel Offset 변환
-  ///
-  /// `getScreenCoordinate`가 반환하는 좌표 단위는 플랫폼마다 다르다:
-  /// - **Android**: device(physical) pixels → Positioned(logical)에 쓰려면 dpr로 나눠야 함
-  /// - **iOS**: 이미 logical pixels → 그대로 사용
-  ///
-  /// 이 차이를 무시하면 Android에서 카드가 dpr배 아래/오른쪽으로 밀린다(#405).
-  Future<Offset?> latLngToScreenOffset(
-    LatLng latLng,
-    double devicePixelRatio,
-  ) async {
-    final controller = _controller;
-    if (controller == null) return null;
-    final sc = await controller.getScreenCoordinate(latLng);
-    final divisor = defaultTargetPlatform == TargetPlatform.android
-        ? devicePixelRatio
-        : 1.0;
-    return Offset(sc.x / divisor, sc.y / divisor);
-  }
+  /// 지도 좌표의 화면 위치 (논리 픽셀)
+  Future<Offset?> latLngToScreenOffset(LatLng latLng) async =>
+      _controller?.toScreenOffset(latLng);
 
   /// 핑 마커 갱신 (도둑 마커와 독립 — build에서 병합)
   Future<void> updatePingMarkers(
@@ -782,13 +774,12 @@ class GoogleMapViewState extends State<GoogleMapView>
       return const Center(child: CircularProgressIndicator());
     }
     try {
-      return GoogleMap(
+      return AppMap(
         initialCameraPosition: CameraPosition(
           target: initialTarget,
           zoom: _initialZoom,
         ),
-        // Cloud Map ID는 콜드 스타트 시 회색 타일 영구 실패 가능성으로 미사용 — JSON 다크 스타일로 통일
-        style: widget.isDarkMode ? MapStyles.dark : null,
+        style: widget.isDarkMode ? MapStyles.dark : MapStyles.light,
         onMapCreated: (controller) async {
           debugPrint('🗺️ GoogleMap onMapCreated 콜백 시작');
           try {
@@ -808,16 +799,14 @@ class GoogleMapViewState extends State<GoogleMapView>
 
         // OS 내장 위치 마커 사용 — 커스텀 마커 대비 반응성 우수
         myLocationEnabled: true,
-        myLocationButtonEnabled: false, // 커스텀 내 위치 버튼 사용
 
         minMaxZoomPreference: MinMaxZoomPreference(_minZoom, 20),
         cameraTargetBounds: _cameraTargetBounds,
-        zoomControlsEnabled: false,
+        logoTop: widget.logoTop,
         scrollGesturesEnabled: !_gesturesLocked,
         zoomGesturesEnabled: !_gesturesLocked,
         rotateGesturesEnabled: !_gesturesLocked,
         tiltGesturesEnabled: !_gesturesLocked,
-        compassEnabled: false,
         circles: {
           for (final circle in _areaCircles)
             if (widget.isArrested && circle.circleId.value == 'jail')
@@ -857,12 +846,19 @@ class GoogleMapViewState extends State<GoogleMapView>
               Polyline(
                 polylineId: PolylineId('grid_$i'),
                 points: [for (final p in line) LatLng(p.latitude, p.longitude)],
-                color: widget.isDarkMode
+                // 위성 사진 위에서는 회색 선이 묻힌다
+                color: widget.isSatellite
+                    ? AppColors.white
+                    : widget.isDarkMode
                     ? AppColors.black600
                     : AppColors.black400,
                 width: 1,
               ),
-          ..._boundaryPolylines,
+          // 다음 경계 점선도 위성 위에서는 흰색이어야 보인다
+          for (final line in _boundaryPolylines)
+            widget.isSatellite
+                ? line.copyWith(colorParam: AppColors.white)
+                : line,
         },
         markers: {
           ..._robberMarkers,

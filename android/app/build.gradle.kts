@@ -11,13 +11,6 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// local.properties에서 API 키 읽기
-val localProperties = Properties()
-val localPropertiesFile = rootProject.file("local.properties")
-if (localPropertiesFile.exists()) {
-    localProperties.load(FileInputStream(localPropertiesFile))
-}
-
 android {
     namespace = "com.elipair.copsandrobbers"
     // flutter_local_notifications 23·androidx.core 1.19가 37 이상으로 컴파일하길 요구한다 (targetSdk는 그대로)
@@ -36,10 +29,6 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-
-        // AndroidManifest.xml의 ${GOOGLE_MAPS_API_KEY} placeholder에 값 주입
-        manifestPlaceholders["GOOGLE_MAPS_API_KEY"] =
-            localProperties.getProperty("GOOGLE_MAPS_API_KEY") ?: ""
     }
 
     val keystorePropertiesFile = rootProject.file("key.properties")
@@ -84,4 +73,6 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     // Live Updates(setRequestPromotedOngoing)는 1.17.0부터 있다.
     implementation("androidx.core:core:1.17.0")
+    // Mapbox 수집 끄기(MainActivity)에만 쓴다. 실제 버전은 mapbox_maps_flutter가 정한다.
+    compileOnly("com.mapbox.common:common-ndk27:24.37.1")
 }

@@ -3354,6 +3354,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gameMenuGrid => 'Cuadrícula';
 
   @override
+  String get gameMenuSatellite => 'Satélite';
+
+  @override
   String get gameMenuParticipants => 'Jugadores';
 
   @override

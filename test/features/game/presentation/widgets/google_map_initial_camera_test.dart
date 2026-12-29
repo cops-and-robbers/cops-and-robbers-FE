@@ -2,14 +2,11 @@ import 'dart:async';
 
 import 'package:cops_and_robbers/features/game/presentation/widgets/google_map_view.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-// ignore: depend_on_referenced_packages
-import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
-// ignore: depend_on_referenced_packages
-import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:cops_and_robbers/core/widgets/map/app_map.dart';
+
+import '../../../../helpers/fake_mapbox.dart';
 
 class _Location extends GeolocatorPlatform {
   final requests = <Completer<Position>>[];
@@ -29,71 +26,6 @@ class _Location extends GeolocatorPlatform {
   }) async => null;
 }
 
-// Only the native map boundary is replaced; the widget/controller remain real.
-class _Map extends Fake
-    with MockPlatformInterfaceMixin
-    implements GoogleMapsFlutterPlatform {
-  final initialCameras = <CameraPosition>[];
-  final cameraTargets = <LatLng>[];
-  final createdIds = <int>{};
-  bool disposed = false;
-  Completer<void>? creationGate;
-  bool failCameraMove = false;
-  final cameraMoves = StreamController<CameraMoveStartedEvent>.broadcast();
-
-  @override
-  Stream<CameraMoveStartedEvent> onCameraMoveStarted({required int mapId}) =>
-      cameraMoves.stream;
-
-  @override
-  Widget buildViewWithConfiguration(
-    int creationId,
-    PlatformViewCreatedCallback onPlatformViewCreated, {
-    required MapWidgetConfiguration widgetConfiguration,
-    MapConfiguration mapConfiguration = const MapConfiguration(),
-    MapObjects mapObjects = const MapObjects(),
-  }) {
-    if (createdIds.add(creationId)) {
-      initialCameras.add(widgetConfiguration.initialCameraPosition);
-      cameraTargets.add(widgetConfiguration.initialCameraPosition.target);
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        await creationGate?.future;
-        onPlatformViewCreated(creationId);
-      });
-    }
-    return const SizedBox.expand();
-  }
-
-  @override
-  Future<void> init(int mapId) async {}
-
-  @override
-  Future<void> animateCameraWithConfiguration(
-    CameraUpdate cameraUpdate,
-    CameraUpdateAnimationConfiguration configuration, {
-    required int mapId,
-  }) async {
-    if (failCameraMove) throw PlatformException(code: 'camera_unavailable');
-    final update = cameraUpdate.toJson() as List<dynamic>;
-    final position = update[1] as Map<String, dynamic>;
-    final target = position['target'] as List<dynamic>;
-    cameraTargets.add(LatLng(target[0] as double, target[1] as double));
-  }
-
-  @override
-  void dispose({required int mapId}) {
-    disposed = true;
-  }
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) {
-    if (invocation.memberName.toString().startsWith('Symbol("on')) {
-      return const Stream<Never>.empty();
-    }
-    return Future<void>.value();
-  }
-}
-
 Position _position(double latitude, double longitude) => Position(
   latitude: latitude,
   longitude: longitude,
@@ -109,19 +41,15 @@ Position _position(double latitude, double longitude) => Position(
 
 void main() {
   late _Location location;
-  late _Map map;
+  late FakeMapbox mapbox;
 
   setUp(() {
     final previousLocation = GeolocatorPlatform.instance;
-    final previousMap = GoogleMapsFlutterPlatform.instance;
     location = _Location();
-    map = _Map();
+    mapbox = useFakeMapbox();
     GeolocatorPlatform.instance = location;
-    GoogleMapsFlutterPlatform.instance = map;
     addTearDown(() {
-      map.cameraMoves.close();
       GeolocatorPlatform.instance = previousLocation;
-      GoogleMapsFlutterPlatform.instance = previousMap;
     });
   });
 
@@ -130,14 +58,14 @@ void main() {
   ) async {
     await tester.pumpWidget(const MaterialApp(home: GoogleMapView()));
     await tester.pump();
-    expect(find.byType(GoogleMap), findsNothing);
-    expect(map.initialCameras, isEmpty);
+    expect(find.byType(AppMap), findsNothing);
+    expect(mapbox.maps, isEmpty);
 
     location.requests.single.complete(_position(37.5665, 126.9780));
     await tester.pump();
     await tester.pump();
-    expect(map.initialCameras.single.target, const LatLng(37.5665, 126.9780));
-    expect(map.cameraTargets, [const LatLng(37.5665, 126.9780)]);
+    expect(mapbox.single.cameraTargets.first, const LatLng(37.5665, 126.9780));
+    expect(mapbox.single.cameraTargets, [const LatLng(37.5665, 126.9780)]);
     await tester.pumpWidget(const SizedBox());
     await tester.pump();
     expect(tester.takeException(), isNull);
@@ -169,23 +97,25 @@ void main() {
   ) async {
     location.immediatePosition = _position(35.1796, 129.0756);
     await mount(tester);
-    expect(map.initialCameras.single.target, const LatLng(35.1796, 129.0756));
-    expect(map.cameraTargets, [const LatLng(35.1796, 129.0756)]);
+    expect(mapbox.single.cameraTargets.first, const LatLng(35.1796, 129.0756));
+    expect(mapbox.single.cameraTargets, [const LatLng(35.1796, 129.0756)]);
   });
 
   testWidgets(
     'late_startup_gps_keeps_the_game_area_and_manual_camera_position',
     (tester) async {
       await mount(tester, center: const LatLng(37.5665, 126.9780));
-      expect(map.initialCameras.single.target, const LatLng(37.5665, 126.9780));
+      expect(
+        mapbox.single.cameraTargets.first,
+        const LatLng(37.5665, 126.9780),
+      );
       // Native gesture has moved the viewport while the initial GPS is pending.
-      map.cameraTargets.add(const LatLng(37.567, 126.979));
-      map.cameraMoves.add(CameraMoveStartedEvent(map.createdIds.single));
+      mapbox.single.userMovesTo(const LatLng(37.567, 126.979));
       await tester.pump();
       location.requests.single.complete(_position(35.1796, 129.0756));
       await tester.pump();
-      expect(map.cameraTargets.last, const LatLng(37.567, 126.979));
-      expect(map.initialCameras, hasLength(1));
+      expect(mapbox.single.cameraTargets.last, const LatLng(37.567, 126.979));
+      expect(mapbox.maps, hasLength(1));
       expect(tester.takeException(), isNull);
     },
   );
@@ -199,12 +129,12 @@ void main() {
       const PermissionDeniedException('denied'),
     );
     await tester.pump();
-    expect(map.cameraTargets, [const LatLng(37.5665, 126.9780)]);
+    expect(mapbox.single.cameraTargets, [const LatLng(37.5665, 126.9780)]);
     final retry = key.currentState!.moveCameraToCurrentLocation();
     location.requests.last.complete(_position(37.5668, 126.9785));
     await tester.pump();
     await retry;
-    expect(map.cameraTargets.last, const LatLng(37.5668, 126.9785));
+    expect(mapbox.single.cameraTargets.last, const LatLng(37.5668, 126.9785));
     expect(tester.takeException(), isNull);
   });
 
@@ -217,13 +147,16 @@ void main() {
         const LocationServiceDisabledException(),
       );
       await tester.pump();
-      expect(find.byType(GoogleMap), findsNothing);
+      expect(find.byType(AppMap), findsNothing);
       final retry = key.currentState!.moveCameraToCurrentLocation();
       location.requests.last.complete(_position(37.5668, 126.9785));
       await tester.pump();
       await tester.pump();
       await retry;
-      expect(map.initialCameras.single.target, const LatLng(37.5668, 126.9785));
+      expect(
+        mapbox.single.cameraTargets.first,
+        const LatLng(37.5668, 126.9785),
+      );
       expect(tester.takeException(), isNull);
     },
   );
@@ -239,7 +172,7 @@ void main() {
         if (initialCompletesFirst) {
           initial.complete(_position(35.1796, 129.0756));
           await tester.pump();
-          expect(find.byType(GoogleMap), findsNothing);
+          expect(find.byType(AppMap), findsNothing);
         }
         location.requests.last.complete(_position(37.5668, 126.9785));
         await tester.pump();
@@ -250,10 +183,10 @@ void main() {
           await tester.pump();
         }
         expect(
-          map.initialCameras.single.target,
+          mapbox.single.cameraTargets.first,
           const LatLng(37.5668, 126.9785),
         );
-        expect(map.cameraTargets, [const LatLng(37.5668, 126.9785)]);
+        expect(mapbox.single.cameraTargets, [const LatLng(37.5668, 126.9785)]);
         expect(tester.takeException(), isNull);
       },
     );
@@ -273,27 +206,27 @@ void main() {
           location.requests.single.complete(_position(35.1796, 129.0756));
         }
         await tester.pump();
-        expect(map.initialCameras, isEmpty);
+        expect(mapbox.maps, isEmpty);
         expect(tester.takeException(), isNull);
       },
     );
   }
 
   testWidgets('current_location_waits_for_native_map_creation', (tester) async {
-    map.creationGate = Completer<void>();
+    mapbox.creationGate = Completer<void>();
     final key = GlobalKey<GoogleMapViewState>();
     await mount(tester, key: key, center: const LatLng(37.5665, 126.9780));
     final retry = key.currentState!.moveCameraToCurrentLocation();
     location.requests.last.complete(_position(37.5668, 126.9785));
     await tester.pump();
     await retry;
-    expect(map.cameraTargets, [const LatLng(37.5665, 126.9780)]);
+    expect(mapbox.single.cameraTargets, [const LatLng(37.5665, 126.9780)]);
 
-    map.creationGate!.complete();
+    mapbox.creationGate!.complete();
     await tester.pump();
     location.requests.first.complete(_position(35.1796, 129.0756));
     await tester.pump();
-    expect(map.cameraTargets.last, const LatLng(37.5668, 126.9785));
+    expect(mapbox.single.cameraTargets.last, const LatLng(37.5668, 126.9785));
     expect(tester.takeException(), isNull);
   });
 
@@ -302,12 +235,12 @@ void main() {
   ) async {
     final key = GlobalKey<GoogleMapViewState>();
     await mount(tester, key: key, center: const LatLng(37.5665, 126.9780));
-    map.failCameraMove = true;
+    mapbox.single.failCameraMove = true;
     final move = key.currentState!.moveCameraToCurrentLocation();
     location.requests.last.complete(_position(37.5668, 126.9785));
     await tester.pump();
     expect(await move, LocationCameraResult.failed);
-    expect(map.cameraTargets, [const LatLng(37.5665, 126.9780)]);
+    expect(mapbox.single.cameraTargets, [const LatLng(37.5665, 126.9780)]);
     location.requests.first.complete(_position(35.1796, 129.0756));
     await tester.pump();
     expect(tester.takeException(), isNull);

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../../../../core/widgets/map/app_map.dart';
+import '../../../../core/widgets/map/satellite_toggle_button.dart';
 
 import '../../../../core/services/location/device_location_service.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -77,7 +79,7 @@ class RecordRouteMap extends StatefulWidget {
 /// 공유 캡처를 위해 부모가 [prepareForCapture]/[endCapture]를 호출할 수 있도록
 /// 상태를 공개한다 ([GlobalKey]로 접근 — FormState 패턴).
 class RecordRouteMapState extends State<RecordRouteMap> {
-  GoogleMapController? _controller;
+  AppMapController? _controller;
 
   /// 캡처 중 지도 위에 덮을 네이티브 스냅샷.
   ///
@@ -94,17 +96,11 @@ class RecordRouteMapState extends State<RecordRouteMap> {
   /// 카드 안 지도 높이
   static const double _mapHeight = 172;
 
-  @override
-  void dispose() {
-    _controller?.dispose();
-    super.dispose();
-  }
-
   /// 지도 생성 직후 경로 전체가 보이도록 카메라를 맞춘다.
   ///
   /// onMapCreated 시점에는 아직 지도 크기가 확정되지 않아 newLatLngBounds가
   /// "map size should not be null"로 실패할 수 있다. 한 박자 뒤로 미뤄 회피한다.
-  Future<void> _onMapCreated(GoogleMapController controller) async {
+  Future<void> _onMapCreated(AppMapController controller) async {
     _controller = controller;
 
     final bounds = routeBounds(widget.route);
@@ -189,12 +185,12 @@ class RecordRouteMapState extends State<RecordRouteMap> {
           children: [
             ColoredBox(
               color: bg,
-              child: GoogleMap(
+              child: AppMap(
                 initialCameraPosition: CameraPosition(
                   target: _initialTarget,
                   zoom: 16,
                 ),
-                style: widget.isDarkMode ? MapStyles.dark : null,
+                style: widget.isDarkMode ? MapStyles.dark : MapStyles.light,
                 onMapCreated: _onMapCreated,
                 polylines: {
                   for (final (i, segment) in splitRouteSegments(
@@ -225,17 +221,22 @@ class RecordRouteMapState extends State<RecordRouteMap> {
                     ),
                 },
                 // 정적 표시용 — 모든 조작과 오버레이를 끈다.
-                zoomControlsEnabled: false,
-                mapToolbarEnabled: false,
                 myLocationEnabled: false,
-                myLocationButtonEnabled: false,
                 scrollGesturesEnabled: false,
                 zoomGesturesEnabled: false,
                 rotateGesturesEnabled: false,
                 tiltGesturesEnabled: false,
               ),
             ),
-            // 캡처 중에만 존재 — 같은 화면의 스냅샷이라 사용자에겐 전환이 안 보인다.
+            Positioned(
+              top: AppSpacing.vertical8,
+              right: AppSpacing.horizontal8,
+              child: SatelliteToggleButton(
+                activeColor: widget.lineColor,
+                isDarkMode: widget.isDarkMode,
+              ),
+            ),
+            // 캡처 중에만 존재 — 공유 이미지에 버튼이 찍히지 않게 버튼까지 덮는다.
             if (_snapshot != null) Image(image: _snapshot!, fit: BoxFit.cover),
           ],
         ),
