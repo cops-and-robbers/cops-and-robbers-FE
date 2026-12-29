@@ -3936,4 +3936,169 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get radioPttLabel => 'Radio';
+
+  @override
+  String get ticketShopTitle => 'Tickets';
+
+  @override
+  String ticketShopBalance(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Te quedan $count tickets',
+      one: 'Te queda 1 ticket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ticketShopAsk => '¿Cuántas partidas?';
+
+  @override
+  String ticketShopGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count partidas más',
+      one: '1 partida más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ticketPackName(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tickets',
+      one: '1 ticket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ticketPackUnitPrice(String price) {
+    return '$price cada uno';
+  }
+
+  @override
+  String ticketPackSavePercent(int percent) {
+    return 'Ahorra $percent%';
+  }
+
+  @override
+  String ticketPackStepUp(String price, int count) {
+    return '+$price por $count más';
+  }
+
+  @override
+  String ticketShopSaved(String price) {
+    return 'Ahorra $price';
+  }
+
+  @override
+  String ticketShopSingles(int count) {
+    return '$count sueltos';
+  }
+
+  @override
+  String get ticketShopPickPack => 'Elige un paquete';
+
+  @override
+  String ticketShopBuy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Obtener $count tickets',
+      one: 'Obtener 1 ticket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ticketShopLoadFailed => 'No pudimos cargar los tickets';
+
+  @override
+  String get ticketShopPaused => 'Los tickets no están a la venta por ahora';
+
+  @override
+  String ticketShopShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Te faltan $count tickets por un reembolso',
+      one: 'Te falta 1 ticket por un reembolso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get purchaseGrantedTitle => 'Recibiste tus tickets';
+
+  @override
+  String get purchaseGrantedPlay => 'Ir a jugar';
+
+  @override
+  String get purchasePendingTitle => 'Esperando la aprobación del pago';
+
+  @override
+  String get purchasePendingMessage => 'Tus tickets llegarán cuando se apruebe';
+
+  @override
+  String get purchaseDelayedTitle => 'Estamos revisando tus tickets';
+
+  @override
+  String get purchaseDelayedMessage =>
+      'Si pagaste, tus tickets llegarán automáticamente\nNo necesitas pagar otra vez';
+
+  @override
+  String get purchaseFailedTitle => 'No se pudo completar el pago';
+
+  @override
+  String get purchaseFailedMessage => 'Inténtalo de nuevo en un momento';
+
+  @override
+  String get purchaseOtherAccountTitle => 'Estos tickets son de otra cuenta';
+
+  @override
+  String get purchaseOtherAccountMessage =>
+      'Los agregamos a la cuenta que pagó';
+
+  @override
+  String get purchaseRefundedTitle => 'Esta compra ya se reembolsó';
+
+  @override
+  String get purchaseRefundedMessage => 'Por eso no se agregaron tickets';
+
+  @override
+  String get purchaseCanceledTitle => 'El pago se canceló';
+
+  @override
+  String get purchaseCanceledMessage => 'Por eso no se agregaron tickets';
+
+  @override
+  String get purchaseNotFoundTitle => 'No encontramos tu pago';
+
+  @override
+  String get purchaseNotFoundMessage =>
+      'Envíanos el número de pedido de tu recibo\ny lo revisaremos';
+
+  @override
+  String get purchaseNotFoundContact => 'Contáctanos';
+
+  @override
+  String get purchaseClosedTitle => 'Tu compra se procesó';
+
+  @override
+  String get purchaseClosedMessage => 'Revisa cuántos tickets te quedan';
+
+  @override
+  String get ticketRequiredTitle => 'Necesitas un ticket';
+
+  @override
+  String get ticketRequiredMessage =>
+      'Necesitas 1 ticket para empezar una partida';
+
+  @override
+  String get ticketRequiredBuy => 'Obtener tickets';
 }

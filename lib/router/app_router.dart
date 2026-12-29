@@ -62,6 +62,9 @@ import '../features/session/presentation/pages/game_settings_edit_page.dart';
 import '../features/session/data/models/game_settings_response.dart';
 import '../features/game/presentation/pages/game_page.dart';
 import '../features/notice/presentation/pages/notices_page.dart';
+import '../features/purchase/presentation/pages/ticket_shop_page.dart';
+import '../features/purchase/presentation/providers/purchase_provider.dart';
+import '../features/purchase/presentation/providers/purchase_session_provider.dart';
 import '../features/report/domain/report_target.dart';
 import '../features/report/presentation/pages/report_category_page.dart';
 import '../features/report/presentation/pages/report_reason_page.dart';
@@ -69,6 +72,7 @@ import '../core/widgets/buttons/previous_button.dart';
 import '../core/widgets/pages/legal_document_page.dart';
 import '../core/services/remote_config/maintenance_gate.dart';
 import '../core/services/remote_config/remote_config_service.dart';
+import '../core/theme/role_theme_provider.dart';
 import '../core/widgets/pages/maintenance_page.dart';
 import '../core/widgets/pages/force_update_page.dart';
 import '../features/session/presentation/pages/deeplink_join_page.dart';
@@ -419,6 +423,28 @@ final routerProvider = Provider<GoRouter>((ref) {
                     pageBuilder: (context, state) => buildDirectionalSlide(
                       key: state.pageKey,
                       child: const NoticesPage(),
+                      isForward: true,
+                    ),
+                  ),
+
+                  // 판매 전에는 딥링크로도 들어올 수 없게 막는다
+                  GoRoute(
+                    path: 'tickets',
+                    parentNavigatorKey: rootNavigatorKey,
+                    redirect: (_, _) => ref.read(ticketShopEnabledProvider)
+                        ? null
+                        : RoutePaths.home,
+                    pageBuilder: (context, state) => buildDirectionalSlide(
+                      key: state.pageKey,
+                      child: TicketShopPage(
+                        // 대기방의 도둑 팀 방장이 들어올 수 있다
+                        isDarkMode: ref.read(roleThemeProvider),
+                        onBack: context.pop,
+                        onBuy: (pack) => ref
+                            .read(purchaseSessionProvider.notifier)
+                            .buy(pack.product),
+                        onContact: () => context.push(RoutePaths.bugReport),
+                      ),
                       isForward: true,
                     ),
                   ),

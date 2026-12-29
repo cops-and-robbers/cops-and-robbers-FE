@@ -35,6 +35,9 @@ abstract final class AppIcons {
   static const String checkMark = 'assets/icons/icon_check mark.svg';
   static const String comment = 'assets/icons/icon_comment.svg';
 
+  /// 게임 티켓. 몸통과 별 색은 쓰는 쪽이 `ColorMapper`로 바꾼다
+  static const String ticket = 'assets/icons/icon_ticket.svg';
+
   /// 무전(PTT) 버튼 — 임시 아이콘, 디자인 확정 시 파일만 교체 (#697)
   static const String mic = 'assets/icons/icon_mic.svg';
   static const String commuActive = 'assets/icons/icon_commu_active.svg';

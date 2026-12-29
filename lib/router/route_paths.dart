@@ -164,6 +164,9 @@ class RoutePaths {
   /// 공지사항 화면
   static const String notices = '/home/notices';
 
+  /// 티켓 상점. 결제를 연결하기 전이라 개발 플래그가 켜졌을 때만 등록된다
+  static const String ticketShop = '/home/tickets';
+
   // ============================================================================
   // Session Creation Flow Routes (PRD F1.1)
   // ============================================================================

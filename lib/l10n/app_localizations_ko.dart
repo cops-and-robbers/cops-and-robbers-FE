@@ -3627,4 +3627,135 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get radioPttLabel => '무전';
+
+  @override
+  String get ticketShopTitle => '티켓';
+
+  @override
+  String ticketShopBalance(int count) {
+    return '남은 티켓 $count장';
+  }
+
+  @override
+  String get ticketShopAsk => '몇 판 놀까요?';
+
+  @override
+  String ticketShopGames(int count) {
+    return '$count판 더 놀 수 있어요';
+  }
+
+  @override
+  String ticketPackName(int count) {
+    return '티켓 $count장';
+  }
+
+  @override
+  String ticketPackUnitPrice(String price) {
+    return '1장당 $price';
+  }
+
+  @override
+  String ticketPackSavePercent(int percent) {
+    return '$percent% 절약';
+  }
+
+  @override
+  String ticketPackStepUp(String price, int count) {
+    return '+$price에 $count장 더';
+  }
+
+  @override
+  String ticketShopSaved(String price) {
+    return '$price 절약';
+  }
+
+  @override
+  String ticketShopSingles(int count) {
+    return '1장씩 $count번';
+  }
+
+  @override
+  String get ticketShopPickPack => '팩을 골라 주세요';
+
+  @override
+  String ticketShopBuy(int count) {
+    return '$count장 받기';
+  }
+
+  @override
+  String get ticketShopLoadFailed => '티켓을 불러오지 못했어요';
+
+  @override
+  String get ticketShopPaused => '지금은 티켓을 판매하지 않아요';
+
+  @override
+  String ticketShopShort(int count) {
+    return '환불로 티켓이 $count장 부족해요';
+  }
+
+  @override
+  String get purchaseGrantedTitle => '티켓을 받았어요';
+
+  @override
+  String get purchaseGrantedPlay => '게임하러 가기';
+
+  @override
+  String get purchasePendingTitle => '결제 승인을 기다리고 있어요';
+
+  @override
+  String get purchasePendingMessage => '승인되면 티켓이 자동으로 들어와요';
+
+  @override
+  String get purchaseDelayedTitle => '티켓을 확인하고 있어요';
+
+  @override
+  String get purchaseDelayedMessage => '결제했다면 티켓이 자동으로 들어와요\n다시 결제하지 않아도 돼요';
+
+  @override
+  String get purchaseFailedTitle => '결제하지 못했어요';
+
+  @override
+  String get purchaseFailedMessage => '잠시 후 다시 시도해 주세요';
+
+  @override
+  String get purchaseOtherAccountTitle => '다른 계정에서 산 티켓이에요';
+
+  @override
+  String get purchaseOtherAccountMessage => '결제한 계정에 티켓을 넣었어요';
+
+  @override
+  String get purchaseRefundedTitle => '이미 환불된 구매예요';
+
+  @override
+  String get purchaseRefundedMessage => '그래서 티켓이 들어오지 않았어요';
+
+  @override
+  String get purchaseCanceledTitle => '결제가 취소됐어요';
+
+  @override
+  String get purchaseCanceledMessage => '그래서 티켓이 들어오지 않았어요';
+
+  @override
+  String get purchaseNotFoundTitle => '결제 내역을 찾지 못했어요';
+
+  @override
+  String get purchaseNotFoundMessage => '영수증의 주문 번호를 알려 주시면\n확인해 드릴게요';
+
+  @override
+  String get purchaseNotFoundContact => '문의하기';
+
+  @override
+  String get purchaseClosedTitle => '구매 처리가 끝났어요';
+
+  @override
+  String get purchaseClosedMessage => '남은 티켓을 확인해 주세요';
+
+  @override
+  String get ticketRequiredTitle => '티켓이 필요해요';
+
+  @override
+  String get ticketRequiredMessage => '게임을 시작하려면 티켓 1장이 있어야 해요';
+
+  @override
+  String get ticketRequiredBuy => '티켓 받기';
 }

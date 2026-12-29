@@ -208,4 +208,23 @@ class ApiEndpoints {
 
   /// 모집 게시글 목록 조회 / 생성
   static const String communityPosts = '/api/community-posts';
+
+  // ============================================
+  // Purchase API - 인앱 결제 (서버 미구현, 앱이 제안한 경로 #768)
+  // ============================================
+
+  /// 결제에 붙일 결제용 UUID 조회
+  static const String purchaseAccountToken = '/api/purchases/account-token';
+
+  /// 서버가 파는 상품 목록
+  static const String purchaseProducts = '/api/purchases/products';
+
+  /// 내 남은 티켓 장수
+  static const String purchaseTickets = '/api/purchases/tickets';
+
+  /// App Store 구매 확인
+  static const String purchaseApple = '/api/purchases/apple';
+
+  /// Google Play 구매 확인
+  static const String purchaseGoogle = '/api/purchases/google';
 }

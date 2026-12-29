@@ -43,6 +43,7 @@ import '../../../../core/services/permission/location_permission_messages.dart';
 import '../../../../core/services/permission/location_permission_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../router/route_paths.dart';
+import '../../../purchase/presentation/providers/purchase_provider.dart';
 import '../../../lobby/data/datasources/lobby_stomp_datasource.dart'
     show StompConnectionState;
 import '../../../lobby/data/models/lobby_event_dto.dart';
@@ -1061,12 +1062,35 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     } on DioException catch (e) {
       await loading.close();
       if (!mounted) return;
+      if (DioExceptionHandler.handle(e).code == 'TICKET_REQUIRED') {
+        await _showTicketRequired();
+        return;
+      }
       await _handleApiErrorOrNotParticipating(e);
     } finally {
       // 안전망: 위에서 처리하지 못한 예외 타입으로 인해 close()가 호출되지
       // 않는 경로를 막는다. close()는 멱등이므로 정상 경로에는 영향 없음.
       await loading.close();
     }
+  }
+
+  /// 티켓이 없어 시작하지 못함. 대기방 위에 상점을 열어 돌아올 수 있게 한다
+  Future<void> _showTicketRequired() {
+    final l10n = AppLocalizations.of(context);
+    final canBuy = ref.read(ticketShopEnabledProvider);
+    return AppDialog.show<void>(
+      context: context,
+      title: l10n.ticketRequiredTitle,
+      message: l10n.ticketRequiredMessage,
+      isDarkMode: ref.read(roleThemeProvider),
+      confirmText: canBuy ? l10n.ticketRequiredBuy : null,
+      cancelText: canBuy ? l10n.buttonClose : null,
+      onConfirm: canBuy
+          ? () {
+              if (mounted) context.push(RoutePaths.ticketShop);
+            }
+          : null,
+    );
   }
 
   /// 방 나가기 확인 다이얼로그

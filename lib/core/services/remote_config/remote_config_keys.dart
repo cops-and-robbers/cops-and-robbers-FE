@@ -1,6 +1,6 @@
 /// Firebase Remote Config 파라미터 키 및 fail-safe 기본값.
 ///
-/// Firebase 콘솔에 아래 15개 파라미터를 동일한 키로 생성해야 한다.
+/// Firebase 콘솔에 아래 16개 파라미터를 동일한 키로 생성해야 한다.
 class RemoteConfigKeys {
   RemoteConfigKeys._();
 
@@ -48,6 +48,9 @@ class RemoteConfigKeys {
 
   /// 홈 행사 모달 설정 (String, JSON). 비면 띄우지 않는다 (#730)
   static const String homeEventModal = 'home_event_modal';
+
+  /// 티켓 상점 스위치 (bool). 서버 구매 확인이 배포되기 전에 켜면 안 된다 (#786)
+  static const String ticketShopEnabled = 'ticket_shop_enabled';
 }
 
 /// Remote Config fetch 실패 시 사용하는 fail-safe 기본값.
@@ -72,5 +75,6 @@ class RemoteConfigDefaults {
     RemoteConfigKeys.eventEvidenceImage2Url: '',
     RemoteConfigKeys.eventEvidenceImage3Url: '',
     RemoteConfigKeys.homeEventModal: '',
+    RemoteConfigKeys.ticketShopEnabled: false,
   };
 }
