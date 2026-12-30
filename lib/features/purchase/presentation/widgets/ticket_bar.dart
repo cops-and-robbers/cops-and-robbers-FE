@@ -21,6 +21,7 @@ class TicketBar extends ConsumerWidget {
     required this.gameId,
     required this.ready,
     required this.canShowAd,
+    this.trialMinutes,
     this.isDarkMode = false,
     super.key,
   });
@@ -32,6 +33,9 @@ class TicketBar extends ConsumerWidget {
 
   /// 광고를 불러온 뒤 띄우기 직전에 묻는다. 게임이 시작되는 중이면 false
   final bool Function() canShowAd;
+
+  /// 모두 맛보기 티켓이 있어 바로 할 수 있는 게임 시간(분). 맛보기를 못 쓰면 null (#818)
+  final int? trialMinutes;
   final bool isDarkMode;
 
   @override
@@ -48,16 +52,22 @@ class TicketBar extends ConsumerWidget {
       AdTicketPhase.idle when isFull => l10n.ticketFull(balance.adMax),
       AdTicketPhase.idle => l10n.ticketWatchAd,
     };
-    final status = !ready
-        ? l10n.ticketNeedOne
-        : balance == null
-        ? null
-        : l10n.ticketMine(balance.adCount);
+    final trialMinutes = this.trialMinutes;
+    final status = [
+      if (ready && balance != null) l10n.ticketMine(balance.adCount),
+      // 방장이 맛보기를 고르면 참가자의 맛보기도 줄어드니 모두에게 미리 알린다
+      if (trialMinutes != null)
+        l10n.ticketTrialReady(trialMinutes)
+      else if (!ready)
+        l10n.ticketNeedOne,
+    ];
+    // 지금 바로 시작할 수 있으면 광고는 더 모으는 선택이다
+    final isOptional = ready || trialMinutes != null;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (status != null) ...[
+        for (final line in status) ...[
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -65,7 +75,7 @@ class TicketBar extends ConsumerWidget {
               SizedBox(width: AppSpacing.horizontal6),
               Flexible(
                 child: Text(
-                  status,
+                  line,
                   style: AppTextStyles.paragraph14Semibold.copyWith(
                     color: isDarkMode ? AppColors.white : AppColors.black,
                   ),
@@ -81,11 +91,10 @@ class TicketBar extends ConsumerWidget {
               ? () => _watchAd(context, ref)
               : null,
           height: 48.h,
-          // 티켓이 없는 사람에게는 지금 할 일이고, 있는 사람에게는 더 모으는 선택이다
-          backgroundColor: ready
+          backgroundColor: isOptional
               ? (isDarkMode ? AppColors.black800 : AppColors.blue100)
               : (isDarkMode ? AppColors.green : AppColors.blue),
-          foregroundColor: ready
+          foregroundColor: isOptional
               ? (isDarkMode ? AppColors.white : AppColors.blue)
               : (isDarkMode ? AppColors.black : AppColors.white),
           disabledBackgroundColor: isDarkMode

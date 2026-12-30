@@ -263,9 +263,10 @@ void main() {
           ),
           fetchGameSettingsProvider(7).overrideWith(
             (ref) async => GameSettingsResponse(
-              roundDurationMinutes: 30,
-              locationRevealIntervalMinutes: 5,
-              policeWaitMinutes: 5,
+              // 방장이 맛보기 티켓으로 시작해 5분 게임이 됐다 (#818)
+              roundDurationMinutes: remote.started ? 5 : 30,
+              locationRevealIntervalMinutes: remote.started ? 2 : 5,
+              policeWaitMinutes: remote.started ? 1 : 5,
               maxParticipants: 10,
               gameMode: GameMode.zombie,
               gameStartTime: remote.started
@@ -319,7 +320,16 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
 
-      expect(container.read(gameParticipantProvider)!.team, GameTeam.robber);
+      final info = container.read(gameParticipantProvider)!;
+      expect(info.team, GameTeam.robber);
+      expect(
+        (
+          info.roundTimeMinutes,
+          info.locationRevealIntervalMinutes,
+          info.policeWaitMinutes,
+        ),
+        (5, 2, 1),
+      );
       expect(
         router.routerDelegate.currentConfiguration.uri.toString(),
         contains('team=ROBBER'),

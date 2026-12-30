@@ -33,6 +33,7 @@ import 'package:cops_and_robbers/features/game/presentation/widgets/participant_
 import 'package:cops_and_robbers/features/game/presentation/widgets/arrest_lock_overlay.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/game_fab_menu.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/google_map_view.dart';
+import 'package:cops_and_robbers/features/game/presentation/widgets/game_timer_text.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/jail_bars_overlay.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/police_start_countdown.dart';
 import 'package:cops_and_robbers/features/game/presentation/widgets/qr_display_dialog.dart';
@@ -492,6 +493,43 @@ void main() {
     location.positions.add(location.position(inside));
     await tester.pump();
   }
+
+  // 맛보기 5분 게임인데 바뀐 설정이 늦게 와 대기방에서 게임 시간을 비운 채 넘어왔다 (#818)
+  testWidgets('trial_game_uses_five_minutes_when_lobby_settings_came_late', (
+    tester,
+  ) async {
+    final startedAt = DateTime.now()
+        .subtract(const Duration(minutes: 2))
+        .toUtc()
+        .toIso8601String();
+    container.read(gameParticipantProvider.notifier)
+      ..setGameInfo(gameId: 1, participantId: 5, nickname: '도둑', team: 'ROBBER')
+      ..initFromLobby(
+        participantId: 5,
+        policeWaitMinutes: 5,
+        locationRevealIntervalMinutes: 5,
+      )
+      ..setGameStartTime(startedAt);
+    session.settings = GameSettingsResponse(
+      roundDurationMinutes: 5,
+      locationRevealIntervalMinutes: 2,
+      policeWaitMinutes: 1,
+      maxParticipants: 10,
+      // 시작 직전에 만들어진 응답이라 지난 판의 시작 시각이 들어 있다
+      gameStartTime: DateTime.now()
+          .subtract(const Duration(hours: 1))
+          .toUtc()
+          .toIso8601String(),
+    );
+
+    await mount(tester);
+
+    final timer = tester.widget<GameTimerText>(find.byType(GameTimerText));
+    expect(timer.policeWaitMinutes, 1);
+    expect(timer.locationRevealIntervalMinutes, 2);
+    expect(timer.totalDuration, const Duration(minutes: 5));
+    expect(timer.startTime, IsoTimestampParser.parse(startedAt));
+  });
 
   for (final dragAfterFailure in [false, true]) {
     testWidgets('failed_location_clears_focus_drag_$dragAfterFailure', (

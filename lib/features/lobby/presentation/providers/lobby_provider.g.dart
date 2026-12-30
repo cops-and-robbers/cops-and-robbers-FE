@@ -109,7 +109,7 @@ final class LobbyNotifierProvider
   }
 }
 
-String _$lobbyNotifierHash() => r'ddba7393f5f3e8cf00307f47db07f1244fb50d2c';
+String _$lobbyNotifierHash() => r'e276201e4b4822f2dd2f3af9288fb6c483f84151';
 
 /// 로비 상태 관리 Notifier
 ///

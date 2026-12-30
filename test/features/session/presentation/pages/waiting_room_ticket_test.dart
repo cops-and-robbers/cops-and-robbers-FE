@@ -4,6 +4,7 @@ import 'package:cops_and_robbers/core/constants/game_mode.dart';
 import 'package:cops_and_robbers/core/constants/ticket_policy.dart';
 import 'package:cops_and_robbers/core/services/ads/rewarded_ad_service.dart';
 import 'package:cops_and_robbers/core/widgets/buttons/app_button.dart';
+import 'package:cops_and_robbers/core/widgets/dialogs/app_dialog.dart';
 import 'package:cops_and_robbers/features/game/data/datasources/game_system_api_datasource.dart';
 import 'package:cops_and_robbers/features/game/presentation/providers/game_event_provider.dart';
 import 'package:cops_and_robbers/features/lobby/data/models/lobby_event_dto.dart';
@@ -67,10 +68,17 @@ class _Server implements SessionRemoteDataSource, PurchaseRemoteDataSource {
   Set<int> missing = {};
   int myAdTickets = 0;
 
+  /// 맛보기 티켓이 있는 참가자
+  Set<int> trials = {};
+  int roundMinutes = 30;
+
   /// 서버가 시작 요청을 받을 때 쓰는 정책. 앱이 아는 값과 다를 수 있다
   bool hostHasPremium = false;
   bool ignoresWaiver = false;
   int startRequests = 0;
+
+  /// 시작 요청마다 앱이 고른 티켓. 고르지 않았으면 null
+  final requestedTickets = <Object?>[];
   bool started = false;
   final waivers = <Object?>[];
 
@@ -105,6 +113,7 @@ class _Server implements SessionRemoteDataSource, PurchaseRemoteDataSource {
             nickname: 'p$id',
             team: id == 11 || allPolice ? 'POLICE' : 'ROBBER',
             ticketReady: policy == null ? null : !missing.contains(id),
+            trialReady: policy == null ? null : trials.contains(id),
           ),
       ],
     );
@@ -115,13 +124,18 @@ class _Server implements SessionRemoteDataSource, PurchaseRemoteDataSource {
       const AccountTokenResponseModel(accountToken: 'token-1');
 
   @override
-  Future<void> startGame(int gameId) async {
+  Future<void> startGame(int gameId, Map<String, dynamic> body) async {
     startRequests++;
-    final blocked = switch (policy) {
-      TicketPolicy.ad => missing.isNotEmpty,
-      TicketPolicy.premium =>
+    requestedTickets.add(body['ticketType']);
+    final blocked = switch ((policy, body['ticketType'])) {
+      (null || TicketPolicy.none, _) => false,
+      (_, 'TRIAL') => !trials.containsAll([
+        for (var id = 11; id < 11 + players; id++) id,
+      ]),
+      (_, 'PREMIUM') => !hostHasPremium,
+      (TicketPolicy.ad, _) => missing.isNotEmpty,
+      (TicketPolicy.premium, _) =>
         !hostHasPremium && (waivers.isEmpty || ignoresWaiver),
-      _ => false,
     };
     if (!blocked) {
       started = true;
@@ -154,7 +168,10 @@ class _Server implements SessionRemoteDataSource, PurchaseRemoteDataSource {
 
   @override
   Future<TicketCountResponseModel> getTicketCount() async =>
-      TicketCountResponseModel(count: 0, adCount: myAdTickets);
+      TicketCountResponseModel(
+        count: hostHasPremium ? 1 : 0,
+        adCount: myAdTickets,
+      );
 
   @override
   dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
@@ -180,6 +197,8 @@ class _Ad implements LoadedRewarded {
   @override
   void dispose() {}
 }
+
+const _everyone = {11, 12, 13, 14, 15};
 
 void main() {
   setUpAll(loadAppFonts);
@@ -455,6 +474,328 @@ void main() {
     expect(server.startRequests, 2);
     expect(_startEnabled(tester), isTrue);
   });
+
+  // 앱을 처음 깐 친구들끼리 모였다. 광고를 본 사람은 없지만 모두 맛보기가 있다
+  testWidgets('first_time_group_starts_a_trial_when_everyone_has_one', (
+    tester,
+  ) async {
+    server
+      ..missing = _everyone
+      ..trials = _everyone;
+    await _pumpRoom(tester, server);
+    expect(find.text('티켓 없음'), findsNothing, reason: '시작을 막는 사람이 없다');
+    expect(find.text('모두 맛보기 티켓이 있어 10분 게임을 할 수 있어요'), findsOneWidget);
+    expect(find.text('티켓 1장이 있으면 게임할 수 있어요'), findsNothing);
+    expect(_startEnabled(tester), isTrue);
+
+    await tester.tap(find.text('게임 시작'));
+    await _settle(tester);
+    expect(find.text('모두 맛보기 티켓 1장씩 쓰고 10분 게임해요'), findsOneWidget);
+    expect(find.text('광고 티켓'), findsNothing, reason: '고를 것이 하나뿐');
+
+    await _confirmStart(tester);
+    expect(server.requestedTickets, ['TRIAL']);
+    expect(server.started, isTrue);
+  });
+
+  // 친구 한 명이 지난주 다른 방에서 맛보기를 썼다
+  testWidgets('trial_is_off_for_the_room_when_one_friend_already_used_theirs', (
+    tester,
+  ) async {
+    server
+      ..missing = {13}
+      ..trials = {11, 12, 13, 14};
+    await _pumpRoom(tester, server);
+
+    expect(_startEnabled(tester), isFalse);
+    expect(find.text('티켓 없음'), findsOneWidget);
+    expect(find.text('1명이 티켓이 없어요'), findsOneWidget);
+    expect(find.textContaining('맛보기'), findsNothing);
+  });
+
+  testWidgets('host_sees_why_trial_is_off_when_friends_have_none', (
+    tester,
+  ) async {
+    server.trials = {11, 12, 13};
+    await _pumpRoom(tester, server);
+
+    await tester.tap(find.text('게임 시작'));
+    await _settle(tester);
+    expect(find.text('2명이 맛보기 티켓이 없어요'), findsOneWidget);
+    await tester.tap(find.text('맛보기 티켓'));
+    await _settle(tester);
+    await _confirmStart(tester);
+
+    expect(server.requestedTickets, ['AD']);
+  });
+
+  testWidgets('host_sees_no_trial_row_when_they_already_used_theirs', (
+    tester,
+  ) async {
+    server.trials = {12, 13, 14, 15};
+    await _pumpRoom(tester, server);
+
+    await tester.tap(find.text('게임 시작'));
+    await _settle(tester);
+
+    expect(find.textContaining('맛보기'), findsNothing);
+  });
+
+  testWidgets('trial_says_seven_minutes_when_the_room_is_set_to_seven', (
+    tester,
+  ) async {
+    server
+      ..trials = _everyone
+      ..roundMinutes = 7;
+    await _pumpRoom(tester, server);
+
+    expect(find.text('모두 맛보기 티켓이 있어 7분 게임을 할 수 있어요'), findsOneWidget);
+    await tester.tap(find.text('게임 시작'));
+    await _settle(tester);
+    expect(find.text('참가자마다 1장씩 쓰고 7분 동안 게임해요'), findsOneWidget);
+  });
+
+  // 확인창을 보는 사이 맛보기를 이미 쓴 친구가 들어왔다
+  testWidgets('picked_trial_is_dropped_when_a_friend_without_one_joins', (
+    tester,
+  ) async {
+    server.trials = _everyone;
+    final lobby = await _pumpRoom(tester, server);
+    await tester.tap(find.text('게임 시작'));
+    await _settle(tester);
+    await tester.tap(find.text('맛보기 티켓'));
+    await _settle(tester);
+
+    lobby.emit(LobbyEventType.enter, {
+      'newParticipant': {
+        'participantId': 16,
+        'nickname': 'p16',
+        'team': 'ROBBER',
+        'ticketReady': true,
+        'trialReady': false,
+      },
+    });
+    await _settle(tester);
+    expect(find.text('1명이 맛보기 티켓이 없어요'), findsOneWidget);
+    await _confirmStart(tester);
+
+    expect(server.requestedTickets, ['AD']);
+  });
+
+  testWidgets('ad_ticket_is_used_when_host_picks_nothing_else', (tester) async {
+    server
+      ..myAdTickets = 1
+      ..trials = _everyone;
+    await _pumpRoom(tester, server);
+
+    await _start(tester);
+
+    expect(server.requestedTickets, ['AD']);
+  });
+
+  testWidgets('trial_is_kept_when_host_only_sees_the_choice_and_closes', (
+    tester,
+  ) async {
+    server.trials = _everyone;
+    await _pumpRoom(tester, server);
+
+    await tester.tap(find.text('게임 시작'));
+    await _settle(tester);
+    await tester.tap(find.text('맛보기 티켓'));
+    await _settle(tester);
+    await tester.tap(find.text('닫기'));
+    await _settle(tester);
+
+    expect(server.startRequests, 0);
+  });
+
+  testWidgets('trial_is_used_when_host_picks_it_over_the_ad_ticket', (
+    tester,
+  ) async {
+    server.trials = _everyone;
+    await _pumpRoom(tester, server);
+
+    await tester.tap(find.text('게임 시작'));
+    await _settle(tester);
+    await tester.tap(find.text('맛보기 티켓'));
+    await _settle(tester);
+    await _confirmStart(tester);
+
+    expect(server.requestedTickets, ['TRIAL']);
+  });
+
+  testWidgets('premium_is_picked_first_when_ad_tickets_cannot_be_used', (
+    tester,
+  ) async {
+    server
+      ..missing = {13, 14}
+      ..hostHasPremium = true
+      ..trials = _everyone;
+    await _pumpRoom(tester, server);
+
+    await tester.tap(find.text('게임 시작'));
+    await _settle(tester);
+    final dialog = find.byType(AppDialog);
+    expect(
+      find.descendant(of: dialog, matching: find.text('2명이 티켓이 없어요')),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('광고 티켓'));
+    await _settle(tester);
+    await _confirmStart(tester);
+
+    expect(server.requestedTickets, ['PREMIUM']);
+  });
+
+  // 확인창을 보는 사이 티켓을 다 쓴 친구가 들어왔다
+  testWidgets(
+    'choice_moves_off_the_ad_ticket_when_a_friend_without_one_joins',
+    (tester) async {
+      server.trials = _everyone;
+      final lobby = await _pumpRoom(tester, server);
+      await tester.tap(find.text('게임 시작'));
+      await _settle(tester);
+      expect(find.text('광고 티켓'), findsOneWidget);
+
+      server.missing = {13};
+      lobby.emit(LobbyEventType.ticketUpdated, {
+        'participantId': 13,
+        'ticketReady': false,
+      });
+      await _settle(tester);
+      expect(
+        find.descendant(
+          of: find.byType(AppDialog),
+          matching: find.text('1명이 티켓이 없어요'),
+        ),
+        findsOneWidget,
+      );
+      await _confirmStart(tester);
+
+      expect(server.requestedTickets, ['TRIAL']);
+    },
+  );
+
+  // 1차 출시 때 해외 방은 티켓 없이 원래 시간대로 한다
+  testWidgets('trial_is_hidden_when_the_room_needs_no_ticket', (tester) async {
+    server
+      ..policy = TicketPolicy.none
+      ..trials = _everyone;
+    await _pumpRoom(tester, server);
+
+    await tester.tap(find.text('게임 시작'));
+    await _settle(tester);
+    expect(find.textContaining('맛보기'), findsNothing);
+    await _confirmStart(tester);
+
+    expect(server.requestedTickets, [null]);
+    expect(server.started, isTrue);
+  });
+
+  // 다른 폰에서 맛보기를 이미 썼는데 이 폰은 아직 1장으로 안다
+  testWidgets('start_turns_off_when_the_trial_was_already_used', (
+    tester,
+  ) async {
+    server
+      ..missing = {13}
+      ..trials = _everyone;
+    await _pumpRoom(tester, server);
+    server.trials = {};
+
+    await _start(tester);
+
+    expect(server.started, isFalse);
+    expect(server.waivers, isEmpty);
+    expect(find.text('티켓이 필요해요'), findsOneWidget);
+    expect(_startEnabled(tester), isFalse);
+  });
+
+  // 광고 티켓을 고른 뒤 프리미엄만 남았다. 산 티켓을 말없이 쓰면 안 된다
+  testWidgets('host_sees_premium_is_next_when_the_picked_ad_ticket_is_gone', (
+    tester,
+  ) async {
+    server.hostHasPremium = true;
+    final lobby = await _pumpRoom(tester, server);
+    await tester.tap(find.text('게임 시작'));
+    await _settle(tester);
+    await tester.tap(find.text('광고 티켓'));
+    await _settle(tester);
+
+    server.missing = {13};
+    lobby.emit(LobbyEventType.ticketUpdated, {
+      'participantId': 13,
+      'ticketReady': false,
+    });
+    await _settle(tester);
+
+    expect(find.text('프리미엄 티켓'), findsOneWidget);
+  });
+
+  // 방장이 광고 티켓을 직접 고른 뒤 티켓 없는 친구가 들어왔다
+  testWidgets('picked_ad_ticket_is_dropped_when_it_can_no_longer_be_used', (
+    tester,
+  ) async {
+    server.trials = _everyone;
+    final lobby = await _pumpRoom(tester, server);
+    await tester.tap(find.text('게임 시작'));
+    await _settle(tester);
+    await tester.tap(find.text('광고 티켓'));
+    await _settle(tester);
+
+    server.missing = {13};
+    lobby.emit(LobbyEventType.ticketUpdated, {
+      'participantId': 13,
+      'ticketReady': false,
+    });
+    await _settle(tester);
+    await _confirmStart(tester);
+
+    expect(server.requestedTickets, ['TRIAL']);
+  });
+
+  // 해외 방에서 맛보기를 골랐는데 다른 폰에서 이미 썼다. 티켓 없이 통과시키지 않는다
+  testWidgets('room_abroad_gets_no_free_pass_when_the_picked_trial_is_gone', (
+    tester,
+  ) async {
+    server
+      ..policy = TicketPolicy.premium
+      ..trials = _everyone;
+    await _pumpRoom(tester, server);
+    server.trials = {};
+
+    await _start(tester);
+
+    expect(server.requestedTickets, ['TRIAL']);
+    expect(server.waivers, isEmpty);
+    expect(server.started, isFalse);
+  });
+
+  // 맛보기로 할 수 있어도 광고를 보면 장수가 늘어난 것이 보여야 한다
+  testWidgets('ad_ticket_count_stays_visible_when_the_room_can_use_trials', (
+    tester,
+  ) async {
+    server
+      ..myAdTickets = 2
+      ..trials = _everyone;
+    await _pumpRoom(tester, server);
+
+    expect(find.text('내 티켓 2장'), findsOneWidget);
+    expect(find.text('모두 맛보기 티켓이 있어 10분 게임을 할 수 있어요'), findsOneWidget);
+  });
+
+  // 방장이 고르면 참가자의 맛보기도 줄어드니 참가자도 미리 알아야 한다
+  testWidgets('guest_is_told_about_the_trial_when_everyone_has_one', (
+    tester,
+  ) async {
+    server
+      ..me = 13
+      ..missing = {13}
+      ..trials = _everyone;
+    await _pumpRoom(tester, server);
+
+    expect(find.text('모두 맛보기 티켓이 있어 10분 게임을 할 수 있어요'), findsOneWidget);
+    expect(_adButtonEnabled(tester, '광고 보고 티켓 1장 받기'), isTrue);
+  });
 }
 
 AppButton _button(WidgetTester tester, String text) =>
@@ -476,6 +817,11 @@ Future<void> _settle(WidgetTester tester) async {
 Future<void> _start(WidgetTester tester) async {
   await tester.tap(find.text('게임 시작'));
   await _settle(tester);
+  await _confirmStart(tester);
+}
+
+/// 열린 확인창에서 "게임 시작"을 누른다
+Future<void> _confirmStart(WidgetTester tester) async {
   await tester.tap(find.text('게임 시작').last);
   for (var i = 0; i < 5; i++) {
     await _settle(tester);
@@ -510,7 +856,7 @@ Future<_FakeLobby> _pumpRoom(
       fetchGameSettingsProvider(7).overrideWith((ref) async {
         await server.settingsGate?.future;
         return GameSettingsResponse(
-          roundDurationMinutes: 30,
+          roundDurationMinutes: server.roundMinutes,
           locationRevealIntervalMinutes: 5,
           policeWaitMinutes: 5,
           maxParticipants: 30,

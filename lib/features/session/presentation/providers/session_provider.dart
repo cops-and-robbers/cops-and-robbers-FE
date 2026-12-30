@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/constants/game_mode.dart';
+import '../../../../core/constants/ticket_type.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../data/datasources/session_remote_datasource.dart';
 import '../../data/models/game_create_request_model.dart';
@@ -143,12 +144,12 @@ Future<void> kickMember(
 
 /// 게임 시작 기능
 ///
-/// 방장이 게임을 시작합니다.
+/// 방장이 게임을 시작합니다. [ticketType]은 방장이 고른 티켓입니다 (#818).
 /// 실패 시 DioException을 rethrow합니다.
 @riverpod
-Future<void> startGame(Ref ref, int gameId) async {
+Future<void> startGame(Ref ref, int gameId, {TicketType? ticketType}) async {
   final dataSource = ref.read(sessionRemoteDataSourceProvider);
-  await dataSource.startGame(gameId);
+  await dataSource.startGame(gameId, {'ticketType': ?ticketType?.apiValue});
   debugPrint('[Session] ✅ 게임 시작 성공: gameId=$gameId');
 }
 

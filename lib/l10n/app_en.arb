@@ -1306,5 +1306,61 @@
   "ticketRequiredLobby": "Some players have no ticket. Check the player list",
   "@ticketRequiredLobby": {
     "description": "게임 시작 거부 — 티켓 없는 참가자가 있음"
+  },
+  "ticketTypeAd": "Ad tickets",
+  "@ticketTypeAd": {
+    "description": "게임 시작 확인창 — 광고 티켓 이름"
+  },
+  "ticketTypeAdHint": "Each player uses 1",
+  "@ticketTypeAdHint": {
+    "description": "게임 시작 확인창 — 광고 티켓 설명"
+  },
+  "ticketTypePremium": "Premium ticket",
+  "@ticketTypePremium": {
+    "description": "게임 시작 확인창 — 프리미엄 티켓 이름"
+  },
+  "ticketTypePremiumHint": "Your 1 ticket covers everyone",
+  "@ticketTypePremiumHint": {
+    "description": "게임 시작 확인창 — 프리미엄 티켓 설명"
+  },
+  "ticketTypeTrial": "Trial ticket",
+  "@ticketTypeTrial": {
+    "description": "게임 시작 확인창 — 맛보기 티켓 이름"
+  },
+  "ticketTypeTrialHint": "Each player uses 1 for {minutes} minutes",
+  "@ticketTypeTrialHint": {
+    "description": "게임 시작 확인창 — 맛보기 티켓 설명",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketTrialStart": "Play {minutes} minutes with 1 trial ticket each",
+  "@ticketTrialStart": {
+    "description": "게임 시작 확인창 — 쓸 티켓이 맛보기뿐일 때 안내",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketTrialBlocked": "{count, plural, one{1 player has no trial ticket} other{{count} players have no trial ticket}}",
+  "@ticketTrialBlocked": {
+    "description": "게임 시작 확인창 — 맛보기 티켓을 못 쓰는 이유",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketTrialReady": "You can all play {minutes} minutes with trial tickets",
+  "@ticketTrialReady": {
+    "description": "대기방 — 모두 맛보기 티켓이 있을 때 참가자 모두에게 보이는 안내",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }

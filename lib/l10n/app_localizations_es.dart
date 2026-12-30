@@ -3996,4 +3996,45 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get ticketRequiredLobby =>
       'Hay jugadores sin ticket. Revisa la lista de jugadores';
+
+  @override
+  String get ticketTypeAd => 'Tickets de anuncio';
+
+  @override
+  String get ticketTypeAdHint => 'Cada jugador usa 1';
+
+  @override
+  String get ticketTypePremium => 'Ticket premium';
+
+  @override
+  String get ticketTypePremiumHint => 'Con 1 ticket tuyo juegan todos';
+
+  @override
+  String get ticketTypeTrial => 'Ticket de prueba';
+
+  @override
+  String ticketTypeTrialHint(int minutes) {
+    return '1 por jugador para $minutes minutos';
+  }
+
+  @override
+  String ticketTrialStart(int minutes) {
+    return 'Cada jugador usa 1 ticket de prueba para jugar $minutes minutos';
+  }
+
+  @override
+  String ticketTrialBlocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jugadores no tienen ticket de prueba',
+      one: '1 jugador no tiene ticket de prueba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ticketTrialReady(int minutes) {
+    return 'Pueden jugar $minutes minutos con tickets de prueba';
+  }
 }
