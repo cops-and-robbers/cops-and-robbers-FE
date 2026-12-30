@@ -1306,5 +1306,33 @@
   "ticketRequiredLobby": "Some players have no ticket. Check the player list",
   "@ticketRequiredLobby": {
     "description": "게임 시작 거부 — 티켓 없는 참가자가 있음"
+  },
+  "ticketTypeAd": "Ad tickets",
+  "@ticketTypeAd": {
+    "description": "게임 시작 확인창 — 광고 티켓 이름"
+  },
+  "ticketTypeAdHint": "Each player uses 1",
+  "@ticketTypeAdHint": {
+    "description": "게임 시작 확인창 — 광고 티켓 설명"
+  },
+  "ticketTypePremium": "Premium ticket",
+  "@ticketTypePremium": {
+    "description": "게임 시작 확인창 — 프리미엄 티켓 이름"
+  },
+  "ticketTypePremiumHint": "Your 1 ticket covers everyone",
+  "@ticketTypePremiumHint": {
+    "description": "게임 시작 확인창 — 프리미엄 티켓 설명"
+  },
+  "ticketTypeTrial": "Trial ticket",
+  "@ticketTypeTrial": {
+    "description": "게임 시작 확인창 — 맛보기 티켓 이름"
+  },
+  "ticketTypeTrialHint": "1 ticket covers everyone for 5 minutes",
+  "@ticketTypeTrialHint": {
+    "description": "게임 시작 확인창 — 맛보기 티켓 설명"
+  },
+  "ticketTrialStart": "Your trial ticket starts a 5-minute game",
+  "@ticketTrialStart": {
+    "description": "게임 시작 확인창 — 쓸 티켓이 맛보기뿐일 때 안내"
   }
 }

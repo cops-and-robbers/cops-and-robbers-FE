@@ -932,7 +932,10 @@ class _GamePageState extends ConsumerState<GamePage>
 
       if (!mounted) return;
 
-      if (settings.gameStartTime != null) {
+      // 시작 신호로 받은 시각이 있으면 그대로 둔다. 시작 직전에 만들어진 응답에는 지난 판의
+      // 시작 시각이 들어 있을 수 있다 (#818)
+      if (settings.gameStartTime != null &&
+          ref.read(gameParticipantProvider)?.gameStartTime == null) {
         ref
             .read(gameParticipantProvider.notifier)
             .setGameStartTime(settings.gameStartTime!);

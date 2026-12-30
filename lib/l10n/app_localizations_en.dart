@@ -3970,4 +3970,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ticketRequiredLobby =>
       'Some players have no ticket. Check the player list';
+
+  @override
+  String get ticketTypeAd => 'Ad tickets';
+
+  @override
+  String get ticketTypeAdHint => 'Each player uses 1';
+
+  @override
+  String get ticketTypePremium => 'Premium ticket';
+
+  @override
+  String get ticketTypePremiumHint => 'Your 1 ticket covers everyone';
+
+  @override
+  String get ticketTypeTrial => 'Trial ticket';
+
+  @override
+  String get ticketTypeTrialHint => '1 ticket covers everyone for 5 minutes';
+
+  @override
+  String get ticketTrialStart => 'Your trial ticket starts a 5-minute game';
 }

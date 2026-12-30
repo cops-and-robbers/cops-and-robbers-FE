@@ -78,11 +78,12 @@ class _SessionRemoteDataSource implements SessionRemoteDataSource {
   }
 
   @override
-  Future<void> startGame(int gameId) async {
+  Future<void> startGame(int gameId, Map<String, dynamic> body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
     final _options = _setStreamType<void>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(

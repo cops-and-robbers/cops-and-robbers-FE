@@ -496,7 +496,7 @@ final class KickMemberFamily extends $Family
 
 /// 게임 시작 기능
 ///
-/// 방장이 게임을 시작합니다.
+/// 방장이 게임을 시작합니다. [ticketType]은 방장이 고른 티켓입니다 (#818).
 /// 실패 시 DioException을 rethrow합니다.
 
 @ProviderFor(startGame)
@@ -504,7 +504,7 @@ final startGameProvider = StartGameFamily._();
 
 /// 게임 시작 기능
 ///
-/// 방장이 게임을 시작합니다.
+/// 방장이 게임을 시작합니다. [ticketType]은 방장이 고른 티켓입니다 (#818).
 /// 실패 시 DioException을 rethrow합니다.
 
 final class StartGameProvider
@@ -512,11 +512,11 @@ final class StartGameProvider
     with $FutureModifier<void>, $FutureProvider<void> {
   /// 게임 시작 기능
   ///
-  /// 방장이 게임을 시작합니다.
+  /// 방장이 게임을 시작합니다. [ticketType]은 방장이 고른 티켓입니다 (#818).
   /// 실패 시 DioException을 rethrow합니다.
   StartGameProvider._({
     required StartGameFamily super.from,
-    required int super.argument,
+    required (int, {TicketType? ticketType}) super.argument,
   }) : super(
          retry: null,
          name: r'startGameProvider',
@@ -532,7 +532,7 @@ final class StartGameProvider
   String toString() {
     return r'startGameProvider'
         ''
-        '($argument)';
+        '$argument';
   }
 
   @$internal
@@ -542,8 +542,8 @@ final class StartGameProvider
 
   @override
   FutureOr<void> create(Ref ref) {
-    final argument = this.argument as int;
-    return startGame(ref, argument);
+    final argument = this.argument as (int, {TicketType? ticketType});
+    return startGame(ref, argument.$1, ticketType: argument.ticketType);
   }
 
   @override
@@ -557,15 +557,19 @@ final class StartGameProvider
   }
 }
 
-String _$startGameHash() => r'088563a5006ad0f7e429592f6a2845617b447e3f';
+String _$startGameHash() => r'bafabc1463fbe80997da403ebe8a0e96ce5b86d1';
 
 /// 게임 시작 기능
 ///
-/// 방장이 게임을 시작합니다.
+/// 방장이 게임을 시작합니다. [ticketType]은 방장이 고른 티켓입니다 (#818).
 /// 실패 시 DioException을 rethrow합니다.
 
 final class StartGameFamily extends $Family
-    with $FunctionalFamilyOverride<FutureOr<void>, int> {
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<void>,
+          (int, {TicketType? ticketType})
+        > {
   StartGameFamily._()
     : super(
         retry: null,
@@ -577,11 +581,14 @@ final class StartGameFamily extends $Family
 
   /// 게임 시작 기능
   ///
-  /// 방장이 게임을 시작합니다.
+  /// 방장이 게임을 시작합니다. [ticketType]은 방장이 고른 티켓입니다 (#818).
   /// 실패 시 DioException을 rethrow합니다.
 
-  StartGameProvider call(int gameId) =>
-      StartGameProvider._(argument: gameId, from: this);
+  StartGameProvider call(int gameId, {TicketType? ticketType}) =>
+      StartGameProvider._(
+        argument: (gameId, ticketType: ticketType),
+        from: this,
+      );
 
   @override
   String toString() => r'startGameProvider';

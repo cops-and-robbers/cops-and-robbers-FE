@@ -6845,6 +6845,48 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'티켓이 없는 참가자가 있어요. 참가자 목록을 확인해 주세요'**
   String get ticketRequiredLobby;
+
+  /// 게임 시작 확인창 — 광고 티켓 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'광고 티켓'**
+  String get ticketTypeAd;
+
+  /// 게임 시작 확인창 — 광고 티켓 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'참가자마다 1장씩 써요'**
+  String get ticketTypeAdHint;
+
+  /// 게임 시작 확인창 — 프리미엄 티켓 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'프리미엄 티켓'**
+  String get ticketTypePremium;
+
+  /// 게임 시작 확인창 — 프리미엄 티켓 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'내 티켓 1장으로 모두 함께해요'**
+  String get ticketTypePremiumHint;
+
+  /// 게임 시작 확인창 — 맛보기 티켓 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'맛보기 티켓'**
+  String get ticketTypeTrial;
+
+  /// 게임 시작 확인창 — 맛보기 티켓 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'내 티켓 1장으로 모두 함께 5분 동안 게임해요'**
+  String get ticketTypeTrialHint;
+
+  /// 게임 시작 확인창 — 쓸 티켓이 맛보기뿐일 때 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'맛보기 티켓으로 5분 게임을 시작해요'**
+  String get ticketTrialStart;
 }
 
 class _AppLocalizationsDelegate

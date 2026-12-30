@@ -36,13 +36,18 @@ class _FakeTokenProvider implements TokenProvider {
 
 /// HTTP 경계만 가짜 — `GET /api/games/{id}`가 돌려줄 본문을 테스트가 정한다.
 class _FakeRemote extends Fake implements SessionRemoteDataSource {
-  _FakeRemote(this.settingsJson);
+  _FakeRemote(this.settingsJson, {this.gate});
 
   final Map<String, dynamic> settingsJson;
 
+  /// 설정 응답을 늦춘다
+  final Completer<void>? gate;
+
   @override
-  Future<GameSettingsResponse> fetchGameSettings(int gameId) async =>
-      GameSettingsResponse.fromJson(settingsJson);
+  Future<GameSettingsResponse> fetchGameSettings(int gameId) async {
+    await gate?.future;
+    return GameSettingsResponse.fromJson(settingsJson);
+  }
 }
 
 const _base = <String, dynamic>{
@@ -130,6 +135,63 @@ void main() {
           settingsJson: _base,
         ),
         isFalse,
+      );
+    },
+  );
+
+  // 맛보기 티켓으로 시작하면 서버가 설정을 5분으로 바꾸고 바로 게임을 시작한다(#818).
+  // 응답이 늦어도 옛 30분을 믿고 게임 화면으로 넘어가면 안 된다.
+  // 게임 화면은 게임 시간이 비어 있으면 설정을 직접 받아 채운다
+  test(
+    'old_round_time_is_dropped_when_new_settings_are_still_loading',
+    () async {
+      final fake = _FakeLobbyDatasource();
+      final gate = Completer<void>();
+      final container = ProviderContainer(
+        overrides: [
+          lobbyStompDatasourceProvider.overrideWithValue(fake),
+          tokenProviderProvider.overrideWithValue(_FakeTokenProvider()),
+          sessionRemoteDataSourceProvider.overrideWithValue(
+            _FakeRemote({
+              ..._base,
+              'roundDurationMinutes': 5,
+              'policeWaitMinutes': 1,
+              'locationRevealIntervalMinutes': 2,
+            }, gate: gate),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.listen(lobbyProvider, (_, _) {});
+      container.read(gameParticipantProvider.notifier)
+        ..setGameInfo(gameId: 7, nickname: '참가자')
+        ..initFromLobby(participantId: 5, roundTimeMinutes: 30);
+      await container
+          .read(lobbyProvider.notifier)
+          .connectAndSubscribe(gameId: 7);
+
+      fake.events.add(
+        const LobbyEventDto(
+          eventId: 'e1',
+          gameId: 7,
+          type: LobbyEventType.settingsUpdated,
+          timestamp: '2026-12-30T19:00:00',
+        ),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(container.read(gameParticipantProvider)?.roundTimeMinutes, isNull);
+
+      gate.complete();
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      final info = container.read(gameParticipantProvider)!;
+      expect(
+        (
+          info.roundTimeMinutes,
+          info.policeWaitMinutes,
+          info.locationRevealIntervalMinutes,
+        ),
+        (5, 1, 2),
       );
     },
   );

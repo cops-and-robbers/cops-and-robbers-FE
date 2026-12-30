@@ -65,8 +65,14 @@ abstract class SessionRemoteDataSource {
   /// - 403: 방장이 아님 (NOT_HOST)
   /// - 401: 인증 실패
   /// - 404: 게임 또는 참여 정보 없음
+  ///
+  /// 본문 `ticketType`: 방장이 고른 티켓(`AD`/`PREMIUM`/`TRIAL`, #818). 티켓이 필요 없는
+  /// 방이면 빈 본문을 보낸다
   @POST('/api/games/{gameId}/lobby/start')
-  Future<void> startGame(@Path('gameId') int gameId);
+  Future<void> startGame(
+    @Path('gameId') int gameId,
+    @Body() Map<String, dynamic> body,
+  );
 
   /// 티켓 없이 다음 한 판만 통과 요청 (서버 미구현, 앱이 제안한 안 #816)
   ///

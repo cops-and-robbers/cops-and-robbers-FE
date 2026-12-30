@@ -39,7 +39,8 @@ class _FakeSessionRemoteDataSource implements SessionRemoteDataSource {
   Future<LeaveGameResponse> leaveGame(int gameId) => throw UnimplementedError();
 
   @override
-  Future<void> startGame(int gameId) => throw UnimplementedError();
+  Future<void> startGame(int gameId, Map<String, dynamic> body) =>
+      throw UnimplementedError();
 
   @override
   Future<void> requestTicketWaiver(int gameId, Map<String, dynamic> body) =>

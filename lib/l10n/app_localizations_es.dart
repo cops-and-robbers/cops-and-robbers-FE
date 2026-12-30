@@ -3996,4 +3996,27 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get ticketRequiredLobby =>
       'Hay jugadores sin ticket. Revisa la lista de jugadores';
+
+  @override
+  String get ticketTypeAd => 'Tickets de anuncio';
+
+  @override
+  String get ticketTypeAdHint => 'Cada jugador usa 1';
+
+  @override
+  String get ticketTypePremium => 'Ticket premium';
+
+  @override
+  String get ticketTypePremiumHint => 'Con 1 ticket tuyo juegan todos';
+
+  @override
+  String get ticketTypeTrial => 'Ticket de prueba';
+
+  @override
+  String get ticketTypeTrialHint =>
+      'Con 1 ticket tuyo juegan todos una partida de 5 minutos';
+
+  @override
+  String get ticketTrialStart =>
+      'Tu ticket de prueba inicia una partida de 5 minutos';
 }

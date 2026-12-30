@@ -309,6 +309,7 @@ class LobbyNotifier extends _$LobbyNotifier {
     if (event.type == LobbyEventType.settingsUpdated) {
       debugPrint('[LobbyNotifier] ⚙️ 게임 설정 변경 이벤트 수신');
       ref.invalidate(fetchGameSettingsProvider(event.gameId));
+      ref.read(gameParticipantProvider.notifier).markSettingsStale();
 
       // 최신 설정을 fetch하여 gameParticipantNotifier도 동기화
       // (모드는 늦게 도착한 GET이 MODE_UPDATED를 덮지 않도록 여기서 쓰지 않는다)

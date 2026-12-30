@@ -40,14 +40,20 @@ class WaitingRoomParticipantsState {
   /// 좀비 모드는 팀을 시작할 때 서버가 뽑으므로 로비 팀 값을 보지 않는다. 2명 이상이고
   /// 시작 좀비 수보다 많아야 생존자가 남는다.
   ///
-  /// 광고 티켓을 쓰는 방은 모두 티켓이 있어야 한다(#816). 프리미엄 방은 방장이 시작할 때 가린다.
+  /// 광고 티켓을 쓰는 방은 모두 티켓이 있거나, 방장이 방 전체에 쓸 티켓([hasHostTicket])이
+  /// 있어야 한다(#816, #818). 프리미엄 방은 방장이 시작할 때 가린다.
   bool canStart({
     required bool isEventGame,
     GameMode gameMode = GameMode.copsAndRobbers,
     int startChaserCount = 1,
     TicketPolicy ticketPolicy = TicketPolicy.none,
+    bool hasHostTicket = false,
   }) {
-    if (ticketPolicy == TicketPolicy.ad && missingTicketCount > 0) return false;
+    if (ticketPolicy == TicketPolicy.ad &&
+        missingTicketCount > 0 &&
+        !hasHostTicket) {
+      return false;
+    }
     if (gameMode.assignsTeamsAtStart) {
       return participants.length >= 2 && startChaserCount < participants.length;
     }

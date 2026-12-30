@@ -95,6 +95,7 @@ class GameParticipantInfo {
     bool? shrinkEnabled,
     bool? radioEnabled,
     TicketPolicy? ticketPolicy,
+    bool clearRoundTime = false,
   }) {
     return GameParticipantInfo(
       gameId: gameId ?? this.gameId,
@@ -105,7 +106,9 @@ class GameParticipantInfo {
       locationRevealIntervalMinutes:
           locationRevealIntervalMinutes ?? this.locationRevealIntervalMinutes,
       policeWaitMinutes: policeWaitMinutes ?? this.policeWaitMinutes,
-      roundTimeMinutes: roundTimeMinutes ?? this.roundTimeMinutes,
+      roundTimeMinutes: clearRoundTime
+          ? null
+          : roundTimeMinutes ?? this.roundTimeMinutes,
       gameStartTime: gameStartTime ?? this.gameStartTime,
       isHost: isHost ?? this.isHost,
       hostParticipantId: hostParticipantId ?? this.hostParticipantId,
@@ -244,6 +247,15 @@ class GameParticipantNotifier extends _$GameParticipantNotifier {
       gameMode: gameMode,
       radioEnabled: radioEnabled,
     );
+  }
+
+  /// 설정이 바뀌었지만 새 값을 아직 못 받았다 (SETTINGS_UPDATED 이벤트 시, #818)
+  ///
+  /// 게임 화면은 게임 시간이 비어 있을 때만 설정을 직접 받는다. 비워 두지 않으면 새 값이
+  /// 오기 전에 시작한 판이 옛 시간으로 돈다.
+  void markSettingsStale() {
+    if (state == null) return;
+    state = state!.copyWith(clearRoundTime: true);
   }
 
   /// 대기실 모드 변경 반영 (MODE_UPDATED 이벤트 시)

@@ -3672,4 +3672,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ticketRequiredLobby => 'チケットを持っていない参加者がいます。参加者リストを確認してください';
+
+  @override
+  String get ticketTypeAd => '広告チケット';
+
+  @override
+  String get ticketTypeAdHint => '参加者が1枚ずつ使います';
+
+  @override
+  String get ticketTypePremium => 'プレミアムチケット';
+
+  @override
+  String get ticketTypePremiumHint => 'チケット1枚で全員がプレイできます';
+
+  @override
+  String get ticketTypeTrial => 'お試しチケット';
+
+  @override
+  String get ticketTypeTrialHint => '1枚で全員が5分間プレイできます';
+
+  @override
+  String get ticketTrialStart => 'お試しチケットで5分間のゲームを始めます';
 }

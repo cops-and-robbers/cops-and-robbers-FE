@@ -54,7 +54,7 @@ final class GameParticipantNotifierProvider
 }
 
 String _$gameParticipantNotifierHash() =>
-    r'e1b3968b4185e2e2bb7292fcef3f1b07da8a54bd';
+    r'210c8f77446ce9b26f72adff6df8b5223ed4502d';
 
 /// 게임 참가 정보 관리 Notifier
 ///

@@ -3678,4 +3678,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ticketRequiredLobby => '티켓이 없는 참가자가 있어요. 참가자 목록을 확인해 주세요';
+
+  @override
+  String get ticketTypeAd => '광고 티켓';
+
+  @override
+  String get ticketTypeAdHint => '참가자마다 1장씩 써요';
+
+  @override
+  String get ticketTypePremium => '프리미엄 티켓';
+
+  @override
+  String get ticketTypePremiumHint => '내 티켓 1장으로 모두 함께해요';
+
+  @override
+  String get ticketTypeTrial => '맛보기 티켓';
+
+  @override
+  String get ticketTypeTrialHint => '내 티켓 1장으로 모두 함께 5분 동안 게임해요';
+
+  @override
+  String get ticketTrialStart => '맛보기 티켓으로 5분 게임을 시작해요';
 }

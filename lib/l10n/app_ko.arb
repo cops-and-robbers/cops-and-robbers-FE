@@ -3890,5 +3890,33 @@
   "ticketRequiredLobby": "티켓이 없는 참가자가 있어요. 참가자 목록을 확인해 주세요",
   "@ticketRequiredLobby": {
     "description": "게임 시작 거부 — 티켓 없는 참가자가 있음"
+  },
+  "ticketTypeAd": "광고 티켓",
+  "@ticketTypeAd": {
+    "description": "게임 시작 확인창 — 광고 티켓 이름"
+  },
+  "ticketTypeAdHint": "참가자마다 1장씩 써요",
+  "@ticketTypeAdHint": {
+    "description": "게임 시작 확인창 — 광고 티켓 설명"
+  },
+  "ticketTypePremium": "프리미엄 티켓",
+  "@ticketTypePremium": {
+    "description": "게임 시작 확인창 — 프리미엄 티켓 이름"
+  },
+  "ticketTypePremiumHint": "내 티켓 1장으로 모두 함께해요",
+  "@ticketTypePremiumHint": {
+    "description": "게임 시작 확인창 — 프리미엄 티켓 설명"
+  },
+  "ticketTypeTrial": "맛보기 티켓",
+  "@ticketTypeTrial": {
+    "description": "게임 시작 확인창 — 맛보기 티켓 이름"
+  },
+  "ticketTypeTrialHint": "내 티켓 1장으로 모두 함께 5분 동안 게임해요",
+  "@ticketTypeTrialHint": {
+    "description": "게임 시작 확인창 — 맛보기 티켓 설명"
+  },
+  "ticketTrialStart": "맛보기 티켓으로 5분 게임을 시작해요",
+  "@ticketTrialStart": {
+    "description": "게임 시작 확인창 — 쓸 티켓이 맛보기뿐일 때 안내"
   }
 }

@@ -27,6 +27,7 @@ import '../../../../core/constants/game_team.dart';
 import '../../../../core/constants/spacing_and_radius.dart';
 import '../../../../core/constants/text_styles.dart';
 import '../../../../core/constants/ticket_policy.dart';
+import '../../../../core/constants/ticket_type.dart';
 import '../../../../core/utils/share_util.dart';
 import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/buttons/flat_icon_button.dart';
@@ -45,6 +46,7 @@ import '../../../../core/services/permission/location_permission_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../router/route_paths.dart';
 import '../../../purchase/presentation/providers/purchase_provider.dart';
+import '../../../purchase/presentation/widgets/start_ticket_picker.dart';
 import '../../../purchase/presentation/widgets/ticket_bar.dart';
 import '../../../lobby/data/datasources/lobby_stomp_datasource.dart'
     show StompConnectionState;
@@ -279,14 +281,26 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
         final gameId = int.tryParse(widget.sessionId);
         if (gameId != null) {
           try {
+            final participant = ref.read(gameParticipantProvider.notifier);
+            // 내려 둔 사이 설정 변경 신호도 놓쳤을 수 있다(맛보기 5분 게임 #818).
+            // 조회가 실패하면 게임 화면이 다시 받는다
+            participant.markSettingsStale();
             ref.invalidate(fetchGameSettingsProvider(gameId));
             final settings = await ref.readFuture(
               fetchGameSettingsProvider(gameId).future,
             );
-            if (!_isDisposed && mounted && settings.gameStartTime != null) {
-              ref
-                  .read(gameParticipantProvider.notifier)
-                  .setGameStartTime(settings.gameStartTime!);
+            if (!_isDisposed && mounted) {
+              participant.updateSettings(
+                maxParticipants: settings.maxParticipants,
+                locationRevealIntervalMinutes:
+                    settings.locationRevealIntervalMinutes,
+                policeWaitMinutes: settings.policeWaitMinutes,
+                roundTimeMinutes: settings.roundDurationMinutes,
+                radioEnabled: settings.radioEnabled,
+              );
+              if (settings.gameStartTime != null) {
+                participant.setGameStartTime(settings.gameStartTime!);
+              }
             }
           } catch (_) {
             // 실패해도 게임 화면으로 이동은 계속 진행
@@ -1029,40 +1043,66 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
   /// 준비 단계가 없어져(#661) 방장 손가락 하나로 모두가 게임 화면으로 넘어가므로, 실수로
   /// 시작하지 않게 확인창을 둔다. 두 팀 캐릭터와 인원을 보여 줘 마지막으로 훑어볼 거리를 주고,
   /// 확인하면 기다림 없이 바로 시작한다.
+  ///
+  /// 쓸 티켓이 둘 이상이면 여기서 고른다(#818). 고르지 않으면 [TicketType] 순서의 첫 티켓이다.
   Future<void> _confirmStartGame() async {
     final isDark = ref.read(roleThemeProvider);
     final l10n = AppLocalizations.of(context);
     var confirmed = false;
+    TicketType? picked;
+    TicketType? ticket;
+    // 고르는 중에 하나만 남아도 목록을 접지 않는다. 남은 티켓을 말없이 쓰게 된다
+    var showsChoices = false;
     await AppDialog.show<void>(
       context: context,
       isDarkMode: isDark,
       title: l10n.dialogStartGameTitle,
       // 확인창이 떠 있는 동안 누가 들어오거나 나가도 인원이 맞게 보이도록 상태를 계속 구독한다.
       // 시작 가부는 서버가 다시 판단하므로, 그 사이 팀이 비면 기존 팀 구성 오류 안내가 뜬다.
-      customContent: Consumer(
-        builder: (context, ref, _) {
-          final participantsState = ref.watch(waitingRoomParticipantsProvider);
-          final mode =
-              ref.read(gameParticipantProvider)?.gameMode ??
-              GameMode.copsAndRobbers;
-          if (mode.assignsTeamsAtStart) {
+      customContent: StatefulBuilder(
+        builder: (context, setDialogState) => Consumer(
+          builder: (context, ref, _) {
+            final participantsState = ref.watch(
+              waitingRoomParticipantsProvider,
+            );
+            final mode =
+                ref.read(gameParticipantProvider)?.gameMode ??
+                GameMode.copsAndRobbers;
             // 팀은 시작할 때 뽑는다. 로비 팀 값 대신 시작 좀비 수로 나눈다.
             final total = participantsState.participants.length;
-            final zombies = _watchStartChaserCount(ref).clamp(0, total);
-            return StartGameTeamPreview(
-              policeCount: zombies,
-              robberCount: total - zombies,
-              isDarkMode: isDark,
-              gameMode: mode,
+            final zombies = mode.assignsTeamsAtStart
+                ? _watchStartChaserCount(ref).clamp(0, total)
+                : null;
+            final usable = _watchUsableTickets(ref);
+            showsChoices = showsChoices || usable.length > 1;
+            ticket = usable.contains(picked) ? picked : usable.firstOrNull;
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                StartGameTeamPreview(
+                  policeCount:
+                      zombies ??
+                      participantsState.byTeam(GameTeam.police).length,
+                  robberCount: zombies != null
+                      ? total - zombies
+                      : participantsState.byTeam(GameTeam.robber).length,
+                  isDarkMode: isDark,
+                  gameMode: mode,
+                ),
+                StartTicketPicker(
+                  usable: usable,
+                  showsChoices: showsChoices,
+                  selected: ticket,
+                  missingAdTickets: _ticketPolicy == TicketPolicy.ad
+                      ? participantsState.missingTicketCount
+                      : 0,
+                  onSelected: (type) => setDialogState(() => picked = type),
+                  isDarkMode: isDark,
+                ),
+              ],
             );
-          }
-          return StartGameTeamPreview(
-            policeCount: participantsState.byTeam(GameTeam.police).length,
-            robberCount: participantsState.byTeam(GameTeam.robber).length,
-            isDarkMode: isDark,
-            gameMode: mode,
-          );
-        },
+          },
+        ),
       ),
       cancelText: l10n.buttonClose,
       confirmText: l10n.buttonStartGame,
@@ -1071,11 +1111,11 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     // 확인창이 떠 있는 사이 방장이 넘어갔으면 시작 요청을 보내지 않는다(서버도 NOT_HOST 로 막는다)
     if (!confirmed || !mounted) return;
     if (ref.read(gameParticipantProvider)?.isHost != true) return;
-    await _startGame();
+    await _startGame(ticket);
   }
 
   /// 게임 시작 (방장 전용)
-  Future<void> _startGame() async {
+  Future<void> _startGame(TicketType? ticket) async {
     if (_isDummyMode) {
       if (mounted) {
         context.go(
@@ -1091,17 +1131,20 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final loading = AppLoading.show(context, LoadingCategory.startGame);
 
     try {
-      await _requestStart(gameId);
+      await _requestStart(gameId, ticket);
       await loading.close();
     } on DioException catch (e) {
       await loading.close();
       if (!mounted) return;
       if (_isTicketRequired(e)) {
+        // 이 폰이 아는 장수가 옛 값일 수 있다 (다른 폰에서 이미 씀)
+        ref.invalidate(ticketBalanceProvider);
         final l10n = AppLocalizations.of(context);
+        final usedAdTickets = ticket == null || ticket == TicketType.ad;
         await AppDialog.show<void>(
           context: context,
           title: l10n.ticketRequiredTitle,
-          message: _ticketPolicy == TicketPolicy.ad
+          message: usedAdTickets && _ticketPolicy == TicketPolicy.ad
               ? l10n.ticketRequiredLobby
               : null,
           isDarkMode: ref.read(roleThemeProvider),
@@ -1119,17 +1162,22 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
   /// 시작 요청. 프리미엄이 필요한 방에서 티켓이 없으면 이번 판만 통과를 청하고 다시 보낸다.
   ///
   /// 아직 티켓을 팔지 않아 방장이 살 방법이 없기 때문이다. 먼저 시작해 보는 이유는 이미 가진
-  /// 프리미엄 티켓이 있으면 서버가 그것을 쓰게 하려는 것이다.
-  Future<void> _requestStart(int gameId) async {
+  /// 프리미엄 티켓이 있으면 서버가 그것을 쓰게 하려는 것이다. 방장이 티켓을 골랐는데 거절되면
+  /// 통과를 청하지 않는다. 고른 티켓이 이미 쓰인 것이라 다시 고르게 한다.
+  Future<void> _requestStart(int gameId, TicketType? ticket) async {
     try {
-      await ref.readFuture(startGameProvider(gameId).future);
+      await ref.readFuture(
+        startGameProvider(gameId, ticketType: ticket).future,
+      );
     } on DioException catch (e) {
       if (!mounted || !_isTicketRequired(e)) rethrow;
       // 방에 들어온 뒤 티켓 차감이 켜졌을 수 있어 정책부터 다시 받는다
       await ref
           .read(waitingRoomParticipantsProvider.notifier)
           .refreshTickets(gameId);
-      if (!mounted || _ticketPolicy != TicketPolicy.premium) rethrow;
+      if (!mounted || ticket != null || _ticketPolicy != TicketPolicy.premium) {
+        rethrow;
+      }
       await ref.read(sessionRemoteDataSourceProvider).requestTicketWaiver(
         gameId,
         {'reason': 'STORE_NOT_READY'},
@@ -1146,6 +1194,21 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
 
   TicketPolicy get _ticketPolicy =>
       ref.read(gameParticipantProvider)?.ticketPolicy ?? TicketPolicy.none;
+
+  /// 방장이 지금 쓸 수 있는 티켓. 티켓이 필요 없는 방이면 비어 있다 (#818)
+  List<TicketType> _watchUsableTickets(WidgetRef ref) {
+    final policy =
+        ref.watch(gameParticipantProvider)?.ticketPolicy ?? TicketPolicy.none;
+    if (policy == TicketPolicy.none) return const [];
+    final balance = ref.watch(ticketBalanceProvider).value;
+    return [
+      if (policy == TicketPolicy.ad &&
+          ref.watch(waitingRoomParticipantsProvider).missingTicketCount == 0)
+        TicketType.ad,
+      if ((balance?.count ?? 0) > 0) TicketType.premium,
+      if ((balance?.trialCount ?? 0) > 0) TicketType.trial,
+    ];
+  }
 
   /// 방 나가기 확인 다이얼로그
   Future<void> _confirmLeaveRoom() async {
@@ -1607,6 +1670,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
           : 0;
       final canStart = participants.canStart(
         ticketPolicy: policy,
+        hasHostTicket: _watchUsableTickets(ref).isNotEmpty,
         isEventGame: isEvent,
         gameMode: _roomMode,
         startChaserCount: _watchStartChaserCount(ref),

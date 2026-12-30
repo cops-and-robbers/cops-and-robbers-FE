@@ -1119,5 +1119,12 @@
   "ticketNoAd": "Ahora mismo no hay anuncios para ver",
   "ticketFailed": "No pudimos darte el ticket. Inténtalo de nuevo en un momento",
   "ticketRequiredTitle": "Necesitas un ticket",
-  "ticketRequiredLobby": "Hay jugadores sin ticket. Revisa la lista de jugadores"
+  "ticketRequiredLobby": "Hay jugadores sin ticket. Revisa la lista de jugadores",
+  "ticketTypeAd": "Tickets de anuncio",
+  "ticketTypeAdHint": "Cada jugador usa 1",
+  "ticketTypePremium": "Ticket premium",
+  "ticketTypePremiumHint": "Con 1 ticket tuyo juegan todos",
+  "ticketTypeTrial": "Ticket de prueba",
+  "ticketTypeTrialHint": "Con 1 ticket tuyo juegan todos una partida de 5 minutos",
+  "ticketTrialStart": "Tu ticket de prueba inicia una partida de 5 minutos"
 }
