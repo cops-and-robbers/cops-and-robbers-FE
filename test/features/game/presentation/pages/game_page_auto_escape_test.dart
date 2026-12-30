@@ -3,7 +3,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:clock/clock.dart';
+import 'package:cops_and_robbers/core/constants/ticket_policy.dart';
+import 'package:cops_and_robbers/core/services/ads/ad_service.dart';
 import 'package:cops_and_robbers/core/services/server_clock.dart';
+import 'package:cops_and_robbers/features/purchase/data/datasources/purchase_remote_datasource.dart';
+import 'package:cops_and_robbers/features/purchase/data/models/purchase_models.dart';
+import 'package:cops_and_robbers/features/purchase/presentation/providers/purchase_provider.dart';
+import 'package:go_router/go_router.dart';
 import 'package:cops_and_robbers/features/game/domain/start_flow.dart';
 import 'package:cops_and_robbers/core/utils/iso_timestamp_parser.dart';
 import 'package:cops_and_robbers/features/radio/data/datasources/radio_api_datasource.dart';
@@ -230,6 +236,27 @@ class _SessionApi implements SessionRemoteDataSource {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+/// 내 광고 티켓 장수를 답하는 서버. null이면 조회가 실패한다
+class _TicketApi implements PurchaseRemoteDataSource {
+  int? adCount;
+
+  @override
+  Future<TicketCountResponseModel> getTicketCount() async => adCount == null
+      ? throw Exception('temporary HTTP failure')
+      : TicketCountResponseModel(count: 0, adCount: adCount!);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// 게임이 끝난 뒤의 전면 광고 — 광고 SDK 경계
+class _Interstitial implements LoadedInterstitial {
+  int shown = 0;
+
+  @override
+  void show({required VoidCallback onComplete}) => shown++;
+}
+
 /// 무전 토큰 거절 응답 — 본문이 없으면(code == null) 코드 없는 실패다
 DioException _radioRejected(int status, [String? code]) => DioException(
   requestOptions: RequestOptions(path: '/api/games/1/radio/token'),
@@ -302,6 +329,9 @@ void main() {
   late _GameApi game;
   late _SessionApi session;
   late _RadioApi radio;
+  late _TicketApi tickets;
+  late _Interstitial interstitial;
+  late AdService ads;
   late ProviderContainer container;
   late List<MethodCall> backgroundCalls;
 
@@ -329,6 +359,14 @@ void main() {
     game = _GameApi();
     session = _SessionApi();
     radio = _RadioApi();
+    tickets = _TicketApi();
+    interstitial = _Interstitial();
+    // initialize()를 부르는 테스트에서만 광고가 나온다
+    ads = AdService(
+      isAdsEnabled: () => true,
+      sdkInitializer: () async => true,
+      loader: (_) async => interstitial,
+    );
     final oldLocation = GeolocatorPlatform.instance;
     GeolocatorPlatform.instance = location;
     // 지도 조작 없이 넘겨받은 값만 보는 테스트라 네이티브 지도는 만들지 않는다
@@ -350,6 +388,8 @@ void main() {
         gameSystemApiProvider.overrideWithValue(game),
         sessionRemoteDataSourceProvider.overrideWithValue(session),
         radioApiProvider.overrideWithValue(radio),
+        purchaseRemoteDataSourceProvider.overrideWithValue(tickets),
+        adServiceProvider.overrideWithValue(ads),
         radioRoomFactoryProvider.overrideWithValue(_RadioRoom.new),
         // 실제 채널 구현으로 잠금 화면 현황 전송까지 연결한다(호스트 플랫폼 기본값은 no-op).
         backgroundServiceProvider.overrideWithValue(
@@ -384,6 +424,7 @@ void main() {
     String team = 'ROBBER',
     Locale locale = const Locale('ko'),
     double textScale = 1,
+    GoRouter? router,
   }) async {
     addTearDown(() async {
       if (tester.binding.lifecycleState == AppLifecycleState.paused) {
@@ -407,17 +448,29 @@ void main() {
         container: container,
         child: ScreenUtilInit(
           designSize: const Size(393, 852),
-          builder: (_, _) => MaterialApp(
-            locale: locale,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            builder: (context, child) => MediaQuery(
+          builder: (_, _) {
+            Widget scaled(BuildContext context, Widget? child) => MediaQuery(
               data: MediaQuery.of(context)
                   .copyWith(textScaler: TextScaler.linear(textScale)),
               child: child!,
-            ),
-            home: GamePage(sessionId: '1', team: team, participantId: 5),
-          ),
+            );
+            if (router != null) {
+              return MaterialApp.router(
+                routerConfig: router,
+                locale: locale,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                builder: scaled,
+              );
+            }
+            return MaterialApp(
+              locale: locale,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              builder: scaled,
+              home: GamePage(sessionId: '1', team: team, participantId: 5),
+            );
+          },
         ),
       ),
     );
@@ -2667,6 +2720,61 @@ void main() {
       },
     );
   });
+
+  // 한 판이 끝나고 "한 번 더"를 누른다. 대기방에서 티켓 광고를 봐야 하는 사람에게
+  // 전면 광고까지 이어 보여 주지 않는다 (#816)
+  for (final (name, policy, adCount, shown) in [
+    ('no_ad_is_shown_when_player_needs_a_ticket_ad', TicketPolicy.ad, 0, 0),
+    ('ad_is_shown_when_player_has_a_ticket_left', TicketPolicy.ad, 2, 1),
+    ('ad_is_shown_when_ticket_count_is_unknown', TicketPolicy.ad, null, 1),
+    ('ad_is_shown_when_room_uses_no_tickets', TicketPolicy.none, 0, 1),
+  ]) {
+    testWidgets('rematch_$name', (tester) async {
+      await ads.initialize();
+      tickets.adCount = adCount;
+      container.read(gameParticipantProvider.notifier).setTicketPolicy(policy);
+      // 앱에서는 최상단 GameChatPushListener가 채팅을 계속 구독한다
+      container.listen(chatProvider, (_, _) {});
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) => const GamePage(
+              sessionId: '1',
+              team: 'ROBBER',
+              participantId: 5,
+            ),
+          ),
+          GoRoute(
+            path: '/waiting-room/:id',
+            builder: (_, _) => const Text('대기방'),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await withClock(gameClock(tester), () async {
+        await mount(tester, router: router);
+        session.activeGame = const UserGameStatusModel(isParticipating: false);
+        for (final state in [
+          AppLifecycleState.inactive,
+          AppLifecycleState.hidden,
+          AppLifecycleState.paused,
+          AppLifecycleState.hidden,
+          AppLifecycleState.inactive,
+          AppLifecycleState.resumed,
+        ]) {
+          tester.binding.handleAppLifecycleStateChanged(state);
+        }
+        await advance(tester, const Duration(seconds: 1));
+        await tester.tap(find.text('한 번 더'));
+        await advance(tester, const Duration(seconds: 1));
+
+        expect(find.text('대기방'), findsOneWidget);
+        expect(interstitial.shown, shown);
+        await advance(tester, const Duration(seconds: 40));
+      });
+    });
+  }
 
   // 게임 시작 1분 뒤 화면에 들어온 경찰 — 무전 서버가 혼잡해 못 들어가다가, 풀리자 연결된다 (#722)
   // 경찰 무전이 아직 붙지 못하고 재시도하던 중에 GAME_OVER 이벤트를 놓쳐, 앱이 돌아왔을 때

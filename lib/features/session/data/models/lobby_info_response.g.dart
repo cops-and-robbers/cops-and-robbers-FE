@@ -14,6 +14,9 @@ _LobbyInfoResponse _$LobbyInfoResponseFromJson(Map<String, dynamic> json) =>
           .map((e) => LobbyParticipantInfo.fromJson(e as Map<String, dynamic>))
           .toList(),
       inviteCode: json['inviteCode'] as String?,
+      ticketPolicy: json['ticketPolicy'] == null
+          ? TicketPolicy.none
+          : TicketPolicy.fromJson(json['ticketPolicy']),
     );
 
 Map<String, dynamic> _$LobbyInfoResponseToJson(_LobbyInfoResponse instance) =>
@@ -22,4 +25,11 @@ Map<String, dynamic> _$LobbyInfoResponseToJson(_LobbyInfoResponse instance) =>
       'hostParticipantId': instance.hostParticipantId,
       'participants': instance.participants.map((e) => e.toJson()).toList(),
       'inviteCode': instance.inviteCode,
+      'ticketPolicy': _$TicketPolicyEnumMap[instance.ticketPolicy]!,
     };
+
+const _$TicketPolicyEnumMap = {
+  TicketPolicy.none: 'none',
+  TicketPolicy.ad: 'ad',
+  TicketPolicy.premium: 'premium',
+};

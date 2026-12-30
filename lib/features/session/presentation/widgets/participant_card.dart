@@ -33,6 +33,7 @@ class ParticipantCard extends StatelessWidget {
     this.isDarkMode = false,
     this.gameStatus,
     this.gameMode = GameMode.copsAndRobbers,
+    this.showTicketStatus = false,
     super.key,
   });
 
@@ -57,6 +58,9 @@ class ParticipantCard extends StatelessWidget {
   /// 캐릭터 그림을 고르는 게임 모드
   final GameMode gameMode;
 
+  /// 티켓이 없는 참가자를 표시할지. 광고 티켓을 쓰는 대기방에서만 켠다 (#816)
+  final bool showTicketStatus;
+
   @override
   Widget build(BuildContext context) {
     // 수감 상태(JAILED 도둑)는 시각적으로 흐릿하게 처리해 활성 참가자와 구분
@@ -74,12 +78,23 @@ class ParticipantCard extends StatelessWidget {
           SizedBox(
             width: 72.w,
             height: 84.h,
-            child: Opacity(
-              opacity: characterOpacity,
-              child: SvgPicture.asset(
-                _resolveCharacterAssetPath(),
-                fit: BoxFit.contain,
-              ),
+            // 표시는 캐릭터에 겹쳐 둔다. 티켓이 생겨도 카드 높이가 그대로라 목록이 안 흔들린다
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Opacity(
+                  opacity: characterOpacity,
+                  child: SvgPicture.asset(
+                    _resolveCharacterAssetPath(),
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                if (showTicketStatus && participant.ticketReady == false)
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: _buildTicketBadge(context),
+                  ),
+              ],
             ),
           ),
           SizedBox(height: AppSpacing.vertical4),
@@ -116,6 +131,25 @@ class ParticipantCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildTicketBadge(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.horizontal6,
+        vertical: 2.h,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.black800,
+        borderRadius: AppRadius.pill,
+      ),
+      child: Text(
+        AppLocalizations.of(context).ticketMissingBadge,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTextStyles.tag10Semibold.copyWith(color: AppColors.white),
       ),
     );
   }

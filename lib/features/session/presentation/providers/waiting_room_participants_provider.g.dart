@@ -58,7 +58,7 @@ final class WaitingRoomParticipantsProvider
 }
 
 String _$waitingRoomParticipantsHash() =>
-    r'2d7ae02049ea19dca94b1e722b3ee2566b5a22bf';
+    r'fa18823b0cb0b541fd9c030df3f21444e6c85766';
 
 /// 대기실 참가자 목록 관리 Notifier
 ///

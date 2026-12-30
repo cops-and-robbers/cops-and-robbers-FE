@@ -68,6 +68,16 @@ abstract class SessionRemoteDataSource {
   @POST('/api/games/{gameId}/lobby/start')
   Future<void> startGame(@Path('gameId') int gameId);
 
+  /// 티켓 없이 다음 한 판만 통과 요청 (서버 미구현, 앱이 제안한 안 #816)
+  ///
+  /// 본문 `reason`: 광고를 못 불러온 참가자는 `AD_UNAVAILABLE`,
+  /// 프리미엄이 필요한 방인데 아직 살 수 없는 방장은 `STORE_NOT_READY`.
+  @POST('/api/games/{gameId}/lobby/ticket-waiver')
+  Future<void> requestTicketWaiver(
+    @Path('gameId') int gameId,
+    @Body() Map<String, dynamic> body,
+  );
+
   /// 팀 변경
   ///
   /// 대기 상태(WAITING)에서 팀을 변경합니다.

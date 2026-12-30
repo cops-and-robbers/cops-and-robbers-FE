@@ -2,6 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/constants/game_mode.dart';
 import '../../../../core/constants/game_team.dart';
+import '../../../../core/constants/ticket_policy.dart';
 
 part 'game_participant_provider.g.dart';
 
@@ -55,6 +56,9 @@ class GameParticipantInfo {
   /// 방장이 무전을 켰는지 — 인게임 무전 버튼이 읽는 값 (#723). 서버 조회값만 넣는다.
   final bool radioEnabled;
 
+  /// 이 방에서 시작할 때 필요한 티켓 (#816). 서버 조회값만 넣는다.
+  final TicketPolicy ticketPolicy;
+
   const GameParticipantInfo({
     required this.gameId,
     required this.team,
@@ -71,6 +75,7 @@ class GameParticipantInfo {
     this.gameMode = GameMode.copsAndRobbers,
     this.shrinkEnabled = false,
     this.radioEnabled = false,
+    this.ticketPolicy = TicketPolicy.none,
   });
 
   GameParticipantInfo copyWith({
@@ -89,6 +94,7 @@ class GameParticipantInfo {
     GameMode? gameMode,
     bool? shrinkEnabled,
     bool? radioEnabled,
+    TicketPolicy? ticketPolicy,
   }) {
     return GameParticipantInfo(
       gameId: gameId ?? this.gameId,
@@ -107,6 +113,7 @@ class GameParticipantInfo {
       gameMode: gameMode ?? this.gameMode,
       shrinkEnabled: shrinkEnabled ?? this.shrinkEnabled,
       radioEnabled: radioEnabled ?? this.radioEnabled,
+      ticketPolicy: ticketPolicy ?? this.ticketPolicy,
     );
   }
 }
@@ -188,6 +195,7 @@ class GameParticipantNotifier extends _$GameParticipantNotifier {
     bool? isEventGame,
     GameMode? gameMode,
     bool? radioEnabled,
+    TicketPolicy? ticketPolicy,
   }) {
     if (state == null) return;
     state = state!.copyWith(
@@ -201,6 +209,7 @@ class GameParticipantNotifier extends _$GameParticipantNotifier {
       isEventGame: isEventGame,
       gameMode: gameMode,
       radioEnabled: radioEnabled,
+      ticketPolicy: ticketPolicy,
     );
   }
 
@@ -241,6 +250,12 @@ class GameParticipantNotifier extends _$GameParticipantNotifier {
   void setGameMode(GameMode gameMode) {
     if (state == null) return;
     state = state!.copyWith(gameMode: gameMode);
+  }
+
+  /// 시작할 때 필요한 티켓 반영 (대기방 조회·입장 이벤트)
+  void setTicketPolicy(TicketPolicy ticketPolicy) {
+    if (state == null) return;
+    state = state!.copyWith(ticketPolicy: ticketPolicy);
   }
 
   /// 정보 초기화 (게임 종료/퇴장 시)

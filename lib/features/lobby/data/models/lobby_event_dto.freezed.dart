@@ -577,7 +577,8 @@ as String,
 /// @nodoc
 mixin _$LobbyParticipantInfo {
 
- int get participantId; String get nickname; String get team;
+ int get participantId; String get nickname; String get team;/// 다음 판에 쓸 티켓이 있는지. 서버가 안 보내면 null이고 준비된 것으로 본다
+ bool? get ticketReady;
 /// Create a copy of LobbyParticipantInfo
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -591,20 +592,20 @@ $LobbyParticipantInfoCopyWith<LobbyParticipantInfo> get copyWith => _$LobbyParti
 @override
 bool operator ==(Object other) {
   final _this = this as LobbyParticipantInfo;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LobbyParticipantInfo&&(identical(other.participantId, _this.participantId) || other.participantId == _this.participantId)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname)&&(identical(other.team, _this.team) || other.team == _this.team));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LobbyParticipantInfo&&(identical(other.participantId, _this.participantId) || other.participantId == _this.participantId)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname)&&(identical(other.team, _this.team) || other.team == _this.team)&&(identical(other.ticketReady, _this.ticketReady) || other.ticketReady == _this.ticketReady));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LobbyParticipantInfo;
-  return Object.hash(runtimeType,_this.participantId,_this.nickname,_this.team);
+  return Object.hash(runtimeType,_this.participantId,_this.nickname,_this.team,_this.ticketReady);
 }
 
 @override
 String toString() {
   final _this = this as LobbyParticipantInfo;
-  return 'LobbyParticipantInfo(participantId: ${_this.participantId}, nickname: ${_this.nickname}, team: ${_this.team})';
+  return 'LobbyParticipantInfo(participantId: ${_this.participantId}, nickname: ${_this.nickname}, team: ${_this.team}, ticketReady: ${_this.ticketReady})';
 }
 
 
@@ -615,7 +616,7 @@ abstract mixin class $LobbyParticipantInfoCopyWith<$Res>  {
   factory $LobbyParticipantInfoCopyWith(LobbyParticipantInfo value, $Res Function(LobbyParticipantInfo) _then) = _$LobbyParticipantInfoCopyWithImpl;
 @useResult
 $Res call({
- int participantId, String nickname, String team
+ int participantId, String nickname, String team, bool? ticketReady
 });
 
 
@@ -632,12 +633,13 @@ class _$LobbyParticipantInfoCopyWithImpl<$Res>
 
 /// Create a copy of LobbyParticipantInfo
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? participantId = null,Object? nickname = null,Object? team = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? participantId = null,Object? nickname = null,Object? team = null,Object? ticketReady = freezed,}) {
   return _then(LobbyParticipantInfo(
 participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
 as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
 as String,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
-as String,
+as String,ticketReady: freezed == ticketReady ? _self.ticketReady : ticketReady // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 
@@ -722,10 +724,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int participantId,  String nickname,  String team)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int participantId,  String nickname,  String team,  bool? ticketReady)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LobbyParticipantInfo() when $default != null:
-return $default(_that.participantId,_that.nickname,_that.team);case _:
+return $default(_that.participantId,_that.nickname,_that.team,_that.ticketReady);case _:
   return orElse();
 
 }
@@ -743,10 +745,10 @@ return $default(_that.participantId,_that.nickname,_that.team);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int participantId,  String nickname,  String team)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int participantId,  String nickname,  String team,  bool? ticketReady)  $default,) {final _that = this;
 switch (_that) {
 case _LobbyParticipantInfo():
-return $default(_that.participantId,_that.nickname,_that.team);case _:
+return $default(_that.participantId,_that.nickname,_that.team,_that.ticketReady);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -763,10 +765,10 @@ return $default(_that.participantId,_that.nickname,_that.team);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int participantId,  String nickname,  String team)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int participantId,  String nickname,  String team,  bool? ticketReady)?  $default,) {final _that = this;
 switch (_that) {
 case _LobbyParticipantInfo() when $default != null:
-return $default(_that.participantId,_that.nickname,_that.team);case _:
+return $default(_that.participantId,_that.nickname,_that.team,_that.ticketReady);case _:
   return null;
 
 }
@@ -778,12 +780,14 @@ return $default(_that.participantId,_that.nickname,_that.team);case _:
 @JsonSerializable()
 
 class _LobbyParticipantInfo implements LobbyParticipantInfo {
-  const _LobbyParticipantInfo({required this.participantId, required this.nickname, required this.team});
+  const _LobbyParticipantInfo({required this.participantId, required this.nickname, required this.team, this.ticketReady});
   factory _LobbyParticipantInfo.fromJson(Map<String, dynamic> json) => _$LobbyParticipantInfoFromJson(json);
 
 @override final  int participantId;
 @override final  String nickname;
 @override final  String team;
+/// 다음 판에 쓸 티켓이 있는지. 서버가 안 보내면 null이고 준비된 것으로 본다
+@override final  bool? ticketReady;
 
 /// Create a copy of LobbyParticipantInfo
 /// with the given fields replaced by the non-null parameter values.
@@ -798,18 +802,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LobbyParticipantInfo&&(identical(other.participantId, participantId) || other.participantId == participantId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.team, team) || other.team == team));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LobbyParticipantInfo&&(identical(other.participantId, participantId) || other.participantId == participantId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.team, team) || other.team == team)&&(identical(other.ticketReady, ticketReady) || other.ticketReady == ticketReady));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,participantId,nickname,team);
+    return Object.hash(runtimeType,participantId,nickname,team,ticketReady);
 }
 
 @override
 String toString() {
-    return 'LobbyParticipantInfo(participantId: $participantId, nickname: $nickname, team: $team)';
+    return 'LobbyParticipantInfo(participantId: $participantId, nickname: $nickname, team: $team, ticketReady: $ticketReady)';
 }
 
 
@@ -820,7 +824,7 @@ abstract mixin class _$LobbyParticipantInfoCopyWith<$Res> implements $LobbyParti
   factory _$LobbyParticipantInfoCopyWith(_LobbyParticipantInfo value, $Res Function(_LobbyParticipantInfo) _then) = __$LobbyParticipantInfoCopyWithImpl;
 @override @useResult
 $Res call({
- int participantId, String nickname, String team
+ int participantId, String nickname, String team, bool? ticketReady
 });
 
 
@@ -837,12 +841,13 @@ class __$LobbyParticipantInfoCopyWithImpl<$Res>
 
 /// Create a copy of LobbyParticipantInfo
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? participantId = null,Object? nickname = null,Object? team = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? participantId = null,Object? nickname = null,Object? team = null,Object? ticketReady = freezed,}) {
   return _then(_LobbyParticipantInfo(
 participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
 as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
 as String,team: null == team ? _self.team : team // ignore: cast_nullable_to_non_nullable
-as String,
+as String,ticketReady: freezed == ticketReady ? _self.ticketReady : ticketReady // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 

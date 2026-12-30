@@ -1235,5 +1235,76 @@
   "mvpRevealRobberSubtitleZombie": "生存者チームで一番の活躍",
   "startAlarmTapeTopZombie": "感染者が出ました",
   "startAlarmTapeBottomZombie": "すぐに避難して",
-  "radioPttLabel": "無線"
+  "radioPttLabel": "無線",
+  "ticketMine": "マイチケット {count}枚",
+  "@ticketMine": {
+    "description": "대기방 — 내 광고 티켓 장수",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketNeedOne": "チケットが1枚あればプレイできます",
+  "@ticketNeedOne": {
+    "description": "대기방 — 티켓이 없는 본인에게 보이는 안내"
+  },
+  "ticketWatchAd": "広告を見てチケットを1枚もらう",
+  "@ticketWatchAd": {
+    "description": "대기방 — 보상형 광고를 보는 버튼"
+  },
+  "ticketAdLoading": "広告を読み込み中",
+  "@ticketAdLoading": {
+    "description": "대기방 — 광고를 불러오는 동안의 버튼"
+  },
+  "ticketGranting": "チケットを追加中",
+  "@ticketGranting": {
+    "description": "대기방 — 광고를 본 뒤 티켓이 들어오기를 기다리는 동안의 버튼"
+  },
+  "ticketFull": "チケットを上限の{max}枚まで集めました",
+  "@ticketFull": {
+    "description": "대기방 — 광고 티켓이 가득 찬 버튼",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketMissingBadge": "チケットなし",
+  "@ticketMissingBadge": {
+    "description": "대기방 — 티켓이 없는 참가자 카드 위 표시 (폭 72)"
+  },
+  "ticketStartBlocked": "{count}人がチケットを持っていません",
+  "@ticketStartBlocked": {
+    "description": "대기방 — 방장 시작 버튼이 꺼진 이유",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketWaived": "広告を読み込めなかったため、今回はチケットなしでプレイできます",
+  "@ticketWaived": {
+    "description": "대기방 — 광고가 없어 이번 판만 티켓 없이 통과"
+  },
+  "ticketDelayed": "チケットが届くまで少し時間がかかることがあります",
+  "@ticketDelayed": {
+    "description": "대기방 — 광고를 봤지만 티켓이 아직 안 들어옴"
+  },
+  "ticketNoAd": "今は見られる広告がありません",
+  "@ticketNoAd": {
+    "description": "대기방 — 티켓을 더 모으려는데 볼 광고가 없음"
+  },
+  "ticketFailed": "チケットを受け取れませんでした。しばらくしてからもう一度お試しください",
+  "@ticketFailed": {
+    "description": "대기방 — 티켓 받기 실패"
+  },
+  "ticketRequiredTitle": "チケットが必要です",
+  "@ticketRequiredTitle": {
+    "description": "게임 시작 거부 — 티켓 부족 제목"
+  },
+  "ticketRequiredLobby": "チケットを持っていない参加者がいます。参加者リストを確認してください",
+  "@ticketRequiredLobby": {
+    "description": "게임 시작 거부 — 티켓 없는 참가자가 있음"
+  }
 }

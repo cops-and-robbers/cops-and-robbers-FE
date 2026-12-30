@@ -26,6 +26,7 @@ class ZombieLobbySections extends StatelessWidget {
     this.hostParticipantId,
     this.myParticipantId,
     this.onMemberTap,
+    this.showTicketStatus = false,
     super.key,
   });
 
@@ -37,22 +38,18 @@ class ZombieLobbySections extends StatelessWidget {
   final int? myParticipantId;
   final void Function(LobbyParticipantInfo)? onMemberTap;
 
+  /// 티켓이 없는 참가자를 카드에 표시할지 (#816)
+  final bool showTicketStatus;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     // 로비 팀 값은 무시하고 전원을 같은 쪽으로 그린다
-    final sorted =
-        sortParticipantsForDisplay(
-          members,
-          hostParticipantId: hostParticipantId,
-          myParticipantId: myParticipantId,
-        ).map(
-          (p) => LobbyParticipantInfo(
-            participantId: p.participantId,
-            nickname: p.nickname,
-            team: GameTeam.robber,
-          ),
-        );
+    final sorted = sortParticipantsForDisplay(
+      members,
+      hostParticipantId: hostParticipantId,
+      myParticipantId: myParticipantId,
+    ).map((p) => p.copyWith(team: GameTeam.robber));
 
     return Column(
       children: [
@@ -78,6 +75,7 @@ class ZombieLobbySections extends StatelessWidget {
                 isHost: member.participantId == hostParticipantId,
                 isMe: member.participantId == myParticipantId,
                 gameMode: GameMode.zombie,
+                showTicketStatus: showTicketStatus,
                 onTap: onMemberTap != null ? () => onMemberTap!(member) : null,
               ),
           ],
