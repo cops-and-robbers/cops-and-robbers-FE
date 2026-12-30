@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:cops_and_robbers/core/utils/read_future.dart';
 
@@ -1074,7 +1075,14 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                 ? _watchStartChaserCount(ref).clamp(0, total)
                 : null;
             final usable = _watchUsableTickets(ref);
-            showsChoices = showsChoices || usable.length > 1;
+            // 내 맛보기가 있는데 못 쓰면 누구 때문인지 목록에서 알려 준다
+            final missingTrials = _hasMyTrial(participantsState)
+                ? participantsState.missingTrialCount
+                : 0;
+            showsChoices =
+                showsChoices ||
+                usable.length > 1 ||
+                (usable.isNotEmpty && missingTrials > 0);
             ticket = usable.contains(picked) ? picked : usable.firstOrNull;
             return Column(
               mainAxisSize: MainAxisSize.min,
@@ -1096,6 +1104,8 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                   missingAdTickets: _ticketPolicy == TicketPolicy.ad
                       ? participantsState.missingTicketCount
                       : 0,
+                  missingTrials: missingTrials,
+                  trialMinutes: _watchTrialMinutes(ref),
                   onSelected: (type) => setDialogState(() => picked = type),
                   isDarkMode: isDark,
                 ),
@@ -1140,11 +1150,11 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
         // 이 폰이 아는 장수가 옛 값일 수 있다 (다른 폰에서 이미 씀)
         ref.invalidate(ticketBalanceProvider);
         final l10n = AppLocalizations.of(context);
-        final usedAdTickets = ticket == null || ticket == TicketType.ad;
         await AppDialog.show<void>(
           context: context,
           title: l10n.ticketRequiredTitle,
-          message: usedAdTickets && _ticketPolicy == TicketPolicy.ad
+          message:
+              ticket != TicketType.premium && _ticketPolicy == TicketPolicy.ad
               ? l10n.ticketRequiredLobby
               : null,
           isDarkMode: ref.read(roleThemeProvider),
@@ -1201,13 +1211,33 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
         ref.watch(gameParticipantProvider)?.ticketPolicy ?? TicketPolicy.none;
     if (policy == TicketPolicy.none) return const [];
     final balance = ref.watch(ticketBalanceProvider).value;
+    final room = ref.watch(waitingRoomParticipantsProvider);
     return [
-      if (policy == TicketPolicy.ad &&
-          ref.watch(waitingRoomParticipantsProvider).missingTicketCount == 0)
+      if (policy == TicketPolicy.ad && room.missingTicketCount == 0)
         TicketType.ad,
       if ((balance?.count ?? 0) > 0) TicketType.premium,
-      if ((balance?.trialCount ?? 0) > 0) TicketType.trial,
+      // 한 명이라도 없으면 아무도 쓰지 않는다
+      if (room.missingTrialCount == 0) TicketType.trial,
     ];
+  }
+
+  bool _hasMyTrial(WaitingRoomParticipantsState room) {
+    final myId = ref.read(gameParticipantProvider)?.participantId;
+    return room.participants.any(
+      (p) => p.participantId == myId && p.trialReady == true,
+    );
+  }
+
+  /// 맛보기로 시작하면 하게 될 게임 시간(분)
+  int _watchTrialMinutes(WidgetRef ref) {
+    final gameId = int.tryParse(widget.sessionId);
+    final round = gameId == null
+        ? null
+        : ref
+              .watch(fetchGameSettingsProvider(gameId))
+              .value
+              ?.roundDurationMinutes;
+    return min(round ?? TicketType.trialMaxMinutes, TicketType.trialMaxMinutes);
   }
 
   /// 방 나가기 확인 다이얼로그
@@ -1415,6 +1445,9 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final startChaserCount = _watchStartChaserCount(ref);
 
     final usesAdTickets = participantInfo?.ticketPolicy == TicketPolicy.ad;
+    final canUseTrial = _watchUsableTickets(ref).contains(TicketType.trial);
+    // 모두 맛보기로 시작할 수 있으면 티켓 없는 사람이 시작을 막지 않는다
+    final showsMissing = usesAdTickets && !canUseTrial;
 
     final policeMembers = participantsState.byTeam(GameTeam.police);
     final robberMembers = participantsState.byTeam(GameTeam.robber);
@@ -1454,7 +1487,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                       child: ZombieLobbySections(
                         members: participantsState.participants,
                         startChaserCount: startChaserCount,
-                        showTicketStatus: usesAdTickets,
+                        showTicketStatus: showsMissing,
                         hostParticipantId: participantsState.hostParticipantId,
                         myParticipantId: participantInfo?.participantId,
                         // 방장만 다른 참가자 탭 시 강퇴 다이얼로그 표시
@@ -1474,7 +1507,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                         children: [
                           // 경찰팀
                           TeamSection(
-                            showTicketStatus: usesAdTickets,
+                            showTicketStatus: showsMissing,
                             team: GameTeam.police,
                             members: policeMembers,
                             isExpanded: _isPoliceExpanded,
@@ -1511,7 +1544,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                           ),
                           // 도둑팀
                           TeamSection(
-                            showTicketStatus: usesAdTickets,
+                            showTicketStatus: showsMissing,
                             team: GameTeam.robber,
                             members: robberMembers,
                             isExpanded: _isRobberExpanded,
@@ -1565,6 +1598,9 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                               p.ticketReady == false,
                         ),
                         canShowAd: () => !_isGameStarting,
+                        trialMinutes: canUseTrial
+                            ? _watchTrialMinutes(ref)
+                            : null,
                         isDarkMode: isDark,
                       ),
                       SizedBox(height: AppSpacing.vertical12),
@@ -1670,7 +1706,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
           : 0;
       final canStart = participants.canStart(
         ticketPolicy: policy,
-        hasHostTicket: _watchUsableTickets(ref).isNotEmpty,
+        hasOtherTicket: _watchUsableTickets(ref).isNotEmpty,
         isEventGame: isEvent,
         gameMode: _roomMode,
         startChaserCount: _watchStartChaserCount(ref),

@@ -31,6 +31,10 @@ class WaitingRoomParticipantsState {
   int get missingTicketCount =>
       participants.where((p) => p.ticketReady == false).length;
 
+  /// 맛보기 티켓이 없는 사람 수. 모르면 없는 것으로 센다. 권했다가 서버가 거절하지 않게 한다
+  int get missingTrialCount =>
+      participants.where((p) => p.trialReady != true).length;
+
   /// 방장이 게임을 시작할 수 있는지.
   ///
   /// 서버 시작 검사와 같게 경찰과 도둑이 각각 1명 이상이어야 한다(#661, BE #230).
@@ -40,18 +44,18 @@ class WaitingRoomParticipantsState {
   /// 좀비 모드는 팀을 시작할 때 서버가 뽑으므로 로비 팀 값을 보지 않는다. 2명 이상이고
   /// 시작 좀비 수보다 많아야 생존자가 남는다.
   ///
-  /// 광고 티켓을 쓰는 방은 모두 티켓이 있거나, 방장이 방 전체에 쓸 티켓([hasHostTicket])이
+  /// 광고 티켓을 쓰는 방은 모두 티켓이 있거나, 대신 쓸 다른 티켓([hasOtherTicket])이
   /// 있어야 한다(#816, #818). 프리미엄 방은 방장이 시작할 때 가린다.
   bool canStart({
     required bool isEventGame,
     GameMode gameMode = GameMode.copsAndRobbers,
     int startChaserCount = 1,
     TicketPolicy ticketPolicy = TicketPolicy.none,
-    bool hasHostTicket = false,
+    bool hasOtherTicket = false,
   }) {
     if (ticketPolicy == TicketPolicy.ad &&
         missingTicketCount > 0 &&
-        !hasHostTicket) {
+        !hasOtherTicket) {
       return false;
     }
     if (gameMode.assignsTeamsAtStart) {
@@ -148,15 +152,14 @@ class WaitingRoomParticipants extends _$WaitingRoomParticipants {
   }
 
   void _applyTickets(LobbyInfoResponse lobby) {
-    final ready = {
-      for (final p in lobby.participants) p.participantId: p.ticketReady,
-    };
+    final latest = {for (final p in lobby.participants) p.participantId: p};
     state = state.copyWith(
       participants: [
         for (final p in state.participants)
-          ready.containsKey(p.participantId)
-              ? p.copyWith(ticketReady: ready[p.participantId])
-              : p,
+          if (latest[p.participantId] case final now?)
+            p.copyWith(ticketReady: now.ticketReady, trialReady: now.trialReady)
+          else
+            p,
       ],
     );
     ref
@@ -237,13 +240,21 @@ class WaitingRoomParticipants extends _$WaitingRoomParticipants {
   void _handleTicketUpdated(Map<String, dynamic> data) {
     final participant = _extractParticipant(data);
     final pid = participant['participantId'];
-    final ready = participant['ticketReady'];
-    if (pid is! int || ready is! bool) return;
+    final ticketReady = participant['ticketReady'];
+    final trialReady = participant['trialReady'];
+    if (pid is! int || (ticketReady is! bool && trialReady is! bool)) return;
     _ticketVersion++;
     state = state.copyWith(
       participants: [
         for (final p in state.participants)
-          p.participantId == pid ? p.copyWith(ticketReady: ready) : p,
+          p.participantId == pid
+              ? p.copyWith(
+                  ticketReady: ticketReady is bool
+                      ? ticketReady
+                      : p.ticketReady,
+                  trialReady: trialReady is bool ? trialReady : p.trialReady,
+                )
+              : p,
       ],
     );
   }
@@ -301,7 +312,10 @@ class WaitingRoomParticipants extends _$WaitingRoomParticipants {
         (p) => p.participantId == info.participantId,
       );
       // 팀 이벤트에 티켓 값이 없으면 알고 있던 값을 잇는다
-      info = info.copyWith(ticketReady: info.ticketReady ?? old.ticketReady);
+      info = info.copyWith(
+        ticketReady: info.ticketReady ?? old.ticketReady,
+        trialReady: info.trialReady ?? old.trialReady,
+      );
       final teamChanged = old.team.toUpperCase() != info.team.toUpperCase();
 
       if (teamChanged) {

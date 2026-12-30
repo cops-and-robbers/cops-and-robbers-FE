@@ -20,7 +20,6 @@ _TicketCountResponseModel _$TicketCountResponseModelFromJson(
   count: (json['count'] as num).toInt(),
   adCount: (json['adCount'] as num?)?.toInt() ?? 0,
   adMax: (json['adMax'] as num?)?.toInt() ?? 5,
-  trialCount: (json['trialCount'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$TicketCountResponseModelToJson(
@@ -29,5 +28,4 @@ Map<String, dynamic> _$TicketCountResponseModelToJson(
   'count': instance.count,
   'adCount': instance.adCount,
   'adMax': instance.adMax,
-  'trialCount': instance.trialCount,
 };

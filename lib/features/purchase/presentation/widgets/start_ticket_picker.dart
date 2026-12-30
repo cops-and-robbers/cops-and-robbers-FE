@@ -11,7 +11,7 @@ import '../../../../l10n/app_localizations.dart';
 
 /// 시작 확인창에서 방장이 쓸 티켓을 고르는 자리 (#818)
 ///
-/// 쓸 수 있는 티켓이 둘 이상일 때만 목록이 된다. 맛보기뿐이면 5분 게임이라는 것만 알리고,
+/// 고를 것이 있거나 맛보기를 못 쓰는 이유를 알릴 때만 목록이 된다. 맛보기뿐이면 몇 분 게임인지만 알리고,
 /// 광고나 프리미엄 하나뿐이면 물을 것이 없어 비운다.
 class StartTicketPicker extends StatelessWidget {
   const StartTicketPicker({
@@ -19,6 +19,8 @@ class StartTicketPicker extends StatelessWidget {
     required this.showsChoices,
     required this.selected,
     required this.missingAdTickets,
+    required this.missingTrials,
+    required this.trialMinutes,
     required this.onSelected,
     this.isDarkMode = false,
     super.key,
@@ -26,12 +28,18 @@ class StartTicketPicker extends StatelessWidget {
 
   final List<TicketType> usable;
 
-  /// 고를 것이 둘 이상이거나, 이 창에서 이미 목록을 보여 줬는지
+  /// 목록으로 보여 줄지. 이 창에서 한 번 보여 줬으면 계속 보여 준다
   final bool showsChoices;
   final TicketType? selected;
 
   /// 광고 티켓이 없는 참가자 수. 0보다 크면 광고 줄을 끄고 이유를 적는다
   final int missingAdTickets;
+
+  /// 맛보기 티켓이 없는 참가자 수. 0보다 크면 맛보기 줄을 끄고 이유를 적는다
+  final int missingTrials;
+
+  /// 맛보기로 시작하면 하게 될 게임 시간(분)
+  final int trialMinutes;
   final ValueChanged<TicketType> onSelected;
   final bool isDarkMode;
 
@@ -43,7 +51,7 @@ class StartTicketPicker extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.only(top: AppSpacing.vertical16),
         child: Text(
-          l10n.ticketTrialStart,
+          l10n.ticketTrialStart(trialMinutes),
           textAlign: TextAlign.center,
           style: AppTextStyles.paragraph_14.copyWith(color: _subColor),
         ),
@@ -55,7 +63,8 @@ class StartTicketPicker extends StatelessWidget {
         children: [
           for (final type in TicketType.values)
             if (usable.contains(type) ||
-                (type == TicketType.ad && missingAdTickets > 0))
+                (type == TicketType.ad && missingAdTickets > 0) ||
+                (type == TicketType.trial && missingTrials > 0))
               _buildRow(l10n, type),
         ],
       ),
@@ -78,7 +87,12 @@ class StartTicketPicker extends StatelessWidget {
         l10n.ticketTypePremium,
         l10n.ticketTypePremiumHint,
       ),
-      TicketType.trial => (l10n.ticketTypeTrial, l10n.ticketTypeTrialHint),
+      TicketType.trial => (
+        l10n.ticketTypeTrial,
+        enabled
+            ? l10n.ticketTypeTrialHint(trialMinutes)
+            : l10n.ticketTrialBlocked(missingTrials),
+      ),
     };
     return MergeSemantics(
       child: Semantics(

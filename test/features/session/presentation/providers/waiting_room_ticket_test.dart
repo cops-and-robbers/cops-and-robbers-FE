@@ -27,13 +27,18 @@ class _FakeRemote implements SessionRemoteDataSource {
   dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
 }
 
-LobbyParticipantInfo _player(int id, {bool? ready = true, String? team}) =>
-    LobbyParticipantInfo(
-      participantId: id,
-      nickname: 'p$id',
-      team: team ?? (id == 1 ? GameTeam.police : GameTeam.robber),
-      ticketReady: ready,
-    );
+LobbyParticipantInfo _player(
+  int id, {
+  bool? ready = true,
+  bool? trial,
+  String? team,
+}) => LobbyParticipantInfo(
+  participantId: id,
+  nickname: 'p$id',
+  team: team ?? (id == 1 ? GameTeam.police : GameTeam.robber),
+  ticketReady: ready,
+  trialReady: trial,
+);
 
 LobbyInfoResponse _lobby(
   List<LobbyParticipantInfo> players, {
@@ -127,6 +132,46 @@ void main() {
       );
       expect(state().missingTicketCount, 1);
     }
+  });
+
+  // 맛보기를 모르는 서버의 방에서 맛보기를 권하면 시작이 거절된다
+  test('trial_counts_as_missing_when_server_does_not_report_it', () {
+    enterRoom([_player(1, trial: true), _player(2)]);
+
+    expect(state().missingTrialCount, 1);
+  });
+
+  test('trial_state_follows_events_when_they_carry_only_the_trial', () {
+    enterRoom([_player(1, trial: true), _player(2, ready: false, trial: true)]);
+
+    room().handleLobbyEvent(
+      _event(LobbyEventType.ticketUpdated, {
+        'participantId': 2,
+        'trialReady': false,
+      }),
+    );
+    expect(state().missingTrialCount, 1);
+    expect(state().missingTicketCount, 1, reason: '광고 티켓 값은 그대로');
+
+    room().handleLobbyEvent(
+      _event(LobbyEventType.teamUpdate, {
+        'participant': {'participantId': 1, 'nickname': 'p1', 'team': 'ROBBER'},
+      }),
+    );
+    expect(state().missingTrialCount, 1, reason: '팀을 바꿔도 맛보기는 남는다');
+  });
+
+  test('trial_state_is_read_again_when_tickets_refresh', () async {
+    enterRoom([_player(1, trial: true), _player(2, trial: true)]);
+
+    final refreshing = room().refreshTickets(7);
+    await pumpEventQueue();
+    remote.requests.single.complete(
+      _lobby([_player(1, trial: true), _player(2, trial: false)]),
+    );
+    await refreshing;
+
+    expect(state().missingTrialCount, 1);
   });
 
   test('new_player_counts_as_missing_when_entering_without_a_ticket', () {

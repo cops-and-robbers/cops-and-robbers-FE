@@ -19,14 +19,12 @@ abstract class AccountTokenResponseModel with _$AccountTokenResponseModel {
 ///
 /// [count]는 프리미엄 티켓이고, 쓴 티켓이 환불되면 음수일 수 있다.
 /// [adCount]는 광고 티켓, [adMax]는 모아 둘 수 있는 광고 티켓 수다.
-/// [trialCount]는 처음 한 번 받는 맛보기 티켓이다. 모르는 서버면 0이다 (#818)
 @freezed
 abstract class TicketCountResponseModel with _$TicketCountResponseModel {
   const factory TicketCountResponseModel({
     required int count,
     @Default(0) int adCount,
     @Default(5) int adMax,
-    @Default(0) int trialCount,
   }) = _TicketCountResponseModel;
 
   factory TicketCountResponseModel.fromJson(Map<String, dynamic> json) =>

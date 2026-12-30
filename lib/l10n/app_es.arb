@@ -1125,6 +1125,8 @@
   "ticketTypePremium": "Ticket premium",
   "ticketTypePremiumHint": "Con 1 ticket tuyo juegan todos",
   "ticketTypeTrial": "Ticket de prueba",
-  "ticketTypeTrialHint": "Con 1 ticket tuyo juegan todos una partida de 5 minutos",
-  "ticketTrialStart": "Tu ticket de prueba inicia una partida de 5 minutos"
+  "ticketTypeTrialHint": "1 por jugador para {minutes} minutos",
+  "ticketTrialStart": "Cada jugador usa 1 ticket de prueba para jugar {minutes} minutos",
+  "ticketTrialBlocked": "{count, plural, one{1 jugador no tiene ticket de prueba} other{{count} jugadores no tienen ticket de prueba}}",
+  "ticketTrialReady": "Pueden jugar {minutes} minutos con tickets de prueba"
 }

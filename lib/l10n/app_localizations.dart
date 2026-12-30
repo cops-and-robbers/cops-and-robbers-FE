@@ -6879,14 +6879,26 @@ abstract class AppLocalizations {
   /// 게임 시작 확인창 — 맛보기 티켓 설명
   ///
   /// In ko, this message translates to:
-  /// **'내 티켓 1장으로 모두 함께 5분 동안 게임해요'**
-  String get ticketTypeTrialHint;
+  /// **'참가자마다 1장씩 쓰고 {minutes}분 동안 게임해요'**
+  String ticketTypeTrialHint(int minutes);
 
   /// 게임 시작 확인창 — 쓸 티켓이 맛보기뿐일 때 안내
   ///
   /// In ko, this message translates to:
-  /// **'맛보기 티켓으로 5분 게임을 시작해요'**
-  String get ticketTrialStart;
+  /// **'모두 맛보기 티켓 1장씩 쓰고 {minutes}분 게임해요'**
+  String ticketTrialStart(int minutes);
+
+  /// 게임 시작 확인창 — 맛보기 티켓을 못 쓰는 이유
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}명이 맛보기 티켓이 없어요'**
+  String ticketTrialBlocked(int count);
+
+  /// 대기방 — 모두 맛보기 티켓이 있을 때 참가자 모두에게 보이는 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'모두 맛보기 티켓이 있어 {minutes}분 게임을 할 수 있어요'**
+  String ticketTrialReady(int minutes);
 }
 
 class _AppLocalizationsDelegate

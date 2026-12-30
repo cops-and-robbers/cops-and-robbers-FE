@@ -3911,12 +3911,40 @@
   "@ticketTypeTrial": {
     "description": "게임 시작 확인창 — 맛보기 티켓 이름"
   },
-  "ticketTypeTrialHint": "내 티켓 1장으로 모두 함께 5분 동안 게임해요",
+  "ticketTypeTrialHint": "참가자마다 1장씩 쓰고 {minutes}분 동안 게임해요",
   "@ticketTypeTrialHint": {
-    "description": "게임 시작 확인창 — 맛보기 티켓 설명"
+    "description": "게임 시작 확인창 — 맛보기 티켓 설명",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
-  "ticketTrialStart": "맛보기 티켓으로 5분 게임을 시작해요",
+  "ticketTrialStart": "모두 맛보기 티켓 1장씩 쓰고 {minutes}분 게임해요",
   "@ticketTrialStart": {
-    "description": "게임 시작 확인창 — 쓸 티켓이 맛보기뿐일 때 안내"
+    "description": "게임 시작 확인창 — 쓸 티켓이 맛보기뿐일 때 안내",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketTrialBlocked": "{count}명이 맛보기 티켓이 없어요",
+  "@ticketTrialBlocked": {
+    "description": "게임 시작 확인창 — 맛보기 티켓을 못 쓰는 이유",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketTrialReady": "모두 맛보기 티켓이 있어 {minutes}분 게임을 할 수 있어요",
+  "@ticketTrialReady": {
+    "description": "대기방 — 모두 맛보기 티켓이 있을 때 참가자 모두에게 보이는 안내",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }

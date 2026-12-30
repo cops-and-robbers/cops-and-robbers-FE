@@ -3695,8 +3695,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ticketTypeTrial => '맛보기 티켓';
 
   @override
-  String get ticketTypeTrialHint => '내 티켓 1장으로 모두 함께 5분 동안 게임해요';
+  String ticketTypeTrialHint(int minutes) {
+    return '참가자마다 1장씩 쓰고 $minutes분 동안 게임해요';
+  }
 
   @override
-  String get ticketTrialStart => '맛보기 티켓으로 5분 게임을 시작해요';
+  String ticketTrialStart(int minutes) {
+    return '모두 맛보기 티켓 1장씩 쓰고 $minutes분 게임해요';
+  }
+
+  @override
+  String ticketTrialBlocked(int count) {
+    return '$count명이 맛보기 티켓이 없어요';
+  }
+
+  @override
+  String ticketTrialReady(int minutes) {
+    return '모두 맛보기 티켓이 있어 $minutes분 게임을 할 수 있어요';
+  }
 }

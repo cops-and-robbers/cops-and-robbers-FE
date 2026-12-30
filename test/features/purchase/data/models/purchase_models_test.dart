@@ -16,17 +16,4 @@ void main() {
     expect(tickets.adCount, 0);
     expect(tickets.adMax, 5);
   });
-
-  test('trial_count_is_read_when_server_gives_a_first_time_ticket', () {
-    final tickets = TicketCountResponseModel.fromJson({
-      'count': 0,
-      'trialCount': 1,
-    });
-
-    expect(tickets.trialCount, 1);
-  });
-
-  test('trial_count_is_zero_when_server_does_not_know_trial_tickets', () {
-    expect(TicketCountResponseModel.fromJson({'count': 7}).trialCount, 0);
-  });
 }

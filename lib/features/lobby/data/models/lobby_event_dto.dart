@@ -59,7 +59,7 @@ abstract class LobbyEventType {
   /// 강제 퇴장
   static const String kicked = 'KICKED';
 
-  /// 티켓 준비 상태 변경 (data: participantId, ticketReady)
+  /// 티켓 준비 상태 변경 (data: participantId, ticketReady, trialReady)
   static const String ticketUpdated = 'TICKET_UPDATED';
 }
 
@@ -103,6 +103,9 @@ abstract class LobbyParticipantInfo with _$LobbyParticipantInfo {
 
     /// 다음 판에 쓸 티켓이 있는지. 서버가 안 보내면 null이고 준비된 것으로 본다
     bool? ticketReady,
+
+    /// 맛보기 티켓이 있는지. 서버가 안 보내면 null이고 없는 것으로 본다 (#818)
+    bool? trialReady,
   }) = _LobbyParticipantInfo;
 
   factory LobbyParticipantInfo.fromJson(Map<String, dynamic> json) =>

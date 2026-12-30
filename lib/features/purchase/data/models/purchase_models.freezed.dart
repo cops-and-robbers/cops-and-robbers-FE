@@ -286,7 +286,7 @@ as String,
 /// @nodoc
 mixin _$TicketCountResponseModel {
 
- int get count; int get adCount; int get adMax; int get trialCount;
+ int get count; int get adCount; int get adMax;
 /// Create a copy of TicketCountResponseModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -300,20 +300,20 @@ $TicketCountResponseModelCopyWith<TicketCountResponseModel> get copyWith => _$Ti
 @override
 bool operator ==(Object other) {
   final _this = this as TicketCountResponseModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TicketCountResponseModel&&(identical(other.count, _this.count) || other.count == _this.count)&&(identical(other.adCount, _this.adCount) || other.adCount == _this.adCount)&&(identical(other.adMax, _this.adMax) || other.adMax == _this.adMax)&&(identical(other.trialCount, _this.trialCount) || other.trialCount == _this.trialCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TicketCountResponseModel&&(identical(other.count, _this.count) || other.count == _this.count)&&(identical(other.adCount, _this.adCount) || other.adCount == _this.adCount)&&(identical(other.adMax, _this.adMax) || other.adMax == _this.adMax));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as TicketCountResponseModel;
-  return Object.hash(runtimeType,_this.count,_this.adCount,_this.adMax,_this.trialCount);
+  return Object.hash(runtimeType,_this.count,_this.adCount,_this.adMax);
 }
 
 @override
 String toString() {
   final _this = this as TicketCountResponseModel;
-  return 'TicketCountResponseModel(count: ${_this.count}, adCount: ${_this.adCount}, adMax: ${_this.adMax}, trialCount: ${_this.trialCount})';
+  return 'TicketCountResponseModel(count: ${_this.count}, adCount: ${_this.adCount}, adMax: ${_this.adMax})';
 }
 
 
@@ -324,7 +324,7 @@ abstract mixin class $TicketCountResponseModelCopyWith<$Res>  {
   factory $TicketCountResponseModelCopyWith(TicketCountResponseModel value, $Res Function(TicketCountResponseModel) _then) = _$TicketCountResponseModelCopyWithImpl;
 @useResult
 $Res call({
- int count, int adCount, int adMax, int trialCount
+ int count, int adCount, int adMax
 });
 
 
@@ -341,12 +341,11 @@ class _$TicketCountResponseModelCopyWithImpl<$Res>
 
 /// Create a copy of TicketCountResponseModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? count = null,Object? adCount = null,Object? adMax = null,Object? trialCount = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? count = null,Object? adCount = null,Object? adMax = null,}) {
   return _then(TicketCountResponseModel(
 count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,adCount: null == adCount ? _self.adCount : adCount // ignore: cast_nullable_to_non_nullable
 as int,adMax: null == adMax ? _self.adMax : adMax // ignore: cast_nullable_to_non_nullable
-as int,trialCount: null == trialCount ? _self.trialCount : trialCount // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -432,10 +431,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int count,  int adCount,  int adMax,  int trialCount)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int count,  int adCount,  int adMax)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TicketCountResponseModel() when $default != null:
-return $default(_that.count,_that.adCount,_that.adMax,_that.trialCount);case _:
+return $default(_that.count,_that.adCount,_that.adMax);case _:
   return orElse();
 
 }
@@ -453,10 +452,10 @@ return $default(_that.count,_that.adCount,_that.adMax,_that.trialCount);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int count,  int adCount,  int adMax,  int trialCount)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int count,  int adCount,  int adMax)  $default,) {final _that = this;
 switch (_that) {
 case _TicketCountResponseModel():
-return $default(_that.count,_that.adCount,_that.adMax,_that.trialCount);case _:
+return $default(_that.count,_that.adCount,_that.adMax);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -473,10 +472,10 @@ return $default(_that.count,_that.adCount,_that.adMax,_that.trialCount);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int count,  int adCount,  int adMax,  int trialCount)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int count,  int adCount,  int adMax)?  $default,) {final _that = this;
 switch (_that) {
 case _TicketCountResponseModel() when $default != null:
-return $default(_that.count,_that.adCount,_that.adMax,_that.trialCount);case _:
+return $default(_that.count,_that.adCount,_that.adMax);case _:
   return null;
 
 }
@@ -488,13 +487,12 @@ return $default(_that.count,_that.adCount,_that.adMax,_that.trialCount);case _:
 @JsonSerializable()
 
 class _TicketCountResponseModel implements TicketCountResponseModel {
-  const _TicketCountResponseModel({required this.count, this.adCount = 0, this.adMax = 5, this.trialCount = 0});
+  const _TicketCountResponseModel({required this.count, this.adCount = 0, this.adMax = 5});
   factory _TicketCountResponseModel.fromJson(Map<String, dynamic> json) => _$TicketCountResponseModelFromJson(json);
 
 @override final  int count;
 @override@JsonKey() final  int adCount;
 @override@JsonKey() final  int adMax;
-@override@JsonKey() final  int trialCount;
 
 /// Create a copy of TicketCountResponseModel
 /// with the given fields replaced by the non-null parameter values.
@@ -509,18 +507,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TicketCountResponseModel&&(identical(other.count, count) || other.count == count)&&(identical(other.adCount, adCount) || other.adCount == adCount)&&(identical(other.adMax, adMax) || other.adMax == adMax)&&(identical(other.trialCount, trialCount) || other.trialCount == trialCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TicketCountResponseModel&&(identical(other.count, count) || other.count == count)&&(identical(other.adCount, adCount) || other.adCount == adCount)&&(identical(other.adMax, adMax) || other.adMax == adMax));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,count,adCount,adMax,trialCount);
+    return Object.hash(runtimeType,count,adCount,adMax);
 }
 
 @override
 String toString() {
-    return 'TicketCountResponseModel(count: $count, adCount: $adCount, adMax: $adMax, trialCount: $trialCount)';
+    return 'TicketCountResponseModel(count: $count, adCount: $adCount, adMax: $adMax)';
 }
 
 
@@ -531,7 +529,7 @@ abstract mixin class _$TicketCountResponseModelCopyWith<$Res> implements $Ticket
   factory _$TicketCountResponseModelCopyWith(_TicketCountResponseModel value, $Res Function(_TicketCountResponseModel) _then) = __$TicketCountResponseModelCopyWithImpl;
 @override @useResult
 $Res call({
- int count, int adCount, int adMax, int trialCount
+ int count, int adCount, int adMax
 });
 
 
@@ -548,12 +546,11 @@ class __$TicketCountResponseModelCopyWithImpl<$Res>
 
 /// Create a copy of TicketCountResponseModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? count = null,Object? adCount = null,Object? adMax = null,Object? trialCount = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? count = null,Object? adCount = null,Object? adMax = null,}) {
   return _then(_TicketCountResponseModel(
 count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,adCount: null == adCount ? _self.adCount : adCount // ignore: cast_nullable_to_non_nullable
 as int,adMax: null == adMax ? _self.adMax : adMax // ignore: cast_nullable_to_non_nullable
-as int,trialCount: null == trialCount ? _self.trialCount : trialCount // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

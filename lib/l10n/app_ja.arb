@@ -1327,12 +1327,40 @@
   "@ticketTypeTrial": {
     "description": "게임 시작 확인창 — 맛보기 티켓 이름"
   },
-  "ticketTypeTrialHint": "1枚で全員が5分間プレイできます",
+  "ticketTypeTrialHint": "1人1枚で{minutes}分間プレイします",
   "@ticketTypeTrialHint": {
-    "description": "게임 시작 확인창 — 맛보기 티켓 설명"
+    "description": "게임 시작 확인창 — 맛보기 티켓 설명",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
-  "ticketTrialStart": "お試しチケットで5分間のゲームを始めます",
+  "ticketTrialStart": "全員がお試しチケットを1枚ずつ使い、{minutes}分間のゲームを始めます",
   "@ticketTrialStart": {
-    "description": "게임 시작 확인창 — 쓸 티켓이 맛보기뿐일 때 안내"
+    "description": "게임 시작 확인창 — 쓸 티켓이 맛보기뿐일 때 안내",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketTrialBlocked": "{count}人がお試しチケットを持っていません",
+  "@ticketTrialBlocked": {
+    "description": "게임 시작 확인창 — 맛보기 티켓을 못 쓰는 이유",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketTrialReady": "お試しチケットで全員{minutes}分間プレイできます",
+  "@ticketTrialReady": {
+    "description": "대기방 — 모두 맛보기 티켓이 있을 때 참가자 모두에게 보이는 안내",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }

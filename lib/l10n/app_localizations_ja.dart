@@ -3689,8 +3689,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ticketTypeTrial => 'お試しチケット';
 
   @override
-  String get ticketTypeTrialHint => '1枚で全員が5分間プレイできます';
+  String ticketTypeTrialHint(int minutes) {
+    return '1人1枚で$minutes分間プレイします';
+  }
 
   @override
-  String get ticketTrialStart => 'お試しチケットで5分間のゲームを始めます';
+  String ticketTrialStart(int minutes) {
+    return '全員がお試しチケットを1枚ずつ使い、$minutes分間のゲームを始めます';
+  }
+
+  @override
+  String ticketTrialBlocked(int count) {
+    return '$count人がお試しチケットを持っていません';
+  }
+
+  @override
+  String ticketTrialReady(int minutes) {
+    return 'お試しチケットで全員$minutes分間プレイできます';
+  }
 }
