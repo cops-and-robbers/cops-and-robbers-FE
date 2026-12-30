@@ -278,4 +278,38 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     expect(mapbox.single.zoom, 15);
   });
+
+  // 구역 밖으로 지도를 끌면 가장자리로 돌아오고, 안에서는 끈 자리에 그대로 있다.
+  // Mapbox에 범위를 넘기면 화면 전체를 가둬 구역이 한눈에 안 보이므로 넘기지 않는다
+  testWidgets('map_returns_to_zone_edge_when_dragged_outside', (tester) async {
+    final mapbox = useFakeMapbox();
+    await tester.pumpWidget(
+      Localizations(
+        locale: const Locale('ko'),
+        delegates: const [DefaultWidgetsLocalizations.delegate],
+        child: AppMap(
+          initialCameraPosition: const CameraPosition(target: school, zoom: 16),
+          cameraTargetBounds: CameraTargetBounds(
+            LatLngBounds(
+              southwest: const LatLng(37.547, 127.070),
+              northeast: const LatLng(37.553, 127.077),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 200));
+    final map = mapbox.single;
+    expect(map.bounds!.bounds, isNull);
+
+    const inside = LatLng(37.552, 127.076);
+    map.userMovesTo(inside);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(map.center, inside);
+
+    map.userMovesTo(const LatLng(37.560, 127.075));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(map.center.latitude, closeTo(37.553, 1e-9));
+    expect(map.center.longitude, closeTo(127.075, 1e-9));
+  });
 }

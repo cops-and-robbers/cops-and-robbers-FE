@@ -157,9 +157,11 @@ class _AppMapState extends State<AppMap> {
     super.didUpdateWidget(old);
     if (_map == null) return;
     _applyStyle();
-    if (old.minMaxZoomPreference != widget.minMaxZoomPreference ||
-        old.cameraTargetBounds != widget.cameraTargetBounds) {
-      _run('카메라 범위', _applyBounds);
+    if (old.minMaxZoomPreference != widget.minMaxZoomPreference) {
+      _run('줌 범위', _applyZoomRange);
+    }
+    if (old.cameraTargetBounds != widget.cameraTargetBounds) {
+      _run('이동 범위', _returnToBounds);
     }
     if (old.scrollGesturesEnabled != widget.scrollGesturesEnabled ||
         old.zoomGesturesEnabled != widget.zoomGesturesEnabled ||
@@ -242,30 +244,41 @@ class _AppMapState extends State<AppMap> {
       );
     });
     _run('제스처 설정', _applyGestures);
-    _run('카메라 범위', _applyBounds);
+    _run('줌 범위', _applyZoomRange);
     // 만드는 사이 다크·위성으로 바뀌었으면 맞춘다
     _applyStyle();
     widget.onMapCreated?.call(AppMapController._(map));
     if (_styleLoaded) _setUpOverlays();
   }
 
-  Future<void> _applyBounds() async {
+  /// 줌 범위만 Mapbox에 맡긴다. 이동 범위까지 넘기면 지도 중심이 아니라 화면 세로 전체를 가둬서,
+  /// 구역이 한눈에 안 들어오고 위아래로 끌리지도 않는다 — 이동 범위는 [_returnToBounds]가 지킨다
+  Future<void> _applyZoomRange() async {
     final zoom = widget.minMaxZoomPreference;
-    final bounds = widget.cameraTargetBounds.bounds;
     await _map?.setBounds(
       CameraBoundsOptions(
         minZoom: (zoom.minZoom ?? _zoomOffset) - _zoomOffset,
         maxZoom: (zoom.maxZoom ?? 22) - _zoomOffset,
-        bounds: bounds == null
-            // null은 "그대로 둔다"는 뜻이라, 풀 때는 온 세계를 명시한다. iOS 플러그인은 infiniteBounds를
-            // 버리는데, 경도를 ±180으로 채우면 폭 0인 범위가 되어 카메라가 날짜변경선으로 끌려간다
-            ? CoordinateBounds(
-                southwest: _point(const LatLng(-85, -179.9)),
-                northeast: _point(const LatLng(85, 179.9)),
-                infiniteBounds: true,
-              )
-            : _coordinateBounds(bounds),
       ),
+    );
+  }
+
+  /// 지도 중심이 허용 범위를 벗어났으면 가장 가까운 가장자리로 되돌린다
+  Future<void> _returnToBounds() async {
+    final bounds = widget.cameraTargetBounds.bounds;
+    final at = _camera.target;
+    if (bounds == null || bounds.contains(at)) return;
+    final LatLngBounds(southwest: sw, northeast: ne) = bounds;
+    await _map?.easeTo(
+      CameraOptions(
+        center: _point(
+          LatLng(
+            at.latitude.clamp(sw.latitude, ne.latitude),
+            at.longitude.clamp(sw.longitude, ne.longitude),
+          ),
+        ),
+      ),
+      MapAnimationOptions(duration: 200),
     );
   }
 
@@ -512,7 +525,9 @@ class _AppMapState extends State<AppMap> {
     _idleTimer?.cancel();
     _idleTimer = Timer(_idleDelay, () {
       _moving = false;
-      if (mounted) widget.onCameraIdle?.call();
+      if (!mounted) return;
+      widget.onCameraIdle?.call();
+      _run('이동 범위', _returnToBounds);
     });
   }
 
