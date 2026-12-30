@@ -1,0 +1,19 @@
+{
+  "hero": { "line1": "Policías y Ladrones,", "line2": "una persecución\ncon dos miradas", "sub": "Juego de ubicación en tiempo real\n¡Empieza a correr ya!" },
+  "modes": { "pill": "Modos de juego", "title": "Cada persecución es distinta\n**Elige entre tres modos**" },
+  "rules": { "pill": "Tus reglas", "title": "**Pon tus propias reglas**\ny empieza la persecución" },
+  "lobby": { "pill": "Sala de espera", "title": "Cuando estén todos,\n**empieza la persecución**" },
+  "radio": { "pill": "Radio", "title": "**Hablen por radio**\ny atrapen a los ladrones" },
+  "chat": { "pill": "Chat en vivo", "title": "**Chat en tiempo real**\npara seguir lo que pasa" },
+  "teamchat": { "pill": "Chat del equipo", "title": "El mismo juego,\n**otra perspectiva**" },
+  "location": { "pill": "Ubicación", "title": "Cada cierto tiempo\n**se revela dónde están**\n**los ladrones**" },
+  "qr": { "pill": "Atrapar con QR", "title": "Rápido con QR\n**Atrapa al ladrón**" },
+  "app": {
+    "police": ["OsoMimoso", "MapacheGordito", "Rastreador", "DeRonda", "ConejoPatrulla"],
+    "robbers": ["RatónFugitivo", "JefeDelCallejón", "ReyDelEscape"],
+    "chat": [{"from": "police:1", "text": "¿Están todos listos?"}, {"from": "robber:1", "text": "¡Qué emoción!"}, {"from": "police:0", "text": "Primero reviso la entrada"}, {"from": "robber:2", "text": "¡Atrápenme si pueden!"}, {"from": "police:2", "text": "¡Corran con cuidado!"}],
+    "draft": "¡Queda poco tiempo!",
+    "teamchat": [{"from": "robber:1", "text": "Dos policías van a la entrada"}, {"from": "robber:0", "text": "Me escondí tras la biblioteca"}, {"from": "robber:2", "text": "Ya casi nos revelan, vámonos"}, {"from": "robber:1", "text": "¡La puerta trasera está libre!"}],
+    "teamDraft": "¡A correr!"
+  }
+}

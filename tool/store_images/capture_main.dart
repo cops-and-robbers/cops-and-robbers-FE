@@ -194,7 +194,8 @@ Future<(Widget, Future<void> Function())> _sceneFor(String scene) async {
       );
 
     case 'modes':
-      return (const SessionCreationFlowPage(), () => _wait(3));
+      // 카드의 출동 카운팅이 제목을 가리므로 연출이 끝난 뒤 찍는다
+      return (const SessionCreationFlowPage(), () => _wait(7));
 
     case 'radio':
       return (

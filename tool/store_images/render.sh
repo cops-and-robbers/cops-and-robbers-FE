@@ -18,6 +18,13 @@ const task = await createTaskSpace("store images");
 const page = task.page("p1");
 await page.goto(url(DIR + "/template.html"));
 await page.waitForFunction(() => typeof window.draw === "function");
+// 화면이 그대로면 새 프레임이 안 나와 captureScreenshot 이 응답 없이 멈춘다. 안 보이는 1px 애니메이션으로 계속 그리게 한다
+await page.evaluate(() => {
+  const dot = document.createElement("div");
+  dot.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;background:#fff;pointer-events:none;z-index:9999";
+  document.documentElement.append(dot);
+  dot.animate([{ opacity: 0.001 }, { opacity: 0.002 }], { duration: 100, iterations: Infinity });
+});
 for (const lang of LANGS) {
   const captions = JSON.parse(fs.readFileSync(`${DIR}/captions/${lang}.json`, "utf8"));
   await page.evaluate((l) => { document.documentElement.lang = l; }, lang);
