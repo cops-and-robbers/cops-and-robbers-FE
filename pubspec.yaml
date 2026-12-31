@@ -5,7 +5,7 @@
 name: cops_and_robbers
 description: "Cops and Robbers - A location-based multiplayer game"
 publish_to: "none"
-version: 4.3.28+456
+version: 4.3.29+457
 # --------------------------------------------
 # Dart SDK 버전 제약
 # --------------------------------------------
