@@ -1,11 +1,34 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-27T08:44:54Z",
-    "currentVersion": "4.3.24",
+    "lastUpdated": "2026-12-31T05:02:51Z",
+    "currentVersion": "4.3.28",
     "projectType": "flutter",
-    "totalReleases": 174
+    "totalReleases": 175
   },
   "releases": [
+    {
+      "version": "4.3.28",
+      "project_type": "flutter",
+      "date": "2026-12-31",
+      "pr_number": 834,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **새 기능**\n  * 모든 지도를 위성 사진으로 볼 수 있습니다\n\n* **개선**\n  * 지도를 새로 바꿨습니다\n  * 도둑의 어두운 지도에도 산책로와 장소 이름이 나옵니다",
+      "parsed_changes": {
+        "새_기능": {
+          "title": "새 기능",
+          "items": [
+            "모든 지도를 위성 사진으로 볼 수 있습니다"
+          ]
+        },
+        "개선": {
+          "title": "개선",
+          "items": [
+            "지도를 새로 바꿨습니다",
+            "도둑의 어두운 지도에도 산책로와 장소 이름이 나옵니다"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "4.3.24",
       "project_type": "flutter",
