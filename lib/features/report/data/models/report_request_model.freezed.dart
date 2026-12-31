@@ -572,6 +572,282 @@ as String?,
 
 
 /// @nodoc
+mixin _$CommunityCommentReportRequestModel {
+
+ int get commentId; String get reportType; String? get etcReason;
+/// Create a copy of CommunityCommentReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommunityCommentReportRequestModelCopyWith<CommunityCommentReportRequestModel> get copyWith => _$CommunityCommentReportRequestModelCopyWithImpl<CommunityCommentReportRequestModel>(this as CommunityCommentReportRequestModel, _$identity);
+
+  /// Serializes this CommunityCommentReportRequestModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CommunityCommentReportRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityCommentReportRequestModel&&(identical(other.commentId, _this.commentId) || other.commentId == _this.commentId)&&(identical(other.reportType, _this.reportType) || other.reportType == _this.reportType)&&(identical(other.etcReason, _this.etcReason) || other.etcReason == _this.etcReason));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CommunityCommentReportRequestModel;
+  return Object.hash(runtimeType,_this.commentId,_this.reportType,_this.etcReason);
+}
+
+@override
+String toString() {
+  final _this = this as CommunityCommentReportRequestModel;
+  return 'CommunityCommentReportRequestModel(commentId: ${_this.commentId}, reportType: ${_this.reportType}, etcReason: ${_this.etcReason})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CommunityCommentReportRequestModelCopyWith<$Res>  {
+  factory $CommunityCommentReportRequestModelCopyWith(CommunityCommentReportRequestModel value, $Res Function(CommunityCommentReportRequestModel) _then) = _$CommunityCommentReportRequestModelCopyWithImpl;
+@useResult
+$Res call({
+ int commentId, String reportType, String? etcReason
+});
+
+
+
+
+}
+/// @nodoc
+class _$CommunityCommentReportRequestModelCopyWithImpl<$Res>
+    implements $CommunityCommentReportRequestModelCopyWith<$Res> {
+  _$CommunityCommentReportRequestModelCopyWithImpl(this._self, this._then);
+
+  final CommunityCommentReportRequestModel _self;
+  final $Res Function(CommunityCommentReportRequestModel) _then;
+
+/// Create a copy of CommunityCommentReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? commentId = null,Object? reportType = null,Object? etcReason = freezed,}) {
+  return _then(CommunityCommentReportRequestModel(
+commentId: null == commentId ? _self.commentId : commentId // ignore: cast_nullable_to_non_nullable
+as int,reportType: null == reportType ? _self.reportType : reportType // ignore: cast_nullable_to_non_nullable
+as String,etcReason: freezed == etcReason ? _self.etcReason : etcReason // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CommunityCommentReportRequestModel].
+extension CommunityCommentReportRequestModelPatterns on CommunityCommentReportRequestModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CommunityCommentReportRequestModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CommunityCommentReportRequestModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CommunityCommentReportRequestModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCommentReportRequestModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CommunityCommentReportRequestModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CommunityCommentReportRequestModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int commentId,  String reportType,  String? etcReason)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CommunityCommentReportRequestModel() when $default != null:
+return $default(_that.commentId,_that.reportType,_that.etcReason);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int commentId,  String reportType,  String? etcReason)  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCommentReportRequestModel():
+return $default(_that.commentId,_that.reportType,_that.etcReason);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int commentId,  String reportType,  String? etcReason)?  $default,) {final _that = this;
+switch (_that) {
+case _CommunityCommentReportRequestModel() when $default != null:
+return $default(_that.commentId,_that.reportType,_that.etcReason);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CommunityCommentReportRequestModel implements CommunityCommentReportRequestModel {
+  const _CommunityCommentReportRequestModel({required this.commentId, required this.reportType, this.etcReason});
+  factory _CommunityCommentReportRequestModel.fromJson(Map<String, dynamic> json) => _$CommunityCommentReportRequestModelFromJson(json);
+
+@override final  int commentId;
+@override final  String reportType;
+@override final  String? etcReason;
+
+/// Create a copy of CommunityCommentReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommunityCommentReportRequestModelCopyWith<_CommunityCommentReportRequestModel> get copyWith => __$CommunityCommentReportRequestModelCopyWithImpl<_CommunityCommentReportRequestModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommunityCommentReportRequestModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityCommentReportRequestModel&&(identical(other.commentId, commentId) || other.commentId == commentId)&&(identical(other.reportType, reportType) || other.reportType == reportType)&&(identical(other.etcReason, etcReason) || other.etcReason == etcReason));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,commentId,reportType,etcReason);
+}
+
+@override
+String toString() {
+    return 'CommunityCommentReportRequestModel(commentId: $commentId, reportType: $reportType, etcReason: $etcReason)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CommunityCommentReportRequestModelCopyWith<$Res> implements $CommunityCommentReportRequestModelCopyWith<$Res> {
+  factory _$CommunityCommentReportRequestModelCopyWith(_CommunityCommentReportRequestModel value, $Res Function(_CommunityCommentReportRequestModel) _then) = __$CommunityCommentReportRequestModelCopyWithImpl;
+@override @useResult
+$Res call({
+ int commentId, String reportType, String? etcReason
+});
+
+
+
+
+}
+/// @nodoc
+class __$CommunityCommentReportRequestModelCopyWithImpl<$Res>
+    implements _$CommunityCommentReportRequestModelCopyWith<$Res> {
+  __$CommunityCommentReportRequestModelCopyWithImpl(this._self, this._then);
+
+  final _CommunityCommentReportRequestModel _self;
+  final $Res Function(_CommunityCommentReportRequestModel) _then;
+
+/// Create a copy of CommunityCommentReportRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? commentId = null,Object? reportType = null,Object? etcReason = freezed,}) {
+  return _then(_CommunityCommentReportRequestModel(
+commentId: null == commentId ? _self.commentId : commentId // ignore: cast_nullable_to_non_nullable
+as int,reportType: null == reportType ? _self.reportType : reportType // ignore: cast_nullable_to_non_nullable
+as String,etcReason: freezed == etcReason ? _self.etcReason : etcReason // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$CommunityChatReportRequestModel {
 
  int get chatMessageId; String get reportType; String? get etcReason;

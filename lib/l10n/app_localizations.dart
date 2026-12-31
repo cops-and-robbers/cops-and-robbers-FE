@@ -5424,7 +5424,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorCodeDuplicateReport.
   ///
   /// In ko, this message translates to:
-  /// **'해당 게임에서 이미 신고한 사용자예요'**
+  /// **'이미 신고했어요'**
   String get errorCodeDuplicateReport;
 
   /// No description provided for @errorCodeReportNotFound.

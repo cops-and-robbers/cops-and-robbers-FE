@@ -584,11 +584,7 @@ class _CommunityDetailPageState extends ConsumerState<CommunityDetailPage> {
   }
 
   void _handleReportComment(CommunityCommentEntity comment) {
-    // ponytail: 댓글 신고 API가 아직 없다. 생기면 신고 화면으로 잇는다.
-    AppSnackbar.show(
-      context,
-      message: AppLocalizations.of(context).comingSoonMessage,
-    );
+    unawaited(reportCommunityComment(context, comment.id));
   }
 
   void _handleMenuAction(CommunityPostMenuAction action) {

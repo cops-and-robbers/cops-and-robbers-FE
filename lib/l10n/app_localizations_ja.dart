@@ -2882,7 +2882,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get errorCodeSelfReport => '自分自身は通報できません';
 
   @override
-  String get errorCodeDuplicateReport => 'このゲームですでにこのユーザーを通報しています';
+  String get errorCodeDuplicateReport => 'すでに通報しています';
 
   @override
   String get errorCodeReportNotFound => '該当する通報履歴が存在しません';

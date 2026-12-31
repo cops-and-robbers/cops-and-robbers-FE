@@ -36,6 +36,20 @@ abstract class ReportRepository {
     String? etcReason,
   });
 
+  /// 커뮤니티 댓글·답글 신고
+  ///
+  /// [commentId] 신고 대상 댓글 ID
+  /// [category] 신고 유형 (인게임·모집글과 같은 enum)
+  /// [etcReason] 기타 사유 (category가 other일 때 필수)
+  ///
+  /// Throws:
+  /// - [AppException]: API 에러 (중복 신고, 본인 신고 불가, 댓글 없음 등)
+  Future<void> reportCommunityComment({
+    required int commentId,
+    required ReportCategory category,
+    String? etcReason,
+  });
+
   /// 커뮤니티 채팅 메시지 신고
   ///
   /// [chatMessageId] 서버가 발급한 메시지 id — 앱이 만든 `messageKey`가 아니다.

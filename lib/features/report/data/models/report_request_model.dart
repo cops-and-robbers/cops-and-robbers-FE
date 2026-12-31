@@ -40,6 +40,23 @@ abstract class CommunityPostReportRequestModel
       _$CommunityPostReportRequestModelFromJson(json);
 }
 
+/// 커뮤니티 댓글 신고 요청 DTO
+///
+/// `POST /api/report/community-comment` 요청 본문. 답글도 [commentId]로 보낸다.
+@freezed
+abstract class CommunityCommentReportRequestModel
+    with _$CommunityCommentReportRequestModel {
+  const factory CommunityCommentReportRequestModel({
+    required int commentId,
+    required String reportType,
+    String? etcReason,
+  }) = _CommunityCommentReportRequestModel;
+
+  factory CommunityCommentReportRequestModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$CommunityCommentReportRequestModelFromJson(json);
+}
+
 /// 커뮤니티 채팅 메시지 신고 요청 DTO
 ///
 /// `POST /api/report/community-chat` 요청 본문.

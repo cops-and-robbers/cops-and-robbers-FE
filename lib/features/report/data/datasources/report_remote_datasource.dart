@@ -30,6 +30,14 @@ abstract class ReportRemoteDataSource {
     @Body() CommunityPostReportRequestModel request,
   );
 
+  /// 커뮤니티 댓글 신고
+  ///
+  /// 201 성공 시 응답 본문 없음. 자기 댓글 신고와 중복 신고는 서버가 막는다.
+  @POST(ApiEndpoints.reportCommunityComment)
+  Future<void> reportCommunityComment(
+    @Body() CommunityCommentReportRequestModel request,
+  );
+
   /// 커뮤니티 채팅 메시지 신고
   ///
   /// 201 성공 시 응답 본문 없음. 자기 메시지 신고와 중복 신고는 서버가 막고,

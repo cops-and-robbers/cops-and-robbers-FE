@@ -40,6 +40,22 @@ Map<String, dynamic> _$CommunityPostReportRequestModelToJson(
   'etcReason': instance.etcReason,
 };
 
+_CommunityCommentReportRequestModel
+_$CommunityCommentReportRequestModelFromJson(Map<String, dynamic> json) =>
+    _CommunityCommentReportRequestModel(
+      commentId: (json['commentId'] as num).toInt(),
+      reportType: json['reportType'] as String,
+      etcReason: json['etcReason'] as String?,
+    );
+
+Map<String, dynamic> _$CommunityCommentReportRequestModelToJson(
+  _CommunityCommentReportRequestModel instance,
+) => <String, dynamic>{
+  'commentId': instance.commentId,
+  'reportType': instance.reportType,
+  'etcReason': instance.etcReason,
+};
+
 _CommunityChatReportRequestModel _$CommunityChatReportRequestModelFromJson(
   Map<String, dynamic> json,
 ) => _CommunityChatReportRequestModel(

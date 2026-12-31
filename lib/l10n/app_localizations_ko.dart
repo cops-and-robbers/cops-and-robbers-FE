@@ -2884,7 +2884,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get errorCodeSelfReport => '본인을 신고할 수 없어요';
 
   @override
-  String get errorCodeDuplicateReport => '해당 게임에서 이미 신고한 사용자예요';
+  String get errorCodeDuplicateReport => '이미 신고했어요';
 
   @override
   String get errorCodeReportNotFound => '해당 신고 내역이 존재하지 않아요';
