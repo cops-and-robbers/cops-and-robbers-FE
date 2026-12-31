@@ -20,7 +20,8 @@ mixin _$LobbyInfoResponse {
  int get myParticipantId;/// 방장 participantId
  int get hostParticipantId;/// 전체 참가자 목록
  List<LobbyParticipantInfo> get participants;/// 초대 코드 (재접속 시 AppBar 표시용)
- String? get inviteCode;
+ String? get inviteCode;/// 시작할 때 필요한 티켓. 티켓을 모르는 서버면 none
+@JsonKey(fromJson: TicketPolicy.fromJson) TicketPolicy get ticketPolicy;
 /// Create a copy of LobbyInfoResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -34,20 +35,20 @@ $LobbyInfoResponseCopyWith<LobbyInfoResponse> get copyWith => _$LobbyInfoRespons
 @override
 bool operator ==(Object other) {
   final _this = this as LobbyInfoResponse;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LobbyInfoResponse&&(identical(other.myParticipantId, _this.myParticipantId) || other.myParticipantId == _this.myParticipantId)&&(identical(other.hostParticipantId, _this.hostParticipantId) || other.hostParticipantId == _this.hostParticipantId)&&const DeepCollectionEquality().equals(other.participants, _this.participants)&&(identical(other.inviteCode, _this.inviteCode) || other.inviteCode == _this.inviteCode));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LobbyInfoResponse&&(identical(other.myParticipantId, _this.myParticipantId) || other.myParticipantId == _this.myParticipantId)&&(identical(other.hostParticipantId, _this.hostParticipantId) || other.hostParticipantId == _this.hostParticipantId)&&const DeepCollectionEquality().equals(other.participants, _this.participants)&&(identical(other.inviteCode, _this.inviteCode) || other.inviteCode == _this.inviteCode)&&(identical(other.ticketPolicy, _this.ticketPolicy) || other.ticketPolicy == _this.ticketPolicy));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LobbyInfoResponse;
-  return Object.hash(runtimeType,_this.myParticipantId,_this.hostParticipantId,const DeepCollectionEquality().hash(_this.participants),_this.inviteCode);
+  return Object.hash(runtimeType,_this.myParticipantId,_this.hostParticipantId,const DeepCollectionEquality().hash(_this.participants),_this.inviteCode,_this.ticketPolicy);
 }
 
 @override
 String toString() {
   final _this = this as LobbyInfoResponse;
-  return 'LobbyInfoResponse(myParticipantId: ${_this.myParticipantId}, hostParticipantId: ${_this.hostParticipantId}, participants: ${_this.participants}, inviteCode: ${_this.inviteCode})';
+  return 'LobbyInfoResponse(myParticipantId: ${_this.myParticipantId}, hostParticipantId: ${_this.hostParticipantId}, participants: ${_this.participants}, inviteCode: ${_this.inviteCode}, ticketPolicy: ${_this.ticketPolicy})';
 }
 
 
@@ -58,7 +59,7 @@ abstract mixin class $LobbyInfoResponseCopyWith<$Res>  {
   factory $LobbyInfoResponseCopyWith(LobbyInfoResponse value, $Res Function(LobbyInfoResponse) _then) = _$LobbyInfoResponseCopyWithImpl;
 @useResult
 $Res call({
- int myParticipantId, int hostParticipantId, List<LobbyParticipantInfo> participants, String? inviteCode
+ int myParticipantId, int hostParticipantId, List<LobbyParticipantInfo> participants, String? inviteCode,@JsonKey(fromJson: TicketPolicy.fromJson) TicketPolicy ticketPolicy
 });
 
 
@@ -75,13 +76,14 @@ class _$LobbyInfoResponseCopyWithImpl<$Res>
 
 /// Create a copy of LobbyInfoResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? myParticipantId = null,Object? hostParticipantId = null,Object? participants = null,Object? inviteCode = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? myParticipantId = null,Object? hostParticipantId = null,Object? participants = null,Object? inviteCode = freezed,Object? ticketPolicy = null,}) {
   return _then(LobbyInfoResponse(
 myParticipantId: null == myParticipantId ? _self.myParticipantId : myParticipantId // ignore: cast_nullable_to_non_nullable
 as int,hostParticipantId: null == hostParticipantId ? _self.hostParticipantId : hostParticipantId // ignore: cast_nullable_to_non_nullable
 as int,participants: null == participants ? _self.participants : participants // ignore: cast_nullable_to_non_nullable
 as List<LobbyParticipantInfo>,inviteCode: freezed == inviteCode ? _self.inviteCode : inviteCode // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,ticketPolicy: null == ticketPolicy ? _self.ticketPolicy : ticketPolicy // ignore: cast_nullable_to_non_nullable
+as TicketPolicy,
   ));
 }
 
@@ -166,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int myParticipantId,  int hostParticipantId,  List<LobbyParticipantInfo> participants,  String? inviteCode)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int myParticipantId,  int hostParticipantId,  List<LobbyParticipantInfo> participants,  String? inviteCode, @JsonKey(fromJson: TicketPolicy.fromJson)  TicketPolicy ticketPolicy)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LobbyInfoResponse() when $default != null:
-return $default(_that.myParticipantId,_that.hostParticipantId,_that.participants,_that.inviteCode);case _:
+return $default(_that.myParticipantId,_that.hostParticipantId,_that.participants,_that.inviteCode,_that.ticketPolicy);case _:
   return orElse();
 
 }
@@ -187,10 +189,10 @@ return $default(_that.myParticipantId,_that.hostParticipantId,_that.participants
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int myParticipantId,  int hostParticipantId,  List<LobbyParticipantInfo> participants,  String? inviteCode)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int myParticipantId,  int hostParticipantId,  List<LobbyParticipantInfo> participants,  String? inviteCode, @JsonKey(fromJson: TicketPolicy.fromJson)  TicketPolicy ticketPolicy)  $default,) {final _that = this;
 switch (_that) {
 case _LobbyInfoResponse():
-return $default(_that.myParticipantId,_that.hostParticipantId,_that.participants,_that.inviteCode);case _:
+return $default(_that.myParticipantId,_that.hostParticipantId,_that.participants,_that.inviteCode,_that.ticketPolicy);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +209,10 @@ return $default(_that.myParticipantId,_that.hostParticipantId,_that.participants
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int myParticipantId,  int hostParticipantId,  List<LobbyParticipantInfo> participants,  String? inviteCode)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int myParticipantId,  int hostParticipantId,  List<LobbyParticipantInfo> participants,  String? inviteCode, @JsonKey(fromJson: TicketPolicy.fromJson)  TicketPolicy ticketPolicy)?  $default,) {final _that = this;
 switch (_that) {
 case _LobbyInfoResponse() when $default != null:
-return $default(_that.myParticipantId,_that.hostParticipantId,_that.participants,_that.inviteCode);case _:
+return $default(_that.myParticipantId,_that.hostParticipantId,_that.participants,_that.inviteCode,_that.ticketPolicy);case _:
   return null;
 
 }
@@ -222,7 +224,7 @@ return $default(_that.myParticipantId,_that.hostParticipantId,_that.participants
 @JsonSerializable()
 
 class _LobbyInfoResponse implements LobbyInfoResponse {
-  const _LobbyInfoResponse({required this.myParticipantId, required this.hostParticipantId, required  List<LobbyParticipantInfo> participants, this.inviteCode}): _participants = participants;
+  const _LobbyInfoResponse({required this.myParticipantId, required this.hostParticipantId, required  List<LobbyParticipantInfo> participants, this.inviteCode, @JsonKey(fromJson: TicketPolicy.fromJson) this.ticketPolicy = TicketPolicy.none}): _participants = participants;
   factory _LobbyInfoResponse.fromJson(Map<String, dynamic> json) => _$LobbyInfoResponseFromJson(json);
 
 /// 내 participantId
@@ -240,6 +242,8 @@ class _LobbyInfoResponse implements LobbyInfoResponse {
 
 /// 초대 코드 (재접속 시 AppBar 표시용)
 @override final  String? inviteCode;
+/// 시작할 때 필요한 티켓. 티켓을 모르는 서버면 none
+@override@JsonKey(fromJson: TicketPolicy.fromJson) final  TicketPolicy ticketPolicy;
 
 /// Create a copy of LobbyInfoResponse
 /// with the given fields replaced by the non-null parameter values.
@@ -254,18 +258,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LobbyInfoResponse&&(identical(other.myParticipantId, myParticipantId) || other.myParticipantId == myParticipantId)&&(identical(other.hostParticipantId, hostParticipantId) || other.hostParticipantId == hostParticipantId)&&const DeepCollectionEquality().equals(other.participants, _participants)&&(identical(other.inviteCode, inviteCode) || other.inviteCode == inviteCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LobbyInfoResponse&&(identical(other.myParticipantId, myParticipantId) || other.myParticipantId == myParticipantId)&&(identical(other.hostParticipantId, hostParticipantId) || other.hostParticipantId == hostParticipantId)&&const DeepCollectionEquality().equals(other.participants, _participants)&&(identical(other.inviteCode, inviteCode) || other.inviteCode == inviteCode)&&(identical(other.ticketPolicy, ticketPolicy) || other.ticketPolicy == ticketPolicy));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,myParticipantId,hostParticipantId,const DeepCollectionEquality().hash(_participants),inviteCode);
+    return Object.hash(runtimeType,myParticipantId,hostParticipantId,const DeepCollectionEquality().hash(_participants),inviteCode,ticketPolicy);
 }
 
 @override
 String toString() {
-    return 'LobbyInfoResponse(myParticipantId: $myParticipantId, hostParticipantId: $hostParticipantId, participants: $participants, inviteCode: $inviteCode)';
+    return 'LobbyInfoResponse(myParticipantId: $myParticipantId, hostParticipantId: $hostParticipantId, participants: $participants, inviteCode: $inviteCode, ticketPolicy: $ticketPolicy)';
 }
 
 
@@ -276,7 +280,7 @@ abstract mixin class _$LobbyInfoResponseCopyWith<$Res> implements $LobbyInfoResp
   factory _$LobbyInfoResponseCopyWith(_LobbyInfoResponse value, $Res Function(_LobbyInfoResponse) _then) = __$LobbyInfoResponseCopyWithImpl;
 @override @useResult
 $Res call({
- int myParticipantId, int hostParticipantId, List<LobbyParticipantInfo> participants, String? inviteCode
+ int myParticipantId, int hostParticipantId, List<LobbyParticipantInfo> participants, String? inviteCode,@JsonKey(fromJson: TicketPolicy.fromJson) TicketPolicy ticketPolicy
 });
 
 
@@ -293,13 +297,14 @@ class __$LobbyInfoResponseCopyWithImpl<$Res>
 
 /// Create a copy of LobbyInfoResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? myParticipantId = null,Object? hostParticipantId = null,Object? participants = null,Object? inviteCode = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? myParticipantId = null,Object? hostParticipantId = null,Object? participants = null,Object? inviteCode = freezed,Object? ticketPolicy = null,}) {
   return _then(_LobbyInfoResponse(
 myParticipantId: null == myParticipantId ? _self.myParticipantId : myParticipantId // ignore: cast_nullable_to_non_nullable
 as int,hostParticipantId: null == hostParticipantId ? _self.hostParticipantId : hostParticipantId // ignore: cast_nullable_to_non_nullable
 as int,participants: null == participants ? _self._participants : participants // ignore: cast_nullable_to_non_nullable
 as List<LobbyParticipantInfo>,inviteCode: freezed == inviteCode ? _self.inviteCode : inviteCode // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,ticketPolicy: null == ticketPolicy ? _self.ticketPolicy : ticketPolicy // ignore: cast_nullable_to_non_nullable
+as TicketPolicy,
   ));
 }
 

@@ -22,6 +22,19 @@ class AdUnitIds {
         : 'ca-app-pub-7675755123462739/8609304058';
   }
 
+  /// 광고 티켓을 받는 보상형 광고 (`ticket_rewarded`)
+  static String get ticketRewarded {
+    if (!kReleaseMode) {
+      // 구글 공식 테스트 보상형 광고 ID. 우리 서버로 지급 알림이 오지 않는다
+      return Platform.isIOS
+          ? 'ca-app-pub-3940256099942544/1712485313'
+          : 'ca-app-pub-3940256099942544/5224354917';
+    }
+    return Platform.isIOS
+        ? 'ca-app-pub-7675755123462739/7204081759'
+        : 'ca-app-pub-7675755123462739/6631511313';
+  }
+
   /// 게임 종료 전면 광고
   static String get gameEndInterstitial {
     if (kDebugMode) {

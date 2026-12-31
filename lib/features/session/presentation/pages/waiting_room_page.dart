@@ -26,6 +26,7 @@ import '../../../../core/constants/game_status.dart';
 import '../../../../core/constants/game_team.dart';
 import '../../../../core/constants/spacing_and_radius.dart';
 import '../../../../core/constants/text_styles.dart';
+import '../../../../core/constants/ticket_policy.dart';
 import '../../../../core/utils/share_util.dart';
 import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/buttons/flat_icon_button.dart';
@@ -43,6 +44,8 @@ import '../../../../core/services/permission/location_permission_messages.dart';
 import '../../../../core/services/permission/location_permission_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../router/route_paths.dart';
+import '../../../purchase/presentation/providers/purchase_provider.dart';
+import '../../../purchase/presentation/widgets/ticket_bar.dart';
 import '../../../lobby/data/datasources/lobby_stomp_datasource.dart'
     show StompConnectionState;
 import '../../../lobby/data/models/lobby_event_dto.dart';
@@ -372,6 +375,9 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     if (gameId == null) return;
 
     _isFetchingParticipants = true;
+    final ticketVersion = ref
+        .read(waitingRoomParticipantsProvider.notifier)
+        .ticketVersion;
     try {
       // 두 API를 병렬로 시작
       final lobbyFuture = ref.readFuture(fetchLobbyInfoProvider(gameId).future);
@@ -471,7 +477,14 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
             gameMode: settings?.gameMode,
             // 설정 조회가 실패하면 null — 알고 있던 값을 유지한다 (#723)
             radioEnabled: settings?.radioEnabled,
+            ticketPolicy: lobbyInfo.ticketPolicy,
           );
+
+      // 조회하는 사이 누가 티켓을 받았으면 이 응답은 옛 상태다
+      final participants = ref.read(waitingRoomParticipantsProvider.notifier);
+      if (participants.ticketVersion != ticketVersion) {
+        unawaited(participants.refreshTickets(gameId));
+      }
 
       // isHost는 initFromLobby()에서 갱신되지 않으므로 항상 서버 기준으로 명시적 설정
       ref.read(gameParticipantProvider.notifier).setIsHost(isHost);
@@ -793,6 +806,23 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
           }
         }
 
+        // 구역이나 모드가 바뀌면 나라가 달라져 필요한 티켓도 바뀔 수 있다
+        if (event.type == LobbyEventType.areaUpdated ||
+            event.type == LobbyEventType.modeUpdated) {
+          unawaited(
+            ref
+                .read(waitingRoomParticipantsProvider.notifier)
+                .refreshTickets(event.gameId),
+          );
+        }
+
+        // 광고를 보고 한참 뒤에 티켓이 들어오면 내 장수도 다시 받는다
+        if (event.type == LobbyEventType.ticketUpdated &&
+            myPid != null &&
+            _extractEventParticipant(event.data)['participantId'] == myPid) {
+          ref.invalidate(ticketBalanceProvider);
+        }
+
         // 강퇴 이벤트 — 본인이면 다이얼로그 + 홈 이동, 타인이면 스낵바
         if (event.type == LobbyEventType.kicked) {
           _handleKickedEvent(event.data, myPid);
@@ -848,6 +878,9 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
   static const int _maxGameStartRetries = 10;
   int _gameStartRetryCount = 0;
 
+  /// 시작 신호를 받았다. 좀비 방은 팀을 받는 동안 대기방이 남아 있어 그사이 광고를 막는다
+  bool _isGameStarting = false;
+
   void _logGameStart({required int gameId, required String team}) {
     unawaited(
       ref
@@ -881,6 +914,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       return;
     }
     _gameStartRetryCount = 0;
+    _isGameStarting = true;
     final team = participantInfo.team;
     final participantId = participantInfo.participantId!;
 
@@ -937,6 +971,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     if (_isDisposed || !mounted) return;
     if (team == null) {
       await _checkStatusOnResume();
+      _isGameStarting = false;
       return;
     }
     final notifier = ref.read(gameParticipantProvider.notifier);
@@ -1056,11 +1091,23 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final loading = AppLoading.show(context, LoadingCategory.startGame);
 
     try {
-      await ref.readFuture(startGameProvider(gameId).future);
+      await _requestStart(gameId);
       await loading.close();
     } on DioException catch (e) {
       await loading.close();
       if (!mounted) return;
+      if (_isTicketRequired(e)) {
+        final l10n = AppLocalizations.of(context);
+        await AppDialog.show<void>(
+          context: context,
+          title: l10n.ticketRequiredTitle,
+          message: _ticketPolicy == TicketPolicy.ad
+              ? l10n.ticketRequiredLobby
+              : null,
+          isDarkMode: ref.read(roleThemeProvider),
+        );
+        return;
+      }
       await _handleApiErrorOrNotParticipating(e);
     } finally {
       // 안전망: 위에서 처리하지 못한 예외 타입으로 인해 close()가 호출되지
@@ -1068,6 +1115,37 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       await loading.close();
     }
   }
+
+  /// 시작 요청. 프리미엄이 필요한 방에서 티켓이 없으면 이번 판만 통과를 청하고 다시 보낸다.
+  ///
+  /// 아직 티켓을 팔지 않아 방장이 살 방법이 없기 때문이다. 먼저 시작해 보는 이유는 이미 가진
+  /// 프리미엄 티켓이 있으면 서버가 그것을 쓰게 하려는 것이다.
+  Future<void> _requestStart(int gameId) async {
+    try {
+      await ref.readFuture(startGameProvider(gameId).future);
+    } on DioException catch (e) {
+      if (!mounted || !_isTicketRequired(e)) rethrow;
+      // 방에 들어온 뒤 티켓 차감이 켜졌을 수 있어 정책부터 다시 받는다
+      await ref
+          .read(waitingRoomParticipantsProvider.notifier)
+          .refreshTickets(gameId);
+      if (!mounted || _ticketPolicy != TicketPolicy.premium) rethrow;
+      await ref.read(sessionRemoteDataSourceProvider).requestTicketWaiver(
+        gameId,
+        {'reason': 'STORE_NOT_READY'},
+      );
+      if (!mounted) return;
+      // 실패한 요청의 결과가 남아 있으면 다시 보내지 않고 그 오류를 돌려준다
+      ref.invalidate(startGameProvider(gameId));
+      await ref.readFuture(startGameProvider(gameId).future);
+    }
+  }
+
+  bool _isTicketRequired(DioException e) =>
+      DioExceptionHandler.handle(e).code == 'TICKET_REQUIRED';
+
+  TicketPolicy get _ticketPolicy =>
+      ref.read(gameParticipantProvider)?.ticketPolicy ?? TicketPolicy.none;
 
   /// 방 나가기 확인 다이얼로그
   Future<void> _confirmLeaveRoom() async {
@@ -1273,6 +1351,8 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final isZombieRoom = participantInfo?.gameMode.assignsTeamsAtStart ?? false;
     final startChaserCount = _watchStartChaserCount(ref);
 
+    final usesAdTickets = participantInfo?.ticketPolicy == TicketPolicy.ad;
+
     final policeMembers = participantsState.byTeam(GameTeam.police);
     final robberMembers = participantsState.byTeam(GameTeam.robber);
 
@@ -1311,6 +1391,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                       child: ZombieLobbySections(
                         members: participantsState.participants,
                         startChaserCount: startChaserCount,
+                        showTicketStatus: usesAdTickets,
                         hostParticipantId: participantsState.hostParticipantId,
                         myParticipantId: participantInfo?.participantId,
                         // 방장만 다른 참가자 탭 시 강퇴 다이얼로그 표시
@@ -1330,6 +1411,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                         children: [
                           // 경찰팀
                           TeamSection(
+                            showTicketStatus: usesAdTickets,
                             team: GameTeam.police,
                             members: policeMembers,
                             isExpanded: _isPoliceExpanded,
@@ -1366,6 +1448,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                           ),
                           // 도둑팀
                           TeamSection(
+                            showTicketStatus: usesAdTickets,
                             team: GameTeam.robber,
                             members: robberMembers,
                             isExpanded: _isRobberExpanded,
@@ -1406,7 +1489,26 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
                   AppSpacing.horizontal20,
                   AppSpacing.vertical20,
                 ),
-                child: _buildBottomButton(isHost, isDark),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (usesAdTickets) ...[
+                      TicketBar(
+                        gameId: int.parse(widget.sessionId),
+                        ready: !participantsState.participants.any(
+                          (p) =>
+                              p.participantId ==
+                                  participantInfo?.participantId &&
+                              p.ticketReady == false,
+                        ),
+                        canShowAd: () => !_isGameStarting,
+                        isDarkMode: isDark,
+                      ),
+                      SizedBox(height: AppSpacing.vertical12),
+                    ],
+                    _buildBottomButton(isHost, isDark),
+                  ],
+                ),
               ),
             ),
           ],
@@ -1485,6 +1587,8 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
         .length;
     if (total == 0) return null;
     if (total < 2) return l10n.errorCodeInvalidTeamCompositionZombie;
+    // 인원은 맞고 티켓 때문에 막힌 경우
+    if (_watchStartChaserCount(ref) < total) return null;
     // 2명 이상인데 못 시작하면 시작 좀비 수가 인원 이상이다
     return l10n.warnStartZombieRange(total - 1);
   }
@@ -1495,13 +1599,18 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
       final isEvent = ref.watch(gameParticipantProvider)?.isEventGame ?? false;
       // 서버와 같은 시작 조건(경찰·도둑 각 1명 이상)이 아니면 꺼 둔다. 혼자일 때와
       // 모두 한 팀일 때가 여기에 걸린다. 실제 시작 가부는 서버가 다시 판단한다.
-      final canStart = ref
-          .watch(waitingRoomParticipantsProvider)
-          .canStart(
-            isEventGame: isEvent,
-            gameMode: _roomMode,
-            startChaserCount: _watchStartChaserCount(ref),
-          );
+      final policy =
+          ref.watch(gameParticipantProvider)?.ticketPolicy ?? TicketPolicy.none;
+      final participants = ref.watch(waitingRoomParticipantsProvider);
+      final missingTickets = policy == TicketPolicy.ad
+          ? participants.missingTicketCount
+          : 0;
+      final canStart = participants.canStart(
+        ticketPolicy: policy,
+        isEventGame: isEvent,
+        gameMode: _roomMode,
+        startChaserCount: _watchStartChaserCount(ref),
+      );
 
       final button = AppButton(
         text: l10n.buttonStartGame,
@@ -1514,7 +1623,12 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
         disabledForegroundColor: isDark ? AppColors.green : AppColors.black400,
         textStyle: isDark ? AppTextStyles.robberLabel : null,
       );
-      final reason = canStart ? null : _zombieStartBlockedReason(l10n);
+      final reason = canStart
+          ? null
+          : _zombieStartBlockedReason(l10n) ??
+                (missingTickets > 0
+                    ? l10n.ticketStartBlocked(missingTickets)
+                    : null);
       if (reason == null) return button;
       return Column(
         mainAxisSize: MainAxisSize.min,

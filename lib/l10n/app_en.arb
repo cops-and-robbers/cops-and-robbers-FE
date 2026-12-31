@@ -1235,5 +1235,76 @@
   "mvpRevealRobberSubtitleZombie": "Top player on the Survivor team",
   "startAlarmTapeTopZombie": "Someone's infected",
   "startAlarmTapeBottomZombie": "Everyone, take cover",
-  "radioPttLabel": "Radio"
+  "radioPttLabel": "Radio",
+  "ticketMine": "My tickets: {count}",
+  "@ticketMine": {
+    "description": "대기방 — 내 광고 티켓 장수",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketNeedOne": "You can play with 1 ticket",
+  "@ticketNeedOne": {
+    "description": "대기방 — 티켓이 없는 본인에게 보이는 안내"
+  },
+  "ticketWatchAd": "Watch an ad for 1 ticket",
+  "@ticketWatchAd": {
+    "description": "대기방 — 보상형 광고를 보는 버튼"
+  },
+  "ticketAdLoading": "Loading ad",
+  "@ticketAdLoading": {
+    "description": "대기방 — 광고를 불러오는 동안의 버튼"
+  },
+  "ticketGranting": "Adding your ticket",
+  "@ticketGranting": {
+    "description": "대기방 — 광고를 본 뒤 티켓이 들어오기를 기다리는 동안의 버튼"
+  },
+  "ticketFull": "You have the maximum of {max} tickets",
+  "@ticketFull": {
+    "description": "대기방 — 광고 티켓이 가득 찬 버튼",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketMissingBadge": "No ticket",
+  "@ticketMissingBadge": {
+    "description": "대기방 — 티켓이 없는 참가자 카드 위 표시 (폭 72)"
+  },
+  "ticketStartBlocked": "{count, plural, one{1 player has no ticket} other{{count} players have no ticket}}",
+  "@ticketStartBlocked": {
+    "description": "대기방 — 방장 시작 버튼이 꺼진 이유",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketWaived": "The ad didn't load, so you can play this game without a ticket",
+  "@ticketWaived": {
+    "description": "대기방 — 광고가 없어 이번 판만 티켓 없이 통과"
+  },
+  "ticketDelayed": "Your ticket may take a little longer to arrive",
+  "@ticketDelayed": {
+    "description": "대기방 — 광고를 봤지만 티켓이 아직 안 들어옴"
+  },
+  "ticketNoAd": "There are no ads to watch right now",
+  "@ticketNoAd": {
+    "description": "대기방 — 티켓을 더 모으려는데 볼 광고가 없음"
+  },
+  "ticketFailed": "We couldn't get your ticket. Please try again shortly",
+  "@ticketFailed": {
+    "description": "대기방 — 티켓 받기 실패"
+  },
+  "ticketRequiredTitle": "You need a ticket",
+  "@ticketRequiredTitle": {
+    "description": "게임 시작 거부 — 티켓 부족 제목"
+  },
+  "ticketRequiredLobby": "Some players have no ticket. Check the player list",
+  "@ticketRequiredLobby": {
+    "description": "게임 시작 거부 — 티켓 없는 참가자가 있음"
+  }
 }

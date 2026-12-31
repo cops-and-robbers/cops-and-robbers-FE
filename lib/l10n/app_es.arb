@@ -1105,5 +1105,19 @@
   "mvpRevealRobberSubtitleZombie": "Quien más destacó entre los sobrevivientes",
   "startAlarmTapeTopZombie": "Hay alguien infectado",
   "startAlarmTapeBottomZombie": "Pónganse a salvo",
-  "radioPttLabel": "Radio"
+  "radioPttLabel": "Radio",
+  "ticketMine": "Mis tickets: {count}",
+  "ticketNeedOne": "Con 1 ticket ya puedes jugar",
+  "ticketWatchAd": "Ver un anuncio y ganar 1 ticket",
+  "ticketAdLoading": "Cargando anuncio",
+  "ticketGranting": "Añadiendo tu ticket",
+  "ticketFull": "Ya tienes el máximo de {max} tickets",
+  "ticketMissingBadge": "Sin ticket",
+  "ticketStartBlocked": "{count, plural, one{1 jugador no tiene ticket} other{{count} jugadores no tienen ticket}}",
+  "ticketWaived": "No se pudo cargar el anuncio, así que puedes jugar esta partida sin ticket",
+  "ticketDelayed": "Tu ticket puede tardar un poco en llegar",
+  "ticketNoAd": "Ahora mismo no hay anuncios para ver",
+  "ticketFailed": "No pudimos darte el ticket. Inténtalo de nuevo en un momento",
+  "ticketRequiredTitle": "Necesitas un ticket",
+  "ticketRequiredLobby": "Hay jugadores sin ticket. Revisa la lista de jugadores"
 }

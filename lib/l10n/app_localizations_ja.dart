@@ -3624,4 +3624,52 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get radioPttLabel => '無線';
+
+  @override
+  String ticketMine(int count) {
+    return 'マイチケット $count枚';
+  }
+
+  @override
+  String get ticketNeedOne => 'チケットが1枚あればプレイできます';
+
+  @override
+  String get ticketWatchAd => '広告を見てチケットを1枚もらう';
+
+  @override
+  String get ticketAdLoading => '広告を読み込み中';
+
+  @override
+  String get ticketGranting => 'チケットを追加中';
+
+  @override
+  String ticketFull(int max) {
+    return 'チケットを上限の$max枚まで集めました';
+  }
+
+  @override
+  String get ticketMissingBadge => 'チケットなし';
+
+  @override
+  String ticketStartBlocked(int count) {
+    return '$count人がチケットを持っていません';
+  }
+
+  @override
+  String get ticketWaived => '広告を読み込めなかったため、今回はチケットなしでプレイできます';
+
+  @override
+  String get ticketDelayed => 'チケットが届くまで少し時間がかかることがあります';
+
+  @override
+  String get ticketNoAd => '今は見られる広告がありません';
+
+  @override
+  String get ticketFailed => 'チケットを受け取れませんでした。しばらくしてからもう一度お試しください';
+
+  @override
+  String get ticketRequiredTitle => 'チケットが必要です';
+
+  @override
+  String get ticketRequiredLobby => 'チケットを持っていない参加者がいます。参加者リストを確認してください';
 }

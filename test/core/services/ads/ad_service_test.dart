@@ -222,5 +222,44 @@ void main() {
       );
       expect(completed, isTrue);
     });
+
+    // 앱을 켤 때 연결이 나빴다가 대기방에서 돌아온 상황
+    test('ads_become_ready_when_a_failed_start_is_tried_again', () async {
+      var online = false;
+      final service = AdService(
+        isAdsEnabled: () => true,
+        sdkInitializer: () async => online,
+        loader: (_) async => null,
+      );
+      await service.initialize();
+      expect(service.isInitialized, isFalse);
+
+      online = true;
+      await service.initialize();
+
+      expect(service.isInitialized, isTrue);
+    });
+
+    // "한 번 더"에서 광고를 건너뛴 다음 판. 묵은 광고가 남으면 만료돼 못 띄운다
+    test(
+      'next_game_loads_a_fresh_ad_when_the_last_one_was_discarded',
+      () async {
+        final ads = [_FakeLoadedInterstitial(), _FakeLoadedInterstitial()];
+        var loads = 0;
+        final service = AdService(
+          isAdsEnabled: () => true,
+          sdkInitializer: () async => true,
+          loader: (_) async => ads[loads++],
+        );
+        await service.initialize();
+        await service.preloadGameEndInterstitial();
+
+        service.discardGameEndInterstitial();
+        await service.preloadGameEndInterstitial();
+        service.showGameEndInterstitial(onComplete: () {});
+
+        expect([ads[0].showCallCount, ads[1].showCallCount], [0, 1]);
+      },
+    );
   });
 }

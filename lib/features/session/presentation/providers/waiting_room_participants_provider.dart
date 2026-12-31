@@ -3,7 +3,12 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/constants/game_mode.dart';
 import '../../../../core/constants/game_team.dart';
+import '../../../../core/constants/ticket_policy.dart';
+import '../../../../core/utils/read_future.dart';
 import '../../../lobby/data/models/lobby_event_dto.dart';
+import '../../data/models/lobby_info_response.dart';
+import 'game_participant_provider.dart';
+import 'session_provider.dart';
 
 part 'waiting_room_participants_provider.g.dart';
 
@@ -22,6 +27,10 @@ class WaitingRoomParticipantsState {
       .where((p) => p.team.toUpperCase() == team.toUpperCase())
       .toList();
 
+  /// 다음 판에 쓸 티켓이 없는 사람 수
+  int get missingTicketCount =>
+      participants.where((p) => p.ticketReady == false).length;
+
   /// 방장이 게임을 시작할 수 있는지.
   ///
   /// 서버 시작 검사와 같게 경찰과 도둑이 각각 1명 이상이어야 한다(#661, BE #230).
@@ -30,11 +39,15 @@ class WaitingRoomParticipantsState {
   ///
   /// 좀비 모드는 팀을 시작할 때 서버가 뽑으므로 로비 팀 값을 보지 않는다. 2명 이상이고
   /// 시작 좀비 수보다 많아야 생존자가 남는다.
+  ///
+  /// 광고 티켓을 쓰는 방은 모두 티켓이 있어야 한다(#816). 프리미엄 방은 방장이 시작할 때 가린다.
   bool canStart({
     required bool isEventGame,
     GameMode gameMode = GameMode.copsAndRobbers,
     int startChaserCount = 1,
+    TicketPolicy ticketPolicy = TicketPolicy.none,
   }) {
+    if (ticketPolicy == TicketPolicy.ad && missingTicketCount > 0) return false;
     if (gameMode.assignsTeamsAtStart) {
       return participants.length >= 2 && startChaserCount < participants.length;
     }
@@ -63,6 +76,13 @@ class WaitingRoomParticipants extends _$WaitingRoomParticipants {
   @override
   WaitingRoomParticipantsState build() => const WaitingRoomParticipantsState();
 
+  /// 티켓 조회가 실패했을 때 다시 묻기까지 기다리는 시간(초)
+  static const _ticketRetryDelays = [2, 4];
+
+  /// 티켓 상태나 정책이 바뀔 때마다 오른다. 조회 앞뒤 값이 다르면 그 응답은 옛 상태일 수 있다
+  int get ticketVersion => _ticketVersion;
+  int _ticketVersion = 0;
+
   /// 방장 설정
   void setHost(int participantId) {
     state = state.copyWith(hostParticipantId: participantId);
@@ -80,6 +100,62 @@ class WaitingRoomParticipants extends _$WaitingRoomParticipants {
       participants: participants,
       hostParticipantId: hostParticipantId,
     );
+  }
+
+  /// 대기방을 다시 조회해 티켓 정책과 준비 여부만 반영한다.
+  ///
+  /// 목록은 STOMP 이벤트가 관리하므로 건드리지 않는다. 조회하는 사이 티켓 이벤트가 왔으면
+  /// 옛 응답이 새 상태를 덮지 않게 다시 묻는다.
+  ///
+  /// 끝내 실패하면 티켓을 요구하지 않는 방으로 둔다. 옛 상태를 믿으면 시작 버튼이 계속 꺼져
+  /// 있을 수 있고, 실제 확인은 서버가 시작할 때 다시 한다.
+  Future<void> refreshTickets(int gameId) async {
+    // 진행 중인 다른 조회(입장 조회 포함)의 응답을 옛 것으로 표시한다
+    _ticketVersion++;
+    var failures = 0;
+    while (true) {
+      final version = _ticketVersion;
+      try {
+        ref.invalidate(fetchLobbyInfoProvider(gameId));
+        final lobby = await ref.readFuture(
+          fetchLobbyInfoProvider(gameId).future,
+        );
+        if (!ref.mounted) return;
+        if (version != _ticketVersion) continue;
+        _applyTickets(lobby);
+        return;
+      } catch (e) {
+        debugPrint('[WaitingRoomParticipants] 티켓 상태 조회 실패: $e');
+        if (!ref.mounted) return;
+        if (failures == _ticketRetryDelays.length) {
+          ref
+              .read(gameParticipantProvider.notifier)
+              .setTicketPolicy(TicketPolicy.none);
+          return;
+        }
+        await Future<void>.delayed(
+          Duration(seconds: _ticketRetryDelays[failures++]),
+        );
+        if (!ref.mounted) return;
+      }
+    }
+  }
+
+  void _applyTickets(LobbyInfoResponse lobby) {
+    final ready = {
+      for (final p in lobby.participants) p.participantId: p.ticketReady,
+    };
+    state = state.copyWith(
+      participants: [
+        for (final p in state.participants)
+          ready.containsKey(p.participantId)
+              ? p.copyWith(ticketReady: ready[p.participantId])
+              : p,
+      ],
+    );
+    ref
+        .read(gameParticipantProvider.notifier)
+        .setTicketPolicy(lobby.ticketPolicy);
   }
 
   /// [임시] 더미 데이터 로드 (서버 미연동 시 UI 확인용)
@@ -129,6 +205,8 @@ class WaitingRoomParticipants extends _$WaitingRoomParticipants {
         _handleHostChanged(event.data);
       case LobbyEventType.kicked:
         _handleKicked(event.data);
+      case LobbyEventType.ticketUpdated:
+        _handleTicketUpdated(event.data);
       default:
         break;
     }
@@ -150,7 +228,29 @@ class WaitingRoomParticipants extends _$WaitingRoomParticipants {
     return data;
   }
 
+  void _handleTicketUpdated(Map<String, dynamic> data) {
+    final participant = _extractParticipant(data);
+    final pid = participant['participantId'];
+    final ready = participant['ticketReady'];
+    if (pid is! int || ready is! bool) return;
+    _ticketVersion++;
+    state = state.copyWith(
+      participants: [
+        for (final p in state.participants)
+          p.participantId == pid ? p.copyWith(ticketReady: ready) : p,
+      ],
+    );
+  }
+
   void _handleEnter(Map<String, dynamic> data) {
+    // 티켓을 모르는 서버는 이 키를 보내지 않는다. 그때는 알고 있던 정책을 둔다
+    if (data['ticketPolicy'] case final Object json) {
+      final policy = TicketPolicy.fromJson(json);
+      if (policy != ref.read(gameParticipantProvider)?.ticketPolicy) {
+        _ticketVersion++;
+        ref.read(gameParticipantProvider.notifier).setTicketPolicy(policy);
+      }
+    }
     try {
       final participantData = _extractParticipant(data);
       final info = LobbyParticipantInfo.fromJson(participantData);
@@ -179,7 +279,7 @@ class WaitingRoomParticipants extends _$WaitingRoomParticipants {
   void _handleUpdate(Map<String, dynamic> data) {
     try {
       final participantData = _extractParticipant(data);
-      final info = LobbyParticipantInfo.fromJson(participantData);
+      var info = LobbyParticipantInfo.fromJson(participantData);
       final exists = state.participants.any(
         (p) => p.participantId == info.participantId,
       );
@@ -194,6 +294,8 @@ class WaitingRoomParticipants extends _$WaitingRoomParticipants {
       final old = state.participants.firstWhere(
         (p) => p.participantId == info.participantId,
       );
+      // 팀 이벤트에 티켓 값이 없으면 알고 있던 값을 잇는다
+      info = info.copyWith(ticketReady: info.ticketReady ?? old.ticketReady);
       final teamChanged = old.team.toUpperCase() != info.team.toUpperCase();
 
       if (teamChanged) {
@@ -244,11 +346,7 @@ class WaitingRoomParticipants extends _$WaitingRoomParticipants {
     final target = state.participants.firstWhere(
       (p) => p.participantId == participantId,
     );
-    final moved = LobbyParticipantInfo(
-      participantId: target.participantId,
-      nickname: target.nickname,
-      team: newTeam,
-    );
+    final moved = target.copyWith(team: newTeam);
     final updated =
         state.participants
             .where((p) => p.participantId != participantId)

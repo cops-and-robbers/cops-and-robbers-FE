@@ -61,6 +61,7 @@ class TeamSection extends StatelessWidget {
     this.isDarkMode = false,
     this.gameStatusByParticipantId,
     required this.gameMode,
+    this.showTicketStatus = false,
     super.key,
   });
 
@@ -108,6 +109,9 @@ class TeamSection extends StatelessWidget {
 
   /// 팀 이름 표기에 쓰는 게임 모드
   final GameMode gameMode;
+
+  /// 티켓이 없는 참가자를 카드에 표시할지 (#816)
+  final bool showTicketStatus;
 
   /// 게임방 컨텍스트에서 각 참가자의 상태(`"ALIVE"`/`"JAILED"`/`"POLICE_WAITING"`).
   ///
@@ -234,6 +238,7 @@ class TeamSection extends StatelessWidget {
               isDarkMode: isDarkMode,
               gameStatus: gameStatusByParticipantId?[member.participantId],
               gameMode: gameMode,
+              showTicketStatus: showTicketStatus,
               onTap: onMemberTap != null ? () => onMemberTap!(member) : null,
             ),
           ),

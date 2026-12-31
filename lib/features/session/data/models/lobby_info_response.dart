@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../../core/constants/ticket_policy.dart';
 import '../../../lobby/data/models/lobby_event_dto.dart';
 
 part 'lobby_info_response.freezed.dart';
@@ -33,6 +34,11 @@ abstract class LobbyInfoResponse with _$LobbyInfoResponse {
 
     /// 초대 코드 (재접속 시 AppBar 표시용)
     String? inviteCode,
+
+    /// 시작할 때 필요한 티켓. 티켓을 모르는 서버면 none
+    @JsonKey(fromJson: TicketPolicy.fromJson)
+    @Default(TicketPolicy.none)
+    TicketPolicy ticketPolicy,
   }) = _LobbyInfoResponse;
 
   factory LobbyInfoResponse.fromJson(Map<String, dynamic> json) =>

@@ -3939,4 +3939,61 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get radioPttLabel => 'Radio';
+
+  @override
+  String ticketMine(int count) {
+    return 'Mis tickets: $count';
+  }
+
+  @override
+  String get ticketNeedOne => 'Con 1 ticket ya puedes jugar';
+
+  @override
+  String get ticketWatchAd => 'Ver un anuncio y ganar 1 ticket';
+
+  @override
+  String get ticketAdLoading => 'Cargando anuncio';
+
+  @override
+  String get ticketGranting => 'Añadiendo tu ticket';
+
+  @override
+  String ticketFull(int max) {
+    return 'Ya tienes el máximo de $max tickets';
+  }
+
+  @override
+  String get ticketMissingBadge => 'Sin ticket';
+
+  @override
+  String ticketStartBlocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jugadores no tienen ticket',
+      one: '1 jugador no tiene ticket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ticketWaived =>
+      'No se pudo cargar el anuncio, así que puedes jugar esta partida sin ticket';
+
+  @override
+  String get ticketDelayed => 'Tu ticket puede tardar un poco en llegar';
+
+  @override
+  String get ticketNoAd => 'Ahora mismo no hay anuncios para ver';
+
+  @override
+  String get ticketFailed =>
+      'No pudimos darte el ticket. Inténtalo de nuevo en un momento';
+
+  @override
+  String get ticketRequiredTitle => 'Necesitas un ticket';
+
+  @override
+  String get ticketRequiredLobby =>
+      'Hay jugadores sin ticket. Revisa la lista de jugadores';
 }

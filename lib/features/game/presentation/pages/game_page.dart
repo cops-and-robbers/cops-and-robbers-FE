@@ -27,6 +27,7 @@ import '../../../../core/utils/iso_timestamp_parser.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/spacing_and_radius.dart';
 import '../../../../core/constants/text_styles.dart';
+import '../../../../core/constants/ticket_policy.dart';
 import '../../../../core/services/ads/ad_service.dart';
 import '../../../../core/services/analytics/analytics_service.dart';
 import '../../../../core/services/review/review_prompt_service.dart';
@@ -77,6 +78,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/services/fcm/local_notifications_service.dart';
 import '../../domain/ping_chat_policy.dart';
 import '../../domain/game_menu_entries.dart';
+import '../../../purchase/presentation/providers/purchase_provider.dart';
 import '../../../radio/domain/radio_rules.dart';
 import '../../../radio/presentation/providers/radio_session_provider.dart';
 import '../../../radio/presentation/widgets/radio_ptt_button.dart';
@@ -192,6 +194,9 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 이 판을 나갈 때 전면 광고 대신 스토어 리뷰 창을 띄운다 (#706)
   bool _reviewDue = false;
+
+  /// 다음 판을 하려면 대기방에서 보상형 광고를 봐야 하는지. "한 번 더"의 전면 광고를 겹치지 않는다
+  bool _needsTicketNext = false;
 
   /// 능동 중도 퇴장 진행 중 — 자기 몰수 GAME_OVER 모달/resume 라우팅 차단 + 연타 방지
   bool _isLeaving = false;
@@ -2400,6 +2405,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // 유실 fallback 경로도 이탈 시 광고 노출 대상 (더미 모드 제외)
     if (!widget.isDummy) {
       unawaited(ref.read(adServiceProvider).preloadGameEndInterstitial());
+      unawaited(_checkNextTicket());
     }
 
     if (!mounted) return;
@@ -2560,6 +2566,20 @@ class _GamePageState extends ConsumerState<GamePage>
     if (!_reviewDue) unawaited(adService.preloadGameEndInterstitial());
   }
 
+  /// 광고 티켓을 쓰는 방이면 다음 판에 쓸 티켓이 남았는지 미리 본다 (#816).
+  /// 모르면 지금처럼 전면 광고를 띄운다.
+  Future<void> _checkNextTicket() async {
+    if (ref.read(gameParticipantProvider)?.ticketPolicy != TicketPolicy.ad) {
+      return;
+    }
+    try {
+      final balance = await ref.readFuture(ticketBalanceProvider.future);
+      _needsTicketNext = balance.adCount == 0;
+    } catch (e) {
+      debugPrint('[GamePage] ⚠️ 티켓 장수 조회 실패(무시): $e');
+    }
+  }
+
   /// 결과 다이얼로그 이탈 선택 처리 — 먼저 목적지로 이동하고 전면 광고를 그 위에 덮는다.
   ///
   /// 라우팅을 광고 닫힘 콜백에 의존시키면 안 된다:
@@ -2593,6 +2613,11 @@ class _GamePageState extends ConsumerState<GamePage>
       return;
     }
 
+    if (choice == 'rematch' && _needsTicketNext) {
+      adService.discardGameEndInterstitial();
+      return;
+    }
+
     // 2. 광고를 전환 위에 표시 — 닫힘 시 할 일 없음 (이동은 이미 끝남)
     final result = adService.showGameEndInterstitial(onComplete: () {});
 
@@ -2619,6 +2644,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // 더미 모드 제외, 실패해도 무시 (fail-open)
     if (!widget.isDummy) {
       unawaited(_prepareExitAdOrReview(winnerTeam, reason, gameResultId));
+      unawaited(_checkNextTicket());
     }
 
     // game_over 퍼널 이벤트 (_gameOverDialogShown 가드 직후라 게임당 1회 보장)

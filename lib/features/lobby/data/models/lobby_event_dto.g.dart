@@ -42,6 +42,7 @@ _LobbyParticipantInfo _$LobbyParticipantInfoFromJson(
   participantId: (json['participantId'] as num).toInt(),
   nickname: json['nickname'] as String,
   team: json['team'] as String,
+  ticketReady: json['ticketReady'] as bool?,
 );
 
 Map<String, dynamic> _$LobbyParticipantInfoToJson(
@@ -50,4 +51,5 @@ Map<String, dynamic> _$LobbyParticipantInfoToJson(
   'participantId': instance.participantId,
   'nickname': instance.nickname,
   'team': instance.team,
+  'ticketReady': instance.ticketReady,
 };

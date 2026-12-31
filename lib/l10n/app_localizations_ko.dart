@@ -3630,4 +3630,52 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get radioPttLabel => '무전';
+
+  @override
+  String ticketMine(int count) {
+    return '내 티켓 $count장';
+  }
+
+  @override
+  String get ticketNeedOne => '티켓 1장이 있으면 게임할 수 있어요';
+
+  @override
+  String get ticketWatchAd => '광고 보고 티켓 1장 받기';
+
+  @override
+  String get ticketAdLoading => '광고 불러오는 중';
+
+  @override
+  String get ticketGranting => '티켓 넣는 중';
+
+  @override
+  String ticketFull(int max) {
+    return '티켓을 $max장까지 모았어요';
+  }
+
+  @override
+  String get ticketMissingBadge => '티켓 없음';
+
+  @override
+  String ticketStartBlocked(int count) {
+    return '$count명이 티켓이 없어요';
+  }
+
+  @override
+  String get ticketWaived => '광고를 불러오지 못해 이번 판은 티켓 없이 할 수 있어요';
+
+  @override
+  String get ticketDelayed => '티켓이 조금 늦게 들어올 수 있어요';
+
+  @override
+  String get ticketNoAd => '지금은 볼 수 있는 광고가 없어요';
+
+  @override
+  String get ticketFailed => '티켓을 받지 못했어요. 잠시 후 다시 시도해 주세요';
+
+  @override
+  String get ticketRequiredTitle => '티켓이 필요해요';
+
+  @override
+  String get ticketRequiredLobby => '티켓이 없는 참가자가 있어요. 참가자 목록을 확인해 주세요';
 }

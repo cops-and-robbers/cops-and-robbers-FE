@@ -38,8 +38,9 @@ abstract class LoadedInterstitial {
 }
 
 /// 전면 광고 로더 시그니처 — 로드 실패 시 null 반환 (throw 금지)
-typedef InterstitialLoader =
-    Future<LoadedInterstitial?> Function(String adUnitId);
+typedef InterstitialLoader = Future<LoadedInterstitial?> Function(
+  String adUnitId,
+);
 
 /// SDK 초기화 함수 시그니처 — 성공 여부 반환 (throw 금지)
 typedef SdkInitializer = Future<bool> Function();
@@ -96,6 +97,8 @@ class AdService {
   /// 동의 폼 표시가 가능하도록 첫 프레임 이후(스플래시)에 호출해야 한다.
   Future<void> initialize() => _initialization ??= () async {
     _sdkInitialized = await _sdkInitializer();
+    // 실패를 붙들고 있으면 앱을 다시 켤 때까지 광고를 못 본다
+    if (!_sdkInitialized) _initialization = null;
   }();
 
   bool get isInitialized => _sdkInitialized;
@@ -133,6 +136,9 @@ class AdService {
       _isLoading = false;
     }
   }
+
+  /// 이번에 띄우지 않기로 한 광고를 버린다. 남겨 두면 다음 판까지 묵어 만료된다.
+  void discardGameEndInterstitial() => _gameEndAd = null;
 
   /// 로드된 전면 광고를 표시하고 닫히면 [onComplete] 호출.
   /// 광고가 없으면 [onComplete]를 즉시 호출한다 (fail-open).

@@ -208,4 +208,14 @@ class ApiEndpoints {
 
   /// 모집 게시글 목록 조회 / 생성
   static const String communityPosts = '/api/community-posts';
+
+  // ============================================
+  // Purchase API - 티켓 (서버 미구현, 앱이 제안한 경로 #768 #816)
+  // ============================================
+
+  /// 결제와 보상형 광고에 붙일 UUID 조회
+  static const String purchaseAccountToken = '/api/purchases/account-token';
+
+  /// 내 남은 티켓 장수
+  static const String purchaseTickets = '/api/purchases/tickets';
 }

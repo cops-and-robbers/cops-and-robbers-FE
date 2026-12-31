@@ -3819,5 +3819,76 @@
   "@startAlarmTapeBottomZombie": {
     "description": "좀비 모드 — 좀비로 뽑힌 사람의 역할 공개 — 경보 장면 아래쪽 경고 띠에 반복되는 문구 (초안)"
   },
-  "radioPttLabel": "무전"
+  "radioPttLabel": "무전",
+  "ticketMine": "내 티켓 {count}장",
+  "@ticketMine": {
+    "description": "대기방 — 내 광고 티켓 장수",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketNeedOne": "티켓 1장이 있으면 게임할 수 있어요",
+  "@ticketNeedOne": {
+    "description": "대기방 — 티켓이 없는 본인에게 보이는 안내"
+  },
+  "ticketWatchAd": "광고 보고 티켓 1장 받기",
+  "@ticketWatchAd": {
+    "description": "대기방 — 보상형 광고를 보는 버튼"
+  },
+  "ticketAdLoading": "광고 불러오는 중",
+  "@ticketAdLoading": {
+    "description": "대기방 — 광고를 불러오는 동안의 버튼"
+  },
+  "ticketGranting": "티켓 넣는 중",
+  "@ticketGranting": {
+    "description": "대기방 — 광고를 본 뒤 티켓이 들어오기를 기다리는 동안의 버튼"
+  },
+  "ticketFull": "티켓을 {max}장까지 모았어요",
+  "@ticketFull": {
+    "description": "대기방 — 광고 티켓이 가득 찬 버튼",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketMissingBadge": "티켓 없음",
+  "@ticketMissingBadge": {
+    "description": "대기방 — 티켓이 없는 참가자 카드 위 표시 (폭 72)"
+  },
+  "ticketStartBlocked": "{count}명이 티켓이 없어요",
+  "@ticketStartBlocked": {
+    "description": "대기방 — 방장 시작 버튼이 꺼진 이유",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketWaived": "광고를 불러오지 못해 이번 판은 티켓 없이 할 수 있어요",
+  "@ticketWaived": {
+    "description": "대기방 — 광고가 없어 이번 판만 티켓 없이 통과"
+  },
+  "ticketDelayed": "티켓이 조금 늦게 들어올 수 있어요",
+  "@ticketDelayed": {
+    "description": "대기방 — 광고를 봤지만 티켓이 아직 안 들어옴"
+  },
+  "ticketNoAd": "지금은 볼 수 있는 광고가 없어요",
+  "@ticketNoAd": {
+    "description": "대기방 — 티켓을 더 모으려는데 볼 광고가 없음"
+  },
+  "ticketFailed": "티켓을 받지 못했어요. 잠시 후 다시 시도해 주세요",
+  "@ticketFailed": {
+    "description": "대기방 — 티켓 받기 실패"
+  },
+  "ticketRequiredTitle": "티켓이 필요해요",
+  "@ticketRequiredTitle": {
+    "description": "게임 시작 거부 — 티켓 부족 제목"
+  },
+  "ticketRequiredLobby": "티켓이 없는 참가자가 있어요. 참가자 목록을 확인해 주세요",
+  "@ticketRequiredLobby": {
+    "description": "게임 시작 거부 — 티켓 없는 참가자가 있음"
+  }
 }
