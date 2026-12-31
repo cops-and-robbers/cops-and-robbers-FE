@@ -58,7 +58,6 @@ flutter test && flutter analyze                                  # 테스트 / �
 | `design-patterns` | 새 기능 구조 설계 |
 | `timer-architecture` | 타이머 로직 |
 | `cicd-guide` | 배포 파이프라인·Secrets |
-| `google-maps-setup` | 지도 API Key 설정 |
 | `store-images` | 스토어 이미지(스크린샷+문구) 다시 만들기 |
 
 **그 외**
@@ -81,11 +80,9 @@ flutter test && flutter analyze                                  # 테스트 / �
 ## 워크플로우
 
 - **새 기능 설계·구현** → Superpowers (브레인스톰 → 계획 → 실행)
-- **코드 리뷰** → `/code-review`, 프로젝트 전용 `/review-flutter`
+- **코드 리뷰** → `/code-review`
 - **보안 감사** → `/security-review`, **security-engineer** 에이전트
 - **버그 수정** → `superpowers:systematic-debugging`(원인 분석) → `superpowers:test-driven-development`(수정)
-- **리팩토링** → `/refactor`
-- **배포 전 체크** → `/predeploy-review`
 
 > `everything-claude-code`(ECC) 플러그인은 비활성화되어 있다. `code-reviewer` /
 > `refactor-clean` / `security-scan` / `e2e` 같은 ECC 명령은 더 이상 존재하지 않으니
