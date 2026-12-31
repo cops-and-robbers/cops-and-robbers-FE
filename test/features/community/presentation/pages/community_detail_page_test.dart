@@ -10,6 +10,14 @@ import 'package:cops_and_robbers/features/community/presentation/widgets/communi
 import 'package:cops_and_robbers/features/community/presentation/widgets/community_menu_button.dart';
 import 'package:cops_and_robbers/features/community/presentation/widgets/community_post_menu.dart';
 import 'package:cops_and_robbers/features/community/presentation/providers/community_provider.dart';
+import 'package:cops_and_robbers/core/widgets/buttons/app_button.dart';
+import 'package:cops_and_robbers/features/report/data/datasources/report_remote_datasource.dart';
+import 'package:cops_and_robbers/features/report/data/models/report_request_model.dart';
+import 'package:cops_and_robbers/features/report/data/repositories/report_repository_impl.dart';
+import 'package:cops_and_robbers/features/report/domain/report_target.dart';
+import 'package:cops_and_robbers/features/report/presentation/pages/report_category_page.dart';
+import 'package:cops_and_robbers/features/report/presentation/providers/report_provider.dart';
+import 'package:cops_and_robbers/router/route_paths.dart';
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,6 +25,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../community_fakes.dart';
 
@@ -254,6 +263,19 @@ class _FakeReactionRepository implements CommunityReactionRepository {
   }
 }
 
+/// 신고 API는 HTTP 경계만 대역으로 세운다 — Repository와 신고 화면은 진짜 코드가 돈다.
+class _FakeReportDataSource implements ReportRemoteDataSource {
+  CommunityCommentReportRequestModel? lastRequest;
+
+  @override
+  Future<void> reportCommunityComment(
+    CommunityCommentReportRequestModel request,
+  ) async => lastRequest = request;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
+}
+
 Widget _app(
   _DetailRepository repo,
   Widget home, {
@@ -261,8 +283,13 @@ Widget _app(
   int? currentUserId = 1,
   _FakeCommentRepository? commentRepository,
   Locale locale = const Locale('ko'),
+  ReportRemoteDataSource? reportDataSource,
 }) => ProviderScope(
   overrides: [
+    if (reportDataSource != null)
+      reportRepositoryProvider.overrideWithValue(
+        ReportRepositoryImpl(reportDataSource),
+      ),
     communityRepositoryProvider.overrideWithValue(repo),
     communityCommentRepositoryProvider.overrideWithValue(
       commentRepository ?? _FakeCommentRepository(),
@@ -395,6 +422,60 @@ void main() {
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(SystemChannels.platform, null);
+  });
+
+  group('CommunityDetailPage 댓글 신고', () {
+    // 남이 단 답글을 신고하면 원댓글이 아니라 그 답글의 id가 나가야 한다.
+    testWidgets('sends_the_tapped_reply_id_when_a_category_is_submitted', (
+      tester,
+    ) async {
+      // 기본 800x600에서는 답글이 화면 아래에 있어 탭이 닿지 않는다.
+      tester.view.physicalSize = const Size(393, 852);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final dataSource = _FakeReportDataSource();
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) => const CommunityDetailPage(postId: _postId),
+          ),
+          GoRoute(
+            path: RoutePaths.report,
+            builder: (_, state) => ReportCategoryPage(
+              target: (state.extra! as ReportArgs).target,
+            ),
+          ),
+        ],
+      );
+      await tester.pumpWidget(
+        _app(
+          _DetailRepository(_post(writerId: 101)),
+          Router.withConfig(config: router),
+          reportDataSource: dataSource,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(_commentMenu('그럼요, 규칙은 현장에서 알려드려요'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('신고하기'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('욕설/비하'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(AppButton, '신고하기'));
+      await tester.pumpAndSettle();
+
+      expect(
+        dataSource.lastRequest,
+        const CommunityCommentReportRequestModel(
+          commentId: 2,
+          reportType: 'VERBAL_ABUSE',
+        ),
+      );
+      expect(find.text('신고가 접수되었어요'), findsOneWidget);
+      await _letSnackbarExpire(tester);
+    });
   });
 
   group('CommunityDetailPage 장소 복사', () {

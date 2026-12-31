@@ -3125,8 +3125,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get errorCodeSelfReport => 'No puedes reportarte';
 
   @override
-  String get errorCodeDuplicateReport =>
-      'Ya reportaste a esta persona en esta partida';
+  String get errorCodeDuplicateReport => 'Ya enviaste este reporte';
 
   @override
   String get errorCodeReportNotFound => 'Este reporte no existe';

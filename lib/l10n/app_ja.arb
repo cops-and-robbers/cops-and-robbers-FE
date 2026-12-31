@@ -964,7 +964,7 @@
   "errorCodeGameResultNotFound": "ゲーム結果が見つかりません",
   "errorCodeEtcReasonRequired": "通報タイプがその他の場合は理由を入力してください",
   "errorCodeSelfReport": "自分自身は通報できません",
-  "errorCodeDuplicateReport": "このゲームですでにこのユーザーを通報しています",
+  "errorCodeDuplicateReport": "すでに通報しています",
   "errorCodeReportNotFound": "該当する通報履歴が存在しません",
   "errorCodeChatMessageNotFound": "このメッセージが見つかりません",
   "errorCodeReportTargetNotFound": "このゲームに存在しない参加者です",

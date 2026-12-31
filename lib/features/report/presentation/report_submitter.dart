@@ -22,6 +22,12 @@ Future<void> submitReport(
       category: category,
       etcReason: etcReason,
     ),
+    CommunityCommentReportTarget(:final commentId) =>
+      repository.reportCommunityComment(
+        commentId: commentId,
+        category: category,
+        etcReason: etcReason,
+      ),
     CommunityChatReportTarget(:final chatMessageId) =>
       repository.reportCommunityChat(
         chatMessageId: chatMessageId,

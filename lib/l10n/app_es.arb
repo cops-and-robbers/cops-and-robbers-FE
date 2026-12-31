@@ -883,7 +883,7 @@
   "errorCodeGameResultNotFound": "No encontramos el resultado de la partida",
   "errorCodeEtcReasonRequired": "Si eliges Otro, escribe el motivo",
   "errorCodeSelfReport": "No puedes reportarte",
-  "errorCodeDuplicateReport": "Ya reportaste a esta persona en esta partida",
+  "errorCodeDuplicateReport": "Ya enviaste este reporte",
   "errorCodeReportNotFound": "Este reporte no existe",
   "errorCodeChatMessageNotFound": "No encontramos este mensaje",
   "errorCodeReportTargetNotFound": "Esta persona no está en la partida",

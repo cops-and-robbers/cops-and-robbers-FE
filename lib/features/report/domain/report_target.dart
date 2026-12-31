@@ -15,6 +15,13 @@ class CommunityPostReportTarget extends ReportTarget {
   final int postId;
 }
 
+/// 커뮤니티 모집글의 댓글·답글
+class CommunityCommentReportTarget extends ReportTarget {
+  const CommunityCommentReportTarget(this.commentId);
+
+  final int commentId;
+}
+
 /// 커뮤니티 모집글 채팅 메시지
 ///
 /// [chatMessageId]는 **서버가 발급한 메시지 id**다 — 앱이 만든 `messageKey`를
