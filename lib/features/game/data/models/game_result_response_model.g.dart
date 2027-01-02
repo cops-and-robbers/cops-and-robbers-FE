@@ -20,13 +20,10 @@ _GameResultResponseModel _$GameResultResponseModelFromJson(
       ? null
       : GameMvpModel.fromJson(json['robberMvp'] as Map<String, dynamic>),
   ranking:
-      (json['ranking'] as List<dynamic>?)
+      (json['wantedRankings'] as List<dynamic>?)
           ?.map((e) => WantedRankModel.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <WantedRankModel>[],
-  rounds: json['rounds'] == null
-      ? const <WantedRoundResultModel>[]
-      : wantedRoundsFromJson(json['rounds']),
 );
 
 Map<String, dynamic> _$GameResultResponseModelToJson(
@@ -38,8 +35,7 @@ Map<String, dynamic> _$GameResultResponseModelToJson(
   'remainingRobberCount': instance.remainingRobberCount,
   'policeMvp': instance.policeMvp?.toJson(),
   'robberMvp': instance.robberMvp?.toJson(),
-  'ranking': instance.ranking.map((e) => e.toJson()).toList(),
-  'rounds': instance.rounds.map((e) => e.toJson()).toList(),
+  'wantedRankings': instance.ranking.map((e) => e.toJson()).toList(),
 };
 
 _GameMvpModel _$GameMvpModelFromJson(Map<String, dynamic> json) =>

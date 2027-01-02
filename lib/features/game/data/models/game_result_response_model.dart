@@ -41,11 +41,10 @@ abstract class GameResultResponseModel with _$GameResultResponseModel {
     GameMvpModel? policeMvp,
     GameMvpModel? robberMvp,
 
-    /// 현상수배의 순위와 판별 결과. 다른 모드는 비어 있다
-    @Default(<WantedRankModel>[]) List<WantedRankModel> ranking,
-    @JsonKey(fromJson: wantedRoundsFromJson)
-    @Default(<WantedRoundResultModel>[])
-    List<WantedRoundResultModel> rounds,
+    /// 현상수배의 순위. 다른 모드는 null로 온다
+    @JsonKey(name: 'wantedRankings')
+    @Default(<WantedRankModel>[])
+    List<WantedRankModel> ranking,
   }) = _GameResultResponseModel;
 
   factory GameResultResponseModel.fromJson(Map<String, dynamic> json) =>
@@ -70,8 +69,6 @@ extension GameResultResponseModelX on GameResultResponseModel {
     remainingRobberCount: remainingRobberCount,
     policeMvpNickname: policeMvp?.nickname,
     robberMvpNickname: robberMvp?.nickname,
-    wantedResult: ranking.isEmpty
-        ? null
-        : WantedResultModel(ranking: ranking, rounds: rounds),
+    wantedResult: ranking.isEmpty ? null : WantedResultModel(ranking: ranking),
   );
 }

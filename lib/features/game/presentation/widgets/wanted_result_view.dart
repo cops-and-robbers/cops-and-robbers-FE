@@ -18,7 +18,7 @@ String wantedRankingShareText(
 ) => [
   '${l10n.gameModeWanted} ${l10n.wantedResultRanking}',
   for (final r in result.ranking)
-    '${l10n.wantedResultRank(r.rank)} ${r.nickname} · ${l10n.wantedSceneBounty(r.score)}',
+    '${l10n.wantedResultRank(r.rank)} ${r.nickname} · ${l10n.wantedSceneBounty(r.bounty)}',
 ].join('\n');
 
 /// 현상수배의 마지막 순위 화면. 승리 팀이 없어 순위와 판별 결과를 보여 준다.
@@ -28,14 +28,14 @@ class WantedResultView extends StatelessWidget {
   const WantedResultView({
     super.key,
     required this.result,
-    required this.myParticipantId,
+    required this.myUserId,
     required this.onShare,
     required this.onHome,
     required this.onRematch,
   });
 
   final WantedResultModel result;
-  final int myParticipantId;
+  final int? myUserId;
   final VoidCallback onShare;
   final VoidCallback onHome;
   final VoidCallback onRematch;
@@ -96,10 +96,7 @@ class WantedResultView extends StatelessWidget {
                     ],
                   ),
                   for (final rank in result.ranking)
-                    _RankRow(
-                      rank: rank,
-                      isMe: rank.participantId == myParticipantId,
-                    ),
+                    _RankRow(rank: rank, isMe: rank.userId == myUserId),
                   if (result.rounds.isNotEmpty) ...[
                     SizedBox(height: AppSpacing.vertical32),
                     Text(l10n.wantedResultRounds, style: heading),
@@ -159,7 +156,7 @@ class _RankRow extends StatelessWidget {
             ),
           ),
           SizedBox(width: AppSpacing.horizontal8),
-          Text('${rank.score}', style: style),
+          Text('${rank.bounty}', style: style),
         ],
       ),
     );
@@ -174,17 +171,15 @@ class _RoundRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final winner = round.winnerParticipantId;
-    final escaped = winner == null
-        ? round.reason == 'SURVIVED'
-        : winner == round.wantedParticipantId;
-    final outcome = escaped
-        ? l10n.wantedSceneSurvived
-        : winner == null
-        ? l10n.wantedResultNoWinner
-        : l10n.wantedSceneCaught(
-            round.winnerNickname ?? l10n.gameRoleSheriffLabel,
-          );
+    final winner = round.winnerUserId;
+    final name = round.winnerNickname ?? l10n.gameRoleSheriffLabel;
+    // 마지막 판의 이월은 잡지 않았어도 가장 가까운 보안관이 받는다
+    final outcome = switch (round.reason) {
+      'ESCAPED' => l10n.wantedSceneSurvived,
+      _ when winner == null => l10n.wantedResultNoWinner,
+      'CAUGHT' => l10n.wantedSceneCaught(name),
+      _ => l10n.wantedResultCarriedTo(name),
+    };
 
     return Padding(
       padding: EdgeInsets.only(top: AppSpacing.vertical16),
@@ -195,14 +190,14 @@ class _RoundRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.wantedResultRoundWanted(round.roundNumber),
+                  l10n.wantedResultRoundWanted(round.wantedRound),
                   style: AppTextStyles.paragraph_14.copyWith(
                     color: AppColors.black500,
                   ),
                 ),
                 SizedBox(height: AppSpacing.vertical4),
                 Text(
-                  round.wantedNickname,
+                  round.runnerNickname,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.label_16.copyWith(
@@ -222,7 +217,7 @@ class _RoundRow extends StatelessWidget {
             ),
           ),
           // 아무도 못 받은 판의 금액은 받은 것처럼 읽혀 적지 않는다
-          if (escaped || winner != null) ...[
+          if (winner != null) ...[
             SizedBox(width: AppSpacing.horizontal8),
             Text(
               '${round.bounty}',

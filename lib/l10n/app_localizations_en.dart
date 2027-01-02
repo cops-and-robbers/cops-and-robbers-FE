@@ -4448,4 +4448,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wantedStayPut => 'Please wait where you are';
+
+  @override
+  String get errorCodeInvalidWantedTimeUnit => 'Set times in 30-second steps';
+
+  @override
+  String get errorCodeInvalidWantedHeadStartTime =>
+      'The head start can be up to half of the wanted time';
+
+  @override
+  String get errorCodeInvalidWantedRevealInterval =>
+      'The location reveal interval can be up to a third of the wanted time';
+
+  @override
+  String get errorCodeWantedPlayTimeExceeded =>
+      'A game can last up to 60 minutes. Lower the rounds or the times';
+
+  @override
+  String get errorCodeWantedMaxParticipantsTooSmall =>
+      'Wanted mode needs a player limit of at least 4';
+
+  @override
+  String get errorCodeNotEnoughWantedParticipants =>
+      'Wanted mode needs at least 4 players to start';
+
+  @override
+  String wantedResultCarriedTo(String name) {
+    return '$name was closest and got the bounty';
+  }
 }

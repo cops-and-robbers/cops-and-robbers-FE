@@ -43,35 +43,59 @@ void main() {
     expect(model.toEntity().robberMvpNickname, isNull);
   });
 
-  // 현상수배 결과 다시 보기 — 한 판의 기록이 깨져도 순위와 나머지 판은 보여야 한다
+  // 마지막 `GAME_OVER` — 한 판의 기록이 깨져도 순위와 나머지 판은 보여야 한다
   test('skips_only_broken_rounds_when_wanted_result_has_one', () {
-    const good = {'roundNumber': 2, 'wantedParticipantId': 11, 'bounty': 100};
-    final model = GameResultResponseModel.fromJson({
-      ...base,
-      'ranking': [
-        {'participantId': 5, 'nickname': '번개', 'score': 100, 'rank': 1},
+    const good = {'wantedRound': 2, 'runnerUserId': 11, 'bounty': 1};
+    final result = WantedResultModel.fromJson({
+      'rankings': [
+        {'userId': 5, 'nickname': '번개', 'bounty': 1, 'rank': 1, 'left': false},
       ],
       'rounds': [
-        {'roundNumber': 1, 'wantedParticipantId': null},
+        {'wantedRound': 1, 'runnerUserId': null},
         'x',
         good,
       ],
     });
 
     expect(
-      model.toEntity().wantedResult,
+      result,
       WantedResultModel(
         ranking: const [
-          WantedRankModel(
-            participantId: 5,
-            nickname: '번개',
-            score: 100,
-            rank: 1,
-          ),
+          WantedRankModel(userId: 5, nickname: '번개', bounty: 1, rank: 1),
         ],
         rounds: [WantedRoundResultModel.fromJson(good)],
       ),
     );
+  });
+
+  // 결과 조회에는 순위만 있고 판별 기록이 없다
+  test('keeps_ranking_when_lookup_has_wanted_rankings', () {
+    final model = GameResultResponseModel.fromJson({
+      ...base,
+      'winnerTeam': null,
+      'wantedRankings': [
+        {'userId': 5, 'nickname': '번개', 'bounty': 3, 'rank': 1},
+      ],
+    });
+
+    expect(
+      model.toEntity().wantedResult,
+      const WantedResultModel(
+        ranking: [
+          WantedRankModel(userId: 5, nickname: '번개', bounty: 3, rank: 1),
+        ],
+      ),
+    );
+  });
+
+  // 다른 모드의 서버 응답은 `wantedRankings: null`이다
+  test('has_no_wanted_result_when_rankings_are_null', () {
+    final model = GameResultResponseModel.fromJson({
+      ...base,
+      'wantedRankings': null,
+    });
+
+    expect(model.toEntity().wantedResult, isNull);
   });
 
   // 앱이 BE #212보다 먼저 배포되면 서버는 두 필드를 아예 내려주지 않는다.

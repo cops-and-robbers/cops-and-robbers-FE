@@ -51,7 +51,7 @@ void main() {
       expect(find.text('한 명은 수배범, 나머지는 보안관!'), findsOneWidget);
       expect(find.text('현상금을 가장 많이 모으면 이겨요'), findsOneWidget);
       // 이 방 설정(5판 3분)으로 걸리는 시간
-      expect(find.text('약 18분 소요'), findsOneWidget);
+      expect(find.text('약 19분 소요'), findsOneWidget);
       expect(find.textContaining('좀비'), findsNothing);
     },
   );

@@ -688,7 +688,7 @@ void main() {
     expect(find.text('판마다 같음'), findsOneWidget);
     expect(find.text('뒤 판으로 갈수록 구역이 좁아져요'), findsOneWidget);
     expect(find.text('7판이 끝나면 순위가 나와요'), findsOneWidget);
-    expect(find.text('약 25분 소요'), findsOneWidget);
+    expect(find.text('약 27분 소요'), findsOneWidget);
   });
 
   // 판 수를 늘려 보다가 저장하지 않고 뒤로 나간다

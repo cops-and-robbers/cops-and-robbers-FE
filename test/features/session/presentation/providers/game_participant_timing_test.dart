@@ -17,7 +17,7 @@ const _wanted = WantedSettings(
 GameParticipantInfo _info({
   GameMode gameMode = GameMode.wanted,
   WantedSettings? wanted = _wanted,
-  int? roundNumber,
+  int? wantedRound,
   String? gameStartTime,
 }) => GameParticipantInfo(
   gameId: 1,
@@ -25,7 +25,7 @@ GameParticipantInfo _info({
   nickname: '보안관',
   gameMode: gameMode,
   wanted: wanted,
-  roundNumber: roundNumber,
+  wantedRound: wantedRound,
   gameStartTime: gameStartTime,
   roundTimeMinutes: 30,
   policeWaitMinutes: 5,
@@ -34,18 +34,18 @@ GameParticipantInfo _info({
 
 void main() {
   test('chaserWait_is_60_seconds_when_first_round_head_start_is_30', () {
-    expect(_info(roundNumber: 1).chaserWait, const Duration(seconds: 60));
+    expect(_info(wantedRound: 1).chaserWait, const Duration(seconds: 60));
     // 판 정보가 아직 안 온 상태는 1판으로 본다
     expect(_info().chaserWait, const Duration(seconds: 60));
   });
 
   test('chaserWait_is_head_start_when_later_round', () {
-    expect(_info(roundNumber: 2).chaserWait, const Duration(seconds: 30));
+    expect(_info(wantedRound: 2).chaserWait, const Duration(seconds: 30));
   });
 
   test('roundLength_adds_head_start_when_wanted', () {
-    expect(_info(roundNumber: 2).roundLength, const Duration(seconds: 210));
-    expect(_info(roundNumber: 2).revealInterval, const Duration(seconds: 90));
+    expect(_info(wantedRound: 2).roundLength, const Duration(seconds: 210));
+    expect(_info(wantedRound: 2).revealInterval, const Duration(seconds: 90));
   });
 
   test('times_follow_minute_fields_when_mode_is_not_wanted', () {
@@ -75,13 +75,13 @@ void main() {
 
     expect(
       state.canPoliceArrest(
-        participantInfo: _info(roundNumber: 1, gameStartTime: startedAt),
+        participantInfo: _info(wantedRound: 1, gameStartTime: startedAt),
       ),
       isFalse,
     );
     expect(
       state.canPoliceArrest(
-        participantInfo: _info(roundNumber: 2, gameStartTime: startedAt),
+        participantInfo: _info(wantedRound: 2, gameStartTime: startedAt),
       ),
       isTrue,
     );
@@ -92,7 +92,7 @@ void main() {
     addTearDown(container.dispose);
     final notifier = container.read(gameParticipantProvider.notifier);
     notifier.setGameInfo(gameId: 1, nickname: '보안관', gameMode: GameMode.wanted);
-    notifier.setRound(roundNumber: 2, startTime: '2026-12-31T10:05:00+09:00');
+    notifier.setRound(wantedRound: 2, startTime: '2026-12-31T10:05:00+09:00');
 
     // 설정 재조회는 첫 판 시작 시각을 다시 들고 온다
     final settings = GameSettingsResponse.fromJson({
@@ -114,7 +114,7 @@ void main() {
 
     final info = container.read(gameParticipantProvider)!;
     expect(info.gameStartTime, '2026-12-31T10:05:00+09:00');
-    expect(info.roundNumber, 2);
+    expect(info.wantedRound, 2);
     expect(info.wanted, _wanted);
   });
 }

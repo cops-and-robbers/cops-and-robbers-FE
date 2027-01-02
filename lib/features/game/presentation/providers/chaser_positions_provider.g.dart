@@ -55,7 +55,7 @@ final class ChaserPositionsProvider
   }
 }
 
-String _$chaserPositionsHash() => r'0f6ea1756d9c4bdb20e32324673e3dffd3052d62';
+String _$chaserPositionsHash() => r'c99b90176101664b4a80fed0b737662c8254d571';
 
 /// 보안관 위치 채널의 지금 상태 (participantId → 위치). [isStale]이면 흐리게 그린다.
 ///

@@ -1425,5 +1425,12 @@
   "lobbyHowToWinTitle": "¿Cómo se gana?",
   "wantedLobbyHowToWin": "Gana quien junte más recompensa",
   "lobbyRulesLink": "Ver las reglas",
-  "wantedStayPut": "Espera donde estás"
+  "wantedStayPut": "Espera donde estás",
+  "errorCodeInvalidWantedTimeUnit": "Elige tiempos en pasos de 30 segundos",
+  "errorCodeInvalidWantedHeadStartTime": "La ventaja puede ser como máximo la mitad del tiempo de búsqueda",
+  "errorCodeInvalidWantedRevealInterval": "El intervalo de ubicación puede ser como máximo un tercio del tiempo de búsqueda",
+  "errorCodeWantedPlayTimeExceeded": "La partida puede durar hasta 60 minutos. Reduce las rondas o los tiempos",
+  "errorCodeWantedMaxParticipantsTooSmall": "El modo Se busca necesita un máximo de al menos 4 jugadores",
+  "errorCodeNotEnoughWantedParticipants": "El modo Se busca necesita al menos 4 jugadores para empezar",
+  "wantedResultCarriedTo": "{name} estaba más cerca y se llevó la recompensa"
 }

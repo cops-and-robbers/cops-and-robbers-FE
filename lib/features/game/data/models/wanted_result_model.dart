@@ -19,12 +19,13 @@ List<WantedRoundResultModel> wantedRoundsFromJson(Object? json) {
 
 /// 현상수배의 마지막 순위와 판별 결과
 ///
-/// 마지막 `GAME_OVER`의 data와 결과 조회 응답에 같은 이름으로 실린다.
-/// 필드 이름은 서버 제안 단계(설계 §8)라 파싱은 이 파일에만 둔다.
+/// 마지막 `GAME_OVER`의 `data.wanted`. 결과 조회 응답에는 순위만 있다 (서버 #294).
 @freezed
 abstract class WantedResultModel with _$WantedResultModel {
   const factory WantedResultModel({
-    @Default(<WantedRankModel>[]) List<WantedRankModel> ranking,
+    @JsonKey(name: 'rankings')
+    @Default(<WantedRankModel>[])
+    List<WantedRankModel> ranking,
     @JsonKey(fromJson: wantedRoundsFromJson)
     @Default(<WantedRoundResultModel>[])
     List<WantedRoundResultModel> rounds,
@@ -38,9 +39,10 @@ abstract class WantedResultModel with _$WantedResultModel {
 @freezed
 abstract class WantedRankModel with _$WantedRankModel {
   const factory WantedRankModel({
-    required int participantId,
+    /// 참가 번호가 아니라 사용자 번호 — 중간에 나간 사람도 순위에 남는다
+    required int userId,
     @Default('') String nickname,
-    @Default(0) int score,
+    @Default(0) int bounty,
     required int rank,
   }) = _WantedRankModel;
 
@@ -52,12 +54,12 @@ abstract class WantedRankModel with _$WantedRankModel {
 @freezed
 abstract class WantedRoundResultModel with _$WantedRoundResultModel {
   const factory WantedRoundResultModel({
-    required int roundNumber,
-    required int wantedParticipantId,
-    @Default('') String wantedNickname,
+    required int wantedRound,
+    required int runnerUserId,
+    @Default('') String runnerNickname,
 
-    /// 현상금을 가져간 사람. 버틴 수배범이면 수배범 자신, 아무도 못 받았으면 null
-    int? winnerParticipantId,
+    /// 현상금을 가져간 사람. 버틴 수배범이면 수배범 자신, 이월됐으면 null
+    int? winnerUserId,
     String? winnerNickname,
     @Default('') String reason,
     @Default(0) int bounty,

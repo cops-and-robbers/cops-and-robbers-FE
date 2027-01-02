@@ -25,14 +25,13 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
           home: WantedResultView(
             result: result,
-            myParticipantId: 1,
+            myUserId: 1,
             onShare: () {},
             onHome: () {},
             onRematch: () {},
@@ -51,9 +50,9 @@ void main() {
       tester,
       const WantedResultModel(
         ranking: [
-          WantedRankModel(participantId: 1, nickname: '가', score: 300, rank: 1),
-          WantedRankModel(participantId: 2, nickname: '나', score: 300, rank: 1),
-          WantedRankModel(participantId: 3, nickname: '다', score: 100, rank: 3),
+          WantedRankModel(userId: 1, nickname: '가', bounty: 300, rank: 1),
+          WantedRankModel(userId: 2, nickname: '나', bounty: 300, rank: 1),
+          WantedRankModel(userId: 3, nickname: '다', bounty: 100, rank: 3),
         ],
       ),
     );
@@ -69,11 +68,12 @@ void main() {
       const WantedResultModel(
         rounds: [
           WantedRoundResultModel(
-            roundNumber: 1,
-            wantedParticipantId: 2,
-            wantedNickname: '나',
-            winnerParticipantId: 2,
+            wantedRound: 1,
+            runnerUserId: 2,
+            runnerNickname: '나',
+            winnerUserId: 2,
             winnerNickname: '나',
+            reason: 'ESCAPED',
           ),
         ],
       ),
@@ -81,6 +81,32 @@ void main() {
 
     expect(find.text(l10n.wantedSceneSurvived), findsOneWidget);
     expect(find.text(l10n.wantedSceneCaught('나')), findsNothing);
+  });
+
+  // 마지막 판에 수배범이 나가면 서버는 가장 가까운 보안관에게 현상금을 준다
+  testWidgets('round_list_names_receiver_when_last_round_bounty_is_carried', (
+    tester,
+  ) async {
+    final l10n = await pumpView(
+      tester,
+      const WantedResultModel(
+        rounds: [
+          WantedRoundResultModel(
+            wantedRound: 7,
+            runnerUserId: 2,
+            runnerNickname: '나',
+            winnerUserId: 3,
+            winnerNickname: '다',
+            reason: 'RUNNER_LEFT',
+            bounty: 2,
+          ),
+        ],
+      ),
+    );
+
+    expect(find.text(l10n.wantedResultCarriedTo('다')), findsOneWidget);
+    expect(find.text(l10n.wantedSceneCaught('다')), findsNothing);
+    expect(find.text('2'), findsOneWidget);
   });
 
   testWidgets('round_list_shows_no_winner_when_reason_is_unknown', (
@@ -91,9 +117,9 @@ void main() {
       const WantedResultModel(
         rounds: [
           WantedRoundResultModel(
-            roundNumber: 1,
-            wantedParticipantId: 2,
-            wantedNickname: '나',
+            wantedRound: 1,
+            runnerUserId: 2,
+            runnerNickname: '나',
             reason: 'SOMETHING_NEW',
           ),
         ],
@@ -110,8 +136,8 @@ void main() {
       l10n,
       const WantedResultModel(
         ranking: [
-          WantedRankModel(participantId: 1, nickname: '가', score: 300, rank: 1),
-          WantedRankModel(participantId: 2, nickname: '나', score: 100, rank: 2),
+          WantedRankModel(userId: 1, nickname: '가', bounty: 300, rank: 1),
+          WantedRankModel(userId: 2, nickname: '나', bounty: 100, rank: 2),
         ],
       ),
     );
@@ -130,19 +156,19 @@ void main() {
           ranking: [
             for (var i = 1; i <= 30; i++)
               WantedRankModel(
-                participantId: i,
+                userId: i,
                 nickname: 'WWWWWWWWWWWWWWWWWWW$i',
-                score: 100000,
+                bounty: 100000,
                 rank: i,
               ),
           ],
           rounds: [
             for (var i = 1; i <= 10; i++)
               WantedRoundResultModel(
-                roundNumber: i,
-                wantedParticipantId: 2,
-                wantedNickname: 'WWWWWWWWWWWWWWWWWWWW',
-                winnerParticipantId: i.isEven ? 3 : 2,
+                wantedRound: i,
+                runnerUserId: 2,
+                runnerNickname: 'WWWWWWWWWWWWWWWWWWWW',
+                winnerUserId: i.isEven ? 3 : 2,
                 winnerNickname: 'MMMMMMMMMMMMMMMMMMMM',
                 bounty: 100000,
               ),

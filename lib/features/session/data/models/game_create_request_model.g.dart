@@ -14,7 +14,6 @@ _GameCreateRequestModel _$GameCreateRequestModelFromJson(
   settings: GameSettingsRequestModel.fromJson(
     json['settings'] as Map<String, dynamic>,
   ),
-  supportsWanted: json['supportsWanted'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$GameCreateRequestModelToJson(
@@ -23,7 +22,6 @@ Map<String, dynamic> _$GameCreateRequestModelToJson(
   'gameMode': gameModeToJson(instance.gameMode),
   'area': instance.area.toJson(),
   'settings': instance.settings.toJson(),
-  'supportsWanted': instance.supportsWanted,
 };
 
 _GameAreaRequestModel _$GameAreaRequestModelFromJson(

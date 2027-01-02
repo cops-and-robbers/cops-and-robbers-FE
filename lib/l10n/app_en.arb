@@ -1558,5 +1558,12 @@
   "lobbyHowToWinTitle": "How do you win?",
   "wantedLobbyHowToWin": "Collect the most bounty to win",
   "lobbyRulesLink": "View game rules",
-  "wantedStayPut": "Please wait where you are"
+  "wantedStayPut": "Please wait where you are",
+  "errorCodeInvalidWantedTimeUnit": "Set times in 30-second steps",
+  "errorCodeInvalidWantedHeadStartTime": "The head start can be up to half of the wanted time",
+  "errorCodeInvalidWantedRevealInterval": "The location reveal interval can be up to a third of the wanted time",
+  "errorCodeWantedPlayTimeExceeded": "A game can last up to 60 minutes. Lower the rounds or the times",
+  "errorCodeWantedMaxParticipantsTooSmall": "Wanted mode needs a player limit of at least 4",
+  "errorCodeNotEnoughWantedParticipants": "Wanted mode needs at least 4 players to start",
+  "wantedResultCarriedTo": "{name} was closest and got the bounty"
 }

@@ -51,9 +51,6 @@ abstract class GameCreateRequestModel with _$GameCreateRequestModel {
 
     /// 게임 규칙 설정
     required GameSettingsRequestModel settings,
-
-    /// 이 앱이 현상수배를 지원한다는 표시 — 서버가 구버전 앱을 거르는 데 쓴다
-    @Default(true) bool supportsWanted,
   }) = _GameCreateRequestModel;
 
   factory GameCreateRequestModel.fromJson(Map<String, dynamic> json) =>

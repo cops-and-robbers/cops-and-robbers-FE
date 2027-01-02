@@ -20,20 +20,18 @@ void main() {
     int bounty = 300,
     WantedPreviousRound? previous,
   }) => WantedRoundModel(
-    roundNumber: 2,
+    wantedRound: 2,
+    // 같은 방의 두 번째 게임 — 채널 번호는 화면에 쓰지 않는다
+    roundNumber: 9,
     totalRounds: 5,
-    wantedParticipantId: wanted,
+    runner: WantedRunner(participantId: wanted),
     startedAt: '2026-12-31T12:00:00Z',
     bounty: bounty,
-    previous: previous,
+    previousRound: previous,
   );
 
   WantedPreviousRound previous(String reason, {int? winner}) =>
-      WantedPreviousRound(
-        roundNumber: 1,
-        winnerParticipantId: winner,
-        reason: reason,
-      );
+      WantedPreviousRound(winnerParticipantId: winner, reason: reason);
 
   Future<void> pump(
     WidgetTester tester,
@@ -112,7 +110,7 @@ void main() {
   testWidgets('scene_says_the_wanted_held_out_when_previous_was_survived', (
     tester,
   ) async {
-    await pump(tester, round(previous: previous('SURVIVED')));
+    await pump(tester, round(previous: previous('ESCAPED')));
 
     expect(texts(tester), contains(l10n(tester).wantedSceneSurvived));
   });

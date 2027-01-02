@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+
 import '../../network/server_term_compat.dart';
 import '../device/device_info_service.dart';
 import '../device/device_id_manager.dart';
@@ -61,7 +63,7 @@ class FirebaseMessagingService {
   ///
   /// BE PR #84의 SystemEventType.name() 결과와 일치한다.
   /// (ARREST, ESCAPE, GAME_OVER, ROBBER_LOCATION_REVEAL, POLICE_MOVE_START, PLAYER_LEFT)
-  /// WANTED_ROUND_START는 현상수배용으로 앱이 제안한 값이라 BE에는 아직 없다.
+  /// WANTED_ROUND_START는 현상수배의 판 시작(BE #294)이다.
   ///
   /// 이 set은 포그라운드(`_onForegroundMessage`)와 알림탭/콜드스타트(`_onMessageOpenedApp`)
   /// 발행 경로에서 STOMP 좀비 연결 자동 복구 트리거로 사용된다.

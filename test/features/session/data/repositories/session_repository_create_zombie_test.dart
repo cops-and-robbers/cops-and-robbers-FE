@@ -3,7 +3,6 @@ import 'package:cops_and_robbers/features/game/domain/entities/area_shape.dart';
 import 'package:cops_and_robbers/features/session/data/datasources/session_remote_datasource.dart';
 import 'package:cops_and_robbers/features/session/data/models/create_session_response.dart';
 import 'package:cops_and_robbers/features/session/data/models/game_create_request_model.dart';
-import 'package:cops_and_robbers/features/session/data/models/join_game_request.dart';
 import 'package:cops_and_robbers/features/session/data/repositories/session_repository_impl.dart';
 import 'package:cops_and_robbers/features/session/domain/entities/wanted_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -100,18 +99,9 @@ void main() {
             'revealIntervalSeconds': 60,
           },
         },
-        'supportsWanted': true,
       });
     },
   );
-
-  test('join_request_carries_support_flag_when_joining_by_invite_code', () {
-    // 초대 코드·딥링크·QR·커뮤니티 참여가 모두 이 모델 하나를 지난다
-    expect(const JoinGameRequest(inviteCode: 'ABC123').toJson(), {
-      'inviteCode': 'ABC123',
-      'supportsWanted': true,
-    });
-  });
 
   test(
     'create_request_omits_start_zombies_when_host_creates_wanted_room',

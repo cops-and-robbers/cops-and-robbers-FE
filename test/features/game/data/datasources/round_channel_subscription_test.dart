@@ -83,13 +83,13 @@ void main() {
       ..subscribeEvents(1, team: 'police')
       ..emit(StompConnectionState.connected)
       ..publishLocation(1, 37.5, 126.9)
-      ..publishLocation(1, 37.5, 126.9, t: 1000, age: 3);
+      ..publishLocation(1, 37.5, 126.9, measuredAt: 1000, age: 3);
 
     expect(game.client.sent, [
       ('/publish/game/1/location', '{"latitude":37.5,"longitude":126.9}'),
       (
         '/publish/game/1/location',
-        '{"latitude":37.5,"longitude":126.9,"t":1000,"age":3}',
+        '{"latitude":37.5,"longitude":126.9,"measuredAt":1000,"age":3}',
       ),
     ]);
   });

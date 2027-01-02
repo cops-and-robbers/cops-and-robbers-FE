@@ -16,7 +16,7 @@ class ChaserPositions extends _$ChaserPositions {
   /// 위치가 이보다 오래됐거나, 이만큼 묶음이 안 오면 믿을 수 없다
   static const _staleAfter = Duration(seconds: 10);
 
-  int? _lastT;
+  int? _lastSentAt;
   Timer? _silenceTimer;
 
   @override
@@ -33,9 +33,9 @@ class ChaserPositions extends _$ChaserPositions {
   }
 
   void apply(ChaserSnapshot s) {
-    final last = _lastT;
-    if (last != null && s.t <= last) return;
-    _lastT = s.t;
+    final last = _lastSentAt;
+    if (last != null && s.sentAt <= last) return;
+    _lastSentAt = s.sentAt;
     _silenceTimer?.cancel();
     _silenceTimer = Timer(_staleAfter, () {
       state = {
@@ -55,7 +55,7 @@ class ChaserPositions extends _$ChaserPositions {
   /// 판이 바뀌거나 게임이 끝났다
   void clear() {
     _silenceTimer?.cancel();
-    _lastT = null;
+    _lastSentAt = null;
     state = const {};
   }
 }

@@ -19,8 +19,7 @@ mixin _$GameCreateRequestModel {
 /// 게임 모드 (최상위 키, 서버 값 COPS_AND_ROBBERS / TAG)
 @JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson) GameMode get gameMode;/// 영역 설정 (areaType + circle/polygon)
  GameAreaRequestModel get area;/// 게임 규칙 설정
- GameSettingsRequestModel get settings;/// 이 앱이 현상수배를 지원한다는 표시 — 서버가 구버전 앱을 거르는 데 쓴다
- bool get supportsWanted;
+ GameSettingsRequestModel get settings;
 /// Create a copy of GameCreateRequestModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -34,20 +33,20 @@ $GameCreateRequestModelCopyWith<GameCreateRequestModel> get copyWith => _$GameCr
 @override
 bool operator ==(Object other) {
   final _this = this as GameCreateRequestModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameCreateRequestModel&&(identical(other.gameMode, _this.gameMode) || other.gameMode == _this.gameMode)&&(identical(other.area, _this.area) || other.area == _this.area)&&(identical(other.settings, _this.settings) || other.settings == _this.settings)&&(identical(other.supportsWanted, _this.supportsWanted) || other.supportsWanted == _this.supportsWanted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameCreateRequestModel&&(identical(other.gameMode, _this.gameMode) || other.gameMode == _this.gameMode)&&(identical(other.area, _this.area) || other.area == _this.area)&&(identical(other.settings, _this.settings) || other.settings == _this.settings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as GameCreateRequestModel;
-  return Object.hash(runtimeType,_this.gameMode,_this.area,_this.settings,_this.supportsWanted);
+  return Object.hash(runtimeType,_this.gameMode,_this.area,_this.settings);
 }
 
 @override
 String toString() {
   final _this = this as GameCreateRequestModel;
-  return 'GameCreateRequestModel(gameMode: ${_this.gameMode}, area: ${_this.area}, settings: ${_this.settings}, supportsWanted: ${_this.supportsWanted})';
+  return 'GameCreateRequestModel(gameMode: ${_this.gameMode}, area: ${_this.area}, settings: ${_this.settings})';
 }
 
 
@@ -58,7 +57,7 @@ abstract mixin class $GameCreateRequestModelCopyWith<$Res>  {
   factory $GameCreateRequestModelCopyWith(GameCreateRequestModel value, $Res Function(GameCreateRequestModel) _then) = _$GameCreateRequestModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson) GameMode gameMode, GameAreaRequestModel area, GameSettingsRequestModel settings, bool supportsWanted
+@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson) GameMode gameMode, GameAreaRequestModel area, GameSettingsRequestModel settings
 });
 
 
@@ -75,13 +74,12 @@ class _$GameCreateRequestModelCopyWithImpl<$Res>
 
 /// Create a copy of GameCreateRequestModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? gameMode = null,Object? area = null,Object? settings = null,Object? supportsWanted = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? gameMode = null,Object? area = null,Object? settings = null,}) {
   return _then(GameCreateRequestModel(
 gameMode: null == gameMode ? _self.gameMode : gameMode // ignore: cast_nullable_to_non_nullable
 as GameMode,area: null == area ? _self.area : area // ignore: cast_nullable_to_non_nullable
 as GameAreaRequestModel,settings: null == settings ? _self.settings : settings // ignore: cast_nullable_to_non_nullable
-as GameSettingsRequestModel,supportsWanted: null == supportsWanted ? _self.supportsWanted : supportsWanted // ignore: cast_nullable_to_non_nullable
-as bool,
+as GameSettingsRequestModel,
   ));
 }
 /// Create a copy of GameCreateRequestModel
@@ -184,10 +182,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson)  GameMode gameMode,  GameAreaRequestModel area,  GameSettingsRequestModel settings,  bool supportsWanted)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson)  GameMode gameMode,  GameAreaRequestModel area,  GameSettingsRequestModel settings)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameCreateRequestModel() when $default != null:
-return $default(_that.gameMode,_that.area,_that.settings,_that.supportsWanted);case _:
+return $default(_that.gameMode,_that.area,_that.settings);case _:
   return orElse();
 
 }
@@ -205,10 +203,10 @@ return $default(_that.gameMode,_that.area,_that.settings,_that.supportsWanted);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson)  GameMode gameMode,  GameAreaRequestModel area,  GameSettingsRequestModel settings,  bool supportsWanted)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson)  GameMode gameMode,  GameAreaRequestModel area,  GameSettingsRequestModel settings)  $default,) {final _that = this;
 switch (_that) {
 case _GameCreateRequestModel():
-return $default(_that.gameMode,_that.area,_that.settings,_that.supportsWanted);case _:
+return $default(_that.gameMode,_that.area,_that.settings);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -225,10 +223,10 @@ return $default(_that.gameMode,_that.area,_that.settings,_that.supportsWanted);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson)  GameMode gameMode,  GameAreaRequestModel area,  GameSettingsRequestModel settings,  bool supportsWanted)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson)  GameMode gameMode,  GameAreaRequestModel area,  GameSettingsRequestModel settings)?  $default,) {final _that = this;
 switch (_that) {
 case _GameCreateRequestModel() when $default != null:
-return $default(_that.gameMode,_that.area,_that.settings,_that.supportsWanted);case _:
+return $default(_that.gameMode,_that.area,_that.settings);case _:
   return null;
 
 }
@@ -240,7 +238,7 @@ return $default(_that.gameMode,_that.area,_that.settings,_that.supportsWanted);c
 @JsonSerializable()
 
 class _GameCreateRequestModel implements GameCreateRequestModel {
-  const _GameCreateRequestModel({@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson) required this.gameMode, required this.area, required this.settings, this.supportsWanted = true});
+  const _GameCreateRequestModel({@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson) required this.gameMode, required this.area, required this.settings});
   factory _GameCreateRequestModel.fromJson(Map<String, dynamic> json) => _$GameCreateRequestModelFromJson(json);
 
 /// 게임 모드 (최상위 키, 서버 값 COPS_AND_ROBBERS / TAG)
@@ -249,8 +247,6 @@ class _GameCreateRequestModel implements GameCreateRequestModel {
 @override final  GameAreaRequestModel area;
 /// 게임 규칙 설정
 @override final  GameSettingsRequestModel settings;
-/// 이 앱이 현상수배를 지원한다는 표시 — 서버가 구버전 앱을 거르는 데 쓴다
-@override@JsonKey() final  bool supportsWanted;
 
 /// Create a copy of GameCreateRequestModel
 /// with the given fields replaced by the non-null parameter values.
@@ -265,18 +261,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameCreateRequestModel&&(identical(other.gameMode, gameMode) || other.gameMode == gameMode)&&(identical(other.area, area) || other.area == area)&&(identical(other.settings, settings) || other.settings == settings)&&(identical(other.supportsWanted, supportsWanted) || other.supportsWanted == supportsWanted));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameCreateRequestModel&&(identical(other.gameMode, gameMode) || other.gameMode == gameMode)&&(identical(other.area, area) || other.area == area)&&(identical(other.settings, settings) || other.settings == settings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,gameMode,area,settings,supportsWanted);
+    return Object.hash(runtimeType,gameMode,area,settings);
 }
 
 @override
 String toString() {
-    return 'GameCreateRequestModel(gameMode: $gameMode, area: $area, settings: $settings, supportsWanted: $supportsWanted)';
+    return 'GameCreateRequestModel(gameMode: $gameMode, area: $area, settings: $settings)';
 }
 
 
@@ -287,7 +283,7 @@ abstract mixin class _$GameCreateRequestModelCopyWith<$Res> implements $GameCrea
   factory _$GameCreateRequestModelCopyWith(_GameCreateRequestModel value, $Res Function(_GameCreateRequestModel) _then) = __$GameCreateRequestModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson) GameMode gameMode, GameAreaRequestModel area, GameSettingsRequestModel settings, bool supportsWanted
+@JsonKey(fromJson: GameMode.fromJson, toJson: gameModeToJson) GameMode gameMode, GameAreaRequestModel area, GameSettingsRequestModel settings
 });
 
 
@@ -304,13 +300,12 @@ class __$GameCreateRequestModelCopyWithImpl<$Res>
 
 /// Create a copy of GameCreateRequestModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? gameMode = null,Object? area = null,Object? settings = null,Object? supportsWanted = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? gameMode = null,Object? area = null,Object? settings = null,}) {
   return _then(_GameCreateRequestModel(
 gameMode: null == gameMode ? _self.gameMode : gameMode // ignore: cast_nullable_to_non_nullable
 as GameMode,area: null == area ? _self.area : area // ignore: cast_nullable_to_non_nullable
 as GameAreaRequestModel,settings: null == settings ? _self.settings : settings // ignore: cast_nullable_to_non_nullable
-as GameSettingsRequestModel,supportsWanted: null == supportsWanted ? _self.supportsWanted : supportsWanted // ignore: cast_nullable_to_non_nullable
-as bool,
+as GameSettingsRequestModel,
   ));
 }
 

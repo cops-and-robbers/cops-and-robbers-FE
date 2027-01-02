@@ -64,11 +64,11 @@ void main() {
       );
 
   WantedRoundModel round(int number, {required int wanted}) => WantedRoundModel(
+    wantedRound: number,
     roundNumber: number,
     totalRounds: 5,
-    wantedParticipantId: wanted,
+    runner: WantedRunner(participantId: wanted),
     startedAt: '2026-12-31T12:00:00Z',
-    gameStartedAt: '2026-12-31T12:00:00Z',
   );
 
   test('robber_listens_to_robber_pings_when_classic_game_connects', () async {
@@ -83,20 +83,23 @@ void main() {
   });
 
   // 소켓을 열려고 토큰을 읽는 사이 명단이 와서 감염된 걸 알았다. 이제 좀비 핑을 들어야 한다
-  test('ping_follows_new_team_when_role_changes_while_waiting_for_token', () async {
-    joinAs(GameTeam.robber, GameMode.zombie);
-    tokens.gate = Completer<void>();
-    final connecting = game.connectAndSubscribe(1, team: 'robber');
-    game.adoptTeam(GameTeam.police);
+  test(
+    'ping_follows_new_team_when_role_changes_while_waiting_for_token',
+    () async {
+      joinAs(GameTeam.robber, GameMode.zombie);
+      tokens.gate = Completer<void>();
+      final connecting = game.connectAndSubscribe(1, team: 'robber');
+      game.adoptTeam(GameTeam.police);
 
-    tokens.gate!.complete();
-    await connecting;
+      tokens.gate!.complete();
+      await connecting;
 
-    expect(socket.client.active, [
-      '/subscribe/game/1/system',
-      '/subscribe/game/1/ping/chaser',
-    ]);
-  });
+      expect(socket.client.active, [
+        '/subscribe/game/1/system',
+        '/subscribe/game/1/ping/chaser',
+      ]);
+    },
+  );
 
   // 토큰을 읽는 사이 게임에서 나갔다
   test('socket_stays_closed_when_i_leave_while_waiting_for_token', () async {
@@ -132,7 +135,7 @@ void main() {
     expect(socket.client.active, [
       '/subscribe/game/1/system',
       '/subscribe/game/1/round/2/ping/chaser',
-      '/subscribe/game/1/location/2/chaser',
+      '/subscribe/game/1/round/2/location/chaser',
     ]);
   });
 
@@ -148,30 +151,33 @@ void main() {
 
     expect(
       socket.client.active,
-      contains('/subscribe/game/1/location/2/chaser'),
+      contains('/subscribe/game/1/round/2/location/chaser'),
     );
     expect(
       socket.client.active,
-      isNot(contains('/subscribe/game/1/location/1/chaser')),
+      isNot(contains('/subscribe/game/1/round/1/location/chaser')),
     );
   });
 
   // 끊긴 사이 2판 수배범이 됐다. 다시 붙을 때 보안관 핑이 살아나면 안 된다
-  test('wanted_hears_no_sheriff_pings_when_role_changed_while_offline', () async {
-    joinAs(GameTeam.police, GameMode.wanted);
-    game.applyWantedRound(round(1, wanted: 11));
-    await game.connectAndSubscribe(1, team: 'police');
-    socket.emit(StompConnectionState.disconnected);
+  test(
+    'wanted_hears_no_sheriff_pings_when_role_changed_while_offline',
+    () async {
+      joinAs(GameTeam.police, GameMode.wanted);
+      game.applyWantedRound(round(1, wanted: 11));
+      await game.connectAndSubscribe(1, team: 'police');
+      socket.emit(StompConnectionState.disconnected);
 
-    game
-      ..applyWantedRound(round(2, wanted: 5))
-      ..adoptTeam(GameTeam.robber)
-      ..resubscribeRoundChannels();
-    await game.manualReconnect();
+      game
+        ..applyWantedRound(round(2, wanted: 5))
+        ..adoptTeam(GameTeam.robber)
+        ..resubscribeRoundChannels();
+      await game.manualReconnect();
 
-    expect(socket.client.active, [
-      '/subscribe/game/1/system',
-      '/subscribe/game/1/round/2/ping/runner',
-    ]);
-  });
+      expect(socket.client.active, [
+        '/subscribe/game/1/system',
+        '/subscribe/game/1/round/2/ping/runner',
+      ]);
+    },
+  );
 }

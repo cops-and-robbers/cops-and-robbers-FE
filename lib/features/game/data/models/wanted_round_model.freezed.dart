@@ -16,11 +16,12 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$WantedRoundModel {
 
- int get roundNumber; int get totalRounds;/// 이번 판의 수배범. 나머지는 모두 보안관이다
- int get wantedParticipantId;/// 이번 판 시작 시각 (ISO-8601)
- String get startedAt;/// 게임 전체(1판) 시작 시각
- String? get gameStartedAt; int get bounty;/// 지난 판 결과. 첫 판과 상태 조회에는 없다
- WantedPreviousRound? get previous;
+/// 이번 게임의 몇 번째 판 (1..[totalRounds]) — 화면에 쓴다
+ int get wantedRound;/// 방 전체에서 판마다 1씩 늘어나는 번호 — 판별 채널 주소에 쓴다
+ int get roundNumber; int get totalRounds;/// 이번 판 수배범
+ WantedRunner get runner;/// 이번 판 시작 시각. 서버는 게임 시작 시각을 따로 주지 않는다
+ String get startedAt; int get bounty;/// 지난 판 결과. 알림에만 있다
+ WantedPreviousRound? get previousRound;
 /// Create a copy of WantedRoundModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -34,20 +35,20 @@ $WantedRoundModelCopyWith<WantedRoundModel> get copyWith => _$WantedRoundModelCo
 @override
 bool operator ==(Object other) {
   final _this = this as WantedRoundModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WantedRoundModel&&(identical(other.roundNumber, _this.roundNumber) || other.roundNumber == _this.roundNumber)&&(identical(other.totalRounds, _this.totalRounds) || other.totalRounds == _this.totalRounds)&&(identical(other.wantedParticipantId, _this.wantedParticipantId) || other.wantedParticipantId == _this.wantedParticipantId)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.gameStartedAt, _this.gameStartedAt) || other.gameStartedAt == _this.gameStartedAt)&&(identical(other.bounty, _this.bounty) || other.bounty == _this.bounty)&&(identical(other.previous, _this.previous) || other.previous == _this.previous));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WantedRoundModel&&(identical(other.wantedRound, _this.wantedRound) || other.wantedRound == _this.wantedRound)&&(identical(other.roundNumber, _this.roundNumber) || other.roundNumber == _this.roundNumber)&&(identical(other.totalRounds, _this.totalRounds) || other.totalRounds == _this.totalRounds)&&(identical(other.runner, _this.runner) || other.runner == _this.runner)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.bounty, _this.bounty) || other.bounty == _this.bounty)&&(identical(other.previousRound, _this.previousRound) || other.previousRound == _this.previousRound));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as WantedRoundModel;
-  return Object.hash(runtimeType,_this.roundNumber,_this.totalRounds,_this.wantedParticipantId,_this.startedAt,_this.gameStartedAt,_this.bounty,_this.previous);
+  return Object.hash(runtimeType,_this.wantedRound,_this.roundNumber,_this.totalRounds,_this.runner,_this.startedAt,_this.bounty,_this.previousRound);
 }
 
 @override
 String toString() {
   final _this = this as WantedRoundModel;
-  return 'WantedRoundModel(roundNumber: ${_this.roundNumber}, totalRounds: ${_this.totalRounds}, wantedParticipantId: ${_this.wantedParticipantId}, startedAt: ${_this.startedAt}, gameStartedAt: ${_this.gameStartedAt}, bounty: ${_this.bounty}, previous: ${_this.previous})';
+  return 'WantedRoundModel(wantedRound: ${_this.wantedRound}, roundNumber: ${_this.roundNumber}, totalRounds: ${_this.totalRounds}, runner: ${_this.runner}, startedAt: ${_this.startedAt}, bounty: ${_this.bounty}, previousRound: ${_this.previousRound})';
 }
 
 
@@ -58,11 +59,11 @@ abstract mixin class $WantedRoundModelCopyWith<$Res>  {
   factory $WantedRoundModelCopyWith(WantedRoundModel value, $Res Function(WantedRoundModel) _then) = _$WantedRoundModelCopyWithImpl;
 @useResult
 $Res call({
- int roundNumber, int totalRounds, int wantedParticipantId, String startedAt, String? gameStartedAt, int bounty, WantedPreviousRound? previous
+ int wantedRound, int roundNumber, int totalRounds, WantedRunner runner, String startedAt, int bounty, WantedPreviousRound? previousRound
 });
 
 
-$WantedPreviousRoundCopyWith<$Res>? get previous;
+$WantedRunnerCopyWith<$Res> get runner;$WantedPreviousRoundCopyWith<$Res>? get previousRound;
 
 }
 /// @nodoc
@@ -75,15 +76,15 @@ class _$WantedRoundModelCopyWithImpl<$Res>
 
 /// Create a copy of WantedRoundModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? roundNumber = null,Object? totalRounds = null,Object? wantedParticipantId = null,Object? startedAt = null,Object? gameStartedAt = freezed,Object? bounty = null,Object? previous = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? wantedRound = null,Object? roundNumber = null,Object? totalRounds = null,Object? runner = null,Object? startedAt = null,Object? bounty = null,Object? previousRound = freezed,}) {
   return _then(WantedRoundModel(
-roundNumber: null == roundNumber ? _self.roundNumber : roundNumber // ignore: cast_nullable_to_non_nullable
+wantedRound: null == wantedRound ? _self.wantedRound : wantedRound // ignore: cast_nullable_to_non_nullable
+as int,roundNumber: null == roundNumber ? _self.roundNumber : roundNumber // ignore: cast_nullable_to_non_nullable
 as int,totalRounds: null == totalRounds ? _self.totalRounds : totalRounds // ignore: cast_nullable_to_non_nullable
-as int,wantedParticipantId: null == wantedParticipantId ? _self.wantedParticipantId : wantedParticipantId // ignore: cast_nullable_to_non_nullable
-as int,startedAt: null == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
-as String,gameStartedAt: freezed == gameStartedAt ? _self.gameStartedAt : gameStartedAt // ignore: cast_nullable_to_non_nullable
-as String?,bounty: null == bounty ? _self.bounty : bounty // ignore: cast_nullable_to_non_nullable
-as int,previous: freezed == previous ? _self.previous : previous // ignore: cast_nullable_to_non_nullable
+as int,runner: null == runner ? _self.runner : runner // ignore: cast_nullable_to_non_nullable
+as WantedRunner,startedAt: null == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
+as String,bounty: null == bounty ? _self.bounty : bounty // ignore: cast_nullable_to_non_nullable
+as int,previousRound: freezed == previousRound ? _self.previousRound : previousRound // ignore: cast_nullable_to_non_nullable
 as WantedPreviousRound?,
   ));
 }
@@ -91,13 +92,22 @@ as WantedPreviousRound?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$WantedPreviousRoundCopyWith<$Res>? get previous {
-    if (_self.previous == null) {
+$WantedRunnerCopyWith<$Res> get runner {
+  
+  return $WantedRunnerCopyWith<$Res>(_self.runner, (value) {
+    return _then(_self.copyWith(runner: value));
+  });
+}/// Create a copy of WantedRoundModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WantedPreviousRoundCopyWith<$Res>? get previousRound {
+    if (_self.previousRound == null) {
     return null;
   }
 
-  return $WantedPreviousRoundCopyWith<$Res>(_self.previous!, (value) {
-    return _then(_self.copyWith(previous: value));
+  return $WantedPreviousRoundCopyWith<$Res>(_self.previousRound!, (value) {
+    return _then(_self.copyWith(previousRound: value));
   });
 }
 }
@@ -181,10 +191,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int roundNumber,  int totalRounds,  int wantedParticipantId,  String startedAt,  String? gameStartedAt,  int bounty,  WantedPreviousRound? previous)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int wantedRound,  int roundNumber,  int totalRounds,  WantedRunner runner,  String startedAt,  int bounty,  WantedPreviousRound? previousRound)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WantedRoundModel() when $default != null:
-return $default(_that.roundNumber,_that.totalRounds,_that.wantedParticipantId,_that.startedAt,_that.gameStartedAt,_that.bounty,_that.previous);case _:
+return $default(_that.wantedRound,_that.roundNumber,_that.totalRounds,_that.runner,_that.startedAt,_that.bounty,_that.previousRound);case _:
   return orElse();
 
 }
@@ -202,10 +212,10 @@ return $default(_that.roundNumber,_that.totalRounds,_that.wantedParticipantId,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int roundNumber,  int totalRounds,  int wantedParticipantId,  String startedAt,  String? gameStartedAt,  int bounty,  WantedPreviousRound? previous)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int wantedRound,  int roundNumber,  int totalRounds,  WantedRunner runner,  String startedAt,  int bounty,  WantedPreviousRound? previousRound)  $default,) {final _that = this;
 switch (_that) {
 case _WantedRoundModel():
-return $default(_that.roundNumber,_that.totalRounds,_that.wantedParticipantId,_that.startedAt,_that.gameStartedAt,_that.bounty,_that.previous);case _:
+return $default(_that.wantedRound,_that.roundNumber,_that.totalRounds,_that.runner,_that.startedAt,_that.bounty,_that.previousRound);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -222,10 +232,10 @@ return $default(_that.roundNumber,_that.totalRounds,_that.wantedParticipantId,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int roundNumber,  int totalRounds,  int wantedParticipantId,  String startedAt,  String? gameStartedAt,  int bounty,  WantedPreviousRound? previous)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int wantedRound,  int roundNumber,  int totalRounds,  WantedRunner runner,  String startedAt,  int bounty,  WantedPreviousRound? previousRound)?  $default,) {final _that = this;
 switch (_that) {
 case _WantedRoundModel() when $default != null:
-return $default(_that.roundNumber,_that.totalRounds,_that.wantedParticipantId,_that.startedAt,_that.gameStartedAt,_that.bounty,_that.previous);case _:
+return $default(_that.wantedRound,_that.roundNumber,_that.totalRounds,_that.runner,_that.startedAt,_that.bounty,_that.previousRound);case _:
   return null;
 
 }
@@ -236,21 +246,22 @@ return $default(_that.roundNumber,_that.totalRounds,_that.wantedParticipantId,_t
 /// @nodoc
 @JsonSerializable()
 
-class _WantedRoundModel implements WantedRoundModel {
-  const _WantedRoundModel({required this.roundNumber, required this.totalRounds, required this.wantedParticipantId, required this.startedAt, this.gameStartedAt, this.bounty = 0, this.previous});
+class _WantedRoundModel extends WantedRoundModel {
+  const _WantedRoundModel({required this.wantedRound, required this.roundNumber, required this.totalRounds, required this.runner, required this.startedAt, this.bounty = 0, this.previousRound}): super._();
   factory _WantedRoundModel.fromJson(Map<String, dynamic> json) => _$WantedRoundModelFromJson(json);
 
+/// 이번 게임의 몇 번째 판 (1..[totalRounds]) — 화면에 쓴다
+@override final  int wantedRound;
+/// 방 전체에서 판마다 1씩 늘어나는 번호 — 판별 채널 주소에 쓴다
 @override final  int roundNumber;
 @override final  int totalRounds;
-/// 이번 판의 수배범. 나머지는 모두 보안관이다
-@override final  int wantedParticipantId;
-/// 이번 판 시작 시각 (ISO-8601)
+/// 이번 판 수배범
+@override final  WantedRunner runner;
+/// 이번 판 시작 시각. 서버는 게임 시작 시각을 따로 주지 않는다
 @override final  String startedAt;
-/// 게임 전체(1판) 시작 시각
-@override final  String? gameStartedAt;
 @override@JsonKey() final  int bounty;
-/// 지난 판 결과. 첫 판과 상태 조회에는 없다
-@override final  WantedPreviousRound? previous;
+/// 지난 판 결과. 알림에만 있다
+@override final  WantedPreviousRound? previousRound;
 
 /// Create a copy of WantedRoundModel
 /// with the given fields replaced by the non-null parameter values.
@@ -265,18 +276,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WantedRoundModel&&(identical(other.roundNumber, roundNumber) || other.roundNumber == roundNumber)&&(identical(other.totalRounds, totalRounds) || other.totalRounds == totalRounds)&&(identical(other.wantedParticipantId, wantedParticipantId) || other.wantedParticipantId == wantedParticipantId)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.gameStartedAt, gameStartedAt) || other.gameStartedAt == gameStartedAt)&&(identical(other.bounty, bounty) || other.bounty == bounty)&&(identical(other.previous, previous) || other.previous == previous));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WantedRoundModel&&(identical(other.wantedRound, wantedRound) || other.wantedRound == wantedRound)&&(identical(other.roundNumber, roundNumber) || other.roundNumber == roundNumber)&&(identical(other.totalRounds, totalRounds) || other.totalRounds == totalRounds)&&(identical(other.runner, runner) || other.runner == runner)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.bounty, bounty) || other.bounty == bounty)&&(identical(other.previousRound, previousRound) || other.previousRound == previousRound));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,roundNumber,totalRounds,wantedParticipantId,startedAt,gameStartedAt,bounty,previous);
+    return Object.hash(runtimeType,wantedRound,roundNumber,totalRounds,runner,startedAt,bounty,previousRound);
 }
 
 @override
 String toString() {
-    return 'WantedRoundModel(roundNumber: $roundNumber, totalRounds: $totalRounds, wantedParticipantId: $wantedParticipantId, startedAt: $startedAt, gameStartedAt: $gameStartedAt, bounty: $bounty, previous: $previous)';
+    return 'WantedRoundModel(wantedRound: $wantedRound, roundNumber: $roundNumber, totalRounds: $totalRounds, runner: $runner, startedAt: $startedAt, bounty: $bounty, previousRound: $previousRound)';
 }
 
 
@@ -287,11 +298,11 @@ abstract mixin class _$WantedRoundModelCopyWith<$Res> implements $WantedRoundMod
   factory _$WantedRoundModelCopyWith(_WantedRoundModel value, $Res Function(_WantedRoundModel) _then) = __$WantedRoundModelCopyWithImpl;
 @override @useResult
 $Res call({
- int roundNumber, int totalRounds, int wantedParticipantId, String startedAt, String? gameStartedAt, int bounty, WantedPreviousRound? previous
+ int wantedRound, int roundNumber, int totalRounds, WantedRunner runner, String startedAt, int bounty, WantedPreviousRound? previousRound
 });
 
 
-@override $WantedPreviousRoundCopyWith<$Res>? get previous;
+@override $WantedRunnerCopyWith<$Res> get runner;@override $WantedPreviousRoundCopyWith<$Res>? get previousRound;
 
 }
 /// @nodoc
@@ -304,15 +315,15 @@ class __$WantedRoundModelCopyWithImpl<$Res>
 
 /// Create a copy of WantedRoundModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? roundNumber = null,Object? totalRounds = null,Object? wantedParticipantId = null,Object? startedAt = null,Object? gameStartedAt = freezed,Object? bounty = null,Object? previous = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? wantedRound = null,Object? roundNumber = null,Object? totalRounds = null,Object? runner = null,Object? startedAt = null,Object? bounty = null,Object? previousRound = freezed,}) {
   return _then(_WantedRoundModel(
-roundNumber: null == roundNumber ? _self.roundNumber : roundNumber // ignore: cast_nullable_to_non_nullable
+wantedRound: null == wantedRound ? _self.wantedRound : wantedRound // ignore: cast_nullable_to_non_nullable
+as int,roundNumber: null == roundNumber ? _self.roundNumber : roundNumber // ignore: cast_nullable_to_non_nullable
 as int,totalRounds: null == totalRounds ? _self.totalRounds : totalRounds // ignore: cast_nullable_to_non_nullable
-as int,wantedParticipantId: null == wantedParticipantId ? _self.wantedParticipantId : wantedParticipantId // ignore: cast_nullable_to_non_nullable
-as int,startedAt: null == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
-as String,gameStartedAt: freezed == gameStartedAt ? _self.gameStartedAt : gameStartedAt // ignore: cast_nullable_to_non_nullable
-as String?,bounty: null == bounty ? _self.bounty : bounty // ignore: cast_nullable_to_non_nullable
-as int,previous: freezed == previous ? _self.previous : previous // ignore: cast_nullable_to_non_nullable
+as int,runner: null == runner ? _self.runner : runner // ignore: cast_nullable_to_non_nullable
+as WantedRunner,startedAt: null == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
+as String,bounty: null == bounty ? _self.bounty : bounty // ignore: cast_nullable_to_non_nullable
+as int,previousRound: freezed == previousRound ? _self.previousRound : previousRound // ignore: cast_nullable_to_non_nullable
 as WantedPreviousRound?,
   ));
 }
@@ -321,23 +332,306 @@ as WantedPreviousRound?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$WantedPreviousRoundCopyWith<$Res>? get previous {
-    if (_self.previous == null) {
+$WantedRunnerCopyWith<$Res> get runner {
+  
+  return $WantedRunnerCopyWith<$Res>(_self.runner, (value) {
+    return _then(_self.copyWith(runner: value));
+  });
+}/// Create a copy of WantedRoundModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WantedPreviousRoundCopyWith<$Res>? get previousRound {
+    if (_self.previousRound == null) {
     return null;
   }
 
-  return $WantedPreviousRoundCopyWith<$Res>(_self.previous!, (value) {
-    return _then(_self.copyWith(previous: value));
+  return $WantedPreviousRoundCopyWith<$Res>(_self.previousRound!, (value) {
+    return _then(_self.copyWith(previousRound: value));
   });
 }
 }
 
 
 /// @nodoc
+mixin _$WantedRunner {
+
+ int get participantId; String get nickname;
+/// Create a copy of WantedRunner
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$WantedRunnerCopyWith<WantedRunner> get copyWith => _$WantedRunnerCopyWithImpl<WantedRunner>(this as WantedRunner, _$identity);
+
+  /// Serializes this WantedRunner to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as WantedRunner;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WantedRunner&&(identical(other.participantId, _this.participantId) || other.participantId == _this.participantId)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as WantedRunner;
+  return Object.hash(runtimeType,_this.participantId,_this.nickname);
+}
+
+@override
+String toString() {
+  final _this = this as WantedRunner;
+  return 'WantedRunner(participantId: ${_this.participantId}, nickname: ${_this.nickname})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $WantedRunnerCopyWith<$Res>  {
+  factory $WantedRunnerCopyWith(WantedRunner value, $Res Function(WantedRunner) _then) = _$WantedRunnerCopyWithImpl;
+@useResult
+$Res call({
+ int participantId, String nickname
+});
+
+
+
+
+}
+/// @nodoc
+class _$WantedRunnerCopyWithImpl<$Res>
+    implements $WantedRunnerCopyWith<$Res> {
+  _$WantedRunnerCopyWithImpl(this._self, this._then);
+
+  final WantedRunner _self;
+  final $Res Function(WantedRunner) _then;
+
+/// Create a copy of WantedRunner
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? participantId = null,Object? nickname = null,}) {
+  return _then(WantedRunner(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [WantedRunner].
+extension WantedRunnerPatterns on WantedRunner {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _WantedRunner value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _WantedRunner() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _WantedRunner value)  $default,){
+final _that = this;
+switch (_that) {
+case _WantedRunner():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _WantedRunner value)?  $default,){
+final _that = this;
+switch (_that) {
+case _WantedRunner() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int participantId,  String nickname)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _WantedRunner() when $default != null:
+return $default(_that.participantId,_that.nickname);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int participantId,  String nickname)  $default,) {final _that = this;
+switch (_that) {
+case _WantedRunner():
+return $default(_that.participantId,_that.nickname);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int participantId,  String nickname)?  $default,) {final _that = this;
+switch (_that) {
+case _WantedRunner() when $default != null:
+return $default(_that.participantId,_that.nickname);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _WantedRunner implements WantedRunner {
+  const _WantedRunner({required this.participantId, this.nickname = ''});
+  factory _WantedRunner.fromJson(Map<String, dynamic> json) => _$WantedRunnerFromJson(json);
+
+@override final  int participantId;
+@override@JsonKey() final  String nickname;
+
+/// Create a copy of WantedRunner
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$WantedRunnerCopyWith<_WantedRunner> get copyWith => __$WantedRunnerCopyWithImpl<_WantedRunner>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$WantedRunnerToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WantedRunner&&(identical(other.participantId, participantId) || other.participantId == participantId)&&(identical(other.nickname, nickname) || other.nickname == nickname));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,participantId,nickname);
+}
+
+@override
+String toString() {
+    return 'WantedRunner(participantId: $participantId, nickname: $nickname)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$WantedRunnerCopyWith<$Res> implements $WantedRunnerCopyWith<$Res> {
+  factory _$WantedRunnerCopyWith(_WantedRunner value, $Res Function(_WantedRunner) _then) = __$WantedRunnerCopyWithImpl;
+@override @useResult
+$Res call({
+ int participantId, String nickname
+});
+
+
+
+
+}
+/// @nodoc
+class __$WantedRunnerCopyWithImpl<$Res>
+    implements _$WantedRunnerCopyWith<$Res> {
+  __$WantedRunnerCopyWithImpl(this._self, this._then);
+
+  final _WantedRunner _self;
+  final $Res Function(_WantedRunner) _then;
+
+/// Create a copy of WantedRunner
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? participantId = null,Object? nickname = null,}) {
+  return _then(_WantedRunner(
+participantId: null == participantId ? _self.participantId : participantId // ignore: cast_nullable_to_non_nullable
+as int,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$WantedPreviousRound {
 
- int get roundNumber;/// 수배범을 잡은 보안관. 잡히지 않고 끝났으면 null
- int? get winnerParticipantId; String get reason;
+/// 현상금을 가져간 사람. 이월이면 null
+ int? get winnerParticipantId;/// CAUGHT / ESCAPED / RUNNER_LEFT / OUT_OF_ZONE / DISCONNECTED
+ String get reason;
 /// Create a copy of WantedPreviousRound
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -351,20 +645,20 @@ $WantedPreviousRoundCopyWith<WantedPreviousRound> get copyWith => _$WantedPrevio
 @override
 bool operator ==(Object other) {
   final _this = this as WantedPreviousRound;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WantedPreviousRound&&(identical(other.roundNumber, _this.roundNumber) || other.roundNumber == _this.roundNumber)&&(identical(other.winnerParticipantId, _this.winnerParticipantId) || other.winnerParticipantId == _this.winnerParticipantId)&&(identical(other.reason, _this.reason) || other.reason == _this.reason));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WantedPreviousRound&&(identical(other.winnerParticipantId, _this.winnerParticipantId) || other.winnerParticipantId == _this.winnerParticipantId)&&(identical(other.reason, _this.reason) || other.reason == _this.reason));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as WantedPreviousRound;
-  return Object.hash(runtimeType,_this.roundNumber,_this.winnerParticipantId,_this.reason);
+  return Object.hash(runtimeType,_this.winnerParticipantId,_this.reason);
 }
 
 @override
 String toString() {
   final _this = this as WantedPreviousRound;
-  return 'WantedPreviousRound(roundNumber: ${_this.roundNumber}, winnerParticipantId: ${_this.winnerParticipantId}, reason: ${_this.reason})';
+  return 'WantedPreviousRound(winnerParticipantId: ${_this.winnerParticipantId}, reason: ${_this.reason})';
 }
 
 
@@ -375,7 +669,7 @@ abstract mixin class $WantedPreviousRoundCopyWith<$Res>  {
   factory $WantedPreviousRoundCopyWith(WantedPreviousRound value, $Res Function(WantedPreviousRound) _then) = _$WantedPreviousRoundCopyWithImpl;
 @useResult
 $Res call({
- int roundNumber, int? winnerParticipantId, String reason
+ int? winnerParticipantId, String reason
 });
 
 
@@ -392,10 +686,9 @@ class _$WantedPreviousRoundCopyWithImpl<$Res>
 
 /// Create a copy of WantedPreviousRound
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? roundNumber = null,Object? winnerParticipantId = freezed,Object? reason = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? winnerParticipantId = freezed,Object? reason = null,}) {
   return _then(WantedPreviousRound(
-roundNumber: null == roundNumber ? _self.roundNumber : roundNumber // ignore: cast_nullable_to_non_nullable
-as int,winnerParticipantId: freezed == winnerParticipantId ? _self.winnerParticipantId : winnerParticipantId // ignore: cast_nullable_to_non_nullable
+winnerParticipantId: freezed == winnerParticipantId ? _self.winnerParticipantId : winnerParticipantId // ignore: cast_nullable_to_non_nullable
 as int?,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -482,10 +775,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int roundNumber,  int? winnerParticipantId,  String reason)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? winnerParticipantId,  String reason)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WantedPreviousRound() when $default != null:
-return $default(_that.roundNumber,_that.winnerParticipantId,_that.reason);case _:
+return $default(_that.winnerParticipantId,_that.reason);case _:
   return orElse();
 
 }
@@ -503,10 +796,10 @@ return $default(_that.roundNumber,_that.winnerParticipantId,_that.reason);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int roundNumber,  int? winnerParticipantId,  String reason)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? winnerParticipantId,  String reason)  $default,) {final _that = this;
 switch (_that) {
 case _WantedPreviousRound():
-return $default(_that.roundNumber,_that.winnerParticipantId,_that.reason);case _:
+return $default(_that.winnerParticipantId,_that.reason);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -523,10 +816,10 @@ return $default(_that.roundNumber,_that.winnerParticipantId,_that.reason);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int roundNumber,  int? winnerParticipantId,  String reason)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? winnerParticipantId,  String reason)?  $default,) {final _that = this;
 switch (_that) {
 case _WantedPreviousRound() when $default != null:
-return $default(_that.roundNumber,_that.winnerParticipantId,_that.reason);case _:
+return $default(_that.winnerParticipantId,_that.reason);case _:
   return null;
 
 }
@@ -538,12 +831,12 @@ return $default(_that.roundNumber,_that.winnerParticipantId,_that.reason);case _
 @JsonSerializable()
 
 class _WantedPreviousRound implements WantedPreviousRound {
-  const _WantedPreviousRound({required this.roundNumber, this.winnerParticipantId, this.reason = ''});
+  const _WantedPreviousRound({this.winnerParticipantId, this.reason = ''});
   factory _WantedPreviousRound.fromJson(Map<String, dynamic> json) => _$WantedPreviousRoundFromJson(json);
 
-@override final  int roundNumber;
-/// 수배범을 잡은 보안관. 잡히지 않고 끝났으면 null
+/// 현상금을 가져간 사람. 이월이면 null
 @override final  int? winnerParticipantId;
+/// CAUGHT / ESCAPED / RUNNER_LEFT / OUT_OF_ZONE / DISCONNECTED
 @override@JsonKey() final  String reason;
 
 /// Create a copy of WantedPreviousRound
@@ -559,18 +852,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WantedPreviousRound&&(identical(other.roundNumber, roundNumber) || other.roundNumber == roundNumber)&&(identical(other.winnerParticipantId, winnerParticipantId) || other.winnerParticipantId == winnerParticipantId)&&(identical(other.reason, reason) || other.reason == reason));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WantedPreviousRound&&(identical(other.winnerParticipantId, winnerParticipantId) || other.winnerParticipantId == winnerParticipantId)&&(identical(other.reason, reason) || other.reason == reason));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,roundNumber,winnerParticipantId,reason);
+    return Object.hash(runtimeType,winnerParticipantId,reason);
 }
 
 @override
 String toString() {
-    return 'WantedPreviousRound(roundNumber: $roundNumber, winnerParticipantId: $winnerParticipantId, reason: $reason)';
+    return 'WantedPreviousRound(winnerParticipantId: $winnerParticipantId, reason: $reason)';
 }
 
 
@@ -581,7 +874,7 @@ abstract mixin class _$WantedPreviousRoundCopyWith<$Res> implements $WantedPrevi
   factory _$WantedPreviousRoundCopyWith(_WantedPreviousRound value, $Res Function(_WantedPreviousRound) _then) = __$WantedPreviousRoundCopyWithImpl;
 @override @useResult
 $Res call({
- int roundNumber, int? winnerParticipantId, String reason
+ int? winnerParticipantId, String reason
 });
 
 
@@ -598,10 +891,9 @@ class __$WantedPreviousRoundCopyWithImpl<$Res>
 
 /// Create a copy of WantedPreviousRound
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? roundNumber = null,Object? winnerParticipantId = freezed,Object? reason = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? winnerParticipantId = freezed,Object? reason = null,}) {
   return _then(_WantedPreviousRound(
-roundNumber: null == roundNumber ? _self.roundNumber : roundNumber // ignore: cast_nullable_to_non_nullable
-as int,winnerParticipantId: freezed == winnerParticipantId ? _self.winnerParticipantId : winnerParticipantId // ignore: cast_nullable_to_non_nullable
+winnerParticipantId: freezed == winnerParticipantId ? _self.winnerParticipantId : winnerParticipantId // ignore: cast_nullable_to_non_nullable
 as int?,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
 as String,
   ));

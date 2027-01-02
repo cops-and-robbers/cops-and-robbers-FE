@@ -1558,5 +1558,12 @@
   "lobbyHowToWinTitle": "どうすれば勝てる？",
   "wantedLobbyHowToWin": "懸賞金を一番多く集めた人が勝ちです",
   "lobbyRulesLink": "ゲームルールを見る",
-  "wantedStayPut": "その場でお待ちください"
+  "wantedStayPut": "その場でお待ちください",
+  "errorCodeInvalidWantedTimeUnit": "時間は30秒単位で設定してください",
+  "errorCodeInvalidWantedHeadStartTime": "逃走時間は手配時間の半分まで設定できます",
+  "errorCodeInvalidWantedRevealInterval": "位置公開の間隔は手配時間の3分の1まで設定できます",
+  "errorCodeWantedPlayTimeExceeded": "プレイ時間は全部で60分までです。ラウンド数か時間を減らしてください",
+  "errorCodeWantedMaxParticipantsTooSmall": "指名手配モードは定員を4人以上にしてください",
+  "errorCodeNotEnoughWantedParticipants": "指名手配モードは4人から始められます",
+  "wantedResultCarriedTo": "一番近くにいた{name}さんが受け取りました"
 }

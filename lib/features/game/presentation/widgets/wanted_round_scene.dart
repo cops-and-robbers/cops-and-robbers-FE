@@ -70,13 +70,13 @@ class _WantedRoundSceneState extends State<WantedRoundScene> {
     if (_left <= Duration.zero) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
     final round = widget.round;
-    final previous = round.previous;
+    final previous = round.previousRound;
     final winner = _nameOf(previous?.winnerParticipantId);
     final wanted = _nameOf(round.wantedParticipantId);
     final result = switch (previous?.reason) {
       null => null,
       'CAUGHT' => winner == null ? null : l10n.wantedSceneCaught(winner),
-      'SURVIVED' => l10n.wantedSceneSurvived,
+      'ESCAPED' => l10n.wantedSceneSurvived,
       _ => l10n.wantedSceneCarried,
     };
     final wantedLine = round.wantedParticipantId == widget.myParticipantId
@@ -103,7 +103,7 @@ class _WantedRoundSceneState extends State<WantedRoundScene> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               line(
-                l10n.wantedSceneRound(round.roundNumber, round.totalRounds),
+                l10n.wantedSceneRound(round.wantedRound, round.totalRounds),
                 AppTextStyles.label_16,
                 AppColors.black400,
               ),

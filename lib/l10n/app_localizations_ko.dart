@@ -4141,4 +4141,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get wantedStayPut => '제자리에서 기다려 주세요';
+
+  @override
+  String get errorCodeInvalidWantedTimeUnit => '시간은 30초 단위로 정해 주세요';
+
+  @override
+  String get errorCodeInvalidWantedHeadStartTime =>
+      '도망 시간은 수배 시간의 절반까지 정할 수 있어요';
+
+  @override
+  String get errorCodeInvalidWantedRevealInterval =>
+      '위치 공개 주기는 수배 시간의 3분의 1까지 정할 수 있어요';
+
+  @override
+  String get errorCodeWantedPlayTimeExceeded =>
+      '전체 플레이 시간은 60분까지예요. 판 수나 시간을 줄여 주세요';
+
+  @override
+  String get errorCodeWantedMaxParticipantsTooSmall =>
+      '현상수배는 최대 인원이 4명 이상이어야 해요';
+
+  @override
+  String get errorCodeNotEnoughWantedParticipants => '현상수배는 4명부터 시작할 수 있어요';
+
+  @override
+  String wantedResultCarriedTo(String name) {
+    return '가장 가까이 있던 $name님이 받았어요';
+  }
 }

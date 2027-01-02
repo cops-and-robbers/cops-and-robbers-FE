@@ -17,7 +17,7 @@ void main() {
     int t,
     List<(int, double, int)> chasers,
   ) => ChaserSnapshot.tryParse(
-    '{"t":$t,"c":[${[for (final (id, lat, age) in chasers) '[$id,$lat,126.978,$age]'].join(',')}]}',
+    '{"sentAt":$t,"chasers":[${[for (final (id, lat, age) in chasers) '[$id,$lat,126.978,$age]'].join(',')}]}',
   )!;
 
   test('older_snapshot_is_ignored_when_t_goes_backwards', () {
@@ -86,17 +86,18 @@ void main() {
       [
         'not json',
         '[]',
-        '{"c":[]}',
-        '{"t":1}',
-        '{"t":"1","c":[]}',
-        '{"t":1,"c":[[12,37.5]]}',
-        '{"t":1,"c":[[12,"37.5",126.9,0]]}',
+        '{"chasers":[]}',
+        '{"sentAt":1}',
+        '{"sentAt":"1","chasers":[]}',
+        '{"sentAt":1,"chasers":[[12,37.5]]}',
+        '{"sentAt":1,"chasers":[[12,"37.5",126.9,0]]}',
       ].map(ChaserSnapshot.tryParse),
       everyElement(isNull),
     );
     // 모양이 맞으면 읽는다
     expect(
-      ChaserSnapshot.tryParse('{"t":1,"c":[[12,37.5,126.9,4]]}')!.chasers,
+      ChaserSnapshot.tryParse('{"sentAt":1,"chasers":[[12,37.5,126.9,4]]}')!
+          .chasers,
       [(participantId: 12, latitude: 37.5, longitude: 126.9, age: 4.0)],
     );
   });

@@ -17,8 +17,7 @@ T _$identity<T>(T value) => value;
 mixin _$JoinGameRequest {
 
 /// 초대 코드
- String get inviteCode;/// 이 앱이 현상수배를 지원한다는 표시 — 서버가 구버전 앱을 거르는 데 쓴다
- bool get supportsWanted;
+ String get inviteCode;
 /// Create a copy of JoinGameRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -32,20 +31,20 @@ $JoinGameRequestCopyWith<JoinGameRequest> get copyWith => _$JoinGameRequestCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as JoinGameRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is JoinGameRequest&&(identical(other.inviteCode, _this.inviteCode) || other.inviteCode == _this.inviteCode)&&(identical(other.supportsWanted, _this.supportsWanted) || other.supportsWanted == _this.supportsWanted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is JoinGameRequest&&(identical(other.inviteCode, _this.inviteCode) || other.inviteCode == _this.inviteCode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as JoinGameRequest;
-  return Object.hash(runtimeType,_this.inviteCode,_this.supportsWanted);
+  return Object.hash(runtimeType,_this.inviteCode);
 }
 
 @override
 String toString() {
   final _this = this as JoinGameRequest;
-  return 'JoinGameRequest(inviteCode: ${_this.inviteCode}, supportsWanted: ${_this.supportsWanted})';
+  return 'JoinGameRequest(inviteCode: ${_this.inviteCode})';
 }
 
 
@@ -56,7 +55,7 @@ abstract mixin class $JoinGameRequestCopyWith<$Res>  {
   factory $JoinGameRequestCopyWith(JoinGameRequest value, $Res Function(JoinGameRequest) _then) = _$JoinGameRequestCopyWithImpl;
 @useResult
 $Res call({
- String inviteCode, bool supportsWanted
+ String inviteCode
 });
 
 
@@ -73,11 +72,10 @@ class _$JoinGameRequestCopyWithImpl<$Res>
 
 /// Create a copy of JoinGameRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? inviteCode = null,Object? supportsWanted = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? inviteCode = null,}) {
   return _then(JoinGameRequest(
 inviteCode: null == inviteCode ? _self.inviteCode : inviteCode // ignore: cast_nullable_to_non_nullable
-as String,supportsWanted: null == supportsWanted ? _self.supportsWanted : supportsWanted // ignore: cast_nullable_to_non_nullable
-as bool,
+as String,
   ));
 }
 
@@ -162,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String inviteCode,  bool supportsWanted)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String inviteCode)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _JoinGameRequest() when $default != null:
-return $default(_that.inviteCode,_that.supportsWanted);case _:
+return $default(_that.inviteCode);case _:
   return orElse();
 
 }
@@ -183,10 +181,10 @@ return $default(_that.inviteCode,_that.supportsWanted);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String inviteCode,  bool supportsWanted)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String inviteCode)  $default,) {final _that = this;
 switch (_that) {
 case _JoinGameRequest():
-return $default(_that.inviteCode,_that.supportsWanted);case _:
+return $default(_that.inviteCode);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +201,10 @@ return $default(_that.inviteCode,_that.supportsWanted);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String inviteCode,  bool supportsWanted)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String inviteCode)?  $default,) {final _that = this;
 switch (_that) {
 case _JoinGameRequest() when $default != null:
-return $default(_that.inviteCode,_that.supportsWanted);case _:
+return $default(_that.inviteCode);case _:
   return null;
 
 }
@@ -218,13 +216,11 @@ return $default(_that.inviteCode,_that.supportsWanted);case _:
 @JsonSerializable()
 
 class _JoinGameRequest implements JoinGameRequest {
-  const _JoinGameRequest({required this.inviteCode, this.supportsWanted = true});
+  const _JoinGameRequest({required this.inviteCode});
   factory _JoinGameRequest.fromJson(Map<String, dynamic> json) => _$JoinGameRequestFromJson(json);
 
 /// 초대 코드
 @override final  String inviteCode;
-/// 이 앱이 현상수배를 지원한다는 표시 — 서버가 구버전 앱을 거르는 데 쓴다
-@override@JsonKey() final  bool supportsWanted;
 
 /// Create a copy of JoinGameRequest
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _JoinGameRequest&&(identical(other.inviteCode, inviteCode) || other.inviteCode == inviteCode)&&(identical(other.supportsWanted, supportsWanted) || other.supportsWanted == supportsWanted));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _JoinGameRequest&&(identical(other.inviteCode, inviteCode) || other.inviteCode == inviteCode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,inviteCode,supportsWanted);
+    return Object.hash(runtimeType,inviteCode);
 }
 
 @override
 String toString() {
-    return 'JoinGameRequest(inviteCode: $inviteCode, supportsWanted: $supportsWanted)';
+    return 'JoinGameRequest(inviteCode: $inviteCode)';
 }
 
 
@@ -261,7 +257,7 @@ abstract mixin class _$JoinGameRequestCopyWith<$Res> implements $JoinGameRequest
   factory _$JoinGameRequestCopyWith(_JoinGameRequest value, $Res Function(_JoinGameRequest) _then) = __$JoinGameRequestCopyWithImpl;
 @override @useResult
 $Res call({
- String inviteCode, bool supportsWanted
+ String inviteCode
 });
 
 
@@ -278,11 +274,10 @@ class __$JoinGameRequestCopyWithImpl<$Res>
 
 /// Create a copy of JoinGameRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? inviteCode = null,Object? supportsWanted = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? inviteCode = null,}) {
   return _then(_JoinGameRequest(
 inviteCode: null == inviteCode ? _self.inviteCode : inviteCode // ignore: cast_nullable_to_non_nullable
-as String,supportsWanted: null == supportsWanted ? _self.supportsWanted : supportsWanted // ignore: cast_nullable_to_non_nullable
-as bool,
+as String,
   ));
 }
 

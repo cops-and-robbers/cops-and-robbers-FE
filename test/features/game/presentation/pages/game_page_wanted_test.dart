@@ -95,12 +95,13 @@ void main() {
     required int wanted,
     Duration startedAgo = const Duration(seconds: 90),
     int of = 5,
+    int? channel,
   }) => WantedRoundModel(
-    roundNumber: number,
+    wantedRound: number,
+    roundNumber: channel ?? number,
     totalRounds: of,
-    wantedParticipantId: wanted,
+    runner: WantedRunner(participantId: wanted),
     startedAt: ago(startedAgo),
-    gameStartedAt: gameStartedAt,
   );
 
   InGameParticipant member(int id, [String status = 'ALIVE']) =>
@@ -380,7 +381,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
 
-    expect(container.read(gameParticipantProvider)!.roundNumber, 2);
+    expect(container.read(gameParticipantProvider)!.wantedRound, 2);
     expect(harness.game.arrestRequests, isEmpty);
   });
 
@@ -436,7 +437,7 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      expect(container.read(gameParticipantProvider)!.roundNumber, 2);
+      expect(container.read(gameParticipantProvider)!.wantedRound, 2);
       expect(chatMessages().where((m) => m.contains('참가자12')), hasLength(1));
     },
   );
@@ -460,7 +461,7 @@ void main() {
 
     final info = container.read(gameParticipantProvider)!;
     expect(
-      (info.roundNumber, info.gameStartTime, info.team),
+      (info.wantedRound, info.gameStartTime, info.team),
       (3, third.startedAt, GameTeam.robber),
     );
     // 전환이 두 번 돌거나 전환 전 동기화가 살아 있으면 명단을 여러 번 받는다
@@ -492,7 +493,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
 
-    expect(container.read(gameParticipantProvider)!.roundNumber, 2);
+    expect(container.read(gameParticipantProvider)!.wantedRound, 2);
     expect(tester.state(find.byType(AppMap)), same(map));
     expect(harness.socket.connectCount, 1);
   });
@@ -556,7 +557,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
 
-    expect(container.read(gameParticipantProvider)!.roundNumber, 2);
+    expect(container.read(gameParticipantProvider)!.wantedRound, 2);
     expect(markers(), isEmpty);
   });
 
@@ -595,7 +596,7 @@ void main() {
     await tester.pump();
 
     final info = container.read(gameParticipantProvider)!;
-    expect((info.roundNumber, info.team), (2, GameTeam.robber));
+    expect((info.wantedRound, info.team), (2, GameTeam.robber));
   });
 
   // 1판 정보를 못 받은 채 1판 체포를 봤다. 처음 안 판이 2판이면 그 체포는 지난 판 것이다
@@ -677,12 +678,12 @@ void main() {
     await tester.pump();
     harness.socket.emit(StompConnectionState.connected);
     await tester.pump();
-    expect(container.read(gameParticipantProvider)!.roundNumber, 1);
+    expect(container.read(gameParticipantProvider)!.wantedRound, 1);
 
     serverIsAt(round(2, wanted: _me));
     await tester.pump(const Duration(seconds: 3));
 
-    expect(container.read(gameParticipantProvider)!.roundNumber, 2);
+    expect(container.read(gameParticipantProvider)!.wantedRound, 2);
   });
 
   // 1판 카운팅이 "출동!"을 막 끝내려는데 서버가 이미 카운팅 중인 2판을 알려 왔다
@@ -756,7 +757,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(container.read(gameParticipantProvider)!.roundNumber, 2);
+    expect(container.read(gameParticipantProvider)!.wantedRound, 2);
     expect(find.byType(PingSelectionCard), findsNothing);
   });
 
@@ -770,7 +771,7 @@ void main() {
 
     startRound(round(2, wanted: 12, startedAgo: Duration.zero));
     await advance(tester, const Duration(seconds: 1));
-    expect(container.read(gameParticipantProvider)!.roundNumber, 2);
+    expect(container.read(gameParticipantProvider)!.wantedRound, 2);
     expect(find.byType(AppDialog), findsOneWidget);
 
     // 24초 뒤 출동 카운팅이 열린 창을 닫을 때도 남는다
@@ -821,6 +822,42 @@ void main() {
     await enter(tester);
 
     expect(container.read(playerGameRecordProvider).route, walked);
+  });
+
+  // 앱을 다시 켜니 같은 방의 다음 게임이다. 지난 게임의 길은 이어 붙이지 않는다
+  testGame('my_route_is_dropped_when_same_room_starts_another_game', (
+    tester,
+  ) async {
+    seed(round(1, wanted: 11));
+    await enter(tester);
+    await harness.sendPosition(tester, inside: true);
+    await harness.sendPosition(tester, inside: false);
+    expect(container.read(playerGameRecordProvider).route, hasLength(2));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+
+    seed(round(1, wanted: 12, channel: 8));
+    await enter(tester);
+
+    expect(container.read(playerGameRecordProvider).route, isEmpty);
+  });
+
+  // 서버는 수배범의 핑을 버린다 — 찍히는 것처럼 보이면 안 된다
+  testGame('ping_card_does_not_open_when_wanted_long_presses_map', (
+    tester,
+  ) async {
+    harness.mapbox.creationGate = null;
+    seed(round(1, wanted: _me));
+    await enter(tester);
+    await tester.pump();
+
+    tester.widget<AppMap>(find.byType(AppMap)).onLongPress!(
+      const LatLng(37.5665, 126.978),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byType(PingSelectionCard), findsNothing);
   });
 
   // 구역이 아직 안 와서 축소 조회는 시작하지 않은 상태 — 들어오며 받는 설정만 센다
@@ -879,13 +916,27 @@ void main() {
     '/subscribe/game/1/round/$number/chat/chaser',
     '/subscribe/game/1/system',
     '/subscribe/game/1/round/$number/ping/chaser',
-    '/subscribe/game/1/location/$number/chaser',
+    '/subscribe/game/1/round/$number/location/chaser',
   ];
 
   List<String> subscribed() => [
     ...harness.chat.client.active,
     ...harness.socket.client.active,
   ];
+
+  // 같은 방에서 7판짜리를 한 번 끝내고 다시 시작했다 — 화면은 1판, 채널은 8번이다
+  testGame('first_round_rules_and_round_channel_apply_when_room_plays_again', (
+    tester,
+  ) async {
+    harness.chat.acceptConnect = true;
+    seed(round(1, wanted: 11, channel: 8));
+    await enter(tester);
+
+    final info = container.read(gameParticipantProvider)!;
+    expect(info.wantedRound, 1);
+    expect(info.chaserWait, const Duration(seconds: 60));
+    expect(subscribed(), unorderedEquals(sheriffPaths(8)));
+  });
 
   testGame('round_one_paths_are_subscribed_when_state_is_loaded', (
     tester,
@@ -1132,7 +1183,7 @@ void main() {
 
     final info = container.read(gameParticipantProvider)!;
     expect(
-      (info.team, info.roundNumber, info.gameStartTime, info.chaserWait),
+      (info.team, info.wantedRound, info.gameStartTime, info.chaserWait),
       (GameTeam.robber, 2, second.startedAt, const Duration(seconds: 30)),
     );
   });
@@ -1155,14 +1206,17 @@ void main() {
 
     final sent = uploads().skip(before).toList();
     expect(sent.length, greaterThanOrEqualTo(5));
-    expect({for (final upload in sent) upload['t']}, hasLength(1));
+    // 서버는 저장한 것과 같거나 이른 측정 시각을 버린다 — 재전송에 실으면 수신 시각이
+    // 갱신되지 않아, 가만히 숨은 수배범이 연결 끊김이 된다
+    expect(sent.where((u) => u.containsKey('measuredAt')), isEmpty);
+    expect(uploads().where((u) => u.containsKey('measuredAt')), hasLength(1));
     final ages = [for (final upload in sent) upload['age'] as int];
     for (var i = 1; i < ages.length; i++) {
       expect(ages[i], greaterThan(ages[i - 1]));
     }
   });
 
-  // 움직여서 온 위치도 측정 시각 없이 따로 나가지 않는다 — 다음 주기에 시각을 실어 보낸다
+  // 움직여서 온 위치는 다음 주기에 측정 시각을 실어 한 번 보낸다
   testGame('moved_location_is_sent_with_its_fix_time_when_gps_updates', (
     tester,
   ) async {
@@ -1170,15 +1224,16 @@ void main() {
     await enter(tester);
     await advance(tester, const Duration(seconds: 6));
     final standing = uploads().last;
+    final stood = uploads().singleWhere((u) => u.containsKey('measuredAt'));
 
     await harness.sendPosition(tester, inside: false);
-    await advance(tester, const Duration(seconds: 2));
+    await advance(tester, const Duration(seconds: 4));
 
-    final moved = uploads().last;
-    expect(moved['latitude'], 37.5668);
-    expect(moved['t'], greaterThan(standing['t'] as int));
-    expect(moved['age'], lessThan(standing['age'] as int));
-    expect(uploads().where((u) => !u.containsKey('t')), isEmpty);
+    final moved = uploads().where((u) => u['latitude'] == 37.5668).toList();
+    expect(moved.first['measuredAt'], greaterThan(stood['measuredAt'] as int));
+    expect(moved.first['age'], lessThan(standing['age'] as int));
+    expect(moved.skip(1), isNotEmpty);
+    expect(moved.skip(1).where((u) => u.containsKey('measuredAt')), isEmpty);
   });
 
   testGame('location_is_not_sent_when_location_permission_is_revoked', (
@@ -1213,7 +1268,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1900));
 
     expect(uploads(), [
-      {'latitude': 37.5668, 'longitude': 126.978, 't': isA<int>(), 'age': 10},
+      {
+        'latitude': 37.5668,
+        'longitude': 126.978,
+        'measuredAt': isA<int>(),
+        'age': 10,
+      },
     ]);
   });
 
@@ -1249,10 +1309,10 @@ void main() {
   /// 보안관 위치 채널에 묶음이 왔다. [chasers]는 (id, 위도, 나이)
   void chaserSnapshot(List<(int, double, int)> chasers, {int number = 1}) =>
       harness.socket.client.deliver(
-        '/subscribe/game/1/location/$number/chaser',
+        '/subscribe/game/1/round/$number/location/chaser',
         {
-          't': number * 1000,
-          'c': [
+          'sentAt': number * 1000,
+          'chasers': [
             for (final (id, latitude, age) in chasers)
               [id, latitude, 126.978, age],
           ],
@@ -1623,8 +1683,7 @@ void main() {
     await enter(tester);
     expect(find.byType(WantedRoundScene), findsNothing);
     final second = round(2, wanted: _me, startedAgo: Duration.zero).copyWith(
-      previous: const WantedPreviousRound(
-        roundNumber: 1,
+      previousRound: const WantedPreviousRound(
         winnerParticipantId: 12,
         reason: 'CAUGHT',
       ),
@@ -1690,13 +1749,19 @@ void main() {
     GameEventModel(type: GameEventType.gameOver, data: data),
   );
 
+  // 순위는 참가 번호(5)가 아니라 사용자 번호로 온다
+  const ranks = [
+    {'userId': 12, 'nickname': '일등', 'bounty': 3, 'rank': 1},
+    {'userId': 77, 'nickname': '참가자5', 'bounty': 1, 'rank': 2},
+  ];
+
+  /// `GAME_OVER`의 data
   const rankingData = {
-    'ranking': [
-      {'participantId': 12, 'nickname': '일등', 'score': 300, 'rank': 1},
-      {'participantId': 5, 'nickname': '참가자5', 'score': 100, 'rank': 2},
-    ],
-    'rounds': <Map<String, dynamic>>[],
+    'wanted': {'rankings': ranks, 'rounds': <Map<String, dynamic>>[]},
   };
+
+  /// 결과 조회 응답의 순위 부분
+  const rankingResponse = {'wantedRankings': ranks};
 
   const second = Duration(seconds: 1);
 
@@ -1728,11 +1793,13 @@ void main() {
     await enter(tester);
 
     gameOver({
-      ...rankingData,
-      'rounds': [
-        {'roundNumber': 1},
-        {'roundNumber': 2, 'wantedParticipantId': 12, 'bounty': 100},
-      ],
+      'wanted': {
+        'rankings': ranks,
+        'rounds': [
+          {'wantedRound': 1},
+          {'wantedRound': 2, 'runnerUserId': 12, 'bounty': 1},
+        ],
+      },
     });
     await advance(tester, second);
 
@@ -1747,7 +1814,7 @@ void main() {
     seed(round(1, wanted: 11));
     await enter(tester);
     resultApiAnswers({
-      ...rankingData,
+      ...rankingResponse,
       'durationSeconds': 900,
       'totalArrestCount': 3,
       'remainingRobberCount': 0,
@@ -1766,7 +1833,7 @@ void main() {
     await enter(tester);
     final response = Completer<void>();
     resultApiAnswers({
-      ...rankingData,
+      ...rankingResponse,
       'durationSeconds': 900,
       'totalArrestCount': 3,
       'remainingRobberCount': 0,
@@ -1796,9 +1863,11 @@ void main() {
     await enter(tester);
 
     gameOver({
-      'ranking': [
-        {'nickname': 'x'},
-      ],
+      'wanted': {
+        'rankings': [
+          {'nickname': 'x'},
+        ],
+      },
     });
     await advance(tester, const Duration(seconds: 1));
 
@@ -2039,6 +2108,21 @@ void main() {
     }
   });
 
+  // 축소를 켠 방에서 게임 중 규칙을 다시 열면, 대기방에서 본 것처럼 축소 규칙이 있어야 한다
+  testGame('rules_keep_shrink_rule_when_room_has_shrink_on', (tester) async {
+    seed(round(1, wanted: 11), finalRadius: 100);
+    await enter(tester);
+
+    await tester.tap(find.byTooltip(l10n(tester).titleGameRules));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(
+      find.text(l10n(tester).wantedRulesZoneNote, skipOffstage: false),
+      findsOneWidget,
+    );
+  });
+
   // ---- 끊겼다 돌아온 경우 ----
 
   // 1판 10초 유예 중에 끊겼고 돌아오니 2판이다. 1판의 마커·유예 배너가 남으면 안 된다
@@ -2060,7 +2144,7 @@ void main() {
       serverIsAt(round(2, wanted: _me, startedAgo: second));
       await advance(tester, const Duration(seconds: 3)); // 자동 재연결
 
-      expect(container.read(gameParticipantProvider)!.roundNumber, 2);
+      expect(container.read(gameParticipantProvider)!.wantedRound, 2);
       expect(markers(tester, 'chaser_'), isEmpty);
       expect(find.text(l10n(tester).wantedGraceBanner), findsNothing);
       expect(menu(tester), contains(l10n(tester).gameMenuMyQr));
@@ -2232,7 +2316,7 @@ void main() {
     serverIsAt(current);
     await rulesArrive(tester);
 
-    expect(container.read(gameParticipantProvider)!.roundNumber, 2);
+    expect(container.read(gameParticipantProvider)!.wantedRound, 2);
     expect(drawnRadius(tester), 80);
     await openScanner(tester);
   });
@@ -2325,7 +2409,7 @@ void main() {
     // 나가기가 실패해 남으면 그때 만든다
     failLeaving();
     await advance(tester, second);
-    expect(container.read(gameParticipantProvider)?.roundNumber, 2);
+    expect(container.read(gameParticipantProvider)?.wantedRound, 2);
   });
 
   // 연결이 끊긴 사이 OS가 위치 스트림까지 끝냈다
@@ -2447,7 +2531,7 @@ void main() {
     harness.socket.emit(StompConnectionState.connected);
     await advance(tester, second);
 
-    expect(container.read(gameParticipantProvider)!.roundNumber, 3);
+    expect(container.read(gameParticipantProvider)!.wantedRound, 3);
     expect(markers(tester, 'chaser_'), isEmpty);
   });
 
@@ -2505,8 +2589,7 @@ void main() {
   ) async {
     WantedRoundModel after(int number, int winner, {required int wanted}) =>
         round(number, wanted: wanted, startedAgo: Duration.zero).copyWith(
-          previous: WantedPreviousRound(
-            roundNumber: number - 1,
+          previousRound: WantedPreviousRound(
             winnerParticipantId: winner,
             reason: 'CAUGHT',
           ),
@@ -2548,9 +2631,11 @@ void main() {
     resultApiAnswers({'title': ''}, status: 500);
     gameOver({
       'gameResultId': 7,
-      'ranking': [
-        {'participantId': _me, 'nickname': '참가자5', 'score': 9, 'rank': myRank},
-      ],
+      'wanted': {
+        'rankings': [
+          {'userId': 77, 'nickname': '참가자5', 'bounty': 9, 'rank': myRank},
+        ],
+      },
     });
     await advance(tester, second);
     expect(find.byType(WantedResultView), findsOneWidget);

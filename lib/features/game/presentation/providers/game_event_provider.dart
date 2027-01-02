@@ -988,9 +988,7 @@ class GameEventNotifier extends _$GameEventNotifier {
     final round = (event.data['roundNumber'] as num?)?.toInt();
     final currentRound = state.wantedRound?.roundNumber;
     if (round != null && currentRound != null && round < currentRound) {
-      debugPrint(
-        '[GameEventNotifier] ⏭️ 지난 판($round) 이벤트 무시: ${event.type}',
-      );
+      debugPrint('[GameEventNotifier] ⏭️ 지난 판($round) 이벤트 무시: ${event.type}');
       return;
     }
 
@@ -1333,8 +1331,12 @@ class GameEventNotifier extends _$GameEventNotifier {
 
   /// 순위가 없거나 모양이 다르면 null — 게임 종료 처리는 순위 때문에 멈추면 안 된다
   WantedResultModel? _parseWantedResult(Map<String, dynamic> data) {
+    // 다른 모드의 GAME_OVER는 순위 자리가 비어 온다
+    if (data['wanted'] == null) return null;
     try {
-      final result = WantedResultModel.fromJson(data);
+      final result = WantedResultModel.fromJson(
+        data['wanted'] as Map<String, dynamic>,
+      );
       return result.ranking.isEmpty ? null : result;
     } catch (e) {
       debugPrint('[GameEventNotifier] ❌ 순위 파싱 실패: $e');
@@ -1552,9 +1554,8 @@ class GameEventNotifier extends _$GameEventNotifier {
   }
 
   Future<void> _attemptReconnect({bool force = false}) =>
-      _reconnectInFlight ??= _openConnection(
-        force: force,
-      ).whenComplete(() => _reconnectInFlight = null);
+      _reconnectInFlight ??= _openConnection(force: force)
+          .whenComplete(() => _reconnectInFlight = null);
 
   /// [force]면 `connected`·`connecting`이어도 새로 붙는다 — `connect()`가 이전 클라이언트를 닫는다.
   Future<void> _openConnection({required bool force}) async {

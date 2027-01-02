@@ -21,6 +21,7 @@ import 'package:cops_and_robbers/features/game/data/models/arrest_response_model
 import 'package:cops_and_robbers/features/game/data/models/game_area_model.dart';
 import 'package:cops_and_robbers/features/game/presentation/pages/game_page.dart';
 import 'package:cops_and_robbers/features/game/presentation/providers/game_event_provider.dart';
+import 'package:cops_and_robbers/features/auth/presentation/providers/auth_provider.dart';
 import 'package:cops_and_robbers/features/game/presentation/providers/player_game_record_provider.dart';
 import 'package:cops_and_robbers/core/services/background/background_service_provider.dart';
 import 'package:cops_and_robbers/core/services/background/method_channel_background_service.dart';
@@ -384,6 +385,8 @@ class GamePageHarness {
       retry: (_, _) => null,
       overrides: [
         gameEventStompDatasourceProvider.overrideWithValue(socket),
+        // 참가 번호(5)와 다른 값이어야 둘을 바꿔 쓰는 실수가 드러난다
+        currentUserIdProvider.overrideWithValue(77),
         connectivityServiceProvider.overrideWithValue(
           ConnectivityService(network),
         ),

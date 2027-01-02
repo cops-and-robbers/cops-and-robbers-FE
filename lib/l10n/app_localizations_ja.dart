@@ -4135,4 +4135,29 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wantedStayPut => 'その場でお待ちください';
+
+  @override
+  String get errorCodeInvalidWantedTimeUnit => '時間は30秒単位で設定してください';
+
+  @override
+  String get errorCodeInvalidWantedHeadStartTime => '逃走時間は手配時間の半分まで設定できます';
+
+  @override
+  String get errorCodeInvalidWantedRevealInterval =>
+      '位置公開の間隔は手配時間の3分の1まで設定できます';
+
+  @override
+  String get errorCodeWantedPlayTimeExceeded =>
+      'プレイ時間は全部で60分までです。ラウンド数か時間を減らしてください';
+
+  @override
+  String get errorCodeWantedMaxParticipantsTooSmall => '指名手配モードは定員を4人以上にしてください';
+
+  @override
+  String get errorCodeNotEnoughWantedParticipants => '指名手配モードは4人から始められます';
+
+  @override
+  String wantedResultCarriedTo(String name) {
+    return '一番近くにいた$nameさんが受け取りました';
+  }
 }

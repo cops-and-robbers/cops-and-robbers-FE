@@ -4475,4 +4475,33 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wantedStayPut => 'Espera donde estás';
+
+  @override
+  String get errorCodeInvalidWantedTimeUnit =>
+      'Elige tiempos en pasos de 30 segundos';
+
+  @override
+  String get errorCodeInvalidWantedHeadStartTime =>
+      'La ventaja puede ser como máximo la mitad del tiempo de búsqueda';
+
+  @override
+  String get errorCodeInvalidWantedRevealInterval =>
+      'El intervalo de ubicación puede ser como máximo un tercio del tiempo de búsqueda';
+
+  @override
+  String get errorCodeWantedPlayTimeExceeded =>
+      'La partida puede durar hasta 60 minutos. Reduce las rondas o los tiempos';
+
+  @override
+  String get errorCodeWantedMaxParticipantsTooSmall =>
+      'El modo Se busca necesita un máximo de al menos 4 jugadores';
+
+  @override
+  String get errorCodeNotEnoughWantedParticipants =>
+      'El modo Se busca necesita al menos 4 jugadores para empezar';
+
+  @override
+  String wantedResultCarriedTo(String name) {
+    return '$name estaba más cerca y se llevó la recompensa';
+  }
 }

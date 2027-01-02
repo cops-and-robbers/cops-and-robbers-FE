@@ -228,7 +228,8 @@ class _CountingDatasource extends _EventInjectableDatasource {
   void connect(String wsUrl, String accessToken) => connectCount++;
 
   @override
-  void subscribeEvents(int gameId, {required String? team, int? round}) => subscribeCount++;
+  void subscribeEvents(int gameId, {required String? team, int? round}) =>
+      subscribeCount++;
 
   /// 소켓 상태가 바뀌고 그 상태가 스트림으로도 나간다.
   void emit(StompConnectionState state) {
@@ -290,9 +291,10 @@ ProviderContainer _eventContainer({
 
 /// `WANTED_ROUND_START`의 data. 판마다 1분 뒤에 시작한다. 선택 값은 뺀다.
 Map<String, dynamic> _wantedData(int round, {int wantedId = 31}) => {
+  'wantedRound': round,
   'roundNumber': round,
   'totalRounds': 7,
-  'wantedParticipantId': wantedId,
+  'runner': {'participantId': wantedId, 'nickname': '수배범'},
   'startedAt': '2027-01-02T14:0$round:00',
 };
 
@@ -1822,51 +1824,45 @@ void main() {
     });
 
     // 1판에서 수배범이 잡히고 한 명이 나간 뒤 2판이 시작된다
-    test(
-      'round_values_are_cleared_when_bigger_round_number_arrives',
-      () async {
-        await enter();
-        await startRound(1);
-        await emit('PLAYER_LEFT', {'participantId': 44, 'nickname': '나간이'});
-        notifier.syncFromParticipants(
-          arrestedIds: {},
-          remainingThieves: 1,
-          robberIds: {31},
-          policeIds: {100, 32},
-        );
-        await emit('LOCATION_REVEAL', {
-          'locations': [
-            {'participantId': 31, 'latitude': 37.55, 'longitude': 127.07},
-          ],
-        });
-        await emit('POLICE_MOVE_START', {});
-        await caught(31);
-        final before = read();
-        expect(before.arrestedParticipantIds, {31});
+    test('round_values_are_cleared_when_bigger_round_number_arrives', () async {
+      await enter();
+      await startRound(1);
+      await emit('PLAYER_LEFT', {'participantId': 44, 'nickname': '나간이'});
+      notifier.syncFromParticipants(
+        arrestedIds: {},
+        remainingThieves: 1,
+        robberIds: {31},
+        policeIds: {100, 32},
+      );
+      await emit('LOCATION_REVEAL', {
+        'locations': [
+          {'participantId': 31, 'latitude': 37.55, 'longitude': 127.07},
+        ],
+      });
+      await emit('POLICE_MOVE_START', {});
+      await caught(31);
+      final before = read();
+      expect(before.arrestedParticipantIds, {31});
 
-        await startRound(2);
+      await startRound(2);
 
-        final s = read();
-        expect(s.wantedRound?.roundNumber, 2);
-        expect(
-          s.gameStartTime,
-          IsoTimestampParser.parse('2027-01-02T14:02:00'),
-        );
-        expect(s.arrestedParticipantIds, isEmpty);
-        expect(s.arrestEventCount, 0);
-        expect(s.lastArrestNickname, isNull);
-        expect(s.remainingThieves, isNull);
-        expect(s.robberParticipantIds, isNull);
-        expect(s.policeParticipantIds, isNull);
-        expect(s.robberLocations, isEmpty);
-        expect(s.revealedTeams, isEmpty);
-        expect(s.lastLocationRevealTime, isNull);
-        expect(s.isPoliceMoving, isFalse);
-        expect(s.bannerMessage, isNull);
-        expect(s.leftParticipantIds, {44});
-        expect(s.localArrestRevision, before.localArrestRevision + 1);
-      },
-    );
+      final s = read();
+      expect(s.wantedRound?.roundNumber, 2);
+      expect(s.gameStartTime, IsoTimestampParser.parse('2027-01-02T14:02:00'));
+      expect(s.arrestedParticipantIds, isEmpty);
+      expect(s.arrestEventCount, 0);
+      expect(s.lastArrestNickname, isNull);
+      expect(s.remainingThieves, isNull);
+      expect(s.robberParticipantIds, isNull);
+      expect(s.policeParticipantIds, isNull);
+      expect(s.robberLocations, isEmpty);
+      expect(s.revealedTeams, isEmpty);
+      expect(s.lastLocationRevealTime, isNull);
+      expect(s.isPoliceMoving, isFalse);
+      expect(s.bannerMessage, isNull);
+      expect(s.leftParticipantIds, {44});
+      expect(s.localArrestRevision, before.localArrestRevision + 1);
+    });
 
     // 재연결 뒤 같은 판·지난 판 정보가 다시 와도 지금 판의 검거 기록은 남는다
     test(
@@ -1892,9 +1888,8 @@ void main() {
 
       await emit('WANTED_ROUND_START', {
         ..._wantedData(3),
-        'gameStartedAt': '2027-01-02T14:00:00',
-        'previous': {
-          'roundNumber': 2,
+        'previousRound': {
+          'wantedRound': 2,
           'winnerParticipantId': 12,
           'reason': 'CAUGHT',
         },
@@ -1903,14 +1898,10 @@ void main() {
       final s = read();
       expect(s.arrestedParticipantIds, {31});
       expect(s.arrestEventCount, 1);
-      expect(s.wantedRound?.gameStartedAt, '2027-01-02T14:00:00');
+      expect(s.wantedRound?.wantedParticipantId, 31);
       expect(
-        s.wantedRound?.previous,
-        const WantedPreviousRound(
-          roundNumber: 2,
-          winnerParticipantId: 12,
-          reason: 'CAUGHT',
-        ),
+        s.wantedRound?.previousRound,
+        const WantedPreviousRound(winnerParticipantId: 12, reason: 'CAUGHT'),
       );
       expect(s.gameStartTime, IsoTimestampParser.parse('2027-01-02T14:03:00'));
     });
@@ -1932,17 +1923,14 @@ void main() {
     );
 
     // 판 정보가 깨져 오면 버리고, 다음 정상 알림은 그대로 받는다
-    test(
-      'round_event_is_skipped_when_required_fields_are_missing',
-      () async {
-        await enter();
-        await emit('WANTED_ROUND_START', {'roundNumber': 1});
-        expect(read().wantedRound, isNull);
+    test('round_event_is_skipped_when_required_fields_are_missing', () async {
+      await enter();
+      await emit('WANTED_ROUND_START', {'roundNumber': 1});
+      expect(read().wantedRound, isNull);
 
-        await startRound(1);
-        expect(read().wantedRound?.roundNumber, 1);
-      },
-    );
+      await startRound(1);
+      expect(read().wantedRound?.roundNumber, 1);
+    });
 
     // 게임이 끝난 뒤 늦게 도착한 다음 판 알림이 결과를 지우면 안 된다
     test('round_change_is_ignored_when_game_is_over', () async {
@@ -2277,18 +2265,15 @@ void main() {
       },
     );
 
-    test(
-      'locations_are_dropped_when_state_response_has_older_round',
-      () async {
-        final gate = await fetchInFlight(state: response(round: 2));
-        switchTo(3);
+    test('locations_are_dropped_when_state_response_has_older_round', () async {
+      final gate = await fetchInFlight(state: response(round: 2));
+      switchTo(3);
 
-        await arrive(gate);
+      await arrive(gate);
 
-        expect(read().wantedRound?.roundNumber, 3);
-        expect(read().robberLocations, isEmpty);
-      },
-    );
+      expect(read().wantedRound?.roundNumber, 3);
+      expect(read().robberLocations, isEmpty);
+    });
   });
 }
 

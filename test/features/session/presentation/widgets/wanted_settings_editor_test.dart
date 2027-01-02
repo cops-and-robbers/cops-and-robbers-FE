@@ -467,7 +467,7 @@ void main() {
     expect(find.text('추천'), findsNWidgets(4));
     expect(find.text('판마다 같음'), findsOneWidget);
     expect(find.text('7판이 끝나면 순위가 나와요'), findsOneWidget);
-    expect(find.text('약 25분 소요'), findsOneWidget);
+    expect(find.text('약 27분 소요'), findsOneWidget);
     expect(find.text('30분'), findsNothing);
     expect(find.text('게임 시간'), findsNothing);
     // 보기 화면은 읽기 전용이다
@@ -506,7 +506,7 @@ void main() {
     );
   });
 
-  // 판 수를 8판으로 늘리면 아래 예상 시간이 바로 따라간다 (28분 30초 → 약 29분)
+  // 판 수를 8판으로 늘리면 아래 예상 시간이 바로 따라간다 (29분 50초 → 약 30분)
   testWidgets('edit_page_updates_total_time_when_value_changes', (
     tester,
   ) async {
@@ -516,11 +516,11 @@ void main() {
       GameSettingsEditPage(sessionId: '7', initialSettings: room),
       room: room,
     );
-    expect(find.text('약 25분'), findsOneWidget);
+    expect(find.text('약 27분'), findsOneWidget);
 
     await _tap(tester, '판 수 늘리기');
 
-    expect(find.text('약 29분'), findsOneWidget);
+    expect(find.text('약 30분'), findsOneWidget);
   });
 
   // 모드를 막 현상수배로 바꿔 서버에 wanted가 아직 없는 방 — 화면에 보이는 추천값을 저장한다

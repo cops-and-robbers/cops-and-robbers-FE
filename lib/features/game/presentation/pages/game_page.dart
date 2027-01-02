@@ -91,6 +91,7 @@ import '../../domain/zone_grid.dart';
 import '../helpers/game_over_guard.dart';
 import '../helpers/round_scope.dart';
 import '../helpers/zone_exit_reconnect_policy.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
 import '../providers/chaser_positions_provider.dart';
 import '../providers/game_area_provider.dart';
 import '../../domain/event_evidence.dart';
@@ -245,8 +246,14 @@ class _GamePageState extends ConsumerState<GamePage>
   Position? _lastSentPosition;
   DateTime? _lastSentTime;
 
+  /// 1판에 들어왔을 때의 게임 시작 시각 (현상수배). 판마다 덮이는 참가 정보와 따로 둔다
+  DateTime? _wantedGameStartedAt;
+
   /// 현상수배: 마지막 GPS 측정값과 2초 전송 타이머. 판이 바뀌어도 이어지므로 [_round]에 두지 않는다
   Position? _lastFix;
+
+  /// 측정 시각을 실어 보낸 마지막 측정값의 시각
+  DateTime? _sentFixAt;
   Timer? _wantedUploadTimer;
 
   /// 좀비 모드 시야 — 마지막 GPS 위치. 마지막으로 그린 마커(`_round.lastVision`)와
@@ -417,17 +424,25 @@ class _GamePageState extends ConsumerState<GamePage>
         // 같은 방의 다음 라운드는 gameId가 같아 서버 시작 시각으로 라운드를 가른다(#641).
         // 대기실 경유면 GAME_START로 이미 있고, 앱 재실행이면 설정 API로 먼저 채운다.
         await _initSettingsFromApiIfNeeded();
-        // 현상수배의 시작 시각은 판마다 바뀐다. 기록은 게임 전체의 것이라 1판 시작 시각으로 묶는다
         final wanted = _gameMode == GameMode.wanted
             ? await _fetchWantedRound()
             : null;
         if (!mounted) return;
+        final startedAt = IsoTimestampParser.parse(
+          ref.read(gameParticipantProvider)?.gameStartTime,
+        );
+        if (wanted?.wantedRound == 1) _wantedGameStartedAt = startedAt;
         await _recordNotifier.begin(
           _gameId,
-          startedAt: IsoTimestampParser.parse(
-            wanted?.gameStartedAt ??
-                ref.read(gameParticipantProvider)?.gameStartTime,
-          ),
+          // 현상수배의 시작 시각은 판마다 바뀌고 서버는 게임 시작 시각을 주지 않는다.
+          // `방 판 번호 - 게임 판 번호`는 한 게임 안에서 같고 다음 게임이면 달라, 이 값으로 묶는다.
+          // 분 간격으로 벌리는 것은 저장소가 2초 안의 차이를 같은 게임으로 보기 때문이다
+          startedAt: wanted == null
+              ? startedAt
+              : DateTime.fromMillisecondsSinceEpoch(
+                  (wanted.roundNumber - wanted.wantedRound) *
+                      Duration.millisecondsPerMinute,
+                ),
         );
       }
       if (!mounted) return;
@@ -594,7 +609,7 @@ class _GamePageState extends ConsumerState<GamePage>
     _ensureWantedParticipant();
     ref
         .read(gameParticipantProvider.notifier)
-        .setRound(roundNumber: round.roundNumber, startTime: round.startedAt);
+        .setRound(wantedRound: round.wantedRound, startTime: round.startedAt);
     ref.read(gameEventProvider.notifier)
       ..adoptTeam(
         round.wantedParticipantId == widget.participantId
@@ -604,7 +619,7 @@ class _GamePageState extends ConsumerState<GamePage>
       ..resubscribeRoundChannels();
     _syncWantedChat();
     final isFirstCallOfRound = _round.intro == null;
-    _startIntro(withScenes: false, withRoleBanner: round.roundNumber == 1);
+    _startIntro(withScenes: false, withRoleBanner: round.wantedRound == 1);
     if (isFirstCallOfRound) _startRoundSceneAndTimeUp();
     // 판마다 다시 불려도 타이머는 하나다
     _wantedUploadTimer ??= _newWantedUploadTimer();
@@ -677,6 +692,9 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 현상수배의 위치 전송은 모두 여기를 지난다. 움직이지 않았으면 같은 측정값을 [age]만 늘려 다시
   /// 보내고, 끊긴 동안의 값은 쌓지 않는다.
+  ///
+  /// 측정 시각은 처음 보낼 때만 싣는다. 서버는 저장한 것과 같거나 이른 시각을 버려서, 다시 실으면
+  /// 가만히 있는 사람이 연결 끊김으로 판정된다.
   void _sendWantedLocation() {
     final fix = _lastFix;
     if (fix == null || _gameOverDialogShown || _isLeaving) return;
@@ -685,11 +703,13 @@ class _GamePageState extends ConsumerState<GamePage>
         event.connectionState != StompConnectionState.connected) {
       return;
     }
+    final isNewFix = fix.timestamp != _sentFixAt;
+    _sentFixAt = fix.timestamp;
     _gameEventDatasource?.publishLocation(
       _gameId,
       fix.latitude,
       fix.longitude,
-      t: fix.timestamp.millisecondsSinceEpoch,
+      measuredAt: isNewFix ? fix.timestamp.millisecondsSinceEpoch : null,
       // GPS 시각이 폰 시계보다 조금 앞서면 음수가 된다
       age: math.max(0, clock.now().difference(fix.timestamp).inSeconds),
     );
@@ -1860,6 +1880,8 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 맵 롱프레스 → 화면 좌표 변환 후 선택 카드 표시
   Future<void> _onMapLongPress(LatLng latLng) async {
+    // 서버는 수배범의 핑을 버린다 — 찍힌 것처럼 보이지 않게 카드를 열지 않는다
+    if (_gameMode == GameMode.wanted && !GameTeam.isPolice(_team)) return;
     final round = _round;
     // 서버는 원래 구역 기준이라 줄어든 구역 밖 핑을 말없이 버린다 — 앱이 먼저 막는다 (#668)
     final area = ref.read(gameAreaProvider(_gameId)).value;
@@ -2001,7 +2023,10 @@ class _GamePageState extends ConsumerState<GamePage>
         wanted: info?.wanted,
         maxParticipants: info?.maxParticipants,
         radioEnabled: info?.radioEnabled ?? false,
-        shrinkEnabled: info?.shrinkEnabled ?? false,
+        // 현상수배의 참가 정보에는 시간에 따라 줄어드는 축소만 남아 늘 꺼짐이다 — 방 설정을 본다
+        shrinkEnabled: _gameMode == GameMode.wanted
+            ? _wantedSettings?.shrinkFinalRadiusInMeters != null
+            : info?.shrinkEnabled ?? false,
       );
       return;
     }
@@ -2224,7 +2249,7 @@ class _GamePageState extends ConsumerState<GamePage>
       final CircleShape start when isWanted => wantedPlayground(
         start: start,
         finalRadiusInMeters: settings.shrinkFinalRadiusInMeters,
-        round: wanted?.roundNumber ?? 1,
+        round: wanted?.wantedRound ?? 1,
         totalRounds: wanted?.totalRounds ?? 1,
       ),
       _ => null,
@@ -3149,10 +3174,9 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 내가 1위면 이긴 판으로 본다.
   Future<void> _showWantedResult(String? reason, int? gameResultId) async {
     final eventState = ref.read(gameEventProvider);
-    // gameStartTime은 마지막 판의 것이다 — 게임 시간은 1판 시작부터 센다
-    final startedAt =
-        IsoTimestampParser.parse(eventState.wantedRound?.gameStartedAt) ??
-        eventState.gameStartTime;
+    // gameStartTime은 마지막 판의 것이다. 1판부터 화면에 있었으면 그때 시각부터 센다
+    // (도중에 다시 켠 앱은 게임 시작을 알 길이 없어 지표의 게임 시간이 짧게 남는다)
+    final startedAt = _wantedGameStartedAt ?? eventState.gameStartTime;
 
     var result = eventState.wantedResult;
     if (result == null && gameResultId != null) {
@@ -3172,8 +3196,9 @@ class _GamePageState extends ConsumerState<GamePage>
     }
     if (!mounted) return;
 
+    final myUserId = ref.read(currentUserIdProvider);
     final myRank = result?.ranking
-        .where((r) => r.participantId == widget.participantId)
+        .where((r) => r.userId == myUserId)
         .firstOrNull
         ?.rank;
     final isWin = myRank == null ? null : myRank == 1;
@@ -3198,7 +3223,7 @@ class _GamePageState extends ConsumerState<GamePage>
         canPop: false,
         child: WantedResultView(
           result: ranked,
-          myParticipantId: widget.participantId,
+          myUserId: myUserId,
           onShare: () => unawaited(
             shareText(
               wantedRankingShareText(

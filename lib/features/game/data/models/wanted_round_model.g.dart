@@ -8,33 +8,44 @@ part of 'wanted_round_model.dart';
 
 _WantedRoundModel _$WantedRoundModelFromJson(Map<String, dynamic> json) =>
     _WantedRoundModel(
+      wantedRound: (json['wantedRound'] as num).toInt(),
       roundNumber: (json['roundNumber'] as num).toInt(),
       totalRounds: (json['totalRounds'] as num).toInt(),
-      wantedParticipantId: (json['wantedParticipantId'] as num).toInt(),
+      runner: WantedRunner.fromJson(json['runner'] as Map<String, dynamic>),
       startedAt: json['startedAt'] as String,
-      gameStartedAt: json['gameStartedAt'] as String?,
       bounty: (json['bounty'] as num?)?.toInt() ?? 0,
-      previous: json['previous'] == null
+      previousRound: json['previousRound'] == null
           ? null
           : WantedPreviousRound.fromJson(
-              json['previous'] as Map<String, dynamic>,
+              json['previousRound'] as Map<String, dynamic>,
             ),
     );
 
 Map<String, dynamic> _$WantedRoundModelToJson(_WantedRoundModel instance) =>
     <String, dynamic>{
+      'wantedRound': instance.wantedRound,
       'roundNumber': instance.roundNumber,
       'totalRounds': instance.totalRounds,
-      'wantedParticipantId': instance.wantedParticipantId,
+      'runner': instance.runner.toJson(),
       'startedAt': instance.startedAt,
-      'gameStartedAt': instance.gameStartedAt,
       'bounty': instance.bounty,
-      'previous': instance.previous?.toJson(),
+      'previousRound': instance.previousRound?.toJson(),
+    };
+
+_WantedRunner _$WantedRunnerFromJson(Map<String, dynamic> json) =>
+    _WantedRunner(
+      participantId: (json['participantId'] as num).toInt(),
+      nickname: json['nickname'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$WantedRunnerToJson(_WantedRunner instance) =>
+    <String, dynamic>{
+      'participantId': instance.participantId,
+      'nickname': instance.nickname,
     };
 
 _WantedPreviousRound _$WantedPreviousRoundFromJson(Map<String, dynamic> json) =>
     _WantedPreviousRound(
-      roundNumber: (json['roundNumber'] as num).toInt(),
       winnerParticipantId: (json['winnerParticipantId'] as num?)?.toInt(),
       reason: json['reason'] as String? ?? '',
     );
@@ -42,7 +53,6 @@ _WantedPreviousRound _$WantedPreviousRoundFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$WantedPreviousRoundToJson(
   _WantedPreviousRound instance,
 ) => <String, dynamic>{
-  'roundNumber': instance.roundNumber,
   'winnerParticipantId': instance.winnerParticipantId,
   'reason': instance.reason,
 };

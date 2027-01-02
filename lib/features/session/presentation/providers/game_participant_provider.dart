@@ -61,8 +61,8 @@ class GameParticipantInfo {
   /// 현상수배 설정 — 게임 화면이 설정 조회로 넣는다
   final WantedSettings? wanted;
 
-  /// 지금 판 번호(현상수배). 판 정보를 받기 전에는 null
-  final int? roundNumber;
+  /// 이번 게임의 몇 번째 판인지(현상수배). 판 정보를 받기 전에는 null
+  final int? wantedRound;
 
   const GameParticipantInfo({
     required this.gameId,
@@ -81,7 +81,7 @@ class GameParticipantInfo {
     this.shrinkEnabled = false,
     this.radioEnabled = false,
     this.wanted,
-    this.roundNumber,
+    this.wantedRound,
   });
 
   /// 현상수배 방의 초 단위 설정. 다른 모드거나 조회에 실패했으면 null — 분 필드를 쓴다
@@ -93,7 +93,7 @@ class GameParticipantInfo {
     final rules = _wantedRules;
     if (rules == null) return _minutes(policeWaitMinutes);
     // 1판은 역할을 확인할 시간이 필요해 최소 60초
-    final seconds = (roundNumber ?? 1) == 1
+    final seconds = (wantedRound ?? 1) == 1
         ? math.max(rules.headStartSeconds, 60)
         : rules.headStartSeconds;
     return Duration(seconds: seconds);
@@ -133,7 +133,7 @@ class GameParticipantInfo {
     bool? shrinkEnabled,
     bool? radioEnabled,
     WantedSettings? wanted,
-    int? roundNumber,
+    int? wantedRound,
   }) {
     return GameParticipantInfo(
       gameId: gameId ?? this.gameId,
@@ -153,7 +153,7 @@ class GameParticipantInfo {
       shrinkEnabled: shrinkEnabled ?? this.shrinkEnabled,
       radioEnabled: radioEnabled ?? this.radioEnabled,
       wanted: wanted ?? this.wanted,
-      roundNumber: roundNumber ?? this.roundNumber,
+      wantedRound: wantedRound ?? this.wantedRound,
     );
   }
 }
@@ -196,15 +196,15 @@ class GameParticipantNotifier extends _$GameParticipantNotifier {
   ///
   /// 판이 정해진 뒤([setRound])에는 무시한다 — 설정 조회가 들고 오는 값은 첫 판 시작 시각이다.
   void setGameStartTime(String startTime) {
-    if (state != null && state!.roundNumber == null) {
+    if (state != null && state!.wantedRound == null) {
       state = state!.copyWith(gameStartTime: startTime);
     }
   }
 
   /// 새 판 (현상수배) — 판 번호와 그 판의 시작 시각
-  void setRound({required int roundNumber, required String startTime}) {
+  void setRound({required int wantedRound, required String startTime}) {
     if (state == null) return;
-    state = state!.copyWith(roundNumber: roundNumber, gameStartTime: startTime);
+    state = state!.copyWith(wantedRound: wantedRound, gameStartTime: startTime);
   }
 
   /// 팀 변경 (대기실에서)

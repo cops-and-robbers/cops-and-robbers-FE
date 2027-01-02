@@ -297,6 +297,18 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
         return errorCodeTooManyStartChasers;
       case 'TEAM_CHANGE_NOT_ALLOWED_IN_MODE':
         return errorCodeTeamChangeNotAllowedInMode;
+      case 'INVALID_WANTED_TIME_UNIT':
+        return errorCodeInvalidWantedTimeUnit;
+      case 'INVALID_WANTED_HEAD_START_TIME':
+        return errorCodeInvalidWantedHeadStartTime;
+      case 'INVALID_WANTED_REVEAL_INTERVAL':
+        return errorCodeInvalidWantedRevealInterval;
+      case 'WANTED_PLAY_TIME_EXCEEDED':
+        return errorCodeWantedPlayTimeExceeded;
+      case 'WANTED_MAX_PARTICIPANTS_TOO_SMALL':
+        return errorCodeWantedMaxParticipantsTooSmall;
+      case 'NOT_ENOUGH_WANTED_PARTICIPANTS':
+        return errorCodeNotEnoughWantedParticipants;
       case 'CHAT_NOT_ALLOWED_IN_MODE':
         return errorCodeChatNotAllowedInMode;
       case 'JAIL_AREA_REQUIRED':

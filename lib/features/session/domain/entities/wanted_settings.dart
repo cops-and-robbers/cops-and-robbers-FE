@@ -39,11 +39,16 @@ abstract class WantedSettings with _$WantedSettings {
   factory WantedSettings.fromJson(Map<String, dynamic> json) =>
       _$WantedSettingsFromJson(json);
 
+  /// 수배 시간이 끝난 뒤 검거를 더 받는 시간(초)
+  static const int _graceSeconds = 10;
+  static const int _maxPlaySeconds = 60 * 60;
+  static const int _minRounds = 4;
+
   /// 모든 판을 끝까지 했을 때 걸리는 시간(초). 첫 판의 도망 시간은 1분 이상이다.
+  /// 서버가 60분 제한을 재는 식(`maxPlaySeconds`)과 같아야 저장이 거절되지 않는다.
   int get estimatedSeconds =>
-      rounds * roundSeconds +
-      math.max<int>(60, headStartSeconds) +
-      (rounds - 1) * headStartSeconds;
+      rounds * (headStartSeconds + roundSeconds + _graceSeconds) +
+      math.max<int>(0, 60 - headStartSeconds);
 
   /// [estimatedSeconds]를 분으로 올림 — "약 N분"이 실제보다 짧지 않게 한다
   int get estimatedMinutes => (estimatedSeconds + 59) ~/ 60;
@@ -54,13 +59,21 @@ abstract class WantedSettings with _$WantedSettings {
         (value ~/ 30 * 30).clamp(min, max ~/ 30 * 30);
     final seconds = step(roundSeconds, 120, 600);
     final people = participants.clamp(4, 50);
-    final headStart = step(headStartSeconds, 30, seconds ~/ 2);
-    // 전체 플레이 1시간에는 도망 시간도 든다 — 넘으면 판 수를 줄인다 ([estimatedSeconds])
+    // 최소 판 수도 1시간에 들어가야 한다 — 10분 판은 도망 시간을 절반까지 못 쓴다
+    final headStart = step(
+      headStartSeconds,
+      30,
+      math.min(
+        seconds ~/ 2,
+        _maxPlaySeconds ~/ _minRounds - _graceSeconds - seconds,
+      ),
+    );
+    // 1시간을 넘으면 판 수를 줄인다 ([estimatedSeconds])
     final maxRounds =
-        (3600 - math.max<int>(60, headStart) + headStart) ~/
-        (seconds + headStart);
+        (_maxPlaySeconds - math.max<int>(0, 60 - headStart)) ~/
+        (headStart + seconds + _graceSeconds);
     return WantedSettings(
-      rounds: math.min(rounds.clamp(4, people), maxRounds),
+      rounds: math.min(rounds.clamp(_minRounds, people), maxRounds),
       roundSeconds: seconds,
       headStartSeconds: headStart,
       revealIntervalSeconds: step(revealIntervalSeconds, 30, seconds ~/ 3),

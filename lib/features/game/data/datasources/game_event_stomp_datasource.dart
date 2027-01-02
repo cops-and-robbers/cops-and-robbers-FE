@@ -106,7 +106,7 @@ class GameEventStompDatasource extends BaseStompDatasource {
     _chaserSub = null;
     final round = _chaserRound;
     if (round == null) return;
-    final destination = '/subscribe/game/$gameId/location/$round/chaser';
+    final destination = '/subscribe/game/$gameId/round/$round/location/chaser';
     _chaserSub = stompClient!.subscribe(
       destination: destination,
       callback: _handleChasers,
@@ -152,8 +152,15 @@ class GameEventStompDatasource extends BaseStompDatasource {
 
   /// 내 위치 서버 전송
   ///
-  /// [t](GPS 측정 시각, ms)와 [age](측정 뒤 지난 초)는 현상수배만 싣는다.
-  void publishLocation(int gameId, double lat, double lng, {int? t, int? age}) {
+  /// [measuredAt](GPS 측정 시각, ms)와 [age](측정 뒤 지난 초)는 현상수배만 싣는다.
+  /// 같은 측정값을 다시 보낼 때는 [measuredAt]을 뺀다.
+  void publishLocation(
+    int gameId,
+    double lat,
+    double lng, {
+    int? measuredAt,
+    int? age,
+  }) {
     if (stompClient == null || currentState != StompConnectionState.connected) {
       if (kDebugMode) {
         debugPrint('[$logTag] ⚠️ publishLocation 실패 - 연결되지 않음');
@@ -165,7 +172,7 @@ class GameEventStompDatasource extends BaseStompDatasource {
       body: jsonEncode({
         'latitude': lat,
         'longitude': lng,
-        't': ?t,
+        'measuredAt': ?measuredAt,
         'age': ?age,
       }),
     );
