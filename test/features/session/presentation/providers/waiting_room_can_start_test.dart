@@ -157,4 +157,30 @@ void main() {
       },
     );
   });
+
+  // 현상수배는 수배범 1명과 보안관을 서버가 뽑는다. 4명부터 시작하고 로비 팀 값은 보지 않는다.
+  group('WaitingRoomParticipantsState.canStart (wanted)', () {
+    test('canStart_is_false_when_wanted_room_has_three_participants', () {
+      expect(
+        _room(
+          police: 2,
+          robber: 1,
+        ).canStart(isEventGame: false, gameMode: GameMode.wanted),
+        isFalse,
+      );
+    });
+
+    test(
+      'canStart_is_true_when_wanted_room_has_four_participants_on_one_team',
+      () {
+        expect(
+          _room(
+            police: 4,
+            robber: 0,
+          ).canStart(isEventGame: false, gameMode: GameMode.wanted),
+          isTrue,
+        );
+      },
+    );
+  });
 }

@@ -8,6 +8,8 @@ import '../../../../core/constants/text_styles.dart';
 import '../../../../core/i18n/role_names.dart';
 import '../../../../core/widgets/dialogs/app_dialog.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/wanted_settings.dart';
+import '../pages/wanted_rules_page.dart';
 
 /// 게임 규칙 다이얼로그 내용 위젯
 ///
@@ -29,12 +31,32 @@ class GameRulesContent extends StatelessWidget {
   final GameMode gameMode;
 
   /// 게임 규칙 다이얼로그를 다크모드 포함하여 표시
+  ///
+  /// 현상수배는 규칙이 길고 달라 [WantedRulesPage]를 연다. 뒤의 값들은 그 방 설정.
   static void showAsDialog(
     BuildContext context, {
     bool isDarkMode = false,
     int? locationRevealIntervalMinutes,
     required GameMode gameMode,
+    WantedSettings? wanted,
+    int? maxParticipants,
+    bool radioEnabled = false,
+    bool shrinkEnabled = false,
   }) {
+    if (gameMode == GameMode.wanted) {
+      Navigator.of(context, rootNavigator: true).push(
+        MaterialPageRoute<void>(
+          builder: (_) => WantedRulesPage(
+            settings: wanted,
+            maxParticipants: maxParticipants,
+            radioEnabled: radioEnabled,
+            shrinkEnabled: shrinkEnabled,
+            isDarkMode: isDarkMode,
+          ),
+        ),
+      );
+      return;
+    }
     final l10n = AppLocalizations.of(context);
     AppDialog.show(
       context: context,
