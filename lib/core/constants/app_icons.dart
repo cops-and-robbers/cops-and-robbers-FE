@@ -44,6 +44,10 @@ abstract final class AppIcons {
   static const String date = 'assets/icons/icon_date.svg';
   static const String defaultLight = 'assets/icons/icon_default_light.svg';
   static const String delete = 'assets/icons/icon_delete.svg';
+  static const String book = 'assets/icons/icon_book.svg';
+
+  /// 현상수배 참가자 머리말의 보안관 별 (3배 PNG, SVG를 받으면 바꾼다)
+  static const sheriffBadge = 'assets/icons/sheriff_badge.png';
   static const String down = 'assets/icons/icon_down.svg';
   static const String exclamationMark =
       'assets/icons/icon_exclamation_mark.svg';

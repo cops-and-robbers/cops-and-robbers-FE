@@ -13,6 +13,30 @@ void main() {
   final l10n = lookupAppLocalizations(const Locale('ko'));
 
   group('errorByCode', () {
+    // 서버 #294의 현상수배 설정·시작 거절 — 일반 오류 문구로 떨어지면 무엇을 고칠지 모른다
+    test('explains_wanted_setting_errors_when_server_rejects_room', () {
+      final l10n = lookupAppLocalizations(const Locale('ko'));
+
+      expect(
+        [
+          'INVALID_WANTED_TIME_UNIT',
+          'INVALID_WANTED_HEAD_START_TIME',
+          'INVALID_WANTED_REVEAL_INTERVAL',
+          'WANTED_PLAY_TIME_EXCEEDED',
+          'WANTED_MAX_PARTICIPANTS_TOO_SMALL',
+          'NOT_ENOUGH_WANTED_PARTICIPANTS',
+        ].map(l10n.errorByCode),
+        [
+          l10n.errorCodeInvalidWantedTimeUnit,
+          l10n.errorCodeInvalidWantedHeadStartTime,
+          l10n.errorCodeInvalidWantedRevealInterval,
+          l10n.errorCodeWantedPlayTimeExceeded,
+          l10n.errorCodeWantedMaxParticipantsTooSmall,
+          l10n.errorCodeNotEnoughWantedParticipants,
+        ],
+      );
+    });
+
     test('returns_invite_code_message_when_code_is_invalid_invite_code', () {
       expect(
         l10n.errorByCode('INVALID_INVITE_CODE'),
@@ -59,19 +83,16 @@ void main() {
 
     // 무전 서버 과부하로 새 입장이 거절됐다 (BE PR #253) — "잠시 후 다시 시도"가 아니라
     // 사람이 몰렸고 풀리면 저절로 붙는다는 걸 알려야 한다.
-    test(
-      'says_radio_is_crowded_and_will_connect_by_itself_when_radio_server_is_busy',
-      () {
-        expect(
-          l10n.errorByCode('RADIO_SERVER_BUSY'),
-          l10n.errorCodeRadioServerBusy,
-        );
-        expect(
-          l10n.errorCodeRadioServerBusy,
-          '지금 무전 사용자가 많아요\n혼잡이 풀리면 자동으로 연결돼요',
-        );
-      },
-    );
+    test('says_radio_is_crowded_and_will_connect_by_itself_when_radio_server_is_busy', () {
+      expect(
+        l10n.errorByCode('RADIO_SERVER_BUSY'),
+        l10n.errorCodeRadioServerBusy,
+      );
+      expect(
+        l10n.errorCodeRadioServerBusy,
+        '지금 무전 사용자가 많아요\n혼잡이 풀리면 자동으로 연결돼요',
+      );
+    });
 
     test('returns_pick_another_spot_when_code_is_address_not_found', () {
       // 그 좌표에 주소·국가가 없어 서버가 글 생성을 거절한 경우다. 공통 폴백
@@ -207,9 +228,9 @@ void main() {
   // 준다 — INVALID_MEETING_DATE가 그랬다. 그 재발을 여기서 막는다.
   group('api-docs errorCode coverage', () {
     test('every_documented_error_code_has_a_specific_message', () {
-      final spec =
-          jsonDecode(File('docs/api-docs.json').readAsStringSync())
-              as Map<String, dynamic>;
+      final spec = jsonDecode(
+        File('docs/api-docs.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
 
       final codes = <String>{};
       for (final path in (spec['paths'] as Map).values) {
@@ -266,31 +287,25 @@ void main() {
       );
     });
 
-    test(
-      'start_error_tells_host_to_wait_for_more_players_when_zombies_outnumber_the_room',
-      () {
-        expect(
-          l10n.errorByCode('TOO_MANY_START_CHASERS', mode: GameMode.zombie),
-          '참가자가 좀비 수보다 많아야 시작할 수 있어요',
-        );
-      },
-    );
+    test('start_error_tells_host_to_wait_for_more_players_when_zombies_outnumber_the_room', () {
+      expect(
+        l10n.errorByCode('TOO_MANY_START_CHASERS', mode: GameMode.zombie),
+        '참가자가 좀비 수보다 많아야 시작할 수 있어요',
+      );
+    });
 
-    test(
-      'zombie_room_errors_have_their_own_message_when_server_rejects_the_request',
-      () {
-        for (final code in [
-          'INVALID_START_CHASER_COUNT',
-          'TEAM_CHANGE_NOT_ALLOWED_IN_MODE',
-          'CHAT_NOT_ALLOWED_IN_MODE',
-        ]) {
-          expect(
-            l10n.errorByCode(code, mode: GameMode.zombie),
-            isNot(l10n.errorTemporaryRetry),
-          );
-        }
-      },
-    );
+    test('zombie_room_errors_have_their_own_message_when_server_rejects_the_request', () {
+      for (final code in [
+        'INVALID_START_CHASER_COUNT',
+        'TEAM_CHANGE_NOT_ALLOWED_IN_MODE',
+        'CHAT_NOT_ALLOWED_IN_MODE',
+      ]) {
+        expect(
+          l10n.errorByCode(code, mode: GameMode.zombie),
+          isNot(l10n.errorTemporaryRetry),
+        );
+      }
+    });
 
     test('scan_errors_say_infect_when_room_is_zombie_mode', () {
       expect(
@@ -306,6 +321,26 @@ void main() {
         l10n.errorByCode('ONLY_POLICE_CAN_ARREST', mode: GameMode.hideAndSeek),
         l10n.errorCodeOnlyPoliceCanArrestTag,
       );
+    });
+
+    test('errors_name_sheriffs_and_fugitive_when_room_is_wanted', () {
+      const expected = {
+        'ONLY_POLICE_CAN_USE_RADIO': '무전은 보안관만 쓸 수 있어요',
+        'RADIO_POLICE_WAITING_TIME': '보안관이 출동한 뒤에 쓸 수 있어요',
+        'INVALID_TEAM_COMPOSITION': '게임을 시작하려면 참가자가 4명 이상 필요해요',
+        'PARTICIPANT_GAME_MISMATCH': '보안관과 수배범이 서로 다른 게임에 참여하고 있어요',
+        'ONLY_POLICE_CAN_ARREST': '보안관만 검거할 수 있어요',
+        'ONLY_ROBBER_CAN_BE_ARRESTED': '수배범만 검거될 수 있어요',
+        'ALREADY_ARRESTED': '이미 검거된 수배범이에요',
+        'POLICE_WAITING_TIME': '도망 시간에는 검거할 수 없어요',
+      };
+      for (final MapEntry(key: code, value: message) in expected.entries) {
+        expect(
+          l10n.errorByCode(code, mode: GameMode.wanted),
+          message,
+          reason: code,
+        );
+      }
     });
   });
 }

@@ -6,6 +6,7 @@ import 'package:cops_and_robbers/features/session/data/datasources/session_remot
 import 'package:cops_and_robbers/features/session/data/models/game_create_request_model.dart';
 import 'package:cops_and_robbers/features/session/data/models/game_mode_update_request_model.dart';
 import 'package:cops_and_robbers/features/session/data/models/game_settings_response.dart';
+import 'package:cops_and_robbers/features/session/domain/entities/wanted_settings.dart';
 import 'package:cops_and_robbers/features/session/presentation/pages/game_settings_page.dart';
 import 'package:cops_and_robbers/features/session/presentation/pages/mode_change_page.dart';
 import 'package:cops_and_robbers/features/session/presentation/providers/game_participant_provider.dart';
@@ -28,6 +29,15 @@ class _FakeRemote extends Fake implements SessionRemoteDataSource {
   final modeSent = <GameModeUpdateRequestModel>[];
   DioException? modeError;
 
+  /// 요청이 도착한 순서
+  final calls = <String>[];
+
+  /// 모드 변경에 성공하면 서버가 갖게 되는 설정
+  GameSettingsResponse? afterModeChange;
+
+  /// 서버가 지금 갖고 있는 설정 — null이면 테스트가 처음 정한 값
+  GameSettingsResponse? server;
+
   @override
   Future<void> updateGameMode(
     int gameId,
@@ -35,6 +45,8 @@ class _FakeRemote extends Fake implements SessionRemoteDataSource {
   ) async {
     modeSent.add(request);
     if (modeError != null) throw modeError!;
+    calls.add('mode');
+    server = afterModeChange;
   }
 
   @override
@@ -43,6 +55,7 @@ class _FakeRemote extends Fake implements SessionRemoteDataSource {
     GameSettingsRequestModel request,
   ) async {
     sent.add(request);
+    calls.add('settings');
     return _settings(
       request.shrinkFinalRadiusInMeters,
       radio: request.radioEnabled,
@@ -88,17 +101,22 @@ Future<_FakeRemote> _pump(
   GameMode mode = GameMode.copsAndRobbers,
   bool isEventGame = false,
   bool radio = false,
+  GameAreaEntity area = _area,
+  GameSettingsResponse? afterModeChange,
 }) async {
   tester.view.physicalSize = const Size(393, 852);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final remote = _FakeRemote()..modeError = modeError;
+  final remote = _FakeRemote()
+    ..modeError = modeError
+    ..afterModeChange = afterModeChange;
   final container = ProviderContainer(
     overrides: [
       sessionRemoteDataSourceProvider.overrideWithValue(remote),
-      fetchGameSettingsProvider(7)
-          .overrideWith((ref) async => _settings(shrink, radio: radio)),
-      fetchGameAreaProvider(7).overrideWith((ref) async => _area),
+      fetchGameSettingsProvider(7).overrideWith(
+        (ref) async => remote.server ?? _settings(shrink, radio: radio),
+      ),
+      fetchGameAreaProvider(7).overrideWith((ref) async => area),
     ],
   );
   addTearDown(container.dispose);
@@ -395,4 +413,45 @@ void main() {
 
     expect(find.byType(ModeChangePage), findsNothing);
   });
+
+  // 감옥 200m·축소 300m 방을 현상수배로 바꾼다. 감옥이 빠지면 최종 반경이 200m가 되는데
+  // 바꾸기 전 구역(감옥 200m)은 200m를 받지 않아, 모드를 먼저 바꾸고 설정을 나중에 보낸다
+  testWidgets(
+    'settings_put_keeps_server_wanted_when_sent_after_mode_change_to_wanted',
+    (tester) async {
+      const wanted = WantedSettings(
+        rounds: 5,
+        roundSeconds: 240,
+        headStartSeconds: 60,
+        revealIntervalSeconds: 30,
+      );
+      final remote = await _pump(
+        tester,
+        isHost: true,
+        shrink: 300,
+        area: const GameAreaEntity(
+          playground: AreaShape.circle(center: _c, radiusInMeters: 500),
+          jail: AreaShape.circle(center: _c, radiusInMeters: 200),
+        ),
+        afterModeChange: _settings(300)
+            .copyWith(gameMode: GameMode.wanted, wanted: wanted),
+      );
+
+      await tester.tap(find.text('경찰과 도둑'));
+      await tester.pumpAndSettle();
+      await swipeToMode(tester, '현상수배');
+      await tester.pump();
+      await tester.tap(find.text('저장'));
+      await tester.pumpAndSettle();
+
+      expect(remote.calls, ['mode', 'settings']);
+      expect(
+        (
+          remote.sent.single.wanted,
+          remote.sent.single.shrinkFinalRadiusInMeters,
+        ),
+        (wanted, 200),
+      );
+    },
+  );
 }

@@ -305,6 +305,18 @@ void main() {
         );
       },
     );
+
+    test('falls_back_to_sheriff_label_when_identity_not_in_participants_in_wanted', () {
+      expect(
+        radioSpeakerLabel(
+          lookupAppLocalizations(const Locale('ko')),
+          '999',
+          nicknames,
+          mode: GameMode.wanted,
+        ),
+        '보안관 무전 중',
+      );
+    });
   });
 
   testWidgets('speaker_pill_keeps_one_line_when_nickname_is_long', (

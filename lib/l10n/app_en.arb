@@ -625,6 +625,9 @@
   "gameTeamSurvivor": "Survivor team",
   "gameRoleZombieLabel": "Zombie",
   "gameRoleSurvivorLabel": "Survivor",
+  "gameModeWanted": "Wanted",
+  "gameRoleSheriffLabel": "Sheriff",
+  "gameRoleWantedLabel": "Fugitive",
   "errorCannotArrestDuringWait": "Cannot arrest Robbers during the Cops waiting time",
   "errorCannotArrestDuringWaitTag": "Cannot catch Hiders during the Seekers' waiting time",
   "qrScannerWantedRobberTitle": "Scan the Robber's wanted QR code",
@@ -1122,6 +1125,7 @@
   "errorCodeChatNotAllowedInMode": "This mode is played without chat",
   "errorCodeInvalidPoliceWaitTimeZombie": "Set the Zombie wait time shorter than the round time",
   "errorCodeInvalidTeamCompositionZombie": "You need at least 2 players to start the game",
+  "errorCodeInvalidTeamCompositionWanted": "You need at least 4 players to start the game",
   "errorCodeParticipantGameMismatchZombie": "The Zombie and Survivor are in different games",
   "errorCodeOnlyPoliceCanArrestZombie": "Only Zombies can infect Survivors",
   "errorCodeOnlyRobberCanBeArrestedZombie": "You can scan only Survivors' QR codes",
@@ -1132,10 +1136,15 @@
   "@modeCardZombieDescription": {
     "description": "좀비 모드 — 모드 선택 카드 설명"
   },
+  "modeCardWantedDescription": "Everyone hunts down one Fugitive",
+  "@modeCardWantedDescription": {
+    "description": "현상수배 — 모드 선택 카드 설명"
+  },
   "modeCardWinLabel": "How to win",
   "modeCardCopsAndRobbersWin": "Robbers win if one lasts until time runs out",
   "modeCardHideAndSeekWin": "Hiders win if one lasts until time runs out",
   "modeCardZombieWin": "Survivors win if one lasts until time runs out",
+  "modeCardWantedWin": "Collect the most bounty to take first place",
   "fieldStartZombieCount": "Starting zombies",
   "@fieldStartZombieCount": {
     "description": "좀비 모드 — 게임 설정 — 시작 좀비 수 라벨"
@@ -1183,8 +1192,11 @@
   "lobbyZombieWhoLabel": "Who will it be?",
   "lobbyParticipantsTitle": "Players",
   "dialogStartGamePoliceCountZombie": "Zombies: {count}",
+  "dialogStartGamePoliceCountWanted": "Sheriffs: {count}",
   "dialogStartGameRobberCountZombie": "Survivors: {count}",
+  "dialogStartGameRobberCountWanted": "Fugitive: {count}",
   "shareInviteMessageZombie": "You've been invited to a Zombie room! Code: {inviteCode}",
+  "shareInviteMessageWanted": "You've been invited to a Wanted room! Code: {inviteCode}",
   "gameRulesCopGoalPrefixZombie": "The Zombies win by finding all Survivors and",
   "gameRulesCopGoalSuffixZombie": "infecting them,",
   "gameRulesRobberGoalPrefixZombie": "\nand the Survivors win by",
@@ -1235,5 +1247,323 @@
   "mvpRevealRobberSubtitleZombie": "Top player on the Survivor team",
   "startAlarmTapeTopZombie": "Someone's infected",
   "startAlarmTapeBottomZombie": "Everyone, take cover",
-  "radioPttLabel": "Radio"
+  "radioPttLabel": "Radio",
+  "wantedSettingRounds": "Rounds",
+  "wantedSettingRoundsValue": "{count} rounds",
+  "@wantedSettingRoundsValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSettingRoundTime": "Wanted time",
+  "wantedSettingHeadStart": "Head start",
+  "wantedSettingRevealInterval": "Location reveal",
+  "wantedDurationSeconds": "{seconds} sec",
+  "@wantedDurationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedDurationMinutesSeconds": "{minutes}\u00a0min {seconds}\u00a0sec",
+  "@wantedDurationMinutesSeconds": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSettingDecrease": "Decrease {label}",
+  "@wantedSettingDecrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingIncrease": "Increase {label}",
+  "@wantedSettingIncrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneRound": "Round {current} of {total}",
+  "@wantedSceneRound": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSceneYou": "You're the fugitive this round",
+  "wantedSceneOther": "This round's fugitive is\n{name}",
+  "@wantedSceneOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneCaught": "{name} caught the fugitive",
+  "@wantedSceneCaught": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneSurvived": "The fugitive survived the round",
+  "wantedSceneCarried": "The bounty carries over to this round",
+  "wantedSceneBounty": "Bounty {amount}",
+  "@wantedSceneBounty": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedGraceBanner": "Scan the QR within 10 seconds to make the arrest",
+  "wantedResultRanking": "Ranking",
+  "wantedResultBounty": "Bounty",
+  "wantedResultRounds": "Round results",
+  "wantedResultRank": "#{rank}",
+  "@wantedResultRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedResultRoundWanted": "Round {round} fugitive",
+  "@wantedResultRoundWanted": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedResultNoWinner": "No one got the bounty",
+  "gameLocationRevealCountdownWanted": "Until next Fugitive location reveal: {formatted}",
+  "@gameLocationRevealCountdownWanted": {
+    "placeholders": {
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "gamePoliceStartCountdownWanted": "Until Sheriffs start: {formatted}",
+  "@gamePoliceStartCountdownWanted": {
+    "placeholders": {
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "gameEventPoliceMoveWanted": "Sheriffs are on the move!  Fugitive, run!",
+  "gameEventLocationRevealWanted": "The Fugitive's location is now revealed!",
+  "errorCannotArrestDuringWaitWanted": "You can't arrest during the head start",
+  "qrScannerWantedRobberTitleWanted": "Scan the Fugitive's QR code",
+  "errorAlreadyArrestedWanted": "This Fugitive has already been arrested",
+  "gameQrDisplayMessageWanted": "Please show the QR code to the Sheriff",
+  "startTitlePoliceWanted": "Find the Fugitive,\narrest them first!",
+  "startTitlePoliceAccentWanted": "arrest them first!",
+  "startTitleRobberWanted": "Dodge the Sheriffs,\nrun until the end!",
+  "startTitleRobberAccentWanted": "run until the end!",
+  "errorCodeRadioPoliceWaitingTimeWanted": "Available after the Sheriffs move out",
+  "errorCodeOnlyPoliceCanUseRadioWanted": "Only Sheriffs can use the radio",
+  "radioSpeakerFallbackWanted": "A Sheriff",
+  "pingChatFoundRobberWanted": "Spotted the Fugitive at {cell}",
+  "@pingChatFoundRobberWanted": {
+    "placeholders": {
+      "cell": {
+        "type": "String",
+        "example": "C3"
+      }
+    }
+  },
+  "pingChatSuspectRobberWanted": "The Fugitive may be at {cell}",
+  "@pingChatSuspectRobberWanted": {
+    "placeholders": {
+      "cell": {
+        "type": "String",
+        "example": "C3"
+      }
+    }
+  },
+  "lockScreenRemainingRobbersWanted": "Fugitives left {alive}/{total}",
+  "@lockScreenRemainingRobbersWanted": {
+    "placeholders": {
+      "alive": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockScreenRobbersLabelWanted": "Fugitive",
+  "errorCodeOnlyPoliceCanArrestWanted": "Only Sheriffs can arrest",
+  "errorCodeOnlyRobberCanBeArrestedWanted": "Only the Fugitive can be arrested",
+  "errorCodeParticipantGameMismatchWanted": "The Sheriff and Fugitive are in different games",
+  "wantedRulesRolesTitle": "Two roles",
+  "wantedRulesOne": "1 player",
+  "wantedRulesEveryoneElse": "Everyone else",
+  "wantedRulesFugitiveSummary": "Runs first\nLasts to the end\nand keeps the bounty",
+  "wantedRulesSheriffSummary": "Waits, then sets off\nScans the QR first\nand takes the bounty",
+  "wantedRulesFlowTitle": "How a round goes",
+  "wantedRulesStep1Title": "The Fugitive runs first",
+  "wantedRulesStep1Body": "Sheriffs, please wait where you are",
+  "wantedRulesStep2Title": "The Sheriffs set off",
+  "wantedRulesStep2Body": "At set intervals\n*the Fugitive’s location is revealed*",
+  "wantedRulesStep3Title": "Tag, then scan the QR",
+  "wantedRulesStep3Body": "*The first one to scan* takes the bounty\nIf the Fugitive lasts, they keep it\nYou can still scan for 10 seconds after time is up",
+  "wantedRulesStep4Title": "The next round starts right away",
+  "wantedRulesStep4Body": "No breaks in between",
+  "wantedRulesScoreSubtitle": "Every round has the same bounty unless one carries over",
+  "wantedRulesBountyLabel": "Bounty",
+  "wantedRulesBountyValue": "Same every round",
+  "wantedRulesTieLabel": "On a tie",
+  "wantedRulesTieValue": "Shared 1st place",
+  "wantedRulesZoneLabel": "Game area",
+  "wantedRulesZoneValue": "Shrinks in later rounds",
+  "wantedRulesZoneNote": "The area never shrinks during a round",
+  "wantedRulesPickTitle": "How the Fugitive is chosen",
+  "wantedRulesPickSubtitle": "The next Fugitive is picked by where everyone is when the round ends",
+  "wantedRulesFirstLabel": "First Fugitive",
+  "wantedRulesFirstValue": "Random",
+  "wantedRulesNextLabel": "Next Fugitive",
+  "wantedRulesNextValue": "The most isolated player",
+  "wantedRulesSkipLabel": "Not picked",
+  "wantedRulesSkipValue": "Past Fugitives, disconnected players",
+  "wantedRulesPickNote": "If no one is left, a past Fugitive is picked again",
+  "wantedRulesContactTitle": "Locations and contact",
+  "wantedRulesContactSubtitle": "At each reveal, the Fugitive also sees the Sheriffs",
+  "wantedRulesOpponent": "Other side’s location",
+  "wantedRulesOnReveal": "At reveals only",
+  "wantedRulesSheriffLocations": "Sheriffs’ locations",
+  "wantedRulesAlways": "Always",
+  "wantedRulesChat": "Chat",
+  "wantedRulesNotAllowed": "Off",
+  "wantedRulesOff": "Off",
+  "wantedRulesOn": "On",
+  "wantedRulesLeaveTitle": "Leaving or disconnecting",
+  "wantedRulesLeaveGame": "Leaving the game",
+  "wantedRulesDisconnect": "Losing connection",
+  "wantedRulesOutOfZone": "Leaving the area",
+  "wantedRulesMissReveal": "Missing a reveal",
+  "wantedRulesLastRound": "In the last round",
+  "wantedRulesFugitiveLeaveBody": "Removed from the ranking, and the bounty\nis added to the next Fugitive’s",
+  "wantedRulesFugitiveDisconnectBody": "Up to 30 seconds per round is fine\nBeyond that, or still offline at the end,\n*the bounty carries over* and they play on as a Sheriff",
+  "wantedRulesMissRevealBody": "It happens as soon as they reconnect",
+  "wantedRulesLastRoundBody": "The bounty that would carry over\ngoes to the nearest Sheriff",
+  "wantedRulesSheriffLeaveBody": "*No rejoining*, and removed from the ranking",
+  "wantedRulesSheriffDisconnectBody": "No penalty\nNot picked as Fugitive while offline",
+  "wantedRulesEveryone": "Everyone",
+  "wantedRulesHostLeaveTitle": "If the host leaves",
+  "wantedRulesHostLeaveBody": "Someone else becomes host",
+  "wantedRulesTwoLeftTitle": "If only two are connected",
+  "wantedRulesTwoLeftBody": "The game ends after that round",
+  "wantedRulesHostTitle": "What the host can set",
+  "wantedRulesHostSubtitleDefault": "Bold values are the defaults",
+  "wantedRulesHostSubtitleRoom": "Bold values are this room’s settings",
+  "wantedRulesRangePeople": "4–50 players",
+  "wantedRulesRangeRounds": "4 up to the player count",
+  "wantedRulesRangeRoundTime": "2–10 min, in 30 s steps",
+  "wantedRulesRangeHeadStart": "30 s to half the wanted time",
+  "wantedRulesRangeReveal": "30 s to a third of the wanted time",
+  "wantedRulesRadiusLabel": "Area radius",
+  "wantedRulesRangeRadius": "100 m–1 km",
+  "wantedRulesRangeShrink": "Circular areas only",
+  "wantedRulesNoteFirstHeadStart": "The first round’s head start is at least 1 minute",
+  "wantedRulesNoteRounds": "With fewer than 7 players, the default rounds equal the player count",
+  "wantedRulesNoteTotal": "Total play time can’t exceed 60 minutes",
+  "wantedRulesConfirm": "Got it",
+  "wantedRulesFugitiveZoneBody": "A warning every {interval}; {time} in total in one round means *arrest*\nThe bounty carries over the same way",
+  "@wantedRulesFugitiveZoneBody": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingsTitle": "Details",
+  "wantedSettingRecommended": "Recommended",
+  "wantedSettingRecommendedValue": "Recommended: {value}",
+  "@wantedSettingRecommendedValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingParticipantsHint": "4 to 50 players",
+  "wantedSettingRoundsHint": "Up to the number of players",
+  "wantedSettingRoundTimeHint": "Survive and the Fugitive wins",
+  "wantedSettingHeadStartHint": "At least 1 min in round 1",
+  "wantedSettingRevealHint": "How often you see each other",
+  "wantedSettingPickHint": "Tap a number to choose a value",
+  "wantedSettingTotal": "All done in",
+  "wantedAboutMinutes": "About {minutes} min",
+  "@wantedAboutMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedTakesAboutMinutes": "Takes about {minutes} min",
+  "@wantedTakesAboutMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedEstimateTitle": "Rankings come after {rounds} rounds",
+  "@wantedEstimateTitle": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedEstimateHint": "Catch fast and it ends sooner",
+  "wantedBountyDesc": "Every round has the same bounty",
+  "wantedBountyValue": "Same each round",
+  "wantedRevealEvery": "Every {time}",
+  "@wantedRevealEvery": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedShrinkDesc": "The area gets smaller in later rounds",
+  "wantedLobbyTitle": "Who will be the first Fugitive?",
+  "wantedLobbySubtitle": "One Fugitive, everyone else is a Sheriff!",
+  "lobbyHowToWinTitle": "How do you win?",
+  "wantedLobbyHowToWin": "Collect the most bounty to win",
+  "lobbyRulesLink": "View game rules",
+  "wantedStayPut": "Please wait where you are",
+  "errorCodeInvalidWantedTimeUnit": "Set times in 30-second steps",
+  "errorCodeInvalidWantedHeadStartTime": "The head start can be up to half of the wanted time",
+  "errorCodeInvalidWantedRevealInterval": "The location reveal interval can be up to a third of the wanted time",
+  "errorCodeWantedPlayTimeExceeded": "A game can last up to 60 minutes. Lower the rounds or the times",
+  "errorCodeWantedMaxParticipantsTooSmall": "Wanted mode needs a player limit of at least 4",
+  "errorCodeNotEnoughWantedParticipants": "Wanted mode needs at least 4 players to start",
+  "wantedResultCarriedTo": "{name} was closest and got the bounty"
 }

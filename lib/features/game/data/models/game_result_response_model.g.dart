@@ -9,7 +9,7 @@ part of 'game_result_response_model.dart';
 _GameResultResponseModel _$GameResultResponseModelFromJson(
   Map<String, dynamic> json,
 ) => _GameResultResponseModel(
-  winnerTeam: json['winnerTeam'] as String,
+  winnerTeam: json['winnerTeam'] as String?,
   durationSeconds: (json['durationSeconds'] as num).toInt(),
   totalArrestCount: (json['totalArrestCount'] as num).toInt(),
   remainingRobberCount: (json['remainingRobberCount'] as num).toInt(),
@@ -19,6 +19,11 @@ _GameResultResponseModel _$GameResultResponseModelFromJson(
   robberMvp: json['robberMvp'] == null
       ? null
       : GameMvpModel.fromJson(json['robberMvp'] as Map<String, dynamic>),
+  ranking:
+      (json['wantedRankings'] as List<dynamic>?)
+          ?.map((e) => WantedRankModel.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <WantedRankModel>[],
 );
 
 Map<String, dynamic> _$GameResultResponseModelToJson(
@@ -30,6 +35,7 @@ Map<String, dynamic> _$GameResultResponseModelToJson(
   'remainingRobberCount': instance.remainingRobberCount,
   'policeMvp': instance.policeMvp?.toJson(),
   'robberMvp': instance.robberMvp?.toJson(),
+  'wantedRankings': instance.ranking.map((e) => e.toJson()).toList(),
 };
 
 _GameMvpModel _$GameMvpModelFromJson(Map<String, dynamic> json) =>

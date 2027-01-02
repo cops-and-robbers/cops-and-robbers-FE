@@ -37,12 +37,12 @@ void main() {
                   gameMode: GameMode.copsAndRobbers,
                   startTime: DateTime(2026, 11, 8, 12),
                   totalDuration: const Duration(minutes: 60),
-                  policeWaitMinutes: 5,
-                  locationRevealIntervalMinutes: 10,
+                  chaserWait: const Duration(minutes: 5),
+                  revealInterval: const Duration(minutes: 10),
                   nextShrinkAt: (_) => DateTime(2026, 11, 8, 12, 45, 59),
                   zoneWarningAt: outside
                       ? (_) =>
-                            (count: 2, untilNext: const Duration(seconds: 59))
+                            (count: 2, untilNext: const Duration(seconds: 20))
                       : null,
                 ),
               ),

@@ -7,8 +7,8 @@ void main() {
   DateTime? next(DateTime now, {int? wait = 5, int? interval = 3}) =>
       nextRevealAt(
         start: start,
-        policeWaitMinutes: wait,
-        intervalMinutes: interval,
+        chaserWait: wait == null ? null : Duration(minutes: wait),
+        interval: interval == null ? null : Duration(minutes: interval),
         now: now,
       );
 
@@ -29,6 +29,19 @@ void main() {
     final now = DateTime(2026, 9, 30, 10, 2);
     expect(next(now, interval: 0), isNull);
     expect(next(now, interval: null), isNull);
+  });
+
+  // 현상수배: 도망 1분, 공개 90초
+  test('next_reveal_counts_seconds_when_times_are_not_whole_minutes', () {
+    expect(
+      nextRevealAt(
+        start: start,
+        chaserWait: const Duration(seconds: 60),
+        interval: const Duration(seconds: 90),
+        now: DateTime(2026, 9, 30, 10, 3),
+      ),
+      DateTime(2026, 9, 30, 10, 4),
+    );
   });
 
   test('next_reveal_is_null_when_police_wait_is_unknown', () {

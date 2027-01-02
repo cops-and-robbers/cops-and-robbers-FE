@@ -16,6 +16,10 @@
 | 좀비 | Zombie | ゾンビ | 좀비 모드의 경찰 팀 표시 이름. 게임 모드 이름도 좀비 |
 | 생존자 | Survivor | 生存者 | 좀비 모드의 도둑 팀 표시 이름 |
 | 감염 | Infect / Infection | 感染 | 좀비에게 잡혀 좀비팀이 되는 것 |
+| 현상수배 | Wanted | 指名手配 | 게임 모드 이름 |
+| 보안관 | Sheriff | 保安官 | 현상수배 모드의 경찰 팀 표시 이름 |
+| 수배범 | Fugitive | 指名手配犯 | 현상수배 모드의 도둑 팀 표시 이름 — 늘 1명이라 "팀"을 붙이지 않음 |
+| 현상금 | Bounty | 懸賞金 | 판마다 잡은 사람이나 버틴 수배범이 받는 점수 |
 | 좌표 | Grid | 座標 | 플로팅 메뉴 항목 — 전체 이름은 좌표 격자 / Coordinate grid / 座標グリッド |
 | 위성 | Satellite | 衛星 | 지도 위 버튼 — 위성 사진 지도 켜고 끄기 |
 | 내 QR | My QR | マイQR | 플로팅 메뉴 항목 — QR을 보여 주는 쪽 |
@@ -126,6 +130,10 @@
 | 좀비 | Zombi |
 | 생존자 | Sobreviviente |
 | 감염 | Infectar / Infección |
+| 현상수배 | Se busca |
+| 보안관 | Alguacil |
+| 수배범 | Fugitivo |
+| 현상금 | Recompensa |
 | 좌표 | Cuadrícula |
 | 위성 | Satélite |
 | 내 QR | Mi QR |

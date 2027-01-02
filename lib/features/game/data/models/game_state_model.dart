@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'wanted_round_model.dart';
+
 part 'game_state_model.freezed.dart';
 part 'game_state_model.g.dart';
 
@@ -57,6 +59,9 @@ abstract class GameStateModel with _$GameStateModel {
 
     /// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
     int? runnerVisionRadiusInMeters,
+
+    /// 지금 판. 현상수배에서만 값이 있다
+    WantedRoundModel? wanted,
   }) = _GameStateModel;
 
   factory GameStateModel.fromJson(Map<String, dynamic> json) =>

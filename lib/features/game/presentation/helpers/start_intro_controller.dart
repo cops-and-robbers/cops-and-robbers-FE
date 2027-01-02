@@ -27,6 +27,7 @@ class StartIntroController extends ChangeNotifier {
   bool _released = false;
   bool _waitEntered = false;
   bool _hintDue = false;
+  bool _disposed = false;
 
   bool get showRoleBanner => _showRoleBanner;
   bool get showPoliceWait => _showPoliceWait;
@@ -98,6 +99,18 @@ class StartIntroController extends ChangeNotifier {
     _showDispatchCountdown = false;
     _hintDue = true;
     notifyListeners();
+  }
+
+  /// 판이 바뀌어 버려진 뒤에도, 다시 그리기 전 프레임의 배너·카운팅이 끝났다고 알려 올 수 있다.
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 
   void gameOver() {

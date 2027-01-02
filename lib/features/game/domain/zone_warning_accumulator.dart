@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 /// 구역 밖에 이만큼 누적되면 경고 1번 (#668). QA에서 조정한다.
-const int kZoneWarnSeconds = 60;
+const int kZoneWarnSeconds = 20;
 
 /// 경고가 이만큼 쌓이면 강제 체포.
 const int kZoneWarnMax = 3;

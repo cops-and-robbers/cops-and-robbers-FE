@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
@@ -42,6 +41,7 @@ import '../../../game/domain/polygon_geometry.dart';
 import '../../domain/entities/create_session_result.dart';
 import '../../data/models/session_creation_draft_model.dart';
 import '../../domain/entities/session_settings.dart';
+import '../../domain/entities/wanted_settings.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../community/presentation/providers/community_chat_rooms_provider.dart';
 import '../providers/game_participant_provider.dart';
@@ -51,6 +51,8 @@ import '../widgets/mode_row_card.dart';
 import '../widgets/mode_select_step.dart';
 import '../widgets/game_setting_values_editor.dart';
 import '../widgets/setting_list_card.dart';
+import '../widgets/wanted_setting_cards.dart';
+import '../widgets/wanted_settings_editor.dart';
 import '../widgets/zone_list_card.dart';
 import 'setup_playground_page.dart';
 import 'setup_prison_page.dart';
@@ -166,6 +168,20 @@ class _SessionCreationFlowPageState
 
   /// 시작 좀비 수 (좀비 모드에서만 쓴다)
   int _startZombieCount = GameSettingValues.recommendedStartZombies;
+
+  /// 현상수배 설정. null이면 손대지 않은 것 — 추천값을 쓴다. 임시 저장에는 넣지 않는다.
+  WantedSettings? _wanted;
+
+  /// 다른 모드에서 4명 미만으로 정했어도 현상수배는 4명부터다.
+  /// 다른 모드의 값은 건드리지 않고 여기서만 올려 본다.
+  int get _wantedParticipants => _maxParticipants.clamp(
+    WantedSettingsEditor.minParticipants,
+    WantedSettingsEditor.maxParticipants,
+  );
+
+  WantedSettings get _wantedSettings =>
+      (_wanted ?? WantedSettings.recommended(participants: _wantedParticipants))
+          .fitted(participants: _wantedParticipants);
 
   /// 구역 축소 (#668). 기본 꺼짐.
   bool _shrinkEnabled = false;
@@ -453,6 +469,11 @@ class _SessionCreationFlowPageState
 
     setState(() => _isLoading = true);
 
+    final wanted = _gameMode == GameMode.wanted ? _wantedSettings : null;
+    final maxParticipants = wanted == null
+        ? _maxParticipants
+        : _wantedParticipants;
+
     final loading = AppLoading.show(context, LoadingCategory.createRoom);
 
     try {
@@ -464,14 +485,15 @@ class _SessionCreationFlowPageState
             roundDurationMinutes: _roundDurationMinutes,
             locationRevealIntervalMinutes: _locationShareMinutes,
             policeWaitMinutes: _policeWaitMinutes,
-            maxParticipants: _maxParticipants,
+            maxParticipants: maxParticipants,
             shrinkFinalRadiusInMeters: _shrinkEnabled
                 ? _shrinkFinalRadius(area)
                 : null,
             radioEnabled: _radioEnabled,
-            startChaserCount: _gameMode.assignsTeamsAtStart
+            startChaserCount: _gameMode.usesStartChaserCount
                 ? _startZombieCount
                 : null,
+            wanted: wanted,
           );
     } finally {
       // 성공/실패 무관하게 로딩 종료 보장 (최소 표시 시간은 핸들이 처리)
@@ -508,8 +530,10 @@ class _SessionCreationFlowPageState
         ref
             .read(analyticsServiceProvider)
             .logGameCreate(
-              participantLimit: _maxParticipants,
-              roundMinutes: _roundDurationMinutes,
+              participantLimit: maxParticipants,
+              roundMinutes: wanted == null
+                  ? _roundDurationMinutes
+                  : wanted.roundSeconds ~/ 60,
             ),
       );
 
@@ -883,6 +907,10 @@ class _SessionCreationFlowPageState
       _CreationPhase.playground => SetupPlaygroundPage(
         editInitialShape: playground,
         initialCenter: widget.initialCenter,
+        // 현상수배는 한 판이 짧아 좁게 시작한다
+        defaultRadius: _gameMode == GameMode.wanted
+            ? WantedSettings.defaultRadiusInMeters
+            : 500,
         onDone: _onPlaygroundDone,
         onExit: _onPlaygroundExit,
       ),
@@ -897,6 +925,10 @@ class _SessionCreationFlowPageState
       ),
       _CreationPhase.confirm => SafeArea(child: _buildConfirmPhase(l10n)),
       // 키패드가 하단 인셋까지 배경으로 채우므로 하단 세이프 에어리어를 푼다 (#539)
+      // 현상수배 세부 설정에는 키패드가 없다
+      _CreationPhase.edit when _gameMode == GameMode.wanted => SafeArea(
+        child: _buildWantedEditPhase(l10n),
+      ),
       _CreationPhase.edit => SafeArea(
         bottom: false,
         child: _buildEditPhase(l10n, _editTarget!),
@@ -937,7 +969,11 @@ class _SessionCreationFlowPageState
   }
 
   /// 화면 제목 영역 (시안: 상단 바에서 28, 제목 20px, 간격 10, 보조 14px)
-  Widget _buildHeader(AppLocalizations l10n, String title, String description) {
+  Widget _buildHeader(
+    AppLocalizations l10n,
+    String title, [
+    String? description,
+  ]) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: AppSpacing.horizontal24),
       child: Column(
@@ -948,13 +984,15 @@ class _SessionCreationFlowPageState
             title,
             style: AppTextStyles.heading_20.copyWith(color: AppColors.black),
           ),
-          SizedBox(height: 10.h),
-          Text(
-            description,
-            style: AppTextStyles.paragraph_14_100.copyWith(
-              color: AppColors.black600,
+          if (description != null) ...[
+            SizedBox(height: AppSpacing.vertical10),
+            Text(
+              description,
+              style: AppTextStyles.paragraph_14_100.copyWith(
+                color: AppColors.black600,
+              ),
             ),
-          ),
+          ],
           SizedBox(height: AppSpacing.vertical20),
         ],
       ),
@@ -988,6 +1026,30 @@ class _SessionCreationFlowPageState
     );
   }
 
+  /// 현상수배 세부 설정 — 저장해야 확인 화면에 반영된다 (뒤로 가면 버린다)
+  Widget _buildWantedEditPhase(AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildHeader(l10n, l10n.wantedSettingsTitle),
+        Expanded(
+          child: WantedSettingsForm(
+            participants: _wantedParticipants,
+            settings: _wantedSettings,
+            onSave: (participants, settings) {
+              setState(() {
+                _maxParticipants = participants;
+                _wanted = settings;
+              });
+              _show(_CreationPhase.confirm, _Motion.down);
+              unawaited(_saveDraft());
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
   /// 확인 화면 맨 위 구역 축소 카드 (#668 시안 위치)
   Widget _buildShrinkCard(GameAreaEntity area) {
     final playground = area.playground;
@@ -998,6 +1060,9 @@ class _SessionCreationFlowPageState
           ? playground.radiusInMeters.round()
           : 0,
       finalRadius: _shrinkFinalRadius(area),
+      offDescription: _gameMode == GameMode.wanted
+          ? AppLocalizations.of(context).wantedShrinkDesc
+          : null,
       onChanged: (value) {
         setState(() => _shrinkEnabled = value);
         unawaited(_saveDraft());
@@ -1033,6 +1098,10 @@ class _SessionCreationFlowPageState
                 else ...[
                   _buildShrinkCard(area),
                   SizedBox(height: AppSpacing.vertical8),
+                  if (_gameMode == GameMode.wanted) ...[
+                    const WantedBountyCard(),
+                    SizedBox(height: AppSpacing.vertical8),
+                  ],
                   RadioToggleCard(
                     enabled: _radioEnabled,
                     onChanged: (value) {
@@ -1047,19 +1116,37 @@ class _SessionCreationFlowPageState
                     onTapJail: _editJailFromConfirm,
                   ),
                   SizedBox(height: AppSpacing.vertical8),
-                  SettingListCard(
-                    settings: SessionSettings(
-                      maxPlayers: _maxParticipants,
-                      roundTimeMinutes: _roundDurationMinutes,
-                      locationShareMinutes: _locationShareMinutes,
-                      policeStartDelayMinutes: _policeWaitMinutes,
-                      startZombieCount: _gameMode.assignsTeamsAtStart
-                          ? _startZombieCount
-                          : null,
+                  if (_gameMode == GameMode.wanted) ...[
+                    SettingListCard(
+                      wanted: _wantedSettings,
+                      settings: SessionSettings(
+                        maxPlayers: _wantedParticipants,
+                        roundTimeMinutes: _roundDurationMinutes,
+                        locationShareMinutes: _locationShareMinutes,
+                        policeStartDelayMinutes: _policeWaitMinutes,
+                      ),
+                      onTap: () {
+                        _editTarget = null;
+                        _show(_CreationPhase.edit, _Motion.up);
+                      },
+                      gameMode: _gameMode,
                     ),
-                    onTapField: _onSettingRowTap,
-                    gameMode: _gameMode,
-                  ),
+                    SizedBox(height: AppSpacing.vertical8),
+                    WantedEstimateCard(settings: _wantedSettings),
+                  ] else
+                    SettingListCard(
+                      settings: SessionSettings(
+                        maxPlayers: _maxParticipants,
+                        roundTimeMinutes: _roundDurationMinutes,
+                        locationShareMinutes: _locationShareMinutes,
+                        policeStartDelayMinutes: _policeWaitMinutes,
+                        startZombieCount: _gameMode.usesStartChaserCount
+                            ? _startZombieCount
+                            : null,
+                      ),
+                      onTapField: _onSettingRowTap,
+                      gameMode: _gameMode,
+                    ),
                 ],
               ],
             ),

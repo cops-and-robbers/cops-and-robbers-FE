@@ -121,6 +121,9 @@ _GameSettingsRequestModel _$GameSettingsRequestModelFromJson(
       ?.toInt(),
   radioEnabled: json['radioEnabled'] as bool? ?? false,
   startChaserCount: (json['startChaserCount'] as num?)?.toInt(),
+  wanted: json['wanted'] == null
+      ? null
+      : WantedSettings.fromJson(json['wanted'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$GameSettingsRequestModelToJson(
@@ -133,4 +136,5 @@ Map<String, dynamic> _$GameSettingsRequestModelToJson(
   'shrinkFinalRadiusInMeters': instance.shrinkFinalRadiusInMeters,
   'radioEnabled': instance.radioEnabled,
   'startChaserCount': ?instance.startChaserCount,
+  'wanted': ?instance.wanted?.toJson(),
 };

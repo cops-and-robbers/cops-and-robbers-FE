@@ -5,7 +5,7 @@ part 'join_game_request.g.dart';
 
 /// 게임 참여 요청 DTO
 ///
-/// `POST /api/games/{gameId}/participants` 요청 바디
+/// `POST /api/games/join` 요청 바디
 ///
 /// **요청 예시**:
 /// ```json

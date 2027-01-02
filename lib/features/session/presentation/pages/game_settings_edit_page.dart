@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:cops_and_robbers/core/utils/read_future.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/game_mode.dart';
 import '../../../../core/i18n/role_names.dart';
 import '../../../../core/theme/role_theme_provider.dart';
 import '../../../../core/constants/spacing_and_radius.dart';
@@ -20,9 +21,11 @@ import '../../../../core/widgets/loading/app_loading.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/game_create_request_model.dart';
 import '../../data/models/game_settings_response.dart';
+import '../../domain/entities/wanted_settings.dart';
 import '../providers/session_provider.dart';
 import '../widgets/game_setting_values_editor.dart';
 import '../widgets/setting_field_card.dart';
+import '../widgets/wanted_settings_editor.dart';
 
 /// 게임 설정 수정 페이지 (대기실)
 ///
@@ -50,8 +53,16 @@ class GameSettingsEditPage extends ConsumerStatefulWidget {
 class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
   late final GameSettingValues _values;
 
+  /// 현상수배 방에서 고치는 값 — 다른 모드는 [_values]를 쓴다
+  late int _wantedParticipants;
+  late WantedSettings _wanted;
+
   /// API 호출 중 여부
   bool _isSaving = false;
+
+  bool get _isWanted => widget.initialSettings.gameMode == GameMode.wanted;
+
+  bool get _canSave => (_isWanted || _values.allValid) && !_isSaving;
 
   @override
   void initState() {
@@ -62,10 +73,19 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
       locationShare: widget.initialSettings.locationRevealIntervalMinutes,
       policeWait: widget.initialSettings.policeWaitMinutes,
       startZombies: widget.initialSettings.startChaserCount,
-      usesStartZombies: widget.initialSettings.gameMode.assignsTeamsAtStart,
+      usesStartZombies: widget.initialSettings.gameMode.usesStartChaserCount,
       // 이미 정해진 값을 고치는 화면이라 제안값 표시가 없다
       touched: true,
     );
+    _wantedParticipants = widget.initialSettings.maxParticipants.clamp(
+      WantedSettingsEditor.minParticipants,
+      WantedSettingsEditor.maxParticipants,
+    );
+    // 모드를 막 바꾼 방은 서버에 wanted가 없을 수 있다
+    _wanted =
+        (widget.initialSettings.wanted ??
+                WantedSettings.recommended(participants: _wantedParticipants))
+            .fitted(participants: _wantedParticipants);
   }
 
   /// 숫자 입력. 상한에 막히면 안내 힌트와 함께 더 무거운 진동으로 알린다.
@@ -82,6 +102,9 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
   /// 변경 사항이 있는지 확인
   bool get _hasChanges {
     final s = widget.initialSettings;
+    if (_isWanted) {
+      return _wantedParticipants != s.maxParticipants || _wanted != s.wanted;
+    }
     return _values[GameSettingField.participants] != s.maxParticipants ||
         _values[GameSettingField.roundDuration] != s.roundDurationMinutes ||
         _values[GameSettingField.locationShare] !=
@@ -95,7 +118,7 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
   ///
   /// 바뀐 것이 없으면 API 호출 없이 닫는다 (닉네임 설정 화면과 같은 방식).
   Future<void> _saveSettings() async {
-    if (!_values.allValid || _isSaving) return;
+    if (!_canSave) return;
     if (!_hasChanges) {
       context.pop();
       return;
@@ -105,14 +128,18 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
     if (gameId == null) return;
     setState(() => _isSaving = true);
 
-    final loading = AppLoading.show(context, LoadingCategory.saveSettings);
-
-    try {
-      await ref.readFuture(
-        updateGameSettingsProvider(
-          gameId,
-          // PUT /settings는 통째로 덮어쓰므로 켜 둔 구역 축소도 함께 싣는다 (#668)
-          request: widget.initialSettings.toEditRequest(
+    final s = widget.initialSettings;
+    // PUT /settings는 통째로 덮어쓰므로 켜 둔 구역 축소도 함께 싣는다 (#668)
+    final request = _isWanted
+        // 분 필드는 현상수배에서 쓰지 않는다 — 서버가 준 값을 그대로 돌려보낸다
+        ? s.toEditRequest(
+            maxParticipants: _wantedParticipants,
+            roundDurationMinutes: s.roundDurationMinutes,
+            locationRevealIntervalMinutes: s.locationRevealIntervalMinutes,
+            policeWaitMinutes: s.policeWaitMinutes,
+            wanted: _wanted,
+          )
+        : s.toEditRequest(
             roundDurationMinutes: _values[GameSettingField.roundDuration],
             locationRevealIntervalMinutes:
                 _values[GameSettingField.locationShare],
@@ -121,8 +148,13 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
             startChaserCount: _values.usesStartZombies
                 ? _values[GameSettingField.startZombies]
                 : null,
-          ),
-        ).future,
+          );
+
+    final loading = AppLoading.show(context, LoadingCategory.saveSettings);
+
+    try {
+      await ref.readFuture(
+        updateGameSettingsProvider(gameId, request: request).future,
       );
 
       await loading.close();
@@ -159,6 +191,8 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
     final bgColor = isDark ? AppColors.black900 : AppColors.white;
     final l10n = AppLocalizations.of(context);
     final active = _values.active;
+
+    if (_isWanted) return _buildWanted(l10n, bgColor, isDark);
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -205,6 +239,31 @@ class _GameSettingsEditPageState extends ConsumerState<GameSettingsEditPage> {
               onBackspace: () => setState(_values.backspace),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  /// 현상수배는 키패드 없이 항목별 −/+ 카드와 하단 저장 버튼
+  Widget _buildWanted(AppLocalizations l10n, Color bgColor, bool isDark) {
+    return Scaffold(
+      backgroundColor: bgColor,
+      appBar: AppTopBar(
+        title: l10n.wantedSettingsTitle,
+        isDarkMode: isDark,
+        onBack: () => context.pop(),
+      ),
+      body: SafeArea(
+        child: WantedSettingsForm(
+          participants: _wantedParticipants,
+          settings: _wanted,
+          isDarkMode: isDark,
+          isSaving: _isSaving,
+          onSave: (participants, settings) {
+            _wantedParticipants = participants;
+            _wanted = settings;
+            _saveSettings();
+          },
         ),
       ),
     );

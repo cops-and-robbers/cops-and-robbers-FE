@@ -25,30 +25,30 @@ void main() {
   }
 
   test(
-    'robber_outside_shrunk_zone_for_three_minutes_calls_force_arrest_once',
+    'robber_outside_shrunk_zone_for_one_minute_calls_force_arrest_once',
     () {
       final flow = ZoneWarningFlow();
-      expect(walkOutside(flow, seconds: 200), [180]);
+      expect(walkOutside(flow, seconds: 80), [60]);
     },
   );
 
   test('failed_force_arrest_is_retried_after_five_seconds', () {
     final flow = ZoneWarningFlow();
-    expect(walkOutside(flow, seconds: 180), [180]);
+    expect(walkOutside(flow, seconds: 60), [60]);
     flow.onForceArrestResult(ForceArrestResult.retry);
     final again = <int>[];
-    for (var s = 181; s <= 190; s++) {
+    for (var s = 61; s <= 70; s++) {
       if (flow.onPosition(eligible: true, countsAsOutside: true, at: sec(s))) {
         again.add(s);
       }
     }
-    expect(again, [185]);
+    expect(again, [65]);
   });
 
   test('already_jailed_rejection_resets_without_calling_again', () {
     // 응답만 잃고 서버에서는 이미 잡힌 경우 — 계속 부르지 않고 0으로 돌린다
     final flow = ZoneWarningFlow();
-    walkOutside(flow, seconds: 180);
+    walkOutside(flow, seconds: 60);
     flow.onForceArrestResult(ForceArrestResult.terminal);
     expect(flow.warnings, 0);
   });
@@ -68,8 +68,8 @@ void main() {
     expect(flow.outsideSeconds, 30);
   });
 
-  test('restored_75_seconds_after_app_restart_show_first_warning', () {
-    final flow = ZoneWarningFlow(restoredSeconds: 75);
+  test('restored_25_seconds_after_app_restart_show_first_warning', () {
+    final flow = ZoneWarningFlow(restoredSeconds: 25);
     expect(flow.warnings, 1);
   });
 
@@ -78,7 +78,7 @@ void main() {
       ..onPosition(eligible: true, countsAsOutside: true, at: sec(0))
       ..onPosition(eligible: true, countsAsOutside: true, at: sec(10));
     // 마지막 위치 뒤 5초가 더 흘렀다
-    expect(flow.untilNextWarningAt(sec(15)), const Duration(seconds: 45));
+    expect(flow.untilNextWarningAt(sec(15)), const Duration(seconds: 5));
   });
 
   test('saves_when_warning_changes_or_every_ten_seconds', () {
@@ -99,24 +99,24 @@ void main() {
         // 밖으로 밀려난 뒤 위치 한 번, 그다음은 1초 틱만
         final flow = ZoneWarningFlow()
           ..onPosition(eligible: true, countsAsOutside: true, at: sec(0));
-        for (var s = 1; s <= 61; s++) {
+        for (var s = 1; s <= 21; s++) {
           flow.onTick(eligible: true, at: sec(s));
         }
         expect(flow.warnings, 1);
-        expect(flow.untilNextWarningAt(sec(61)), const Duration(seconds: 59));
+        expect(flow.untilNextWarningAt(sec(21)), const Duration(seconds: 19));
       },
     );
 
     test(
-      'robber_standing_still_outside_is_force_arrested_at_three_minutes',
+      'robber_standing_still_outside_is_force_arrested_at_one_minute',
       () {
         final flow = ZoneWarningFlow()
           ..onPosition(eligible: true, countsAsOutside: true, at: sec(0));
         final calls = <int>[];
-        for (var s = 1; s <= 200; s++) {
+        for (var s = 1; s <= 80; s++) {
           if (flow.onTick(eligible: true, at: sec(s))) calls.add(s);
         }
-        expect(calls, [180]);
+        expect(calls, [60]);
       },
     );
 

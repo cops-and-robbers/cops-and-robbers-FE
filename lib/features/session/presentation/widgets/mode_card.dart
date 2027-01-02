@@ -71,7 +71,8 @@ class _ModeCardState extends State<ModeCard>
   void _restart() {
     _countingSince = null;
     _play.stop();
-    if (_reduce) {
+    // 현상수배 카드는 그림이 나오기 전이라 연출이 없다(#825)
+    if (_reduce || widget.mode == GameMode.wanted) {
       // 동작 줄이기에서는 연출 없이 마지막 장면
       _play.value = 1;
       return;
@@ -96,6 +97,12 @@ class _ModeCardState extends State<ModeCard>
 
     final Widget face = switch (widget.mode) {
       GameMode.zombie => _alarm(l10n),
+      // 임시 — 경찰과 도둑의 도둑 그림을 빌려 쓴다(#825)
+      GameMode.wanted => _face(
+        l10n,
+        background: AppColors.blue100,
+        art: _character(startChaseCharacterAssetPath(team: 'robber')),
+      ),
       GameMode.hideAndSeek => Stack(
         fit: StackFit.expand,
         children: [
@@ -204,6 +211,10 @@ class _ModeCardState extends State<ModeCard>
       GameMode.zombie => (
         l10n.modeCardZombieDescription,
         l10n.modeCardZombieWin,
+      ),
+      GameMode.wanted => (
+        l10n.modeCardWantedDescription,
+        l10n.modeCardWantedWin,
       ),
       GameMode.hideAndSeek => (
         l10n.modeCardHideAndSeekDescription,

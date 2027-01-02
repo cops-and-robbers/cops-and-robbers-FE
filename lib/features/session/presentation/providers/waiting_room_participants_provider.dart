@@ -30,11 +30,14 @@ class WaitingRoomParticipantsState {
   ///
   /// 좀비 모드는 팀을 시작할 때 서버가 뽑으므로 로비 팀 값을 보지 않는다. 2명 이상이고
   /// 시작 좀비 수보다 많아야 생존자가 남는다.
+  ///
+  /// 현상수배도 팀을 서버가 뽑는다. 수배범 1명에 보안관이 3명은 있어야 해 4명부터다.
   bool canStart({
     required bool isEventGame,
     GameMode gameMode = GameMode.copsAndRobbers,
     int startChaserCount = 1,
   }) {
+    if (gameMode == GameMode.wanted) return participants.length >= 4;
     if (gameMode.assignsTeamsAtStart) {
       return participants.length >= 2 && startChaserCount < participants.length;
     }

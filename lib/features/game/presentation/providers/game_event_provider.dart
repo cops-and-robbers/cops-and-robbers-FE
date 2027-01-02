@@ -29,6 +29,8 @@ import '../../data/models/arrest_request_model.dart';
 import '../../data/services/event_arrest_storage.dart';
 import '../../data/models/game_area_model.dart';
 import '../../data/models/game_event_model.dart';
+import '../../data/models/wanted_result_model.dart';
+import '../../data/models/wanted_round_model.dart';
 import '../../../session/presentation/providers/game_participant_provider.dart';
 import 'player_game_record_provider.dart';
 
@@ -168,24 +170,28 @@ class GameEventState {
   /// 이벤트 모드 — 직전에 내가 검거한 운영진 닉네임 (증거 다이얼로그 표시용).
   final String? lastMyArrestNickname;
 
+  /// 현상수배의 지금 판. 다른 모드와 판 정보를 받기 전에는 null
+  final WantedRoundModel? wantedRound;
+
+  /// 현상수배의 마지막 순위. `GAME_OVER`에 순위가 실려 왔을 때만 있다
+  final WantedResultModel? wantedResult;
+
   /// 경찰이 현재 체포 가능한 상태인지 판단
   ///
   /// STOMP `POLICE_MOVE_START` 수신 여부, 게임 시작 시각 + 경찰 대기 시간 비교,
   /// 대기 시간 0분인 경우를 종합적으로 판단한다.
   bool canPoliceArrest({required GameParticipantInfo? participantInfo}) {
     if (isPoliceMoving) return true;
-    final policeWaitMinutes = participantInfo?.policeWaitMinutes;
-    if (policeWaitMinutes == 0) return true;
+    final chaserWait = participantInfo?.chaserWait;
+    if (chaserWait == Duration.zero) return true;
 
     final gameStartTimeStr = participantInfo?.gameStartTime;
     final effectiveStartTime =
         gameStartTime ?? IsoTimestampParser.parse(gameStartTimeStr);
 
-    return policeWaitMinutes != null &&
+    return chaserWait != null &&
         effectiveStartTime != null &&
-        !DateTime.now().isBefore(
-          effectiveStartTime.add(Duration(minutes: policeWaitMinutes)),
-        );
+        !DateTime.now().isBefore(effectiveStartTime.add(chaserWait));
   }
 
   const GameEventState({
@@ -222,6 +228,8 @@ class GameEventState {
     this.myArrestedRobberIds = const {},
     this.myArrestSeq = 0,
     this.lastMyArrestNickname,
+    this.wantedRound,
+    this.wantedResult,
   });
 
   GameEventState copyWith({
@@ -258,6 +266,8 @@ class GameEventState {
     Set<int>? myArrestedRobberIds,
     int? myArrestSeq,
     Object? lastMyArrestNickname = _sentinel,
+    WantedRoundModel? wantedRound,
+    WantedResultModel? wantedResult,
   }) {
     return GameEventState(
       connectionState: connectionState ?? this.connectionState,
@@ -325,6 +335,8 @@ class GameEventState {
       lastMyArrestNickname: lastMyArrestNickname == _sentinel
           ? this.lastMyArrestNickname
           : lastMyArrestNickname as String?,
+      wantedRound: wantedRound ?? this.wantedRound,
+      wantedResult: wantedResult ?? this.wantedResult,
     );
   }
 }
@@ -357,7 +369,13 @@ class GameEventNotifier extends _$GameEventNotifier {
     _activeEscapeRequest = null;
   }
 
+  /// 판이 넘어간 횟수. 요청을 보낸 판과 응답을 받은 판이 같은지 가린다
+  int _roundGeneration = 0;
+
   Timer? _reconnectTimer;
+
+  /// 진행 중인 재연결 — 토큰을 기다리는 사이 겹친 호출이 connect를 두 번 부르지 않게 한다
+  Future<void>? _reconnectInFlight;
   Timer? _locationRevealBannerTimer;
   bool _intentionalDisconnect = false;
   bool _isHandlingError = false;
@@ -387,9 +405,41 @@ class GameEventNotifier extends _$GameEventNotifier {
     if (_gameMode.infectsOnCatch && !GameTeam.isPolice(team)) return;
 
     participant.setTeam(team);
-    final key = GameTeam.toLowerKey(team);
-    _team = key; // 이후 재연결도 새 팀으로 구독한다
-    ref.read(gameEventStompDatasourceProvider).resubscribePing(key);
+    _team = GameTeam.toLowerKey(team); // 이후 재연결도 새 팀으로 구독한다
+    resubscribeRoundChannels();
+  }
+
+  /// 지금 팀과 판 번호로 핑·보안관 위치 채널을 다시 듣는다. 팀이 그대로여도 판이 바뀌면 주소가 바뀐다.
+  void resubscribeRoundChannels() {
+    ref
+        .read(gameEventStompDatasourceProvider)
+        .resubscribePing(_pingTeam, round: state.wantedRound?.roundNumber);
+    final gameId = _gameId;
+    if (gameId != null) _subscribeChasers(gameId);
+  }
+
+  /// 보안관 위치 채널은 현상수배의 보안관만 듣는다. 수배범은 공개 주기에 온 위치만 본다.
+  void _subscribeChasers(int gameId) => ref
+      .read(gameEventStompDatasourceProvider)
+      .subscribeChasers(
+        gameId,
+        round: GameTeam.isPolice(_team) ? state.wantedRound?.roundNumber : null,
+      );
+
+  /// 핑을 들을 팀. 현상수배는 주소에 판 번호가 들어가므로 몇 판인지 알기 전에는 null이다.
+  String? get _pingTeam =>
+      _gameMode == GameMode.wanted && state.wantedRound == null ? null : _team;
+
+  /// 연결할 때 들을 채널을 예약한다 — 기다리는 사이 바뀌었을 수 있어 늘 지금 값을 쓴다.
+  void _subscribeCurrentChannels(int gameId) {
+    ref
+        .read(gameEventStompDatasourceProvider)
+        .subscribeEvents(
+          gameId,
+          team: _pingTeam,
+          round: state.wantedRound?.roundNumber,
+        );
+    _subscribeChasers(gameId);
   }
 
   @override
@@ -471,7 +521,8 @@ class GameEventNotifier extends _$GameEventNotifier {
     final tokenProvider = ref.read(tokenProviderProvider);
     final accessToken = await tokenProvider.getAccessToken();
     // riverpod 3은 폐기된 뒤 state·ref를 만지면 던진다
-    if (_isDisposed) return;
+    // 기다리는 사이 연결을 끊었으면(_gameId 없음) 다시 열지 않는다
+    if (_isDisposed || _gameId == null) return;
     if (accessToken == null) {
       debugPrint('[GameEventNotifier] ❌ 토큰 획득 실패');
       final l10n = lookupAppLocalizations(ref.read(appLocaleProvider).locale);
@@ -483,7 +534,7 @@ class GameEventNotifier extends _$GameEventNotifier {
     }
 
     _setupStreams();
-    datasource.subscribeEvents(gameId, team: team);
+    _subscribeCurrentChannels(gameId);
 
     final wsUrl = ApiEndpoints.gameConnectionUrl;
     debugPrint('[GameEventNotifier] 🔗 STOMP 연결 시도: $wsUrl (gameId: $gameId)');
@@ -508,6 +559,19 @@ class GameEventNotifier extends _$GameEventNotifier {
     } finally {
       _isManualReconnecting = false;
     }
+  }
+
+  /// 네트워크 종류가 바뀌었을 때 — 소켓이 붙어 있거나 붙는 중이라고 알고 있어도 새로 붙는다.
+  ///
+  /// 이전 망에 묶인 소켓은 heartbeat가 끊김을 알아챌 때까지 살아 있는 것처럼 보인다.
+  /// 일부러 끊은 상태면 아무것도 하지 않는다. 자동 재연결 횟수는 처음부터 다시 센다.
+  Future<void> forceReconnect() async {
+    if (_isDisposed || _intentionalDisconnect || _gameId == null) return;
+    _reconnectCount = 0;
+    _isHandlingError = false;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
+    await _attemptReconnect(force: true);
   }
 
   /// 의도적 연결 해제
@@ -575,6 +639,7 @@ class GameEventNotifier extends _$GameEventNotifier {
           : null,
       isApiLoading: true,
     );
+    final generation = _roundGeneration;
     try {
       await ref
           .read(gameSystemApiProvider)
@@ -583,13 +648,14 @@ class GameEventNotifier extends _$GameEventNotifier {
             ArrestRequestModel(robberParticipantId: robberParticipantId),
           );
       // 응답 전에 게임 화면을 떠났으면 반영할 상태가 없다 (riverpod 3은 폐기 뒤 state 접근을 던진다)
-      if (_isDisposed) return;
+      // 판이 넘어갔으면 로딩·pending은 새 판 요청의 것이다
+      if (_isDisposed || generation != _roundGeneration) return;
       // API 성공 → 로딩 해제 (STOMP 이벤트에서 최종 상태 확정)
       _pendingArrestId = null;
       state = state.copyWith(isApiLoading: false);
     } catch (e) {
       debugPrint('[GameEventNotifier] ❌ 체포 요청 실패: $e');
-      if (_isDisposed) return;
+      if (_isDisposed || generation != _roundGeneration) return;
       if (_pendingArrestId == null) {
         // STOMP ARREST 이벤트가 이미 도착하여 체포 확정 → rollback 하지 않음
         debugPrint('[GameEventNotifier] ℹ️ STOMP에서 이미 체포 확정됨 → rollback 생략');
@@ -775,11 +841,13 @@ class GameEventNotifier extends _$GameEventNotifier {
   /// [remainingThieves] - 서버 응답 기준 현재 생존(ALIVE) 도둑 수
   /// [robberIds] - 서버 응답의 도둑 participantId 명단 (잠금 화면 도주 중 수 계산용)
   /// [policeIds] - 서버 응답의 쫓는 쪽 participantId 명단 (혼자인 경찰의 무전 판정용)
+  /// [replacePolice] - 쫓는 쪽 명단을 합치지 않고 바꾼다 (현상수배는 판마다 편이 바뀐다)
   void syncFromParticipants({
     required Set<int> arrestedIds,
     required int remainingThieves,
     Set<int>? robberIds,
     Set<int>? policeIds,
+    bool replacePolice = false,
   }) {
     if (_isDisposed) return;
 
@@ -805,8 +873,8 @@ class GameEventNotifier extends _$GameEventNotifier {
       remainingThieves: remainingThieves,
       robberParticipantIds: robberIds,
       // 쫓는 쪽은 늘기만 한다(감염은 되돌아가지 않는다). 조회 중 도착한 감염이 감염 전 응답에 지워지지 않게 합친다.
-      policeParticipantIds: policeIds == null
-          ? null
+      policeParticipantIds: policeIds == null || replacePolice
+          ? policeIds
           : {...policeIds, ...?state.policeParticipantIds},
       isApiLoading: localStateChanged ? false : state.isApiLoading,
       isEscapeInFlight: localStateChanged ? false : state.isEscapeInFlight,
@@ -814,6 +882,51 @@ class GameEventNotifier extends _$GameEventNotifier {
           ? state.localArrestRevision + 1
           : state.localArrestRevision,
     );
+  }
+
+  /// 현상수배의 판 정보를 반영한다. 지금보다 큰 판 번호만 받는다.
+  ///
+  /// 처음 받는 것은 전환이 아니라 지금 판을 알게 된 것이라 기록을 그대로 둔다.
+  /// 번호가 커지면 새 [GameEventState]를 만들어 판을 넘어 유지하는 값만 옮긴다 —
+  /// 여기 적지 않은 필드는 판마다 비워진다.
+  void applyWantedRound(WantedRoundModel round) {
+    // 게임이 끝난 뒤 늦게 온 판 정보가 결과를 지우지 않게 한다
+    if (_isDisposed || state.isGameOver) return;
+    final current = state.wantedRound;
+    if (current != null && round.roundNumber <= current.roundNumber) return;
+
+    final startTime =
+        IsoTimestampParser.parse(round.startedAt) ?? DateTime.now();
+    if (current == null) {
+      state = state.copyWith(wantedRound: round, gameStartTime: startTime);
+      return;
+    }
+
+    _roundGeneration++;
+    _pendingArrestId = null;
+    _invalidateEscapeRequest();
+    _locationRevealBannerTimer?.cancel();
+    state = GameEventState(
+      connectionState: state.connectionState,
+      errorMessage: state.errorMessage,
+      leftParticipantIds: state.leftParticipantIds,
+      myArrestedRobberIds: state.myArrestedRobberIds,
+      myArrestSeq: state.myArrestSeq,
+      localArrestRevision: state.localArrestRevision + 1,
+      wantedRound: round,
+      gameStartTime: startTime,
+    );
+  }
+
+  void _handleWantedRoundStart(Map<String, dynamic> data) {
+    final WantedRoundModel round;
+    try {
+      round = WantedRoundModel.fromJson(data);
+    } catch (e) {
+      debugPrint('[GameEventNotifier] ❌ 판 시작 이벤트 파싱 실패: $e');
+      return;
+    }
+    applyWantedRound(round);
   }
 
   /// 외부에서 배너 메시지를 설정 (게임 시작 시퀀스 등 STOMP 외 이벤트용)
@@ -871,11 +984,22 @@ class GameEventNotifier extends _$GameEventNotifier {
   // ============================================================
 
   void _handleEvent(GameEventModel event) {
+    // 지난 판의 알림이 늦게 오면 버린다. 판 번호가 없는 알림은 시스템 채널 순서를 믿는다
+    final round = (event.data['roundNumber'] as num?)?.toInt();
+    final currentRound = state.wantedRound?.roundNumber;
+    if (round != null && currentRound != null && round < currentRound) {
+      debugPrint('[GameEventNotifier] ⏭️ 지난 판($round) 이벤트 무시: ${event.type}');
+      return;
+    }
+
     switch (event.type) {
+      case GameEventType.wantedRoundStart:
+        _handleWantedRoundStart(event.data);
       case GameEventType.arrest:
         _handleArrest(event.data);
       case GameEventType.escape:
-        _handleEscape(event.data);
+        // 현상수배에는 감옥이 없다. 와도 버린다 — 받으면 「도둑이 탈옥」 안내가 뜨고 검거가 풀린다
+        if (_gameMode != GameMode.wanted) _handleEscape(event.data);
       case GameEventType.playerLeft:
         _handlePlayerLeft(event.data);
       case GameEventType.gameOver:
@@ -1195,6 +1319,7 @@ class GameEventNotifier extends _$GameEventNotifier {
       winnerTeam: data['winnerTeam'] as String?,
       gameOverReason: data['reason'] as String?,
       gameResultId: (data['gameResultId'] as num?)?.toInt(),
+      wantedResult: _parseWantedResult(data),
     );
     VibrationService.instance().gameEnd();
     debugPrint(
@@ -1202,6 +1327,21 @@ class GameEventNotifier extends _$GameEventNotifier {
     );
     // 게임 종료 시점에 백그라운드 인프라 정리
     _deactivateBackgroundInfrastructure();
+  }
+
+  /// 순위가 없거나 모양이 다르면 null — 게임 종료 처리는 순위 때문에 멈추면 안 된다
+  WantedResultModel? _parseWantedResult(Map<String, dynamic> data) {
+    // 다른 모드의 GAME_OVER는 순위 자리가 비어 온다
+    if (data['wanted'] == null) return null;
+    try {
+      final result = WantedResultModel.fromJson(
+        data['wanted'] as Map<String, dynamic>,
+      );
+      return result.ranking.isEmpty ? null : result;
+    } catch (e) {
+      debugPrint('[GameEventNotifier] ❌ 순위 파싱 실패: $e');
+      return null;
+    }
   }
 
   // ============================================================
@@ -1243,7 +1383,9 @@ class GameEventNotifier extends _$GameEventNotifier {
         // STOMP 유실 구간에서 놓친 LOCATION_REVEAL 복구.
         // 실제 호출 여부 판단(경찰 대기 중 skip 등)은 메서드 내부 가드에서 수행.
         if (_gameId != null) _fetchLastRobberLocations(_gameId!);
-      } else if (connState == StompConnectionState.disconnected) {
+      } else if (connState == StompConnectionState.disconnected ||
+          connState == StompConnectionState.error) {
+        // 접속 자체가 실패하면 disconnected 없이 error만 온다
         if (!_intentionalDisconnect && !_isHandlingError) {
           _scheduleReconnect();
         }
@@ -1254,6 +1396,12 @@ class GameEventNotifier extends _$GameEventNotifier {
 
     _errorSub = datasource.onError.listen((errorInfo) {
       _isHandlingError = true;
+      // ERROR 프레임은 error 상태 뒤에 온다. 그때 예약한 재연결은 토큰 갱신과 겹치므로
+      // 거두고, 시도하지 않았으니 횟수에서도 뺀다.
+      if (_reconnectTimer?.isActive ?? false) {
+        _reconnectTimer!.cancel();
+        _reconnectCount--;
+      }
       _handleStompError(errorInfo);
     });
   }
@@ -1263,7 +1411,7 @@ class GameEventNotifier extends _$GameEventNotifier {
   /// STOMP 연결 유실(네트워크 끊김, 앱 백그라운드/종료 후 재진입) 구간에서
   /// 놓친 LOCATION_REVEAL 이벤트를 서버 조회로 보정한다.
   ///
-  /// 가드: 경찰 이동 시작 시각(= `gameStartTime + policeWaitMinutes`) 이전에는
+  /// 가드: 경찰 이동 시작 시각(= `gameStartTime + chaserWait`) 이전에는
   /// reveal이 발생할 수 없으므로 호출 자체를 skip한다. 그 이전에 호출하면
   /// 서버가 이전 게임 잔존/스테일 데이터를 반환해도 초기 UI에 노출될 위험이 있다.
   /// `participantInfo`는 `game_page.dart`에서 STOMP 연결 전에 로드되도록 보장한다.
@@ -1274,8 +1422,8 @@ class GameEventNotifier extends _$GameEventNotifier {
     // 경찰 이동 시작 전에는 reveal 발생 불가 → API 호출 자체를 skip.
     final participantInfo = ref.read(gameParticipantProvider);
     final gameStartTimeStr = participantInfo?.gameStartTime;
-    final policeWaitMinutes = participantInfo?.policeWaitMinutes;
-    if (gameStartTimeStr == null || policeWaitMinutes == null) {
+    final chaserWait = participantInfo?.chaserWait;
+    if (gameStartTimeStr == null || chaserWait == null) {
       debugPrint('[GameEventNotifier] ⏭️ 발자국 복구 skip (게임 설정 미로드)');
       return;
     }
@@ -1284,7 +1432,7 @@ class GameEventNotifier extends _$GameEventNotifier {
       debugPrint('[GameEventNotifier] ⏭️ 발자국 복구 skip (startTime 파싱 실패)');
       return;
     }
-    final policeMoveTime = startTime.add(Duration(minutes: policeWaitMinutes));
+    final policeMoveTime = startTime.add(chaserWait);
     // 좀비 모드는 대기 중에도 시야 반경이 필요해 조회한다
     final revealsBoth = _gameMode.revealsBothTeams;
     if (!revealsBoth && DateTime.now().isBefore(policeMoveTime)) {
@@ -1294,6 +1442,7 @@ class GameEventNotifier extends _$GameEventNotifier {
 
     // fetch 시작 시점의 reveal 타임스탬프 캡처 (race condition 방지)
     final preRevealTime = state.lastLocationRevealTime;
+    final generation = _roundGeneration;
     try {
       // v2.7.0: GET /api/games/{gameId}/state 의 robberLocations 필드를 사용한다.
       // participants 필드는 본 메서드에서 사용하지 않음 (오버레이/재연결 동기화는 별도 흐름 유지).
@@ -1304,15 +1453,29 @@ class GameEventNotifier extends _$GameEventNotifier {
 
       // dispose 후 state 접근 방지
       if (_isDisposed) return;
-      if (locations.isEmpty && !revealsBoth) return;
+
+      // 응답에 판이 실려 있으면 그 번호로 가린다. 화면이 먼저 같은 판을 적용했으면 유효하고,
+      // 더 새 판이면(시작 알림을 놓침) 여기서 적용해야 위치가 그 판에 담긴다.
+      // 판이 없는 응답은 조회를 보낸 뒤 판이 넘어갔으면 버린다.
+      final wanted = gameState.wanted;
+      if (wanted != null) {
+        applyWantedRound(wanted);
+        if (wanted.roundNumber != state.wantedRound?.roundNumber) return;
+      } else if (generation != _roundGeneration) {
+        return;
+      }
 
       // await 중 새 LOCATION_REVEAL 이벤트가 도착했으면 fetch 결과를 무시
-      if (state.lastLocationRevealTime != preRevealTime) {
+      // (null은 판 전환이 비운 것이라 새 공개가 아니다)
+      final revealTime = state.lastLocationRevealTime;
+      if (revealTime != null && revealTime != preRevealTime) {
         debugPrint(
           '[GameEventNotifier] ⏭️ 도둑 위치 복구 생략 (새 LOCATION_REVEAL 수신됨)',
         );
         return;
       }
+
+      if (locations.isEmpty && !revealsBoth) return;
 
       // 위치가 비어 있어도 시야 반경은 넣는다 (첫 공개 전·위치 공유 안 하는 방)
       if (revealsBoth) {
@@ -1345,6 +1508,8 @@ class GameEventNotifier extends _$GameEventNotifier {
 
   void _scheduleReconnect() {
     if (_intentionalDisconnect || _gameId == null) return;
+    // 끊김 한 번에 error와 disconnected가 이어 온다 — 예약이 있으면 횟수를 더 쓰지 않는다
+    if (_reconnectTimer?.isActive ?? false) return;
 
     _reconnectCount++;
     if (_reconnectCount > _maxReconnectRetries) {
@@ -1388,12 +1553,19 @@ class GameEventNotifier extends _$GameEventNotifier {
     return delay.clamp(1, 10);
   }
 
-  Future<void> _attemptReconnect() async {
+  Future<void> _attemptReconnect({bool force = false}) =>
+      _reconnectInFlight ??= _openConnection(force: force)
+          .whenComplete(() => _reconnectInFlight = null);
+
+  /// [force]면 `connected`·`connecting`이어도 새로 붙는다 — `connect()`가 이전 클라이언트를 닫는다.
+  Future<void> _openConnection({required bool force}) async {
     if (_intentionalDisconnect || _gameId == null || _team == null) return;
 
     final datasource = ref.read(gameEventStompDatasourceProvider);
-    if (datasource.currentState == StompConnectionState.connecting ||
-        datasource.currentState == StompConnectionState.connected) {
+    // force면 connecting도 버린다 — 옛 망에서 시작한 핸드셰이크는 끝나지 않을 수 있다
+    if (!force &&
+        (datasource.currentState == StompConnectionState.connecting ||
+            datasource.currentState == StompConnectionState.connected)) {
       return;
     }
 
@@ -1404,14 +1576,23 @@ class GameEventNotifier extends _$GameEventNotifier {
     final tokenProvider = ref.read(tokenProviderProvider);
     final accessToken = await tokenProvider.getAccessToken();
 
-    if (_intentionalDisconnect || _gameId == null || _team == null) return;
+    if (_isDisposed ||
+        _intentionalDisconnect ||
+        _gameId == null ||
+        _team == null) {
+      return;
+    }
 
     if (accessToken == null) {
       _scheduleReconnect();
       return;
     }
 
-    datasource.subscribeEvents(_gameId!, team: _team!);
+    // connected면 구독을 다시 예약하지 않는다 — subscribeEvents가 버릴 소켓에 바로 SUBSCRIBE를
+    // 보낸다. 게임·팀은 이미 들고 있어 새 연결의 onConnected가 구독한다.
+    if (datasource.currentState != StompConnectionState.connected) {
+      _subscribeCurrentChannels(_gameId!);
+    }
     datasource.connect(ApiEndpoints.gameConnectionUrl, accessToken);
   }
 
@@ -1447,7 +1628,7 @@ class GameEventNotifier extends _$GameEventNotifier {
       }
 
       debugPrint('[GameEventNotifier] ✅ 토큰 갱신 성공 - 재연결 시도');
-      datasource.subscribeEvents(_gameId!, team: _team!);
+      _subscribeCurrentChannels(_gameId!);
       datasource.connect(ApiEndpoints.gameConnectionUrl, newToken);
       _isHandlingError = false;
     } else {

@@ -109,7 +109,7 @@ final class ChatNotifierProvider
   }
 }
 
-String _$chatNotifierHash() => r'876d08698d631bfccead015ebcac1da33adddc93';
+String _$chatNotifierHash() => r'244f150c15220b4fb608be21195020f46b7d834c';
 
 /// 채팅 상태 관리 Notifier
 ///

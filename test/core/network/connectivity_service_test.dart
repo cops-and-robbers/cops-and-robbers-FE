@@ -165,4 +165,45 @@ void main() {
       await fake.dispose();
     });
   });
+
+  group('ConnectivityService.onNetworkChanged', () {
+    Future<int> countChanges(
+      ConnectivityResult initial,
+      List<ConnectivityResult> then,
+    ) async {
+      final fake = FakeConnectivity(initial: [initial]);
+      var changes = 0;
+      final sub = ConnectivityService(fake).onNetworkChanged.listen(
+        (_) => changes++,
+      );
+      await Future<void>.delayed(Duration.zero);
+      for (final result in then) {
+        fake.emit([result]);
+        await Future<void>.delayed(Duration.zero);
+      }
+      await sub.cancel();
+      await fake.dispose();
+      return changes;
+    }
+
+    const wifi = ConnectivityResult.wifi;
+    const mobile = ConnectivityResult.mobile;
+    const none = ConnectivityResult.none;
+
+    test('onNetworkChanged_emits_once_when_wifi_switches_to_mobile', () async {
+      expect(await countChanges(wifi, [wifi, mobile]), 1);
+    });
+
+    test('onNetworkChanged_is_silent_when_network_drops', () async {
+      expect(await countChanges(wifi, [none]), 0);
+    });
+
+    test('onNetworkChanged_emits_when_type_differs_after_gap', () async {
+      expect(await countChanges(wifi, [none, mobile]), 1);
+    });
+
+    test('onNetworkChanged_is_silent_when_same_type_returns', () async {
+      expect(await countChanges(wifi, [none, wifi]), 0);
+    });
+  });
 }

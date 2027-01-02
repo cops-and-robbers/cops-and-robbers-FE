@@ -33,6 +33,7 @@ class ParticipantCard extends StatelessWidget {
     this.isDarkMode = false,
     this.gameStatus,
     this.gameMode = GameMode.copsAndRobbers,
+    this.isWantedLobby = false,
     super.key,
   });
 
@@ -57,6 +58,9 @@ class ParticipantCard extends StatelessWidget {
   /// 캐릭터 그림을 고르는 게임 모드
   final GameMode gameMode;
 
+  /// 현상수배 대기방 카드 (닉네임 색만 다르다)
+  final bool isWantedLobby;
+
   @override
   Widget build(BuildContext context) {
     // 수감 상태(JAILED 도둑)는 시각적으로 흐릿하게 처리해 활성 참가자와 구분
@@ -64,6 +68,12 @@ class ParticipantCard extends StatelessWidget {
         gameStatus == ParticipantStatus.jailed &&
         GameTeam.isRobber(participant.team);
     final characterOpacity = isJailed ? (isDarkMode ? 0.7 : 0.5) : 1.0;
+    // 현상수배 대기방은 내 닉네임을 검정으로, 다른 사람을 한 단계 옅게 쓴다 (#832)
+    final nicknameColor = isDarkMode
+        ? AppColors.black100
+        : isMe
+        ? (isWantedLobby ? AppColors.black : AppColors.black600)
+        : (isWantedLobby ? AppColors.black600 : AppColors.black800);
 
     return GestureDetector(
       onTap: onTap,
@@ -99,15 +109,7 @@ class ParticipantCard extends StatelessWidget {
                     participant.nickname,
                     style:
                         (isMe ? AppTextStyles.tag10Bold : AppTextStyles.tag_10)
-                            .copyWith(
-                              color: isMe
-                                  ? (isDarkMode
-                                        ? AppColors.black100
-                                        : AppColors.black600)
-                                  : (isDarkMode
-                                        ? AppColors.black100
-                                        : AppColors.black800),
-                            ),
+                            .copyWith(color: nicknameColor),
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                   ),

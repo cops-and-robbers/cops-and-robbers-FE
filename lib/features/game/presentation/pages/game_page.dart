@@ -15,6 +15,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/widgets/loading/app_loading.dart';
 import '../../../../core/widgets/map/app_map.dart';
 import '../../../../core/widgets/map/satellite_toggle_button.dart';
 
@@ -23,7 +24,9 @@ import '../../../../core/constants/character_assets.dart';
 import '../../../../core/constants/chat_constants.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/network/api_error_response.dart';
+import '../../../../core/network/connectivity_service.dart';
 import '../../../../core/utils/iso_timestamp_parser.dart';
+import '../../../../core/utils/share_util.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/spacing_and_radius.dart';
 import '../../../../core/constants/text_styles.dart';
@@ -39,6 +42,7 @@ import '../../../../core/services/location/device_location_service.dart';
 import '../../../../core/services/permission/location_permission_messages.dart';
 import '../../../../core/services/permission/location_permission_service.dart';
 import '../../../../core/services/remote_config/remote_config_service.dart';
+import '../../../../core/services/fcm/push_navigation_service.dart';
 import '../../../../core/services/vibration_service.dart';
 import '../../../../core/widgets/buttons/svg_icon_button.dart';
 import '../../../../core/widgets/buttons/previous_button.dart';
@@ -54,6 +58,7 @@ import '../../../session/presentation/providers/session_provider.dart';
 import '../../../session/presentation/widgets/game_rules_content.dart';
 import '../../data/datasources/game_event_stomp_datasource.dart';
 import '../../data/models/game_area_model.dart';
+import '../../data/models/wanted_round_model.dart';
 import '../../domain/entities/area_shape.dart';
 import '../../domain/arrest_lock_visibility.dart';
 import '../../domain/distance_send_policy.dart';
@@ -62,6 +67,7 @@ import '../../domain/vision_filter.dart';
 import '../../domain/vision_radius_animator.dart';
 import '../../domain/jail_escape_detector.dart';
 import '../../domain/qr_payload.dart';
+import '../../domain/revealed_split.dart';
 import '../../domain/zone_exit_detector.dart';
 import '../../domain/shrink_schedule.dart';
 import '../../../session/data/models/game_settings_response.dart';
@@ -83,7 +89,10 @@ import '../../../radio/presentation/widgets/radio_ptt_button.dart';
 import '../../../radio/presentation/widgets/radio_speaker_pill.dart';
 import '../../domain/zone_grid.dart';
 import '../helpers/game_over_guard.dart';
+import '../helpers/round_scope.dart';
 import '../helpers/zone_exit_reconnect_policy.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
+import '../providers/chaser_positions_provider.dart';
 import '../providers/game_area_provider.dart';
 import '../../domain/event_evidence.dart';
 import '../providers/event_evidence_provider.dart';
@@ -95,6 +104,8 @@ import '../../../../core/widgets/snackbars/app_snackbar.dart';
 import '../widgets/arrest_lock_overlay.dart';
 import '../widgets/game_fab_menu.dart';
 import '../widgets/game_over_intro_modal.dart';
+import '../widgets/wanted_result_view.dart';
+import '../widgets/wanted_round_scene.dart';
 import '../widgets/game_over_result_dialog.dart';
 import '../widgets/qr_display_dialog.dart';
 import '../widgets/qr_scanner_page.dart';
@@ -113,6 +124,7 @@ import '../widgets/zone_exit_vignette.dart';
 import '../../../../core/services/storage/game_rules_hint_prefs.dart';
 import '../../../../core/widgets/dialogs/dialog_animation.dart';
 import '../../domain/start_flow.dart';
+import '../../domain/wanted_zone.dart';
 import '../helpers/start_intro_controller.dart';
 import '../widgets/start/band_transition.dart';
 import '../widgets/start/chase_scene.dart';
@@ -183,9 +195,6 @@ class _GamePageState extends ConsumerState<GamePage>
     duration: InfectionAlarm.duration,
   );
 
-  bool _showParticipants = false;
-  bool _showChat = false;
-  bool _showArrestInfo = false;
   bool _gameOverDialogShown = false;
   // 결과 다이얼로그 버튼 연타 가드 — 라우팅·Analytics 중복 기록 방지
   bool _exitTriggered = false;
@@ -196,10 +205,6 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 능동 중도 퇴장 진행 중 — 자기 몰수 GAME_OVER 모달/resume 라우팅 차단 + 연타 방지
   bool _isLeaving = false;
 
-  // 핑 선택 카드 위치(logical px). null이면 카드 미표시.
-  Offset? _pingCardOffset;
-  // 카드에서 선택 시 사용할 롱프레스 좌표
-  LatLng? _pendingPingLatLng;
   bool _isCheckingGameStatus = false;
   bool _isLocationPermissionDenied = false;
   bool _isLocationFocused = false;
@@ -227,17 +232,33 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 그 사이 지켜보는 곳이 없으면 autoDispose가 방금 켠 세션을 버리고 꺼진 새 세션이 화면에 붙는다
   ProviderSubscription<RadioSessionState>? _radioKeepAlive;
 
+  /// 현상수배에서 채팅을 붙잡아 둔다 — 수배범 화면에는 채팅을 보는 위젯이 없어 autoDispose가
+  /// 받은 메시지까지 버린다
+  ProviderSubscription<ChatState>? _chatKeepAlive;
+
   /// dispose 이후 ref 무효화 대비, 사전에 저장한 내 기록 notifier.
   late final PlayerGameRecordNotifier _recordNotifier;
 
   StreamSubscription<Position>? _locationSubscription;
+
+  /// 네트워크 종류가 바뀌면 게임 소켓을 새로 붙인다
+  StreamSubscription<void>? _networkSubscription;
   Position? _lastSentPosition;
   DateTime? _lastSentTime;
 
-  /// 좀비 모드 시야 — 마지막 GPS 위치와 마지막으로 그린 마커(같은 편 포함).
-  /// 같은 결과면 마커를 다시 그리지 않는다(다시 그리면 깜빡임 연출이 돈다).
+  /// 1판에 들어왔을 때의 게임 시작 시각 (현상수배). 판마다 덮이는 참가 정보와 따로 둔다
+  DateTime? _wantedGameStartedAt;
+
+  /// 현상수배: 마지막 GPS 측정값과 2초 전송 타이머. 판이 바뀌어도 이어지므로 [_round]에 두지 않는다
+  Position? _lastFix;
+
+  /// 측정 시각을 실어 보낸 마지막 측정값의 시각
+  DateTime? _sentFixAt;
+  Timer? _wantedUploadTimer;
+
+  /// 좀비 모드 시야 — 마지막 GPS 위치. 마지막으로 그린 마커(`_round.lastVision`)와
+  /// 결과가 같으면 다시 그리지 않는다(다시 그리면 깜빡임 연출이 돈다).
   GeoPoint? _myPosition;
-  ({Map<int, GeoPoint> visible, Set<int> allies})? _lastVision;
 
   /// 좀비 모드 시야 안개의 서버 반경 애니메이션 (#754). 화면 반경은 여기에 구역 비율을 곱한다
   final _visionAnimator = VisionRadiusAnimator();
@@ -253,92 +274,53 @@ class _GamePageState extends ConsumerState<GamePage>
   DateTime? _lastDistanceSentTime;
   double? _lastSentDistanceMeters;
 
-  // 재연결 시 시스템 메시지 중복 방지용 last-handled 값
-  DateTime? _lastHandledPoliceMove;
-  DateTime? _lastHandledLocationReveal;
-  int _lastHandledArrestCount = 0;
-  int _lastHandledEscapeCount = 0;
-  int _lastHandledMyArrestSeq = 0;
-
   /// 더미 모드 전용 타이머 시작 시각
   DateTime? _dummyStartTime;
 
-  /// 구역 이탈/복귀 상태 전환 감지기
-  late final ZoneExitDetector _zoneExitDetector = ZoneExitDetector(
-    onExitZone: () {
-      if (_isReconnectModalShown) {
-        // 재연결 모달 중 이탈 → 모달 닫힘 후 재평가(_processPendingZoneExit)
-        _pendingZoneExit = true;
-        return;
-      }
-      _onZoneExited();
-    },
-    onEnterZone: () {
-      // 구역 복귀 시 보류 플래그도 함께 초기화
-      _pendingZoneExit = false;
-      _onZoneEntered();
-    },
+  /// 지금 판의 값과 타이머. 판이 바뀌면 통째로 갈아 끼우므로 final이 아니다.
+  late RoundScope _round = _newRound();
+
+  RoundScope _newRound() => RoundScope(
+    zoneExitDetector: ZoneExitDetector(
+      onExitZone: () {
+        if (_isReconnectModalShown) {
+          // 재연결 모달 중 이탈 → 모달 닫힘 후 재평가(_processPendingZoneExit)
+          _round.pendingZoneExit = true;
+          return;
+        }
+        _onZoneExited();
+      },
+      onEnterZone: () {
+        // 구역 복귀 시 보류 플래그도 함께 초기화
+        _round.pendingZoneExit = false;
+        _onZoneEntered();
+      },
+    ),
   );
 
-  /// 이번 수감의 자동 탈옥 판정기. 수감이 시작되거나 풀리면 버리고 새로 만든다.
-  /// 연결 끊김·재동기화로는 버리지 않는다(스펙 5장).
-  JailEscapeDetector? _jailEscapeDetector;
-
-  /// 이탈 경고(배너·펄스·보더·반복 진동) 노출 중 여부
-  ///
-  /// 의미: "구역 밖에 있어 시각·진동 신호가 노출 중".
-  /// `_zoneExitDetector.isOutside`와 동기화되며, build 트리거를 위해 별도 보유.
-  bool _isZoneExitWarningActive = false;
-
-  /// 구역 밖 체류 중 반복 진동 Timer (5초 주기)
-  Timer? _zoneExitVibrationTimer;
-
-  /// 구역 축소 (#668). 축소를 쓰지 않거나 시작 시각을 모르면 null — 원래 구역으로 판정한다.
-  ShrinkState Function(DateTime now)? _shrinkAt;
-  ShrinkController? _shrinkController;
-  DateTime? _shrinkStart;
-
-  /// 구역 밖 경고 누적 (#668). 축소 켠 일반 게임의 도둑만 — 그 밖에는 null.
-  ZoneWarningFlow? _warningFlow;
-
-  /// 위치가 안 와도 1초마다 경고 시간을 이어 센다 — iOS는 가만히 있으면 위치를 거의 안 준다
-  Timer? _zoneWarningTicker;
   ZoneWarningLocalDataSource? _warningStore;
 
   /// 체포 QR(스캐너·내 QR)이 열려 있는지 — 열려 있으면 축소 연출로 화면을 덮지 않는다 (#668)
   bool _isQrOpen = false;
 
-  /// 지도에 마지막으로 그린 지금 원 — 축소 순간 여기서부터 줄어들게 그린다
-  CircleShape? _drawnShrinkCircle;
-  Timer? _shrinkTweenTimer;
+  /// 열려 있는 QR 스캐너 화면
+  Route<QrPayload>? _scannerRoute;
 
   /// [_setUpShrink] 세대 번호 — 겹쳐 돌면 마지막 호출만 남긴다
   int _shrinkGen = 0;
 
-  /// 설정 조회 실패·시작 시각 없음일 때 [_setUpShrink] 재시도 (DEC-0149)
-  Timer? _shrinkRetryTimer;
+  /// 판 시간이 끝난 뒤 이미 가까이 있던 보안관이 QR을 찍을 수 있는 시간
+  static const _graceDuration = Duration(seconds: 10);
+
+  /// 현상수배가 처음 받은 방 설정. 최종 반경은 게임 중에 바뀌지 않는다 — 판마다 다시 받으면
+  /// 통신이 나쁜 폰만 새 원과 경고가 빠진다
+  GameSettingsResponse? _wantedSettings;
 
   /// 마지막으로 받은 내 위치 (축소로 밀려났는지 판단)
   Position? _lastZonePosition;
 
-  /// 밀려난 사람 위치에 빨간 링을 띄울 화면 좌표. 띄울 때마다 키를 바꿔 다시 재생한다.
-  Offset? _shrinkPulseAt;
-  Key _shrinkPulseKey = UniqueKey();
-
   /// 재연결 모달 표시 중 여부 (중복 표시 방지)
   bool _isReconnectModalShown = false;
-
-  /// 재연결 모달 종료 후 구역 이탈 팝업을 복구해야 함을 표시하는 보류 플래그.
-  ///
-  /// 다음 두 경로에서 `true` 로 세팅된다:
-  /// 1) 재연결 모달 표시 중 새로 구역을 벗어난 경우 (`_zoneExitDetector.onExitZone`)
-  /// 2) 재연결 모달 진입 시점에 이미 구역 밖이거나 이탈 팝업이 떠 있던 경우
-  ///    (`_showReconnectModalIfNeeded` → `shouldMarkZoneExitAsPendingOnReconnect`)
-  ///
-  /// 모달이 닫히면 `_processPendingZoneExit()` 이 `_zoneExitDetector.isOutside`
-  /// 를 재확인한 뒤 이탈 팝업과 진동을 복구한다. 구역으로 복귀하면
-  /// `onEnterZone` 에서 `false` 로 리셋된다.
-  bool _pendingZoneExit = false;
 
   /// 게임 이벤트 STOMP 최초 연결 성공 여부
   /// (초기 연결 실패는 모달 대신 기존 에러 처리에 위임)
@@ -349,24 +331,6 @@ class _GamePageState extends ConsumerState<GamePage>
   int _gameStateSyncGeneration = 0;
   Timer? _gameStateSyncRetryTimer;
 
-  /// 게임 시작 흐름(역할 배너·경찰 대기·도둑 설명·출동 카운팅). 이벤트 게임·더미 모드는 null.
-  StartIntroController? _intro;
-  Timer? _policeReleaseTimer;
-  Timer? _dispatchCountdownTimer;
-  DateTime? _introStartTime;
-
-  /// 역할 배너를 다 함께 띄울 시각까지 감춰 둔다
-  Timer? _roleBannerTimer;
-  DateTime? _policeReleaseAt;
-  int _introWaitMinutes = 0;
-  int _introRevealMinutes = 5;
-  bool _rulesHintRequested = false;
-
-  Timer? _rulesHintTimer;
-
-  /// 시작 시스템 메시지의 마지막 공지 배너가 내려가는 시각. 보내지 않았으면 null.
-  DateTime? _startBannersEndAt;
-
   /// 재연결 모달에 전달하는 현재 연결 상태 Notifier
   ValueNotifier<StompConnectionState>? _reconnectStateNotifier;
 
@@ -375,6 +339,9 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 들어올 때 참가 정보를 라우트(서버) 팀으로 맞췄는지. 맞추기 전에는 라우트 값을 쓴다.
   /// 감염 감지는 이 값이 true인 뒤의 팀 변화만 본다 — 진입 맞춤을 감염으로 착각하지 않게.
   bool _teamSynced = false;
+
+  /// 방 설정을 서버에서 한 번 받았는지 (현상수배가 들어오며 두 번 받지 않게)
+  bool _settingsFetched = false;
 
   /// 마지막으로 본 참가 정보의 팀·모드. 나가면서 참가 정보가 비워진 뒤 화면이 내려가는 동안
   /// 라우트 팀(감염 전 생존자)·기본 모드로 한 프레임 뒤집혀 그려지지 않게 한다.
@@ -389,6 +356,10 @@ class _GamePageState extends ConsumerState<GamePage>
 
   bool get _isDarkMode =>
       _gameMode.isDarkFor(isPolice: !GameTeam.isRobber(_team));
+
+  /// 지금 내 역할로 채팅을 쓰는지. 좀비 방은 아무도, 현상수배는 보안관만 쓴다.
+  bool get _allowsChat =>
+      _gameMode.chatAllowedFor(isPolice: GameTeam.isPolice(_team));
 
   /// 방장이 무전을 켠 일반 게임의 경찰만 오른쪽 아래 채팅 자리에 무전 버튼을 둔다 (#697, #723)
   bool get _hasRadio {
@@ -407,17 +378,23 @@ class _GamePageState extends ConsumerState<GamePage>
   void _onPoliceCountChanged() {
     if (!mounted || _isLeaving) return;
     if (ref.read(gameEventProvider).isGameOver) return;
-    final releaseAt = _policeReleaseAt;
+    final releaseAt = _round.policeReleaseAt;
     if (_hasRadio) {
       if (releaseAt != null) _startRadioIfAllowed(releaseAt);
     } else {
-      // 화면이 더는 지켜보지 않아 세션이 정리된다 — 낡은 참조를 남기지 않는다
-      unawaited(_radioSession?.stop());
-      _radioSession = null;
-      _radioKeepAlive?.close();
-      _radioKeepAlive = null;
+      _stopRadio();
     }
     setState(() {});
+  }
+
+  /// 무전 방에서 나온다. `stop()`은 첫 await 전에 방을 떼어 내므로 기다리지 않고 바로 다시 켜도 된다 —
+  /// 기다리면 끊긴 방의 퇴장 응답(약 10초)에 묶인다.
+  void _stopRadio() {
+    unawaited(_radioSession?.stop());
+    // 화면이 더는 지켜보지 않아 세션이 정리된다 — 낡은 참조를 남기지 않는다
+    _radioSession = null;
+    _radioKeepAlive?.close();
+    _radioKeepAlive = null;
   }
 
   @override
@@ -447,12 +424,25 @@ class _GamePageState extends ConsumerState<GamePage>
         // 같은 방의 다음 라운드는 gameId가 같아 서버 시작 시각으로 라운드를 가른다(#641).
         // 대기실 경유면 GAME_START로 이미 있고, 앱 재실행이면 설정 API로 먼저 채운다.
         await _initSettingsFromApiIfNeeded();
+        final wanted = _gameMode == GameMode.wanted
+            ? await _fetchWantedRound()
+            : null;
         if (!mounted) return;
+        final startedAt = IsoTimestampParser.parse(
+          ref.read(gameParticipantProvider)?.gameStartTime,
+        );
+        if (wanted?.wantedRound == 1) _wantedGameStartedAt = startedAt;
         await _recordNotifier.begin(
           _gameId,
-          startedAt: IsoTimestampParser.parse(
-            ref.read(gameParticipantProvider)?.gameStartTime,
-          ),
+          // 현상수배의 시작 시각은 판마다 바뀌고 서버는 게임 시작 시각을 주지 않는다.
+          // `방 판 번호 - 게임 판 번호`는 한 게임 안에서 같고 다음 게임이면 달라, 이 값으로 묶는다.
+          // 분 간격으로 벌리는 것은 저장소가 2초 안의 차이를 같은 게임으로 보기 때문이다
+          startedAt: wanted == null
+              ? startedAt
+              : DateTime.fromMillisecondsSinceEpoch(
+                  (wanted.roundNumber - wanted.wantedRound) *
+                      Duration.millisecondsPerMinute,
+                ),
         );
       }
       if (!mounted) return;
@@ -478,9 +468,9 @@ class _GamePageState extends ConsumerState<GamePage>
       _radioSession?.onAppResumed();
       _checkLocationPermissionOnResume();
       // 일시정지 동안 지나간 축소는 연출 없이 지금 차수로 다시 그린다 (DEC-0149)
-      _shrinkController?.recompute(animate: false);
+      _round.shrinkController?.recompute(animate: false);
       // 백그라운드에서 멈춰 있던 동안 출동 시각이 지났으면 타이머를 기다리지 않고 바로 닫는다
-      final releaseAt = _policeReleaseAt;
+      final releaseAt = _round.policeReleaseAt;
       if (releaseAt != null && !clock.now().isBefore(releaseAt)) {
         _onPoliceReleased();
       } else if (releaseAt != null &&
@@ -544,7 +534,7 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 게임 연결 및 초기화 (위치 권한 확보 후 실행)
   ///
   /// STOMP 연결 시 `_fetchLastRobberLocations` 가드가 `participantInfo`의
-  /// gameStartTime/policeWaitMinutes에 의존하므로, 반드시 설정 로드 후에
+  /// gameStartTime/chaserWait에 의존하므로, 반드시 설정 로드 후에
   /// STOMP 연결을 시작한다. 로비 경유 진입에서는 이미 설정이 있어 지연 없음.
   /// splash 재진입 시에만 settings API 1회 호출 비용이 발생한다.
   Future<void> _initGameConnections() async {
@@ -583,8 +573,223 @@ class _GamePageState extends ConsumerState<GamePage>
 
     _connectGameEvents();
     _loadGameArea();
+    if (_gameMode == GameMode.wanted) {
+      await _loadWantedRound();
+      return;
+    }
     _startIntro();
     _sendGameStartSystemMessages();
+  }
+
+  /// 지금 몇 판인지 받아 화면에 맞춘다. 실패하면 소켓 연결 뒤 동기화가 다시 받는다.
+  Future<void> _loadWantedRound() async {
+    final fetched = await _fetchWantedRound();
+    if (!mounted) return;
+    if (fetched != null) {
+      ref.read(gameEventProvider.notifier).applyWantedRound(fetched);
+    }
+    // 응답을 기다리는 사이 새 판 알림이 먼저 왔을 수 있다 — 응답이 아니라 상태에 남은 판을 쓴다
+    final round = ref.read(gameEventProvider).wantedRound;
+    if (round != null) _applyRoundContext(round);
+  }
+
+  /// 서버의 지금 판. 적용하지 않고 돌려주기만 한다. 못 받으면 null.
+  Future<WantedRoundModel?> _fetchWantedRound() async {
+    try {
+      final state = await ref.read(gameSystemApiProvider).getGameState(_gameId);
+      return state.wanted;
+    } catch (e) {
+      debugPrint('[GamePage] ⚠️ 판 정보 조회 실패: $e');
+      return null;
+    }
+  }
+
+  /// 판 번호·시작 시각·내 역할을 맞추고 이 판의 시작 흐름을 만든다. 같은 판으로 여러 번 불러도 된다.
+  void _applyRoundContext(WantedRoundModel round) {
+    _ensureWantedParticipant();
+    ref
+        .read(gameParticipantProvider.notifier)
+        .setRound(wantedRound: round.wantedRound, startTime: round.startedAt);
+    ref.read(gameEventProvider.notifier)
+      ..adoptTeam(
+        round.wantedParticipantId == widget.participantId
+            ? GameTeam.robber
+            : GameTeam.police,
+      )
+      ..resubscribeRoundChannels();
+    _syncWantedChat();
+    final isFirstCallOfRound = _round.intro == null;
+    _startIntro(withScenes: false, withRoleBanner: round.wantedRound == 1);
+    if (isFirstCallOfRound) _startRoundSceneAndTimeUp();
+    // 판마다 다시 불려도 타이머는 하나다
+    _wantedUploadTimer ??= _newWantedUploadTimer();
+    // 수배범 화면에는 채팅이 없어 요청이 남는다 — 다음 판에 보안관이 되면 저절로 열린다
+    if (!_allowsChat) {
+      ref.read(openGameChatPushProvider.notifier).state = null;
+    }
+    // 역할이 바뀌면 보안관을 보는 길(2초 채널·공개 위치)도 바뀐다
+    _drawChasers();
+  }
+
+  /// 판마다 한 번 — 판 전환 장면을 띄우고 판 시간 종료를 건다.
+  /// 둘 다 [_startIntro]가 단말 시계로 옮겨 둔 판 시작 시각을 쓴다.
+  void _startRoundSceneAndTimeUp() {
+    final start = _round.introStartTime;
+    if (start == null || _gameOverDialogShown) return;
+    final now = clock.now();
+    // 늦게 들어왔으면 띄우지 않는다. 들어오자마자 카운팅이면 카운팅이 먼저다
+    _round.showRoundScene =
+        now.isBefore(start.add(WantedRoundScene.duration)) &&
+        !(_round.intro?.showDispatchCountdown ?? false);
+    _scheduleTimeUp();
+    setState(() {});
+  }
+
+  void _scheduleTimeUp() {
+    final start = _round.introStartTime;
+    final length = ref.read(gameParticipantProvider)?.roundLength;
+    if (start == null || length == null || _gameOverDialogShown) return;
+    final timeUp = start.add(length);
+    final graceEnd = timeUp.add(_graceDuration);
+    if (!clock.now().isBefore(graceEnd)) return;
+    // 이미 지났으면 남은 시간이 음수라 바로 켜진다
+    _round.timeUpTimer = Timer(timeUp.difference(clock.now()), () {
+      if (!mounted) return;
+      setState(() => _round.isGrace = true);
+      // 다음 판 알림이 늦어도 그 뒤 공지를 가리지 않는다
+      _round.timeUpTimer = Timer(graceEnd.difference(clock.now()), () {
+        if (mounted) setState(() => _round.isGrace = false);
+      });
+    });
+  }
+
+  /// 방 규칙을 이제야 받았다 — 분 값으로 잡아 둔 출동·무전·판 종료 예약을 규칙대로 다시 잡는다.
+  /// 판 전환 장면과 체포·구역 밖 누적은 이 판의 것이라 건드리지 않는다.
+  void _restartRoundFlow() {
+    final old = _round.intro;
+    // 아직 시작 전이면 처음부터 규칙대로 만든다. 끝난 게임은 결과 화면 위로 카운팅을 되살리지 않는다
+    if (old == null || _gameOverDialogShown) return;
+    _round.policeReleaseTimer?.cancel();
+    _round.dispatchCountdownTimer?.cancel();
+    _round.roleBannerTimer?.cancel();
+    _round.timeUpTimer?.cancel();
+    old
+      ..removeListener(_onIntroChanged)
+      ..dispose();
+    _round.intro = null;
+    _stopRadio();
+    // 몇 판인지 모르면 판을 알게 될 때 [_applyRoundContext]가 만든다
+    if (ref.read(gameEventProvider).wantedRound == null) return;
+    // 이미 끝난 역할 배너를 다시 띄우지 않는다
+    _startIntro(withScenes: false, withRoleBanner: old.showRoleBanner);
+    _scheduleTimeUp();
+  }
+
+  Timer _newWantedUploadTimer() => Timer.periodic(
+    GameConfig.wantedLocationInterval,
+    (_) => _sendWantedLocation(),
+  );
+
+  /// 현상수배의 위치 전송은 모두 여기를 지난다. 움직이지 않았으면 같은 측정값을 [age]만 늘려 다시
+  /// 보내고, 끊긴 동안의 값은 쌓지 않는다.
+  ///
+  /// 측정 시각은 처음 보낼 때만 싣는다. 서버는 저장한 것과 같거나 이른 시각을 버려서, 다시 실으면
+  /// 가만히 있는 사람이 연결 끊김으로 판정된다.
+  void _sendWantedLocation() {
+    final fix = _lastFix;
+    if (fix == null || _gameOverDialogShown || _isLeaving) return;
+    final event = ref.read(gameEventProvider);
+    if (event.isGameOver ||
+        event.connectionState != StompConnectionState.connected) {
+      return;
+    }
+    final isNewFix = fix.timestamp != _sentFixAt;
+    _sentFixAt = fix.timestamp;
+    _gameEventDatasource?.publishLocation(
+      _gameId,
+      fix.latitude,
+      fix.longitude,
+      measuredAt: isNewFix ? fix.timestamp.millisecondsSinceEpoch : null,
+      // GPS 시각이 폰 시계보다 조금 앞서면 음수가 된다
+      age: math.max(0, clock.now().difference(fix.timestamp).inSeconds),
+    );
+  }
+
+  /// 판 정보가 왔으면 현상수배 방이다. 방 설정을 못 받아 참가 정보가 없거나 모드가 다르면 여기서
+  /// 맞춘다 — 그대로 두면 역할이 바뀌지 않아 수배범이 보안관 채팅·핑을 계속 듣는다.
+  /// 규칙 값은 비워 둔다. 설정 조회가 나중에 성공하면 채운다.
+  void _ensureWantedParticipant() {
+    final info = ref.read(gameParticipantProvider);
+    final notifier = ref.read(gameParticipantProvider.notifier);
+    if (info != null) {
+      if (info.gameMode != GameMode.wanted) {
+        notifier.setGameMode(GameMode.wanted);
+      }
+      return;
+    }
+    // 있다가 비워졌으면 게임에서 나가는 중이다 — 되살리면 다음 게임에 남는다
+    if (_lastSeen != null || _isLeaving) return;
+    notifier.setGameInfo(
+      gameId: _gameId,
+      nickname: '',
+      team: widget.team,
+      participantId: widget.participantId,
+      gameMode: GameMode.wanted,
+    );
+  }
+
+  /// 현상수배 채팅을 지금 판·내 역할에 맞춘다. 몇 판인지 모르면 아직 붙지 않는다.
+  void _syncWantedChat() {
+    final round = ref.read(gameEventProvider).wantedRound;
+    if (round == null || _gameOverDialogShown) return;
+    _chatKeepAlive ??= ref.listenManual(chatProvider, (_, _) {});
+    final chat = ref.read(chatProvider.notifier);
+    _chatNotifier = chat;
+    unawaited(
+      chat.switchRound(
+        gameId: _gameId,
+        team: _allowsChat ? GameTeam.toLowerKey(_team) : null,
+        round: round.roundNumber,
+      ),
+    );
+  }
+
+  /// 다음 판으로 넘어간다. 지도·소켓·GPS는 그대로 두고 판에 딸린 것만 새로 만든다.
+  void _enterRound(WantedRoundModel round) {
+    // 지난 판에서 연 스캐너·내 QR·다이얼로그를 닫는다. 스캐너는 PopupRoute가 아니라서
+    // 게임 화면이 나올 때까지 닫는다. 위치 권한 안내는 남긴다 — 닫으면 다시 띄울 길이 없다
+    final gameRoute = ModalRoute.of(context);
+    final scannerRoute = _scannerRoute;
+    if (!_isLocationPermissionDenied) {
+      if (gameRoute != null) {
+        Navigator.of(context).popUntil((route) => route == gameRoute);
+      }
+    } else if (scannerRoute != null && scannerRoute.isActive) {
+      // 안내 밑의 스캐너만 뺀다 — 남으면 안내가 닫힌 뒤 읽은 QR이 조용히 버려진다
+      Navigator.of(context).removeRoute(scannerRoute);
+    }
+    _round.dispose();
+    setState(() => _round = _newRound());
+    // 지난 판에 보낸 명단 응답이 새 판을 덮지 않게 한다
+    _gameStateSyncGeneration++;
+    ref.invalidate(fetchGameParticipantsProvider(_gameId));
+    ref.read(pingProvider.notifier).clear();
+    ref.read(chaserPositionsProvider.notifier).clear();
+    _stopRadio();
+    final team = _team;
+    _refreshRound(round);
+    // 화면을 안 보고 뛰는 중에도 쫓고 쫓기는 쪽이 바뀐 걸 알게 한다
+    if (_team != team) VibrationService.instance().gameStart();
+  }
+
+  /// 판의 화면·명단을 서버에 맞춘다
+  void _refreshRound(WantedRoundModel round) {
+    _applyRoundContext(round);
+    unawaited(_syncGameStateOnReconnect());
+    // 구역까지 못 받은 폰은 [_setUpShrink]의 재시도가 없다 — 판마다 규칙을 다시 받아 본다
+    if (ref.read(gameParticipantProvider)?.wanted == null) {
+      unawaited(_initSettingsFromApiIfNeeded());
+    }
   }
 
   /// 앱 포그라운드 복귀 시 위치 권한 재확인
@@ -602,6 +807,8 @@ class _GamePageState extends ConsumerState<GamePage>
     // 위치 스트림 중단
     _locationSubscription?.cancel();
     _locationSubscription = null;
+    // 권한을 끈 뒤에는 현상수배 타이머도 옛 위치를 보내지 않는다
+    _lastFix = null;
 
     setState(() => _isLocationPermissionDenied = true);
     await _showLocationPermissionDialog();
@@ -643,22 +850,13 @@ class _GamePageState extends ConsumerState<GamePage>
     WidgetsBinding.instance.removeObserver(this);
     _radioSession?.shutdown();
     _gameStateSyncRetryTimer?.cancel();
-    _roleBannerTimer?.cancel();
-    _policeReleaseTimer?.cancel();
-    _dispatchCountdownTimer?.cancel();
-    _rulesHintTimer?.cancel();
-    _intro
-      ?..removeListener(_onIntroChanged)
-      ..dispose();
+    _round.dispose();
     _infectionGlitch.dispose();
     _infectionAlarm.dispose();
     _locationSubscription?.cancel();
-    _zoneExitVibrationTimer?.cancel();
-    _shrinkController?.dispose();
-    _shrinkTweenTimer?.cancel();
-    _shrinkRetryTimer?.cancel();
-    _zoneWarningTicker?.cancel();
+    _networkSubscription?.cancel();
     _visionTimer?.cancel();
+    _wantedUploadTimer?.cancel();
     // dispose() 중 provider 상태 수정은 Riverpod이 차단하므로 다음 프레임으로 지연.
     // gameEventNotifier.disconnect()는 내부에서 ref.read()를 호출하므로
     // provider가 dispose된 후 호출 시 에러 가능. datasource를 직접 참조해 우회.
@@ -682,46 +880,49 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 게임 시작 흐름을 정한다. 이벤트 게임도 일반 게임과 같은 연출을 쓴다 (#713).
   /// 무전 켜진 경찰은 여기서 출동 시각까지 무전 입장을 걸어 둔다.
   /// [withRoleBanner]가 false면(게임 중 감염) 역할 공개 없이 지금 팀의 장면부터 띄운다.
-  void _startIntro({bool withRoleBanner = true}) {
+  /// [withScenes]가 false면(현상수배) 경찰 대기·도둑 설명 장면 없이 지도를 바로 보여 준다.
+  void _startIntro({bool withRoleBanner = true, bool withScenes = true}) {
     // 위치 권한을 다시 허용하면 _initGameConnections가 한 번 더 돈다 — 흐름은 한 번만 만든다
-    if (widget.isDummy || _intro != null) return;
+    if (widget.isDummy || _round.intro != null) return;
     final info = ref.read(gameParticipantProvider);
     final serverStart = IsoTimestampParser.parse(info?.gameStartTime);
     if (serverStart == null) return;
     // 폰 시계가 틀려도 모두 같은 순간에 출동하도록 이 폰 시계 기준으로 옮긴다
     final start = ServerClock.instance.toDevice(serverStart);
-    final wait = info?.policeWaitMinutes ?? 0;
+    final wait = info?.chaserWait ?? Duration.zero;
     final now = clock.now();
-    final releaseAt = policeReleaseAt(
-      gameStartTime: start,
-      policeWaitMinutes: wait,
-    )!;
-    _introStartTime = start;
-    _policeReleaseAt = releaseAt;
+    final releaseAt = policeReleaseAt(gameStartTime: start, wait: wait)!;
+    _round.introStartTime = start;
+    _round.policeReleaseAt = releaseAt;
     _startRadioIfAllowed(releaseAt);
-    _introWaitMinutes = wait;
-    _introRevealMinutes = info?.locationRevealIntervalMinutes ?? 5;
+    // 장면(분 문구)만 쓴다 — 현상수배는 이 장면을 쓰지 않는다
+    _round.introWaitMinutes = wait.inMinutes;
+    _round.introRevealMinutes = info?.locationRevealIntervalMinutes ?? 5;
     final intro = StartIntroController(
       steps: startIntroSteps(
         isPolice: GameTeam.isPolice(_team),
         gameStartTime: start,
-        policeWaitMinutes: wait,
+        wait: wait,
         now: now,
+        withScenes: withScenes,
       ).where((s) => withRoleBanner || s != StartIntroStep.roleBanner).toList(),
-      hasPoliceWait: wait > 0,
+      hasPoliceWait: wait > Duration.zero,
     )..addListener(_onIntroChanged);
-    _intro = intro;
+    _round.intro = intro;
     final bannerAt = start.add(roleBannerLead);
     if (intro.showRoleBanner && now.isBefore(bannerAt)) {
-      _roleBannerTimer = Timer(bannerAt.difference(now), () {
+      _round.roleBannerTimer = Timer(bannerAt.difference(now), () {
         if (mounted) setState(() {});
       });
     }
     if (now.isBefore(releaseAt)) {
-      _policeReleaseTimer = Timer(releaseAt.difference(now), _onPoliceReleased);
+      _round.policeReleaseTimer = Timer(
+        releaseAt.difference(now),
+        _onPoliceReleased,
+      );
       final countdownAt = releaseAt.subtract(dispatchOverlayLead);
       if (now.isBefore(countdownAt)) {
-        _dispatchCountdownTimer = Timer(
+        _round.dispatchCountdownTimer = Timer(
           countdownAt.difference(now),
           _startDispatchCountdown,
         );
@@ -751,27 +952,25 @@ class _GamePageState extends ConsumerState<GamePage>
   void _onIntroChanged() {
     if (!mounted) return;
     setState(() {});
-    if (_intro?.hintDue ?? false) unawaited(_showRulesHintOnce());
+    if (_round.intro?.hintDue ?? false) unawaited(_showRulesHintOnce());
     _restartNoticeWhenSceneOpens();
   }
 
   /// 생존자였던 내가 감염돼 좀비가 됐다. 팀·테마·메뉴는 [_team]을 따라 다시 그려진다.
   void _onInfected() {
     // 내 QR을 보여 주던 중이면 닫는다 — 이제 내가 스캔하는 쪽이다
-    if (_isQrOpen) {
-      Navigator.of(context).popUntil((route) => route is! PopupRoute);
-    }
+    if (_isQrOpen) _closePopups();
     // 구역 밖 경고 누적은 생존자만 센다(강제 감염 대상)
-    _zoneWarningTicker?.cancel();
-    _zoneWarningTicker = null;
-    _warningFlow = null;
+    _round.zoneWarningTicker?.cancel();
+    _round.zoneWarningTicker = null;
+    _round.warningFlow = null;
     // 시작 흐름을 좀비 쪽으로 다시 만든다 — 출동 전이면 다른 좀비처럼 대기 장면, 역할 공개는 다시 없다
-    _policeReleaseTimer?.cancel();
-    _dispatchCountdownTimer?.cancel();
-    _intro
+    _round.policeReleaseTimer?.cancel();
+    _round.dispatchCountdownTimer?.cancel();
+    _round.intro
       ?..removeListener(_onIntroChanged)
       ..dispose();
-    _intro = null;
+    _round.intro = null;
     _startIntro(withRoleBanner: false);
     // 애니메이션 줄이기를 켠 폰은 번쩍임·흔들림 없이 바로 바뀐다
     if (!MediaQuery.disableAnimationsOf(context)) {
@@ -785,43 +984,48 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 게임 화면 위에 열린 다이얼로그(ⓘ 규칙 다시 보기·나가기 확인 등)를 닫고 목록·채팅도 접는다
   void _clearForDispatch() {
     setState(() {
-      _showParticipants = false;
-      _showChat = false;
+      _round.showParticipants = false;
+      _round.showChat = false;
       // 핑 카드도 지도 위 열린 창이다 — 남으면 카운팅 뒤 전체 화면 탭 영역까지 남는다
-      _pingCardOffset = null;
-      _pendingPingLatLng = null;
+      _round.pingCardOffset = null;
+      _round.pendingPingLatLng = null;
+      // 카운팅이 판 전환 장면을 덮는다 — 밑에 남기지 않는다
+      _round.showRoundScene = false;
     });
     // 방금 건 setState 프레임과 겹치지 않게 다이얼로그는 다음 프레임에 닫는다
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      Navigator.of(
-        context,
-        rootNavigator: true,
-      ).popUntil((route) => route is! PopupRoute);
+      if (mounted) _closePopups();
     });
   }
 
-  /// 대기·설명 장면이 막 열렸는지 — 열리는 순간 한 번만 공지 시간을 다시 잡는다.
-  bool _sceneWasOpen = false;
+  /// 게임 화면 위에 열린 다이얼로그를 닫는다. 위치 권한 안내가 떠 있으면 아무것도 닫지 않는다 —
+  /// 안내가 닫히면 다시 띄울 길이 없어 로딩 화면에 갇힌다. 게임 종료만 이 가드 없이 직접 닫는다.
+  void _closePopups() {
+    if (_isLocationPermissionDenied) return;
+    Navigator.of(
+      context,
+      rootNavigator: true,
+    ).popUntil((route) => route is! PopupRoute);
+  }
 
   /// 역할 배너 동안 온 공지(시작 직후 "게임 시간은 N분")는 장면 카드 줄에서 처음 보인다.
   /// 공지 시계(8.8초)를 보낸 시각이 아니라 장면이 열린 시각부터 다시 세어야
   /// 장면에서 8초를 다 보여 주고 서서히 사라진다 — 그대로 두면 몇 초 만에 끊긴다.
   void _restartNoticeWhenSceneOpens() {
-    final intro = _intro;
+    final intro = _round.intro;
     final open =
         intro != null && (intro.showPoliceWait || intro.showRobberExplainer);
-    if (open && !_sceneWasOpen) {
+    if (open && !_round.sceneWasOpen) {
       final message = ref.read(gameEventProvider).bannerMessage;
       if (message != null) _gameEventNotifier?.setBannerMessage(message);
     }
-    _sceneWasOpen = open;
+    _round.sceneWasOpen = open;
   }
 
   /// 출동 5초 전 — 화면이 보일 때만 카운팅을 띄운다. 꺼져 있었으면 돌아올 때 다시 부른다.
   void _startDispatchCountdown() {
     if (!mounted || !_appVisible) return;
-    final intro = _intro;
+    final intro = _round.intro;
     if (intro == null || intro.showDispatchCountdown) return;
     intro.dispatchCountdownStarted();
     // 뜨는 순간 한 번만 지도 위를 정리한다
@@ -837,14 +1041,14 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 경찰 출동 — 기기 시계 타이머와 서버 POLICE_MOVE_START 중 먼저 온 쪽(컨트롤러가 한 번만 받는다).
   /// 카운팅이 떠 있으면 그 아래 장면만 닫고, 카운팅은 자기 시계대로 "출동!"까지 간다.
   void _onPoliceReleased() {
-    final releaseAt = _policeReleaseAt;
+    final releaseAt = _round.policeReleaseAt;
     if (!mounted || releaseAt == null) return;
-    _policeReleaseTimer?.cancel();
+    _round.policeReleaseTimer?.cancel();
     // 백그라운드에 있다 돌아와 늦게 처리되는 출동은 카운팅 없이 장면만 닫는다
     final onTime = clock.now().isBefore(
       releaseAt.add(const Duration(seconds: 2)),
     );
-    _intro?.policeReleased(inForeground: onTime && _appVisible);
+    _round.intro?.policeReleased(inForeground: onTime && _appVisible);
   }
 
   /// "규칙은 오른쪽 위 ⓘ에서 다시 볼 수 있어요" — 기기당 한 번, 기존 위쪽 공지 배너로.
@@ -852,13 +1056,15 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 시작 시스템 메시지(20초 신고 안내)가 아직 공지 배너에 남아 있으면 내려간 뒤에 띄운다.
   /// 도둑이 설명 화면을 일찍 닫으면 그대로 띄울 때 시작 공지 배너에 덮인다.
   Future<void> _showRulesHintOnce() async {
-    if (_rulesHintRequested) return;
-    _rulesHintRequested = true;
+    if (_round.rulesHintRequested) return;
+    _round.rulesHintRequested = true;
+    final round = _round;
     if (await GameRulesHintPrefs.seen()) return;
-    if (!mounted) return;
-    final wait = _startBannersEndAt?.difference(clock.now()) ?? Duration.zero;
+    if (!mounted || !identical(round, _round)) return;
+    final wait =
+        _round.startBannersEndAt?.difference(clock.now()) ?? Duration.zero;
     if (wait > Duration.zero) {
-      _rulesHintTimer = Timer(wait, _showRulesHint);
+      _round.rulesHintTimer = Timer(wait, _showRulesHint);
     } else {
       _showRulesHint();
     }
@@ -868,8 +1074,10 @@ class _GamePageState extends ConsumerState<GamePage>
   void _showRulesHint() {
     if (!mounted) return;
     // 공지 배너가 가려지는 동안(구역 이탈 경고·참가자 목록·백그라운드)은 보이지 않으므로 잠시 뒤 다시 시도한다
-    if (_isZoneExitWarningActive || _showParticipants || !_appVisible) {
-      _rulesHintTimer = Timer(const Duration(seconds: 3), _showRulesHint);
+    if (_round.isZoneExitWarningActive ||
+        _round.showParticipants ||
+        !_appVisible) {
+      _round.rulesHintTimer = Timer(const Duration(seconds: 3), _showRulesHint);
       return;
     }
     _gameEventNotifier?.setBannerMessage(
@@ -887,80 +1095,108 @@ class _GamePageState extends ConsumerState<GamePage>
     if (widget.isDummy) return;
 
     final info = ref.read(gameParticipantProvider);
-    if (info?.roundTimeMinutes != null) return; // 이미 초기화됨
+    // 현상수배는 분 값이 있어도 다시 받는다 — 대기방에서 바뀐 wanted 설정은 로비 이벤트로 실리지 않는다
+    final isWanted = info?.gameMode == GameMode.wanted;
+    if (info?.roundLength != null && (!isWanted || _settingsFetched)) {
+      return; // 이미 초기화됨
+    }
 
     try {
+      if (isWanted) ref.invalidate(fetchGameSettingsProvider(_gameId));
       final settings = await ref.readFuture(
         fetchGameSettingsProvider(_gameId).future,
       );
       if (!mounted) return;
-
-      final isEvent = settings.isEventGame || kEventGameDevOverride;
-
-      // state가 null이면 (splash 재접속) 기본값으로 초기화
-      if (ref.read(gameParticipantProvider) == null) {
-        ref
-            .read(gameParticipantProvider.notifier)
-            .setGameInfo(
-              gameId: _gameId,
-              nickname: '',
-              team: widget.team,
-              participantId: widget.participantId,
-              isEventGame: isEvent,
-              gameMode: settings.gameMode,
-            );
-      }
-
-      ref
-          .read(gameParticipantProvider.notifier)
-          .initFromLobby(
-            participantId: widget.participantId,
-            maxParticipants: settings.maxParticipants,
-            locationRevealIntervalMinutes:
-                settings.locationRevealIntervalMinutes,
-            policeWaitMinutes: settings.policeWaitMinutes,
-            roundTimeMinutes: settings.roundDurationMinutes,
-            isEventGame: isEvent,
-            gameMode: settings.gameMode,
-            radioEnabled: settings.radioEnabled,
-          );
-
-      if (!mounted) return;
-
-      if (settings.gameStartTime != null) {
-        ref
-            .read(gameParticipantProvider.notifier)
-            .setGameStartTime(settings.gameStartTime!);
-      }
+      _applySettings(settings);
     } catch (_) {
-      // 실패해도 게임 진행에는 영향 없음 (타이머만 미표시)
+      // 실패해도 게임 진행에는 영향 없음 (타이머만 미표시).
+      // 현상수배의 규칙은 [_setUpShrink]의 재시도가 받아 채운다
+    }
+  }
+
+  /// 조회한 방 설정을 참가 정보에 넣는다
+  void _applySettings(GameSettingsResponse settings) {
+    final info = ref.read(gameParticipantProvider);
+    // 있다가 비워졌으면 게임에서 나가는 중이다 — 되살리면 다음 게임에 남는다
+    if (info == null && (_lastSeen != null || _isLeaving)) return;
+    _settingsFetched = true;
+
+    final isEvent = settings.isEventGame || kEventGameDevOverride;
+    final notifier = ref.read(gameParticipantProvider.notifier);
+
+    // state가 null이면 (splash 재접속) 기본값으로 초기화
+    if (info == null) {
+      notifier.setGameInfo(
+        gameId: _gameId,
+        nickname: '',
+        team: widget.team,
+        participantId: widget.participantId,
+        isEventGame: isEvent,
+        gameMode: settings.gameMode,
+      );
+    }
+
+    notifier.initFromLobby(
+      participantId: widget.participantId,
+      maxParticipants: settings.maxParticipants,
+      locationRevealIntervalMinutes: settings.locationRevealIntervalMinutes,
+      policeWaitMinutes: settings.policeWaitMinutes,
+      roundTimeMinutes: settings.roundDurationMinutes,
+      isEventGame: isEvent,
+      gameMode: settings.gameMode,
+      radioEnabled: settings.radioEnabled,
+      wanted: settings.wanted,
+    );
+
+    if (settings.gameStartTime != null) {
+      notifier.setGameStartTime(settings.gameStartTime!);
+    }
+    if (info?.wanted == null && settings.wanted != null) _restartRoundFlow();
+  }
+
+  /// 들어올 때 못 받은 현상수배 규칙을 뒤늦게 받았으면 채운다. 비워 두면 보안관이 5분 대기로
+  /// 계산돼 게임 내내 검거하지 못한다.
+  void _fillWantedRules(GameSettingsResponse settings) {
+    if (settings.gameMode != GameMode.wanted) return;
+    final info = ref.read(gameParticipantProvider);
+    if (info?.gameMode == GameMode.wanted &&
+        (info?.wanted != null || settings.wanted == null)) {
+      return;
+    }
+    _applySettings(settings);
+    // 현상수배인 줄 몰라 판을 묻지 않았을 수 있다
+    if (ref.read(gameEventProvider).wantedRound == null) {
+      unawaited(_syncGameStateOnReconnect());
     }
   }
 
   /// 도둑팀 전용: 경찰 시작 시각 계산
   ///
-  /// gameStartTime + policeWaitMinutes. 경찰팀이거나 대기 시간이 없으면 null.
+  /// gameStartTime + chaserWait. 경찰팀이거나 대기 시간이 없으면 null.
   DateTime? _computePoliceStartTime() {
     if (!GameTeam.isRobber(_team)) return null;
 
     final info = ref.read(gameParticipantProvider);
-    final waitMinutes = info?.policeWaitMinutes;
-    if (waitMinutes == null || waitMinutes <= 0) return null;
+    final wait = info?.chaserWait;
+    if (wait == null || wait <= Duration.zero) return null;
 
     final startTimeStr = info?.gameStartTime;
     final startTime = _toDeviceTime(IsoTimestampParser.parse(startTimeStr));
     // 더미 모드 시 _dummyStartTime 사용
     // 흐름이 만들어진 뒤에는 장면·카운팅과 같은 값을 쓴다
-    final effectiveStartTime = _dummyStartTime ?? _introStartTime ?? startTime;
+    final effectiveStartTime =
+        _dummyStartTime ?? _round.introStartTime ?? startTime;
     if (effectiveStartTime == null) return null;
 
-    return effectiveStartTime.add(Duration(minutes: waitMinutes));
+    return effectiveStartTime.add(wait);
   }
 
   /// 채팅 연결 및 구독
   void _connectChat() {
     // 좀비 방은 서버가 채팅을 막는다 — 연결하지 않는다
     if (!_gameMode.allowsChat) return;
+    // 현상수배는 판 번호를 알아야 주소가 나온다 — [_applyRoundContext]가 붙인다
+    if (_gameMode == GameMode.wanted && !widget.isDummy) return;
     final team = GameTeam.toLowerKey(_team);
     _chatNotifier = ref.read(chatProvider.notifier);
 
@@ -984,6 +1220,11 @@ class _GamePageState extends ConsumerState<GamePage>
       _gameId,
       team: GameTeam.toLowerKey(_team),
     );
+    // 권한 재허용으로 여기를 다시 지나도 구독은 하나만 둔다
+    _networkSubscription ??= ref
+        .read(connectivityServiceProvider)
+        .onNetworkChanged
+        .listen((_) => unawaited(_gameEventNotifier?.forceReconnect()));
     // 단일 GPS 스트림 시작(양 팀): 구역 이탈 감지 + (도둑) 위치 전송 통합.
     _startLocationStream();
     // 도둑(좀비 모드는 양 팀): STOMP 연결 후 초기 위치 1회 전송.
@@ -1013,7 +1254,7 @@ class _GamePageState extends ConsumerState<GamePage>
       }
     }
 
-    final gameDuration = participantInfo?.roundTimeMinutes;
+    final gameDuration = participantInfo?.roundLength?.inMinutes;
     final l10n = AppLocalizations.of(context);
 
     // 시작 공지 넷은 일반·이벤트 게임 모두 채팅과 공지 배너에 띄운다(DEC-0138, DEC-0096 대체).
@@ -1026,7 +1267,7 @@ class _GamePageState extends ConsumerState<GamePage>
     ];
 
     // 공지 배너는 8.8초(표시 8초 + 사라짐 0.8초) 동안 남는다
-    _startBannersEndAt = clock.now().add(
+    _round.startBannersEndAt = clock.now().add(
       Duration(milliseconds: 10000 * (messages.length - 1) + 8800),
     );
 
@@ -1044,9 +1285,11 @@ class _GamePageState extends ConsumerState<GamePage>
         send();
       } else {
         // 이후 메시지는 10초 간격으로 발송
-        Timer(Duration(milliseconds: 10000 * i), () {
-          if (mounted) send();
-        });
+        _round.noticeTimers.add(
+          Timer(Duration(milliseconds: 10000 * i), () {
+            if (mounted) send();
+          }),
+        );
       }
     }
   }
@@ -1082,6 +1325,20 @@ class _GamePageState extends ConsumerState<GamePage>
     _isGameStateSynchronized = false;
 
     try {
+      // 끊긴 사이 판이 넘어갔을 수 있다 — 명단보다 먼저 지금 몇 판인지 본다
+      if (_gameMode == GameMode.wanted) {
+        final wanted =
+            (await ref.read(gameSystemApiProvider).getGameState(_gameId))
+                .wanted;
+        if (!mounted || syncGeneration != _gameStateSyncGeneration) return;
+        if (wanted != null) {
+          final known = ref.read(gameEventProvider).wantedRound?.roundNumber;
+          ref.read(gameEventProvider.notifier).applyWantedRound(wanted);
+          // 판이 넘어가면 [_enterRound]가 새 동기화를 시작한다
+          if (known != null && wanted.roundNumber > known) return;
+        }
+      }
+
       // sync 요청 직전 상태 snapshot — sync 창에 STOMP가 추가한 변화 추적용
       final before = ref.read(gameEventProvider);
       final arrestedBefore = before.arrestedParticipantIds;
@@ -1096,7 +1353,9 @@ class _GamePageState extends ConsumerState<GamePage>
 
       // 좀비 모드는 끊긴 사이 감염됐을 수 있다 — 명단에서 내가 있는 쪽을 따른다.
       // 감염 알림(push)이 따로 없어 ARREST를 놓쳤으면 이 명단이 유일한 근거다. 방향 제한은 adoptTeam이 한다.
-      if (_gameMode.assignsTeamsAtStart) {
+      // 현상수배는 판 정보의 수배범 번호가 역할의 기준이라 판을 알면 명단으로 바꾸지 않는다.
+      if (_gameMode.assignsTeamsAtStart &&
+          ref.read(gameEventProvider).wantedRound == null) {
         final team = result.teamOf(widget.participantId);
         if (team != null) {
           ref.read(gameEventProvider.notifier).adoptTeam(team);
@@ -1155,6 +1414,8 @@ class _GamePageState extends ConsumerState<GamePage>
             // 잠금 화면 현황이 추가 조회 없이 도주 중 수를 세는 기준 명단
             robberIds: result.robbers.map((p) => p.participantId).toSet(),
             policeIds: result.police.map((p) => p.participantId).toSet(),
+            // 판마다 편이 바뀌므로 합치면 지난 판 보안관(지금 수배범)이 남는다
+            replacePolice: _gameMode == GameMode.wanted,
           );
       _isGameStateSynchronized = true;
     } on DioException catch (e) {
@@ -1224,6 +1485,12 @@ class _GamePageState extends ConsumerState<GamePage>
     if (!mounted) return;
 
     // 최초 위치 전송 (best-effort: 초기 조회 실패 시 스킵)
+    if (_gameMode == GameMode.wanted) {
+      // GPS 스트림이 먼저 준 값이 있으면 그것이 더 새 값이다
+      _lastFix ??= initial;
+      _sendWantedLocation();
+      return;
+    }
     if (initial != null) {
       _gameEventDatasource?.publishLocation(
         _gameId,
@@ -1277,6 +1544,7 @@ class _GamePageState extends ConsumerState<GamePage>
             // 1) 감옥 자동 탈옥·플레이그라운드 이탈 감지 — 매 틱
             _checkAutoEscape(pos);
             _checkZoneExit(pos);
+            _checkStayPut(pos);
 
             // 내 이동 경로 누적(양 팀, 휘발성). 잡힌 도둑도 로컬 수신은 계속된다.
             _recordNotifier.addPoint(
@@ -1291,6 +1559,9 @@ class _GamePageState extends ConsumerState<GamePage>
             _maybePublishDistance();
 
             // 2) 위치 전송 — 도둑 팀(좀비 모드는 양 팀), STOMP 연결 상태에서만
+            _lastFix = pos;
+            // 현상수배는 2초 타이머가 보낸다 ([_sendWantedLocation])
+            if (_gameMode == GameMode.wanted) return;
             if (!_gameMode.uploadsLocationFor(
               isPolice: !GameTeam.isRobber(_team),
             )) {
@@ -1341,6 +1612,35 @@ class _GamePageState extends ConsumerState<GamePage>
         );
   }
 
+  /// 현상수배 보안관이 출동 전에 자리를 뜨면 판마다 한 번 안내한다. 벌은 없다
+  void _checkStayPut(Position pos) {
+    final releaseAt = _round.policeReleaseAt;
+    if (_gameMode != GameMode.wanted ||
+        !GameTeam.isPolice(_team) ||
+        _round.stayPutAsked ||
+        releaseAt == null ||
+        !clock.now().isBefore(releaseAt)) {
+      return;
+    }
+    // ponytail: GPS 흔들림은 고정 거리로 거른다. 실내에서 잘못 뜨면 값을 키운다
+    const leaveMeters = 20.0;
+    if (pos.accuracy > leaveMeters) return;
+    final anchor = _round.stayAnchor ??= pos;
+    final moved = Geolocator.distanceBetween(
+      anchor.latitude,
+      anchor.longitude,
+      pos.latitude,
+      pos.longitude,
+    );
+    if (moved <= leaveMeters) return;
+    _round.stayPutAsked = true;
+    AppSnackbar.show(
+      context,
+      message: AppLocalizations.of(context).wantedStayPut,
+      isDarkMode: _isDarkMode,
+    );
+  }
+
   /// 플레이그라운드 영역 이탈 여부 판단 → 이탈 시 진동 + 경고 배너
   ///
   /// 매 위치 업데이트마다 호출되어 구역 안/밖 전환을 감지한다.
@@ -1358,7 +1658,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // 원형/폴리곤 무관하게 shape.contains로 판정 (분기는 AreaShape 내부에 은닉)
     final isOutside = !_judgedPlayground(area)
         .contains(GeoPoint(latitude: pos.latitude, longitude: pos.longitude));
-    _zoneExitDetector.update(isOutside: isOutside);
+    _round.zoneExitDetector.update(isOutside: isOutside);
   }
 
   /// 수감된 본인이 이번 수감 중 감옥에 들어갔다가 확실히 나가면 탈옥을 요청한다.
@@ -1381,6 +1681,7 @@ class _GamePageState extends ConsumerState<GamePage>
           isEscaped: eventState.escapedParticipantIds.contains(
             widget.participantId,
           ),
+          isMultiRound: _gameMode == GameMode.wanted,
         );
     if (!isJailed) return;
     final area = ref.read(gameAreaProvider(_gameId)).value;
@@ -1388,7 +1689,7 @@ class _GamePageState extends ConsumerState<GamePage>
     final jail = area?.jail;
     if (area == null || jail == null) return;
 
-    final detector = _jailEscapeDetector ??= JailEscapeDetector();
+    final detector = _round.jailEscapeDetector ??= JailEscapeDetector();
     final shouldEscape = detector.update(
       jail: jail,
       point: GeoPoint(latitude: pos.latitude, longitude: pos.longitude),
@@ -1417,14 +1718,16 @@ class _GamePageState extends ConsumerState<GamePage>
   void _onZoneExited() {
     if (!mounted) return;
     VibrationService.instance().zoneExit();
-    _zoneExitVibrationTimer?.cancel();
-    _zoneExitVibrationTimer = Timer.periodic(const Duration(seconds: 5), (_) {
-      if (!mounted || !_zoneExitDetector.isOutside) return;
+    _round.zoneExitVibrationTimer?.cancel();
+    _round.zoneExitVibrationTimer = Timer.periodic(const Duration(seconds: 5), (
+      _,
+    ) {
+      if (!mounted || !_round.zoneExitDetector.isOutside) return;
       VibrationService.instance().zoneExit();
     });
     setState(() {
-      _isZoneExitWarningActive = true;
-      _showParticipants = false;
+      _round.isZoneExitWarningActive = true;
+      _round.showParticipants = false;
     });
   }
 
@@ -1440,21 +1743,21 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 자체 상태는 건드리지 않으므로, 외부 사유가 해제되면 다음 위치 업데이트에서
   /// 정상적으로 이탈 콜백이 다시 발화한다.
   void _clearZoneExitWarning() {
-    _zoneExitVibrationTimer?.cancel();
-    _zoneExitVibrationTimer = null;
-    if (!mounted || !_isZoneExitWarningActive) return;
-    setState(() => _isZoneExitWarningActive = false);
+    _round.zoneExitVibrationTimer?.cancel();
+    _round.zoneExitVibrationTimer = null;
+    if (!mounted || !_round.isZoneExitWarningActive) return;
+    setState(() => _round.isZoneExitWarningActive = false);
   }
 
   /// 재연결 모달 닫힘 후 보류된 구역 이탈 처리
   ///
-  /// 모달 중 발생한 이탈(_pendingZoneExit)이 있고
-  /// 여전히 구역 밖(_zoneExitDetector.isOutside)이면 진동·배너를 복구한다.
+  /// 모달 중 발생한 이탈(_round.pendingZoneExit)이 있고
+  /// 여전히 구역 밖(_round.zoneExitDetector.isOutside)이면 진동·배너를 복구한다.
   /// 복귀했다면 플래그만 초기화하고 아무것도 하지 않는다.
   void _processPendingZoneExit() {
-    if (!_pendingZoneExit) return;
-    _pendingZoneExit = false;
-    if (!mounted || !_zoneExitDetector.isOutside) return;
+    if (!_round.pendingZoneExit) return;
+    _round.pendingZoneExit = false;
+    if (!mounted || !_round.zoneExitDetector.isOutside) return;
     // 체포 중에는 구역 이탈 경고를 켜지 않는다(_checkZoneExit와 같은 규칙).
     // 켜면 오른쪽 버튼 줄이 숨어 그 자리의 수감 버튼까지 사라진다.
     if (ref
@@ -1494,14 +1797,14 @@ class _GamePageState extends ConsumerState<GamePage>
     // (ZoneExitDetector 는 상태 전환에만 콜백이 발화하므로 모달 종료 후
     //  위치 업데이트만으로는 자동 복구되지 않음)
     if (shouldMarkZoneExitAsPendingOnReconnect(
-      isPopupShown: _isZoneExitWarningActive,
-      isDetectorOutside: _zoneExitDetector.isOutside,
+      isPopupShown: _round.isZoneExitWarningActive,
+      isDetectorOutside: _round.zoneExitDetector.isOutside,
     )) {
-      _pendingZoneExit = true;
+      _round.pendingZoneExit = true;
     }
 
     // 재연결 모달 진입 시 진동·시각 신호를 모두 정리 (모달 위에 펄스/배너가 겹치는 것 방지)
-    // 모달 닫힘 후 _processPendingZoneExit이 _pendingZoneExit 플래그를 보고 복구한다.
+    // 모달 닫힘 후 _processPendingZoneExit이 _round.pendingZoneExit 플래그를 보고 복구한다.
     _clearZoneExitWarning();
     _reconnectStateNotifier = ValueNotifier(currentState.connectionState);
     _isReconnectModalShown = true;
@@ -1514,7 +1817,7 @@ class _GamePageState extends ConsumerState<GamePage>
         if (!mounted) return;
         ref.read(gameEventProvider.notifier).manualReconnect();
         // 두 채널 모두 사용자 한 번 탭으로 복구되도록 Chat도 같이 재연결
-        if (_gameMode.allowsChat) {
+        if (_allowsChat) {
           ref.read(chatProvider.notifier).manualReconnect();
         }
       },
@@ -1577,9 +1880,12 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 맵 롱프레스 → 화면 좌표 변환 후 선택 카드 표시
   Future<void> _onMapLongPress(LatLng latLng) async {
+    // 서버는 수배범의 핑을 버린다 — 찍힌 것처럼 보이지 않게 카드를 열지 않는다
+    if (_gameMode == GameMode.wanted && !GameTeam.isPolice(_team)) return;
+    final round = _round;
     // 서버는 원래 구역 기준이라 줄어든 구역 밖 핑을 말없이 버린다 — 앱이 먼저 막는다 (#668)
     final area = ref.read(gameAreaProvider(_gameId)).value;
-    if (_shrinkAt != null &&
+    if (_round.shrinkAt != null &&
         area != null &&
         !_judgedPlayground(area).contains(
           GeoPoint(latitude: latLng.latitude, longitude: latLng.longitude),
@@ -1595,7 +1901,7 @@ class _GamePageState extends ConsumerState<GamePage>
     final offset = await _googleMapKey.currentState?.latLngToScreenOffset(
       latLng,
     );
-    if (!mounted || offset == null) return;
+    if (!mounted || offset == null || !identical(round, _round)) return;
 
     final size = MediaQuery.of(context).size;
     final clamped = Offset(
@@ -1604,22 +1910,22 @@ class _GamePageState extends ConsumerState<GamePage>
     );
 
     setState(() {
-      _pendingPingLatLng = latLng;
-      _pingCardOffset = clamped;
+      _round.pendingPingLatLng = latLng;
+      _round.pingCardOffset = clamped;
     });
   }
 
   void _closePingCard() {
-    if (_pingCardOffset == null) return;
+    if (_round.pingCardOffset == null) return;
     setState(() {
-      _pingCardOffset = null;
-      _pendingPingLatLng = null;
+      _round.pingCardOffset = null;
+      _round.pendingPingLatLng = null;
     });
   }
 
   /// 발견/의심 선택 → addPing(rate-limit) → 카드 닫기
   void _onSelectPing(PingType type) {
-    final latLng = _pendingPingLatLng;
+    final latLng = _round.pendingPingLatLng;
     if (latLng == null) return;
     final ok = ref
         .read(pingProvider.notifier)
@@ -1645,7 +1951,7 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 핑은 2.5초면 사라지므로 그때 지도를 안 보던 팀원도 채팅으로 알 수 있게 한다.
   /// 보낼지·어느 칸인지는 [PingChatPolicy]가 정한다.
   void _announcePingInTeamChat(PingType type, LatLng latLng) {
-    if (!_gameMode.allowsChat) return;
+    if (!_allowsChat) return;
     final cell = _pingChatPolicy.cellToAnnounce(
       grid: _showGrid ? _zoneGrid : null,
       type: type,
@@ -1661,12 +1967,14 @@ class _GamePageState extends ConsumerState<GamePage>
         classic: l10n.pingChatFoundRobber(cell),
         tag: l10n.pingChatFoundRobberTag(cell),
         zombie: l10n.pingChatFoundRobberTag(cell), // 좀비 모드에서는 이 화면이 없다
+        wanted: l10n.pingChatFoundRobberWanted(cell),
       ),
       (PingType.suspect, true) => byMode(
         _gameMode,
         classic: l10n.pingChatSuspectRobber(cell),
         tag: l10n.pingChatSuspectRobberTag(cell),
         zombie: l10n.pingChatSuspectRobberTag(cell), // 좀비 모드에서는 이 화면이 없다
+        wanted: l10n.pingChatSuspectRobberWanted(cell),
       ),
       (PingType.found, false) => byMode(
         _gameMode,
@@ -1695,22 +2003,30 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 게임 규칙 (앱바 우측 info 버튼)
   ///
   /// 시작 때 본 장면을 내 팀 테마로 다시 띄운다. 시작 시각을 모르면 예전 다이얼로그.
+  /// 현상수배는 장면의 규칙이 맞지 않아 늘 다이얼로그다.
   void _showGameRulesDialog() {
     // 역할 배너를 기다리는 동안 다이얼로그를 열면 배너가 그 뒤에 깔린다
-    if (_roleBannerTimer?.isActive ?? false) return;
+    if (_round.roleBannerTimer?.isActive ?? false) return;
     // 다이얼로그 열기 전 포커스 해제 — 다이얼로그 닫힘 시
     // 채팅 입력 TextField로 포커스가 복원되어 시트가 올라오는 현상 방지
     FocusScope.of(context).unfocus();
     final info = ref.read(gameParticipantProvider);
     final start =
-        _introStartTime ??
+        _round.introStartTime ??
         _toDeviceTime(IsoTimestampParser.parse(info?.gameStartTime));
-    if (start == null) {
+    if (start == null || _gameMode == GameMode.wanted) {
       GameRulesContent.showAsDialog(
         context,
         isDarkMode: _isDarkMode,
         locationRevealIntervalMinutes: info?.locationRevealIntervalMinutes,
         gameMode: _gameMode,
+        wanted: info?.wanted,
+        maxParticipants: info?.maxParticipants,
+        radioEnabled: info?.radioEnabled ?? false,
+        // 현상수배의 참가 정보에는 시간에 따라 줄어드는 축소만 남아 늘 꺼짐이다 — 방 설정을 본다
+        shrinkEnabled: _gameMode == GameMode.wanted
+            ? _wantedSettings?.shrinkFinalRadiusInMeters != null
+            : info?.shrinkEnabled ?? false,
       );
       return;
     }
@@ -1819,9 +2135,9 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 구역 경계·외부 딤·축소 표시를 한 번에 다시 그린다.
   /// [circle]을 주면 그 원을 지금 원으로 그린다(줄어드는 중간 원). 다음 경계 점선은 다 줄어든 뒤에 보인다.
   void _drawArea(GameAreaEntity area, {CircleShape? circle}) {
-    final shrink = _shrinkController?.current;
-    final current = circle ?? shrink?.current;
-    _drawnShrinkCircle = current;
+    final shrink = _round.shrinkController?.current;
+    final current = circle ?? shrink?.current ?? _round.fixedCircle;
+    _round.drawnShrinkCircle = current;
     final map = _googleMapKey.currentState;
     map?.updateAreaCircles(_buildAreaCircles(area, current: current));
     map?.updateAreaPolygons({
@@ -1892,21 +2208,29 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 대기방을 거쳐 들어오면 [_initSettingsFromApiIfNeeded]가 조회를 건너뛰기 때문이다.
   Future<void> _setUpShrink(GameAreaEntity area) async {
     if (widget.isDummy) return;
+    final round = _round;
     // 구역 로드·시작 시각 수신이 겹쳐 두 번 돌면 마지막 호출만 남긴다 — 컨트롤러가 둘이면
     // 알림이 두 번 나가고 카메라 연출이 겹쳐 이동 제한이 풀린다
     final gen = ++_shrinkGen;
-    _shrinkRetryTimer?.cancel();
+    _round.shrinkRetryTimer?.cancel();
     final GameSettingsResponse settings;
     try {
-      // 대기방이 살려 둔 캐시는 끊긴 동안 놓친 설정 변경을 모른다 — 매번 새로 받는다
-      settings = await ref.refresh(fetchGameSettingsProvider(_gameId).future);
+      // 대기방이 살려 둔 캐시는 끊긴 동안 놓친 설정 변경을 모른다 — 새로 받는다.
+      // 현상수배는 이 화면에서 한 번 받은 값을 계속 쓴다
+      settings =
+          _wantedSettings ??
+          await ref.refresh(fetchGameSettingsProvider(_gameId).future);
+      if (settings.gameMode == GameMode.wanted) _wantedSettings = settings;
     } catch (e) {
       debugPrint('[GamePage] ⚠️ 구역 축소 설정 조회 실패: $e');
       // 한 번 실패로 그 판 내내 이 폰만 축소가 꺼지지 않게 다시 조회한다
-      if (mounted && gen == _shrinkGen) _scheduleShrinkRetry(area);
+      if (mounted && gen == _shrinkGen && identical(round, _round)) {
+        _scheduleShrinkRetry(area);
+      }
       return;
     }
-    if (!mounted || gen != _shrinkGen) return;
+    if (!mounted || gen != _shrinkGen || !identical(round, _round)) return;
+    _fillWantedRules(settings);
     // 참가자 상태는 조회 뒤에 읽고, 앱을 다시 켜 아직 비어 있으면 조회값으로 채운다
     final info = ref.read(gameParticipantProvider);
     final inputs = resolveShrinkInputs(
@@ -1918,31 +2242,62 @@ class _GamePageState extends ConsumerState<GamePage>
       infoRound: settings.roundDurationMinutes,
       infoWait: settings.policeWaitMinutes,
     );
-    final at = shrinkClockFor(
-      area: area,
-      finalRadius: settings.shrinkFinalRadiusInMeters,
-      start: inputs.start,
-      roundDurationMinutes: inputs.round,
-      policeWaitMinutes: inputs.wait,
-    );
+    // 현상수배는 시간에 따라 줄지 않는다 — 판 번호로 정한 원이 판 내내 간다. 원형이 아니면 원래 구역
+    final isWanted = _gameMode == GameMode.wanted;
+    final wanted = ref.read(gameEventProvider).wantedRound;
+    final fixed = switch (area.playground) {
+      final CircleShape start when isWanted => wantedPlayground(
+        start: start,
+        finalRadiusInMeters: settings.shrinkFinalRadiusInMeters,
+        round: wanted?.wantedRound ?? 1,
+        totalRounds: wanted?.totalRounds ?? 1,
+      ),
+      _ => null,
+    };
+    final ShrinkState Function(DateTime now)? at;
+    if (!isWanted) {
+      at = shrinkClockFor(
+        area: area,
+        finalRadius: settings.shrinkFinalRadiusInMeters,
+        start: inputs.start,
+        roundDurationMinutes: inputs.round,
+        policeWaitMinutes: inputs.wait,
+      );
+    } else if (fixed != null) {
+      at = (_) =>
+          ShrinkState(stage: 0, current: fixed, nextAt: null, next: null);
+    } else {
+      at = null;
+    }
+    // 현상수배는 축소를 꺼도 구역 밖 경고를 센다. 몇 판인지 모르면 아직 세지 않는다 — 설정의 시작
+    // 시각은 첫 판 것이라, 그 키로 0을 저장하면 앱을 다시 켜기 전에 쌓은 이번 판 시간이 지워진다
     final flow = await _loadZoneWarning(
-      enabled: at != null,
+      enabled: isWanted ? wanted != null : at != null,
       start: inputs.start,
     );
-    if (!mounted || gen != _shrinkGen) return;
-    _shrinkController?.dispose();
-    _shrinkController = null;
+    if (!mounted || gen != _shrinkGen || !identical(round, _round)) return;
+    _round.shrinkController?.dispose();
+    _round.shrinkController = null;
     setState(() {
-      _shrinkAt = at;
-      _shrinkStart = inputs.start;
-      _warningFlow = flow;
+      _round.shrinkAt = at;
+      _round.fixedCircle = fixed;
+      _round.shrinkStart = inputs.start;
+      _round.warningFlow = flow;
     });
-    _zoneWarningTicker?.cancel();
-    _zoneWarningTicker = flow == null
+    _round.zoneWarningTicker?.cancel();
+    _round.zoneWarningTicker = flow == null
         ? null
         : Timer.periodic(const Duration(seconds: 1), (_) => _tickZoneWarning());
     // 잠금 화면 현황이 네트워크 없이 축소 여부를 알게 남긴다
-    ref.read(gameParticipantProvider.notifier).setShrinkEnabled(at != null);
+    ref
+        .read(gameParticipantProvider.notifier)
+        .setShrinkEnabled(!isWanted && at != null);
+    if (isWanted) {
+      _drawArea(area);
+      // 가만히 서 있으면 위치가 거의 안 오고, 다시 검사시킬 축소 시계도 없다
+      if (_lastZonePosition case final pos?) _checkZoneExit(pos);
+      return;
+    }
     if (at == null) {
       _drawArea(area);
       // 축소는 켜졌는데 시작 시각을 아직 못 받았다 — 원래 구역으로 판정하며 다시 조회한다 (DEC-0149)
@@ -1968,13 +2323,13 @@ class _GamePageState extends ConsumerState<GamePage>
         unawaited(_playShrinkMoment(area, state));
       },
     );
-    _shrinkController = controller;
+    _round.shrinkController = controller;
     controller.start();
   }
 
   void _scheduleShrinkRetry(GameAreaEntity area) {
-    _shrinkRetryTimer?.cancel();
-    _shrinkRetryTimer = Timer(
+    _round.shrinkRetryTimer?.cancel();
+    _round.shrinkRetryTimer = Timer(
       const Duration(seconds: 5),
       () => unawaited(_setUpShrink(area)),
     );
@@ -1988,8 +2343,8 @@ class _GamePageState extends ConsumerState<GamePage>
   }) async {
     final isEvent = ref.read(gameParticipantProvider)?.isEventGame ?? false;
     if (!enabled || isEvent || !GameTeam.isRobber(_team)) return null;
-    final current = _warningFlow;
-    final prevStart = _shrinkStart;
+    final current = _round.warningFlow;
+    final prevStart = _round.shrinkStart;
     if (current != null &&
         prevStart != null &&
         start != null &&
@@ -2007,12 +2362,12 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 위치마다 구역 밖 경고를 센다. 3번이면 강제 체포를 한 번 부른다 (#668).
   void _trackZoneWarning(Position pos) {
     _lastZonePosition = pos;
-    final flow = _warningFlow;
+    final flow = _round.warningFlow;
     if (flow == null) return;
     final area = ref.read(gameAreaProvider(_gameId)).value;
     final eligible = _zoneWarningEligible(area);
     // "플레이그라운드를 벗어났어요" 배너(_checkZoneExit)와 같은 판정 — 배너가 떠 있는데 숫자가
-    // 멈춰 있으면 이상하다(실기기). GPS 오차로 경계에서 잠깐 쌓이는 시간은 60초·3분 누적에 비해 작다.
+    // 멈춰 있으면 이상하다(실기기). GPS 오차로 경계에서 잠깐 쌓이는 시간도 20초·1분 누적에 들어간다.
     final counts =
         eligible &&
         area != null &&
@@ -2038,7 +2393,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 1초 틱 — 마지막 위치의 안/밖 그대로 이어 센다
   void _tickZoneWarning() {
-    final flow = _warningFlow;
+    final flow = _round.warningFlow;
     if (!mounted || flow == null) return;
     final area = ref.read(gameAreaProvider(_gameId)).value;
     final now = clock.now();
@@ -2055,7 +2410,7 @@ class _GamePageState extends ConsumerState<GamePage>
     bool shouldArrest,
     DateTime now,
   ) {
-    final start = _shrinkStart;
+    final start = _round.shrinkStart;
     if (start != null && flow.shouldSave(now)) {
       flow.markSaved(now);
       unawaited(
@@ -2070,9 +2425,11 @@ class _GamePageState extends ConsumerState<GamePage>
   }
 
   Future<void> _requestForceArrest(ZoneWarningFlow flow) async {
+    final round = _round;
     final result = await ref
         .read(gameEventProvider.notifier)
         .forceArrest(_gameId);
+    if (!identical(round, _round)) return;
     flow.onForceArrestResult(result);
     if (result == ForceArrestResult.retry) return;
     unawaited(_warningStore?.clear());
@@ -2084,17 +2441,19 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 앱바 경고 줄. 구역 밖 배너가 떠 있는 동안만.
   ({int count, Duration untilNext})? _zoneWarningAt(DateTime now) {
-    final flow = _warningFlow;
-    if (flow == null || !_isZoneExitWarningActive) return null;
+    final flow = _round.warningFlow;
+    if (flow == null || !_round.isZoneExitWarningActive) return null;
     return (count: flow.warnings, untilNext: flow.untilNextWarningAt(now));
   }
 
   /// 축소 순간 연출 — 모든 차수가 같은 기울기 연출. 하던 일을 끊는 상황이면 원만 바꾼다.
   Future<void> _playShrinkMoment(GameAreaEntity area, ShrinkState state) async {
     final isFinal = state.stage >= 4;
+    final round = _round;
     void shrinkNow() {
-      if (!mounted) return;
-      _tweenShrink(area, from: _drawnShrinkCircle, to: state.current);
+      // 카메라 연출을 기다린 뒤에 불릴 수 있다 — 그 사이 판이 바뀌었으면 그리지 않는다
+      if (!mounted || !identical(round, _round)) return;
+      _tweenShrink(area, from: _round.drawnShrinkCircle, to: state.current);
       VibrationService.instance().zoneShrink(isFinal: isFinal);
       unawaited(_pulseIfPushedOut(state));
       // 가만히 서 있으면 GPS 틱이 드물다 — 밀려났으면 배너·경고를 바로 시작한다
@@ -2105,8 +2464,8 @@ class _GamePageState extends ConsumerState<GamePage>
       stage: state.stage,
       appVisible: _appVisible,
       qrOpen: _isQrOpen,
-      chatOpen: _showChat,
-      participantsOpen: _showParticipants,
+      chatOpen: _round.showChat,
+      participantsOpen: _round.showParticipants,
     );
     final map = _googleMapKey.currentState;
     if (animation == ShrinkAnimation.none || map == null) {
@@ -2131,13 +2490,15 @@ class _GamePageState extends ConsumerState<GamePage>
     required CircleShape? from,
     required CircleShape to,
   }) {
-    _shrinkTweenTimer?.cancel();
+    _round.shrinkTweenTimer?.cancel();
     if (from == null) {
       _drawArea(area);
       return;
     }
     final startedAt = clock.now();
-    _shrinkTweenTimer = Timer.periodic(const Duration(milliseconds: 40), (t) {
+    _round.shrinkTweenTimer = Timer.periodic(const Duration(milliseconds: 40), (
+      t,
+    ) {
       if (!mounted) return t.cancel();
       final p =
           clock.now().difference(startedAt).inMilliseconds /
@@ -2157,6 +2518,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 새 경계 밖에 놓였으면 내 위치에 빨간 링 두 번
   Future<void> _pulseIfPushedOut(ShrinkState state) async {
+    final round = _round;
     final pos = _lastZonePosition;
     if (pos == null) return;
     final latLng = LatLng(pos.latitude, pos.longitude);
@@ -2168,10 +2530,10 @@ class _GamePageState extends ConsumerState<GamePage>
     final offset = await _googleMapKey.currentState?.latLngToScreenOffset(
       latLng,
     );
-    if (!mounted || offset == null) return;
+    if (!mounted || offset == null || !identical(round, _round)) return;
     setState(() {
-      _shrinkPulseAt = offset;
-      _shrinkPulseKey = UniqueKey();
+      _round.shrinkPulseAt = offset;
+      _round.shrinkPulseKey = UniqueKey();
     });
   }
 
@@ -2198,7 +2560,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// 판정에 쓸 지금의 플레이그라운드. 타이머보다 위치 콜백이 먼저 와도 맞도록 그 자리에서 계산한다.
   AreaShape _judgedPlayground(GameAreaEntity area) =>
-      _shrinkAt?.call(clock.now()).current ?? area.playground;
+      _round.shrinkAt?.call(clock.now()).current ?? area.playground;
 
   /// 플레이그라운드 외부 영역 반투명 오버레이 폴리곤 생성
   Set<Polygon> _buildOutsideOverlay(GameAreaEntity area) {
@@ -2232,6 +2594,41 @@ class _GamePageState extends ConsumerState<GamePage>
         consumeTapEvents: false,
       ),
     };
+  }
+
+  /// 현상수배 보안관 마커. 보안관은 2초 채널만, 수배범은 공개 주기에 온 위치만 본다.
+  /// 나와 나간 사람은 뺀다.
+  void _drawChasers() {
+    if (_gameMode != GameMode.wanted || _gameOverDialogShown) return;
+    final event = ref.read(gameEventProvider);
+    final Map<int, ({GeoPoint point, bool isStale})> chasers;
+    if (GameTeam.isPolice(_team)) {
+      chasers = ref.read(chaserPositionsProvider);
+    } else {
+      final revealed = splitRevealed(
+        event.robberLocations,
+        event.revealedTeams,
+      ).chasers;
+      chasers = {
+        for (final MapEntry(:key, :value) in revealed.entries)
+          key: (
+            point: GeoPoint(
+              latitude: value.latitude,
+              longitude: value.longitude,
+            ),
+            isStale: false,
+          ),
+      };
+    }
+    _googleMapKey.currentState?.updateChaserMarkers({
+      for (final MapEntry(key: id, value: chaser) in chasers.entries)
+        if (id != widget.participantId &&
+            !event.leftParticipantIds.contains(id))
+          id: (
+            position: LatLng(chaser.point.latitude, chaser.point.longitude),
+            isStale: chaser.isStale,
+          ),
+    });
   }
 
   /// LOCATION_REVEAL 수신 시 도둑 위치 마커 갱신
@@ -2298,11 +2695,11 @@ class _GamePageState extends ConsumerState<GamePage>
       for (final id in visible.keys)
         if (state.revealedTeams[id] == myTeam) id,
     };
-    final last = _lastVision;
+    final last = _round.lastVision;
     if (last == null ||
         !mapEquals(last.visible, visible) ||
         !setEquals(last.allies, allies)) {
-      _lastVision = (visible: visible, allies: allies);
+      _round.lastVision = (visible: visible, allies: allies);
       map.updateRobberMarkers(
         visible.map((id, p) => MapEntry(id, LatLng(p.latitude, p.longitude))),
         isPolice: isPolice,
@@ -2329,7 +2726,7 @@ class _GamePageState extends ConsumerState<GamePage>
           : frame.radius * _zoneRatio(drawn: true),
       // 안개는 지금 그려진(줄어드는 중인) 구역 안에만 깐다(#759)
       zone:
-          _drawnShrinkCircle ??
+          _round.drawnShrinkCircle ??
           ref.read(gameAreaProvider(_gameId)).value?.playground,
       opacity: frame?.opacity ?? 1,
     );
@@ -2349,7 +2746,9 @@ class _GamePageState extends ConsumerState<GamePage>
   double _zoneRatio({required bool drawn}) {
     final area = ref.read(gameAreaProvider(_gameId)).value;
     if (area?.playground case final CircleShape start?) {
-      final current = drawn ? _drawnShrinkCircle : _judgedPlayground(area!);
+      final current = drawn
+          ? _round.drawnShrinkCircle
+          : _judgedPlayground(area!);
       if (current case final CircleShape now? when start.radiusInMeters > 0) {
         return now.radiusInMeters / start.radiusInMeters;
       }
@@ -2363,10 +2762,23 @@ class _GamePageState extends ConsumerState<GamePage>
     // 결과 다이얼로그 위에 펄스/배너가 깜빡이고 진동이 폭주하지 않도록 정리한다.
     _clearZoneExitWarning();
     _shrinkGen++;
-    _shrinkController?.dispose();
-    _shrinkTweenTimer?.cancel();
-    _shrinkRetryTimer?.cancel();
-    _zoneWarningTicker?.cancel();
+    _round.shrinkController?.dispose();
+    _round.shrinkTweenTimer?.cancel();
+    _round.shrinkRetryTimer?.cancel();
+    _round.zoneWarningTicker?.cancel();
+    _round.timeUpTimer?.cancel();
+    if (mounted) {
+      setState(() {
+        _round.isGrace = false;
+        _round.showRoundScene = false;
+      });
+    }
+
+    // 현상수배: 위치 전송을 멈추고 보안관 마커를 지운다
+    _wantedUploadTimer?.cancel();
+    ref.read(chaserPositionsProvider.notifier).clear();
+    // 수배범의 보안관 마커는 provider가 아니라 공개 위치에서 와서 지도에서도 지운다
+    _googleMapKey.currentState?.updateChaserMarkers(const {});
 
     // 위치 스트림 종료 전에 누적 경로/거리의 종료 시각을 확정한다.
     if (!widget.isDummy) _recordNotifier.markEnd(DateTime.now());
@@ -2419,7 +2831,7 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 경찰은 출동 전엔 나갈 수 없다 — 지금의 대기 팝업(PopScope canPop: false)과 같다.
   /// 대기 화면 앞의 역할 배너(3.37초)도 출동 전이다.
   bool get _policeHeldBeforeDispatch {
-    final intro = _intro;
+    final intro = _round.intro;
     if (intro == null) return false;
     return intro.showPoliceWait ||
         (GameTeam.isPolice(_team) &&
@@ -2491,6 +2903,8 @@ class _GamePageState extends ConsumerState<GamePage>
         backgroundColor: AppColors.red,
         isDarkMode: _isDarkMode,
       );
+      // 나가는 동안에는 판이 바뀌어도 명단·참가 정보를 받지 않았다
+      if (eventState.wantedRound case final round?) _refreshRound(round);
       return;
     }
 
@@ -2530,7 +2944,7 @@ class _GamePageState extends ConsumerState<GamePage>
   /// 이벤트 게임, 승패를 알 수 없는 판(GAME_OVER 유실 fallback), 한 팀이 모두 나가
   /// 몰수로 끝난 판은 판 수에 넣지 않는다 — 끝까지 한 판이 아니다.
   Future<void> _prepareExitAdOrReview(
-    String? winnerTeam,
+    bool? isWin,
     String? reason,
     int? gameResultId,
   ) async {
@@ -2543,14 +2957,11 @@ class _GamePageState extends ConsumerState<GamePage>
         reason == GameResultReason.policeForfeited ||
         reason == GameResultReason.robberForfeited;
 
-    if (!isEventGame &&
-        !isForfeit &&
-        winnerTeam != null &&
-        gameResultId != null) {
+    if (!isEventGame && !isForfeit && isWin != null && gameResultId != null) {
       try {
         _reviewDue = await reviewService.recordFinishedGame(
           gameResultId: gameResultId,
-          isWin: winnerTeam == _team,
+          isWin: isWin,
         );
       } catch (e) {
         debugPrint('[GamePage] ⚠️ 리뷰 요청 판정 실패(무시): $e');
@@ -2615,30 +3026,21 @@ class _GamePageState extends ConsumerState<GamePage>
 
     _prepareGameOverPresentation();
 
+    if (_gameMode == GameMode.wanted) {
+      await _showWantedResult(reason, gameResultId);
+      return;
+    }
+
+    // winnerTeam이 null이면 승패 미상
+    final isWin = winnerTeam == null ? null : winnerTeam == _team;
+
     // 이탈(홈으로/한 번 더) 시점에 전면 광고나 리뷰 창 중 하나를 1회 노출한다.
     // 더미 모드 제외, 실패해도 무시 (fail-open)
     if (!widget.isDummy) {
-      unawaited(_prepareExitAdOrReview(winnerTeam, reason, gameResultId));
+      unawaited(_prepareExitAdOrReview(isWin, reason, gameResultId));
     }
 
-    // game_over 퍼널 이벤트 (_gameOverDialogShown 가드 직후라 게임당 1회 보장)
-    // winnerTeam이 null이면 승패 미상이므로 lose로 오기록하지 않고 unknown으로 분류
-    final gameStartTime = ref.read(gameEventProvider).gameStartTime;
-    final gameOverResult = winnerTeam == null
-        ? 'unknown'
-        : (winnerTeam == _team ? 'win' : 'lose');
-    unawaited(
-      ref
-          .read(analyticsServiceProvider)
-          .logGameOver(
-            result: gameOverResult,
-            team: _team,
-            reason: reason ?? 'unknown',
-            durationMinutes: gameStartTime == null
-                ? 0
-                : DateTime.now().difference(gameStartTime).inMinutes,
-          ),
-    );
+    _logGameOver(isWin, reason, ref.read(gameEventProvider).gameStartTime);
 
     // 결과 API 사전 트리거 (1단계 3초 동안 백그라운드에서 로딩)
     if (gameResultId != null) {
@@ -2727,24 +3129,113 @@ class _GamePageState extends ConsumerState<GamePage>
       myTeam: _team,
       winnerTeam: winnerTeam,
       gameResultId: gameResultId,
-      onGoHome: () {
-        // GamePage가 외부 사유로 이미 dispose된 경우 ref/context 사용 금지 (안전망)
-        if (GameOverGuard.shouldSkipDialogCallback(isMounted: mounted)) return;
-        if (GameOverGuard.shouldRequestLeaveGameAfterGameOver() &&
-            gameId != null) {
-          _requestLeaveGameSilently(gameId);
-        }
-        ref.read(gameParticipantProvider.notifier).clear();
-        _exitGameAfterAd(choice: 'home', destination: _homeAfterGameExit);
-      },
-      onRematch: () {
-        if (GameOverGuard.shouldSkipDialogCallback(isMounted: mounted)) return;
-        ref.read(gameParticipantProvider.notifier).clear();
-        _exitGameAfterAd(
-          choice: 'rematch',
-          destination: RoutePaths.waitingRoomWithId(widget.sessionId),
-        );
-      },
+      onGoHome: () => _goHomeFromResult(gameId),
+      onRematch: _rematchFromResult,
+    );
+  }
+
+  /// game_over 퍼널 이벤트 (_gameOverDialogShown 가드 뒤에서만 불러 게임당 1회).
+  /// 승패를 모르면 lose로 오기록하지 않고 unknown으로 분류한다.
+  void _logGameOver(bool? isWin, String? reason, DateTime? startedAt) {
+    unawaited(
+      ref
+          .read(analyticsServiceProvider)
+          .logGameOver(
+            result: isWin == null ? 'unknown' : (isWin ? 'win' : 'lose'),
+            team: _team,
+            reason: reason ?? 'unknown',
+            durationMinutes: startedAt == null
+                ? 0
+                : DateTime.now().difference(startedAt).inMinutes,
+          ),
+    );
+  }
+
+  void _goHomeFromResult(int? gameId) {
+    // GamePage가 외부 사유로 이미 dispose된 경우 ref/context 사용 금지 (안전망)
+    if (GameOverGuard.shouldSkipDialogCallback(isMounted: mounted)) return;
+    if (GameOverGuard.shouldRequestLeaveGameAfterGameOver() && gameId != null) {
+      _requestLeaveGameSilently(gameId);
+    }
+    ref.read(gameParticipantProvider.notifier).clear();
+    _exitGameAfterAd(choice: 'home', destination: _homeAfterGameExit);
+  }
+
+  void _rematchFromResult() {
+    if (GameOverGuard.shouldSkipDialogCallback(isMounted: mounted)) return;
+    ref.read(gameParticipantProvider.notifier).clear();
+    _exitGameAfterAd(
+      choice: 'rematch',
+      destination: RoutePaths.waitingRoomWithId(widget.sessionId),
+    );
+  }
+
+  /// 현상수배의 게임 종료. 승리 팀이 없어 연출·승패 다이얼로그 대신 순위 화면을 띄운다.
+  /// 내가 1위면 이긴 판으로 본다.
+  Future<void> _showWantedResult(String? reason, int? gameResultId) async {
+    final eventState = ref.read(gameEventProvider);
+    // gameStartTime은 마지막 판의 것이다. 1판부터 화면에 있었으면 그때 시각부터 센다
+    // (도중에 다시 켠 앱은 게임 시작을 알 길이 없어 지표의 게임 시간이 짧게 남는다)
+    final startedAt = _wantedGameStartedAt ?? eventState.gameStartTime;
+
+    var result = eventState.wantedResult;
+    if (result == null && gameResultId != null) {
+      // 소켓·위치는 이미 껐다. 응답이 늦으면 멈춘 게임 화면처럼 보이므로 그동안 덮어 둔다
+      final loading = AppLoading.showMessage(
+        context,
+        message: AppLocalizations.of(context).gameOverBannerTitle,
+      );
+      try {
+        result = (await ref.readFuture(gameResultProvider(gameResultId).future))
+            .wantedResult;
+      } catch (e) {
+        debugPrint('[GamePage] ⚠️ 순위 조회 실패: $e');
+      } finally {
+        await loading.close();
+      }
+    }
+    if (!mounted) return;
+
+    final myUserId = ref.read(currentUserIdProvider);
+    final myRank = result?.ranking
+        .where((r) => r.userId == myUserId)
+        .firstOrNull
+        ?.rank;
+    final isWin = myRank == null ? null : myRank == 1;
+    if (!widget.isDummy) {
+      unawaited(_prepareExitAdOrReview(isWin, reason, gameResultId));
+    }
+    _logGameOver(isWin, reason, startedAt);
+
+    final gameId = int.tryParse(widget.sessionId);
+    final ranked = result;
+    if (ranked == null) {
+      // 팀 승패가 없는 모드라 서버가 승리 팀을 보내도 쓰지 않는다
+      await _showFallbackResultDialog(null, gameId);
+      return;
+    }
+
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      useSafeArea: false,
+      builder: (dialogContext) => PopScope(
+        canPop: false,
+        child: WantedResultView(
+          result: ranked,
+          myUserId: myUserId,
+          onShare: () => unawaited(
+            shareText(
+              wantedRankingShareText(
+                AppLocalizations.of(dialogContext),
+                ranked,
+              ),
+            ),
+          ),
+          onHome: () => _goHomeFromResult(gameId),
+          onRematch: _rematchFromResult,
+        ),
+      ),
     );
   }
 
@@ -2835,8 +3326,12 @@ class _GamePageState extends ConsumerState<GamePage>
     if (_gameMode.allowsChat &&
         chatState != StompConnectionState.connected &&
         chatState != StompConnectionState.connecting) {
-      final team = GameTeam.toLowerKey(_team);
-      _chatNotifier?.connectAndSubscribe(gameId: _gameId, team: team);
+      if (_gameMode == GameMode.wanted) {
+        _syncWantedChat();
+      } else {
+        final team = GameTeam.toLowerKey(_team);
+        _chatNotifier?.connectAndSubscribe(gameId: _gameId, team: team);
+      }
     }
 
     final gameEventState = ref.read(gameEventProvider).connectionState;
@@ -2950,6 +3445,20 @@ class _GamePageState extends ConsumerState<GamePage>
       }
     });
 
+    // 현상수배 판 전환. 같은 상태를 듣는 아래 리스너들이 새 [_round]를 보도록 가장 먼저 듣는다
+    ref.listen(gameEventProvider.select((s) => s.wantedRound?.roundNumber), (
+      prev,
+      next,
+    ) {
+      final round = ref.read(gameEventProvider).wantedRound;
+      if (!mounted || _gameOverDialogShown || round == null) return;
+      if (prev == null) {
+        _applyRoundContext(round);
+      } else if (round.roundNumber > prev) {
+        _enterRound(round);
+      }
+    });
+
     // 체포 이벤트 감지 → 열려있는 다이얼로그(QR 등) 닫기 + 이탈 경고 정리
     // 본인이 체포되면 _checkZoneExit가 가드되어 더 이상 호출되지 않지만,
     // 이미 켜진 진동 타이머와 시각 신호 플래그는 ArrestLockOverlay 위에 잔존하므로
@@ -2968,11 +3477,11 @@ class _GamePageState extends ConsumerState<GamePage>
             mounted) {
           _clearZoneExitWarning();
           setState(() {
-            _showParticipants = false;
-            _showChat = false;
-            _showArrestInfo = false;
+            _round.showParticipants = false;
+            _round.showChat = false;
+            _round.showArrestInfo = false;
           });
-          Navigator.of(context).popUntil((route) => route is! PopupRoute);
+          _closePopups();
         }
       },
     );
@@ -2987,7 +3496,7 @@ class _GamePageState extends ConsumerState<GamePage>
       ),
       (prev, next) {
         if (prev == next) return;
-        _jailEscapeDetector = null;
+        _round.jailEscapeDetector = null;
         debugPrint('[자동탈옥] ${next ? '수감 — 판정 시작' : '수감 해제 — 판정 종료'}');
       },
     );
@@ -2996,11 +3505,11 @@ class _GamePageState extends ConsumerState<GamePage>
     ref.listen(gameEventProvider, (prev, next) {
       if (_isLeaving) return;
       if (!(prev?.isGameOver ?? false) && next.isGameOver) {
-        _policeReleaseTimer?.cancel();
+        _round.policeReleaseTimer?.cancel();
         if (_hasRadio) ref.read(radioSessionProvider(_gameId).notifier).stop();
         // 결과 화면 밑에서 뜨면 못 본 안내가 본 것으로 저장된다 — 다음 게임에서 띄운다
-        _rulesHintTimer?.cancel();
-        _intro?.gameOver();
+        _round.rulesHintTimer?.cancel();
+        _round.intro?.gameOver();
         _showGameOverDialog(next.winnerTeam, next.gameOverReason);
       }
     });
@@ -3035,8 +3544,8 @@ class _GamePageState extends ConsumerState<GamePage>
       prev,
       next,
     ) {
-      if (next != null && next != _lastHandledPoliceMove) {
-        _lastHandledPoliceMove = next;
+      if (next != null && next != _round.lastHandledPoliceMove) {
+        _round.lastHandledPoliceMove = next;
         ref
             .read(chatProvider.notifier)
             .addSystemMessage(
@@ -3056,8 +3565,8 @@ class _GamePageState extends ConsumerState<GamePage>
       prev,
       next,
     ) {
-      if (next != null && next != _lastHandledLocationReveal) {
-        _lastHandledLocationReveal = next;
+      if (next != null && next != _round.lastHandledLocationReveal) {
+        _round.lastHandledLocationReveal = next;
         ref
             .read(chatProvider.notifier)
             .addSystemMessage(
@@ -3084,8 +3593,8 @@ class _GamePageState extends ConsumerState<GamePage>
       ),
       (prev, next) {
         final (count, robberNick, policeNick, forced) = next;
-        if (count > _lastHandledArrestCount) {
-          _lastHandledArrestCount = count;
+        if (count > _round.lastHandledArrestCount) {
+          _round.lastHandledArrestCount = count;
           final l10n = AppLocalizations.of(context);
           final robber =
               robberNick ?? roleLabel(l10n, _gameMode, isPolice: false);
@@ -3119,8 +3628,8 @@ class _GamePageState extends ConsumerState<GamePage>
     // 이벤트 모드 — 내 검거 성공(STOMP ARREST 수신, 스펙 §3) 시 증거 공개 다이얼로그.
     // HTTP 응답이 아니라 ARREST 수신을 트리거로 삼아 네트워크 불안정에도 정확히 노출.
     ref.listen(gameEventProvider.select((s) => s.myArrestSeq), (prev, next) {
-      if (next > _lastHandledMyArrestSeq && mounted) {
-        _lastHandledMyArrestSeq = next;
+      if (next > _round.lastHandledMyArrestSeq && mounted) {
+        _round.lastHandledMyArrestSeq = next;
         final s = ref.read(gameEventProvider);
         EventArrestSuccessDialog.show(
           context: context,
@@ -3142,8 +3651,8 @@ class _GamePageState extends ConsumerState<GamePage>
       prev,
       next,
     ) {
-      if (next > _lastHandledEscapeCount) {
-        _lastHandledEscapeCount = next;
+      if (next > _round.lastHandledEscapeCount) {
+        _round.lastHandledEscapeCount = next;
         ref
             .read(chatProvider.notifier)
             .addSystemMessage(
@@ -3176,11 +3685,12 @@ class _GamePageState extends ConsumerState<GamePage>
       isEventGame: isEventGame,
       isArrested: isArrested,
       isEscaped: isEscaped,
+      isMultiRound: _gameMode == GameMode.wanted,
     );
 
     // 도둑팀 경찰 시작 카운트다운용 시각 계산
     final policeStartTime = _computePoliceStartTime();
-    final intro = _intro;
+    final intro = _round.intro;
     final sceneMode = intro == null
         ? null
         : intro.showPoliceWait
@@ -3203,7 +3713,18 @@ class _GamePageState extends ConsumerState<GamePage>
         // HTTP 응답을 기다리다 지연되지 않도록. 에러는 메서드 내부 try-catch에서 처리.
         unawaited(_syncGameStateOnReconnect());
 
-        if (_gameMode.uploadsLocationFor(isPolice: !GameTeam.isRobber(_team)) &&
+        if (_gameMode == GameMode.wanted && !widget.isDummy) {
+          // 주기를 새로 세야 재연결 직후 보낸 값이 곧바로 한 번 더 나가지 않는다
+          _wantedUploadTimer?.cancel();
+          _wantedUploadTimer = _newWantedUploadTimer();
+          _sendWantedLocation();
+          // 스트림이 죽어 있으면 멈춘 자리만 계속 보낸다. 권한을 끈 동안은 켜지 않는다
+          if (_locationSubscription == null && !_isLocationPermissionDenied) {
+            _startLocationStream();
+          }
+        } else if (_gameMode.uploadsLocationFor(
+              isPolice: !GameTeam.isRobber(_team),
+            ) &&
             !widget.isDummy) {
           if (_lastSentPosition != null) {
             _sendPositionNow();
@@ -3246,8 +3767,22 @@ class _GamePageState extends ConsumerState<GamePage>
     ) {
       // 좀비 모드는 양 팀이 섞여 공개되므로 아래 시야 리스너가 걸러서 그린다
       if (_gameMode.revealsBothTeams) return;
-      _updateRobberMarkers(next);
+      if (_gameMode != GameMode.wanted) {
+        _updateRobberMarkers(next);
+        return;
+      }
+      // 보안관 위치는 발자국이 아니라 보안관 마커다
+      final teams = ref.read(gameEventProvider).revealedTeams;
+      _updateRobberMarkers(splitRevealed(next, teams).runners);
+      _drawChasers();
     });
+
+    // 2초마다 바뀌므로 화면을 다시 빌드하지 않고 지도 마커만 갱신한다
+    ref.listen(chaserPositionsProvider, (_, _) => _drawChasers());
+    ref.listen(
+      gameEventProvider.select((s) => s.leftParticipantIds),
+      (_, _) => _drawChasers(),
+    );
 
     // 좀비 모드: 공개 위치·팀(감염 반영)·시야 반경이 바뀌면 다시 거른다
     ref.listen(
@@ -3285,13 +3820,21 @@ class _GamePageState extends ConsumerState<GamePage>
       });
     });
 
-    // 시작 시각을 늦게 받았거나 방장이 다시 시작하면 축소 시계를 새 시작 시각으로 다시 만든다
-    ref.listen(gameEventProvider.select((s) => s.gameStartTime), (prev, next) {
-      final area = ref.read(gameAreaProvider(_gameId)).value;
-      if (next != null && next != _shrinkStart && area != null) {
-        unawaited(_setUpShrink(area));
-      }
-    });
+    // 시작 시각을 늦게 받았거나 방장이 다시 시작하면 축소 시계를 새 시작 시각으로 다시 만든다.
+    // 현상수배의 원은 판 번호로 정해진다 — 시작 시각이 그대로여도 판 번호를 알게 되면 다시 만든다
+    ref.listen(
+      gameEventProvider.select(
+        (s) => (start: s.gameStartTime, round: s.wantedRound?.roundNumber),
+      ),
+      (prev, next) {
+        final area = ref.read(gameAreaProvider(_gameId)).value;
+        if (area == null) return;
+        if (next.round != prev?.round ||
+            (next.start != null && next.start != _round.shrinkStart)) {
+          unawaited(_setUpShrink(area));
+        }
+      },
+    );
 
     // 핑 provider 생존 유지(autoDispose) — 2.5초 타이머 도중 dispose 방지
     ref.watch(pingProvider);
@@ -3318,7 +3861,7 @@ class _GamePageState extends ConsumerState<GamePage>
     final bottomInset = MediaQuery.of(context).viewPadding.bottom;
     final actionButtonBottom = 38.h + bottomInset;
     final hasRadio = _hasRadio;
-    final allowsChat = _gameMode.allowsChat;
+    final allowsChat = _allowsChat;
     // autoDispose — 화면이 지켜보는 동안만 무전 방에 머문다
     final radio = hasRadio
         ? ref.watch(radioSessionProvider(_gameId))
@@ -3331,7 +3874,7 @@ class _GamePageState extends ConsumerState<GamePage>
     final menuEntries = gameMenuEntries(
       isPolice: GameTeam.isPolice(_team),
       isArrested: isArrestedNow,
-      isZoneExitActive: _isZoneExitWarningActive,
+      isZoneExitActive: _round.isZoneExitWarningActive,
       isEventGame: isEventGame,
       isMapVisible: sceneMode == null,
       hasRadioButton: hasRadio,
@@ -3339,31 +3882,36 @@ class _GamePageState extends ConsumerState<GamePage>
     );
     // 지도는 가운데 아래, 대기·설명 장면은 시안대로 오른쪽 아래에서 위로 펼친다.
     // 참가자 목록에서는 지도로 돌아갈 버튼이 필요해 오른쪽 버튼 열을 유지한다.
-    final showsFloatingMenu = !_showParticipants && menuEntries.isNotEmpty;
+    final showsFloatingMenu =
+        !_round.showParticipants && menuEntries.isNotEmpty;
     // 장면은 채팅을 메뉴에 넣어 채팅 전용 버튼을 숨기고, 공지는 위가 아니라 카드 줄에 끼운다.
     // 장면에서 채팅을 열어도 공지를 위로 옮기지 않는다 — 옮기면 새 배너가 앱바로 미끄러져
     // 내려와 뒤로 버튼을 덮고, 이미 사라진 공지가 다시 뜬다.
     final sceneShown = sceneMode != null;
+    // 유예 안내는 다른 공지보다 먼저다
+    final notice = _round.isGrace ? l10n.wantedGraceBanner : bannerMessage;
     final showsNotice =
-        !_showParticipants &&
-        bannerMessage != null &&
-        !_isZoneExitWarningActive;
+        !_round.showParticipants &&
+        notice != null &&
+        !_round.isZoneExitWarningActive;
 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
-        if (_showChat || _showParticipants || _showArrestInfo) {
+        if (_round.showChat ||
+            _round.showParticipants ||
+            _round.showArrestInfo) {
           setState(() {
-            _showChat = false;
-            _showParticipants = false;
-            _showArrestInfo = false;
+            _round.showChat = false;
+            _round.showParticipants = false;
+            _round.showArrestInfo = false;
           });
           return;
         }
         // 도둑 설명 화면은 뒤로가기로도 닫힌다(위에 열린 채팅·목록을 먼저 닫는다)
-        if (_intro?.showRobberExplainer ?? false) {
-          _intro!.robberExplainerClosed();
+        if (_round.intro?.showRobberExplainer ?? false) {
+          _round.intro!.robberExplainerClosed();
           return;
         }
         _confirmLeaveGame();
@@ -3382,7 +3930,7 @@ class _GamePageState extends ConsumerState<GamePage>
               /// index 0: 지도 (항상 존재)
               Positioned.fill(
                 child: TickerMode(
-                  enabled: !_showChat && !_showParticipants,
+                  enabled: !_round.showChat && !_round.showParticipants,
                   child: ValueListenableBuilder<bool>(
                     valueListenable: satelliteMap,
                     builder: (_, isSatellite, _) => GoogleMapView(
@@ -3417,7 +3965,7 @@ class _GamePageState extends ConsumerState<GamePage>
                 const SizedBox.shrink(),
 
               /// index 1: 참가자 목록 오버레이 (if/else로 개수 고정)
-              if (_showParticipants)
+              if (_round.showParticipants)
                 Positioned.fill(
                   child: Container(
                     color: _isDarkMode ? AppColors.black900 : AppColors.white,
@@ -3428,8 +3976,9 @@ class _GamePageState extends ConsumerState<GamePage>
                           _buildAppBar(),
                           Expanded(
                             child: ParticipantOverlay(
-                              onClose: () =>
-                                  setState(() => _showParticipants = false),
+                              onClose: () => setState(
+                                () => _round.showParticipants = false,
+                              ),
                               gameId: _gameId,
                               myTeam: _team,
                               myParticipantId: widget.participantId,
@@ -3445,7 +3994,7 @@ class _GamePageState extends ConsumerState<GamePage>
                 const SizedBox.shrink(),
 
               /// index 2: 상단 앱바 (if/else로 개수 고정, 지도 모드일 때만 표시)
-              if (!_showParticipants)
+              if (!_round.showParticipants)
                 Positioned(
                   top: 0,
                   left: 0,
@@ -3466,9 +4015,9 @@ class _GamePageState extends ConsumerState<GamePage>
               if (sceneMode != null)
                 Positioned.fill(
                   child: Offstage(
-                    offstage: _showParticipants || _showChat,
+                    offstage: _round.showParticipants || _round.showChat,
                     child: TickerMode(
-                      enabled: !_showParticipants && !_showChat,
+                      enabled: !_round.showParticipants && !_round.showChat,
                       child: BandTransition(
                         key: ValueKey(sceneMode),
                         // 역할 띠가 빠지는 자리에서 펼쳐진다. 다시 켠 앱은 바로 화면 전체
@@ -3477,9 +4026,9 @@ class _GamePageState extends ConsumerState<GamePage>
                           mode: sceneMode,
                           gameMode: _gameMode,
                           isPolice: GameTeam.isPolice(_team),
-                          gameStartTime: _introStartTime!,
-                          policeWaitMinutes: _introWaitMinutes,
-                          revealMinutes: _introRevealMinutes,
+                          gameStartTime: _round.introStartTime!,
+                          policeWaitMinutes: _round.introWaitMinutes,
+                          revealMinutes: _round.introRevealMinutes,
                           onClose: intro.robberExplainerClosed,
                           // 공지는 장면의 게임 안내에 넣는다(위쪽 공지 줄 없음). 구역 이탈 줄은
                           // 지도에서만 뜨므로 장면 공지는 구역 밖이어도 넘긴다
@@ -3494,7 +4043,7 @@ class _GamePageState extends ConsumerState<GamePage>
 
               /// index 3: 도둑팀 경찰 시작 카운트다운 (if/else로 개수 고정)
               /// 도둑 설명 화면에 같은 카운트다운이 있어 그동안은 숨긴다.
-              if (!_showParticipants &&
+              if (!_round.showParticipants &&
                   policeStartTime != null &&
                   sceneMode != ChaseSceneMode.robberExplainer)
                 SafeArea(
@@ -3527,8 +4076,12 @@ class _GamePageState extends ConsumerState<GamePage>
                     children: [
                       SizedBox(height: kToolbarHeight + 8.h),
                       MarqueeAlertBanner(
-                        message: bannerMessage,
+                        message: notice,
                         isDarkMode: _isDarkMode,
+                        // 유예 10초 동안 남는다
+                        displayDuration: _round.isGrace
+                            ? _graceDuration
+                            : const Duration(seconds: 8),
                       ),
                     ],
                   ),
@@ -3537,7 +4090,7 @@ class _GamePageState extends ConsumerState<GamePage>
                 const SizedBox.shrink(),
 
               /// index 5: 우측 버튼 (if/else로 개수 고정)
-              if (_showParticipants)
+              if (_round.showParticipants)
                 Positioned(
                   right: 20.w,
                   bottom: actionButtonBottom,
@@ -3597,7 +4150,7 @@ class _GamePageState extends ConsumerState<GamePage>
               /// 이탈 중에도 활성화 유지 — 복귀 경로 파악에 필수적이라 차단하면 UX 저해.
               /// 참가자 모드에서는 지도가 안 보이므로 의미 없음 → 숨김.
               /// 대기·설명 장면도 지도를 덮고 규칙 줄과 겹치므로 숨김.
-              if (!_showParticipants && sceneMode == null)
+              if (!_round.showParticipants && sceneMode == null)
                 Positioned(
                   left: 20.w,
                   bottom: actionButtonBottom,
@@ -3665,18 +4218,18 @@ class _GamePageState extends ConsumerState<GamePage>
                 const SizedBox.shrink(),
 
               /// index 6: 수감 안내는 버튼을 누를 때만 표시한다.
-              if (isArrestedNow && _showArrestInfo)
+              if (isArrestedNow && _round.showArrestInfo)
                 ArrestLockOverlay(
                   gameId: _gameId,
                   myParticipantId: widget.participantId,
                   gameMode: _gameMode,
-                  onClose: () => setState(() => _showArrestInfo = false),
+                  onClose: () => setState(() => _round.showArrestInfo = false),
                 )
               else
                 const SizedBox.shrink(),
 
               /// index 6b: 핑 선택 카드 (if/else로 개수 고정 — ChatOverlay State 보존)
-              if (_pingCardOffset != null)
+              if (_round.pingCardOffset != null)
                 Positioned.fill(
                   child: Stack(
                     children: [
@@ -3686,8 +4239,8 @@ class _GamePageState extends ConsumerState<GamePage>
                         child: const SizedBox.expand(),
                       ),
                       Positioned(
-                        left: _pingCardOffset!.dx,
-                        top: _pingCardOffset!.dy,
+                        left: _round.pingCardOffset!.dx,
+                        top: _round.pingCardOffset!.dy,
                         child: FractionalTranslation(
                           translation: const Offset(-0.5, -1.0),
                           child: PingSelectionCard(
@@ -3715,7 +4268,8 @@ class _GamePageState extends ConsumerState<GamePage>
                   myTeam: _team,
                   isDarkMode: _isDarkMode,
                   gameMode: _gameMode,
-                  visible: _showChat,
+                  teamOnly: _gameMode == GameMode.wanted,
+                  visible: _round.showChat,
                   previewInsets: showsFloatingMenu
                       // 가운데 플로팅 버튼과 겹치지 않게 채팅 버튼 바로 위에 띄운다.
                       // 왼쪽은 위성 버튼 자리를 비운다.
@@ -3756,7 +4310,7 @@ class _GamePageState extends ConsumerState<GamePage>
               ///
               /// 홈 페이지 FloatingActionButton 패턴과 동일하게 단일 버그 아이콘으로 진입.
               /// release 빌드에서는 kDebugMode = false로 dead-code 제거됨.
-              if (kDebugMode && !_showChat)
+              if (kDebugMode && !_round.showChat)
                 Positioned(
                   right: 12.w,
                   top: 0,
@@ -3818,9 +4372,9 @@ class _GamePageState extends ConsumerState<GamePage>
                         child: FadeTransition(opacity: anim, child: child),
                       ),
                       child:
-                          (_isZoneExitWarningActive &&
-                              !_showParticipants &&
-                              !_showChat)
+                          (_round.isZoneExitWarningActive &&
+                              !_round.showParticipants &&
+                              !_round.showChat)
                           ? ZoneExitBanner(
                               key: const ValueKey('zone-exit-banner'),
                               isDarkMode: _isDarkMode,
@@ -3834,11 +4388,11 @@ class _GamePageState extends ConsumerState<GamePage>
               ),
 
               /// 구역 축소로 밀려난 내 위치의 빨간 링 (#668). 터치 차단 없음.
-              if (_shrinkPulseAt case final at?)
+              if (_round.shrinkPulseAt case final at?)
                 Positioned(
                   left: at.dx - 54,
                   top: at.dy - 54,
-                  child: ShrinkPulseRings(key: _shrinkPulseKey),
+                  child: ShrinkPulseRings(key: _round.shrinkPulseKey),
                 )
               else
                 const SizedBox.shrink(),
@@ -3847,7 +4401,7 @@ class _GamePageState extends ConsumerState<GamePage>
               /// 화면 가장자리에 부드러운 빨강 그라데이션을 깔아 이탈 상태를 알린다.
               /// 중앙은 투명하게 유지되어 지도·플레이그라운드 원·내 위치를 가리지 않음.
               /// 팀 테마 분기는 위젯 내부에서 처리.
-              if (_isZoneExitWarningActive)
+              if (_round.isZoneExitWarningActive)
                 Positioned.fill(
                   child: ZoneExitVignette(isDarkMode: _isDarkMode),
                 )
@@ -3856,12 +4410,14 @@ class _GamePageState extends ConsumerState<GamePage>
 
               /// index 11: 역할 배너·출동 카운팅 (가장 위, if/else로 개수 고정)
               /// 카운팅은 장면·지도를 모두 덮는다. 뜰 때 위에 열린 다이얼로그는 닫는다([_clearForDispatch]).
+              /// 판 전환 장면이 덮는 동안 배너는 기다린다 — 밑에서 지나가 버리지 않게
               if (intro != null &&
                   intro.showRoleBanner &&
-                  !(_roleBannerTimer?.isActive ?? false))
+                  !_round.showRoundScene &&
+                  !(_round.roleBannerTimer?.isActive ?? false))
                 Positioned.fill(
                   child: RoleBanner(
-                    key: const ValueKey('roleBanner'),
+                    key: ObjectKey(_round), // 판이 바뀌면 처음부터 다시 센다
                     gameMode: _gameMode,
                     isPolice: GameTeam.isPolice(_team),
                     onRevealNext: intro.roleBannerLeaving,
@@ -3870,14 +4426,20 @@ class _GamePageState extends ConsumerState<GamePage>
                 )
               else if (intro != null &&
                   intro.showDispatchCountdown &&
-                  _policeReleaseAt != null)
+                  _round.policeReleaseAt != null)
                 Positioned.fill(
                   child: DispatchCountdown(
-                    key: const ValueKey('dispatchCountdown'),
-                    releaseAt: _policeReleaseAt!,
+                    key: ObjectKey(_round), // 판이 바뀌면 처음부터 다시 센다
+                    releaseAt: _round.policeReleaseAt!,
                     onDone: intro.dispatchCountdownDone,
                   ),
                 )
+              else
+                const SizedBox.shrink(),
+
+              /// index 11b: 현상수배 판 전환 장면 (if/else로 개수 고정)
+              if (_round.showRoundScene)
+                Positioned.fill(child: _buildRoundScene())
               else
                 const SizedBox.shrink(),
 
@@ -3942,11 +4504,26 @@ class _GamePageState extends ConsumerState<GamePage>
 
   void _openChat() {
     setState(() {
-      _showChat = true;
-      _showParticipants = false;
-      _showArrestInfo = false;
+      _round.showChat = true;
+      _round.showParticipants = false;
+      _round.showArrestInfo = false;
     });
     _closePingCard();
+  }
+
+  Widget _buildRoundScene() {
+    final people = ref.watch(fetchGameParticipantsProvider(_gameId)).value;
+    return WantedRoundScene(
+      key: ObjectKey(_round), // 판이 바뀌면 처음부터 다시 센다
+      round: ref.read(gameEventProvider).wantedRound!,
+      participants: [
+        for (final p in [...?people?.police, ...?people?.robbers])
+          (participantId: p.participantId, nickname: p.nickname),
+      ],
+      myParticipantId: widget.participantId,
+      startedAt: _round.introStartTime!,
+      onDone: () => setState(() => _round.showRoundScene = false),
+    );
   }
 
   Widget _buildRadioButton(RadioSessionState radio) {
@@ -3979,6 +4556,7 @@ class _GamePageState extends ConsumerState<GamePage>
         classic: l10n.errorCodeRadioPoliceWaitingTime,
         tag: l10n.errorCodeRadioPoliceWaitingTimeTag,
         zombie: l10n.errorCodeRadioPoliceWaitingTimeZombie,
+        wanted: l10n.errorCodeRadioPoliceWaitingTimeWanted,
       );
     } else if (status == RadioStatus.serverBusy) {
       message = l10n.errorCodeRadioServerBusy;
@@ -4057,7 +4635,7 @@ class _GamePageState extends ConsumerState<GamePage>
   GameFabMenuItem _buildMenuItem(GameMenuEntry entry, AppLocalizations l10n) {
     // 메뉴가 열린 사이 구역을 벗어나도 펼쳐진 항목은 그대로라 누르는 시점에 다시 막는다.
     VoidCallback unlessZoneExit(VoidCallback action) => () {
-      if (!_isZoneExitWarningActive) action();
+      if (!_round.isZoneExitWarningActive) action();
     };
     final accent = _isDarkMode ? AppColors.green : AppColors.blue;
     return switch (entry) {
@@ -4073,7 +4651,9 @@ class _GamePageState extends ConsumerState<GamePage>
         label: l10n.gameMenuParticipants,
         icon: AppIcons.headcount,
         iconColorMapper: _HeadcountColors(isDarkMode: _isDarkMode),
-        onTap: unlessZoneExit(() => setState(() => _showParticipants = true)),
+        onTap: unlessZoneExit(
+          () => setState(() => _round.showParticipants = true),
+        ),
       ),
       GameMenuEntry.arrest => GameFabMenuItem(
         label: byMode(
@@ -4100,7 +4680,9 @@ class _GamePageState extends ConsumerState<GamePage>
           zombie: l10n.statusJailedTag, // 좀비 모드에서는 이 화면이 없다
         ),
         icon: caughtRobberAssetPath(usesJail: _gameMode.usesJail),
-        onTap: unlessZoneExit(() => setState(() => _showArrestInfo = true)),
+        onTap: unlessZoneExit(
+          () => setState(() => _round.showArrestInfo = true),
+        ),
       ),
       GameMenuEntry.evidenceBoard => GameFabMenuItem(
         label: l10n.gameMenuEvidence,
@@ -4130,7 +4712,7 @@ class _GamePageState extends ConsumerState<GamePage>
             : AppLocalizations.of(context).gameArrestOverlayTitleTag,
         child: SvgIconButton(
           assetPath: caughtRobberAssetPath(usesJail: _gameMode.usesJail),
-          onPressed: () => setState(() => _showArrestInfo = true),
+          onPressed: () => setState(() => _round.showArrestInfo = true),
           backgroundColor: _isDarkMode ? AppColors.black : null,
           isDarkMode: _isDarkMode,
         ),
@@ -4161,6 +4743,8 @@ class _GamePageState extends ConsumerState<GamePage>
           tag: AppLocalizations.of(context).errorCannotArrestDuringWaitTag,
           zombie: AppLocalizations.of(context)
               .errorCannotArrestDuringWaitZombie,
+          wanted: AppLocalizations.of(context)
+              .errorCannotArrestDuringWaitWanted,
         ),
       );
       return;
@@ -4168,27 +4752,28 @@ class _GamePageState extends ConsumerState<GamePage>
 
     // 스캐너는 파싱만 담당. 만료 여부는 호출측에서 검증하여 사용자에게 원인을 명확히 안내한다.
     _isQrOpen = true;
+    final round = _round;
+    final route = _scannerRoute = MaterialPageRoute<QrPayload>(
+      builder: (_) => QrScannerPage<QrPayload>(
+        title: byMode(
+          _gameMode,
+          classic: AppLocalizations.of(context).qrScannerWantedRobberTitle,
+          tag: AppLocalizations.of(context).qrScannerWantedRobberTitleTag,
+          zombie: AppLocalizations.of(context).qrScannerWantedRobberTitleZombie,
+          wanted: AppLocalizations.of(context).qrScannerWantedRobberTitleWanted,
+        ),
+        onParse: QrPayload.tryParse,
+      ),
+    );
     final QrPayload? payload;
     try {
-      payload = await Navigator.push<QrPayload>(
-        context,
-        MaterialPageRoute(
-          builder: (_) => QrScannerPage<QrPayload>(
-            title: byMode(
-              _gameMode,
-              classic: AppLocalizations.of(context).qrScannerWantedRobberTitle,
-              tag: AppLocalizations.of(context).qrScannerWantedRobberTitleTag,
-              zombie: AppLocalizations.of(context)
-                  .qrScannerWantedRobberTitleZombie,
-            ),
-            onParse: QrPayload.tryParse,
-          ),
-        ),
-      );
+      payload = await Navigator.push<QrPayload>(context, route);
     } finally {
       _isQrOpen = false;
+      _scannerRoute = null;
     }
-    if (payload == null || !mounted) return;
+    // 스캔하는 사이 판이 넘어갔으면 지난 판 수배범의 QR이다
+    if (payload == null || !mounted || !identical(round, _round)) return;
 
     // 만료된 QR (스크린샷 저장 후 재사용 시나리오 등) 차단
     if (payload.isExpiredAt(DateTime.now())) {
@@ -4216,6 +4801,7 @@ class _GamePageState extends ConsumerState<GamePage>
             tag: AppLocalizations.of(context).errorAlreadyArrestedTag,
             // 좀비 모드에서는 이 화면이 없다
             zombie: AppLocalizations.of(context).errorAlreadyArrestedTag,
+            wanted: AppLocalizations.of(context).errorAlreadyArrestedWanted,
           ),
         );
         return;
@@ -4255,6 +4841,7 @@ class _GamePageState extends ConsumerState<GamePage>
           tag: AppLocalizations.of(context).errorAlreadyArrestedTag,
           // 좀비 모드에서는 이 화면이 없다
           zombie: AppLocalizations.of(context).errorAlreadyArrestedTag,
+          wanted: AppLocalizations.of(context).errorAlreadyArrestedWanted,
         ),
       );
       return;
@@ -4295,26 +4882,21 @@ class _GamePageState extends ConsumerState<GamePage>
     // 우선순위: 더미 시작 시각 → STOMP START 이벤트 시각 → 대기실 게임 시작 시각
     final gameStartTime =
         _dummyStartTime ?? stompGameStartTime ?? participantStartTime;
-    final roundMinutes = participantInfo?.roundTimeMinutes;
-    final totalDuration = roundMinutes != null
-        ? Duration(minutes: roundMinutes)
-        : null;
-    final interval = participantInfo?.locationRevealIntervalMinutes;
 
     return AppTopBar(
       isDarkMode: _isDarkMode,
       // 채팅·참가자 목록 위에선 뒤로가기로 지도에 돌아간다 — 나가기를 두면 잘못 눌러 게임을 나간다
-      leading: _showChat || _showParticipants
+      leading: _round.showChat || _round.showParticipants
           ? Tooltip(
               message: l10n.gameChatBackToMap,
               child: PreviousButton(
                 onPressed: () {
-                  if (_showChat) {
+                  if (_round.showChat) {
                     ref.read(chatProvider.notifier).updateSheetExpanded(false);
                   }
                   setState(() {
-                    _showChat = false;
-                    _showParticipants = false;
+                    _round.showChat = false;
+                    _round.showParticipants = false;
                   });
                 },
                 color: _isDarkMode ? AppColors.black200 : AppColors.black800,
@@ -4331,18 +4913,18 @@ class _GamePageState extends ConsumerState<GamePage>
             ),
       titleWidget: GameTimerText(
         startTime: gameStartTime,
-        totalDuration: totalDuration,
-        policeWaitMinutes: participantInfo?.policeWaitMinutes,
-        locationRevealIntervalMinutes: interval,
+        totalDuration: participantInfo?.roundLength,
+        chaserWait: participantInfo?.chaserWait,
+        revealInterval: participantInfo?.revealInterval,
         gameMode: _gameMode,
-        nextShrinkAt: _shrinkAt == null
+        nextShrinkAt: _round.shrinkAt == null
             ? null
-            : (now) => _shrinkAt!(now).nextAt,
-        zoneWarningAt: _warningFlow == null ? null : _zoneWarningAt,
+            : (now) => _round.shrinkAt!(now).nextAt,
+        zoneWarningAt: _round.warningFlow == null ? null : _zoneWarningAt,
         isDarkMode: _isDarkMode,
       ),
       actions: [
-        if (_showChat)
+        if (_round.showChat)
           _buildAppBarIcon(
             notifications ? AppIcons.chatBellOn : AppIcons.chatBellOff,
             tooltip: notifications

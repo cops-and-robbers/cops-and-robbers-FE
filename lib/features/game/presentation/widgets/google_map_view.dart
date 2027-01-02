@@ -140,6 +140,14 @@ class GoogleMapViewState extends State<GoogleMapView>
   BitmapDescriptor? _survivorMarker;
   Set<Marker> _robberMarkers = {};
 
+  // 현상수배 보안관 마커 — 팀 얼굴. 판마다 내 역할(테마)이 바뀌므로 두 벌을 두고 build에서 고른다
+  BitmapDescriptor? _policeLightMarker;
+  BitmapDescriptor? _policeDarkMarker;
+  Map<int, ({LatLng position, bool isStale})> _chasers = const {};
+
+  /// 오래된 보안관 위치의 진하기
+  static const _staleChaserAlpha = 0.4;
+
   // 핑 마커 (도둑 마커와 별도 세트, build에서 병합)
   Set<Marker> _pingMarkers = {};
 
@@ -307,6 +315,17 @@ class GoogleMapViewState extends State<GoogleMapView>
           _survivorMarker = icon;
         }
       }
+      for (final isDark in [false, true]) {
+        final svg = await rootBundle.loadString(
+          AppIcons.role(isPolice: true, isDark: isDark),
+        );
+        final icon = await _svgDescriptor(svg, _teamFaceSize, _teamFaceSize);
+        if (isDark) {
+          _policeDarkMarker = icon;
+        } else {
+          _policeLightMarker = icon;
+        }
+      }
       debugPrint('✅ GoogleMapView: 발자국 마커 아이콘 로드 완료');
     } catch (e) {
       // SVG 로드 실패 시 기본 마커로 대체 — null 상태로 두면 pendingRobbers가 영구 대기
@@ -321,12 +340,18 @@ class GoogleMapViewState extends State<GoogleMapView>
       _survivorMarker ??= BitmapDescriptor.defaultMarkerWithHue(
         BitmapDescriptor.hueAzure,
       );
+      _policeLightMarker ??= BitmapDescriptor.defaultMarkerWithHue(
+        BitmapDescriptor.hueAzure,
+      );
+      _policeDarkMarker ??= _policeLightMarker;
     } finally {
       _applyPendingUpdates();
     }
   }
 
   void _applyPendingUpdates() {
+    // 아이콘보다 먼저 온 보안관 위치는 다시 그리기만 하면 나온다
+    if (mounted && _chasers.isNotEmpty) setState(() {});
     if (_pendingRobbers case final p?) {
       _pendingRobbers = null;
       updateRobberMarkers(
@@ -538,6 +563,30 @@ class GoogleMapViewState extends State<GoogleMapView>
 
     debugPrint('🗺️ GoogleMap: 도둑 위치 마커 ${locations.length}개 업데이트');
     _startFadeAnimation(rotationApplied: isFirstAppearance);
+  }
+
+  /// 현상수배 보안관 마커를 통째로 갈아 끼운다. 2초마다 오므로 깜빡임 연출은 없다.
+  void updateChaserMarkers(
+    Map<int, ({LatLng position, bool isStale})> chasers,
+  ) {
+    if (!mounted || mapEquals(_chasers, chasers)) return;
+    setState(() => _chasers = chasers);
+  }
+
+  Set<Marker> _buildChaserMarkers() {
+    final icon = widget.isDarkMode ? _policeDarkMarker : _policeLightMarker;
+    if (icon == null) return const {};
+    return {
+      for (final MapEntry(key: id, value: chaser) in _chasers.entries)
+        Marker(
+          markerId: MarkerId('chaser_$id'),
+          position: chaser.position,
+          icon: icon,
+          alpha: chaser.isStale ? _staleChaserAlpha : 1,
+          anchor: const Offset(0.5, 0.5),
+          consumeTapEvents: false,
+        ),
+    };
   }
 
   /// 좀비 모드 시야 안개(#759). 안개는 [zone] 모양 안에만 깔리고 [center] 둘레 [radiusMeters]만 뚫린다.
@@ -862,6 +911,7 @@ class GoogleMapViewState extends State<GoogleMapView>
         },
         markers: {
           ..._robberMarkers,
+          ..._buildChaserMarkers(),
           ..._pingMarkers,
           if (_gridLabelsVisible) ..._gridLabelMarkers,
         },

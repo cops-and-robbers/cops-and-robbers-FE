@@ -6,6 +6,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/game_mode.dart';
 import '../../../../core/constants/game_team.dart';
+import '../../../../core/constants/spacing_and_radius.dart';
 import '../../../../core/constants/text_styles.dart';
 import '../../../../core/i18n/role_names.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -21,7 +22,7 @@ import 'participant_card.dart';
 /// 뒤섞일 수 있다. 팀 변경 시 해당 유저가 "새 팀 맨 뒤"로 밀리는 기존 동작을
 /// 유지하려면 원본 순서 보존이 필수.
 ///
-/// 좀비 모드 대기실도 같은 순서를 쓰므로 공개한다. UI 없이 단위 테스트도 가능.
+/// UI 없이 단위 테스트하려고 공개한다.
 List<LobbyParticipantInfo> sortParticipantsForDisplay(
   List<LobbyParticipantInfo> members, {
   required int? hostParticipantId,
@@ -46,12 +47,13 @@ List<LobbyParticipantInfo> sortParticipantsForDisplay(
 ///
 /// 대기실에서 경찰팀/도둑팀 섹션을 표시합니다.
 /// 헤더 탭으로 접기/펼치기, 참가자 카드를 Wrap으로 표시.
+/// 팀을 시작할 때 뽑는 모드는 [TeamSection.participants] 한 칸을 씁니다.
 class TeamSection extends StatelessWidget {
   const TeamSection({
     required this.team,
     required this.members,
     required this.isExpanded,
-    required this.onToggle,
+    required VoidCallback this.onToggle,
     this.hostParticipantId,
     this.myParticipantId,
     this.currentUserTeam,
@@ -62,7 +64,29 @@ class TeamSection extends StatelessWidget {
     this.gameStatusByParticipantId,
     required this.gameMode,
     super.key,
-  });
+  }) : estimatedMinutes = null;
+
+  /// 좀비·현상수배 대기방의 "참가자" 한 칸 (#808, #832)
+  ///
+  /// 팀은 시작할 때 서버가 뽑으므로 로비의 team 값은 의미가 없다. 전원을 시작 뒤
+  /// 대부분이 맡을 역할(좀비 방은 생존자, 현상수배 방은 보안관)로 그린다.
+  /// 접기와 팀 이동이 없고, 대기 중에는 항상 밝은 화면이다.
+  const TeamSection.participants({
+    required this.members,
+    required this.gameMode,
+    this.hostParticipantId,
+    this.myParticipantId,
+    this.onMemberTap,
+    this.estimatedMinutes,
+    super.key,
+  }) : team = gameMode == GameMode.wanted ? GameTeam.police : GameTeam.robber,
+       isExpanded = true,
+       onToggle = null,
+       currentUserTeam = null,
+       onAddSlotTap = null,
+       badge = null,
+       isDarkMode = false,
+       gameStatusByParticipantId = null;
 
   /// "POLICE" 또는 "ROBBER"
   final String team;
@@ -73,8 +97,11 @@ class TeamSection extends StatelessWidget {
   /// 펼침 상태
   final bool isExpanded;
 
-  /// 접기/펼치기 콜백
-  final VoidCallback onToggle;
+  /// 접기/펼치기 콜백. null 이면 참가자 칸([TeamSection.participants])
+  final VoidCallback? onToggle;
+
+  /// 현상수배 전체 예상 시간(분). 설정을 아직 못 읽었으면 null
+  final int? estimatedMinutes;
 
   /// 방장 participantId
   final int? hostParticipantId;
@@ -117,6 +144,11 @@ class TeamSection extends StatelessWidget {
 
   bool get _isPolice => GameTeam.isPolice(team);
 
+  bool get _isParticipants => onToggle == null;
+
+  /// 현상수배 참가자 칸만 시안에 맞춰 아이콘·여백·글자색이 다르다
+  bool get _isWantedLobby => _isParticipants && gameMode == GameMode.wanted;
+
   String _teamName(AppLocalizations l10n) =>
       teamName(l10n, gameMode, isPolice: _isPolice);
 
@@ -148,20 +180,21 @@ class TeamSection extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Padding(
         // 아이콘 좌측 24px, chevron 우측 24px, 앱바 아래 16px
-        padding: EdgeInsets.only(
-          left: 24.w,
-          right: 24.w,
-          top: 16.h,
-          bottom: 16.h,
+        padding: EdgeInsets.symmetric(
+          horizontal: 24.w,
+          vertical: _isWantedLobby ? AppSpacing.vertical12 : 16.h,
         ),
         child: Row(
           children: [
             // 팀 아이콘 (28x28) — SVG에 색상 내장, colorFilter 불필요
-            SvgPicture.asset(_iconPath, width: 28.w, height: 28.w),
+            // 현상수배 참가자는 보안관 별
+            _isWantedLobby
+                ? Image.asset(AppIcons.sheriffBadge, width: 28.w, height: 28.w)
+                : SvgPicture.asset(_iconPath, width: 28.w, height: 28.w),
             // 팀명 (아이콘에서 8px)
             SizedBox(width: 8.w),
             Text(
-              _teamName(l10n),
+              _isParticipants ? l10n.lobbyParticipantsTitle : _teamName(l10n),
               style: isDarkMode
                   ? AppTextStyles.robberLabel.copyWith(color: AppColors.white)
                   : AppTextStyles.label_16.copyWith(color: AppColors.black),
@@ -171,31 +204,50 @@ class TeamSection extends StatelessWidget {
               SizedBox(width: 8.w),
               badge!,
             ] else ...[
-              SizedBox(width: 4.w),
+              SizedBox(width: _isWantedLobby ? AppSpacing.horizontal8 : 4.w),
               Text(
-                l10n.teamSectionCurrentCount(members.length),
+                _isWantedLobby
+                    ? l10n.gameSettingMaxPlayers('${members.length}')
+                    : l10n.teamSectionCurrentCount(members.length),
                 style: AppTextStyles.tag_12.copyWith(
                   color: isDarkMode ? AppColors.black400 : AppColors.black600,
                 ),
               ),
             ],
-            const Spacer(),
-            // chevron (24x24, 우측 24px)
-            AnimatedRotation(
-              turns: isExpanded ? 0.5 : 0.0,
-              duration: const Duration(milliseconds: 250),
-              child: SvgPicture.asset(
-                AppIcons.down,
-                width: 24.w,
-                height: 24.w,
-                colorFilter: isDarkMode
-                    ? const ColorFilter.mode(
-                        AppColors.black400,
-                        BlendMode.srcIn,
-                      )
-                    : null,
+            if (!_isParticipants) ...[
+              const Spacer(),
+              // chevron (24x24, 우측 24px)
+              AnimatedRotation(
+                turns: isExpanded ? 0.5 : 0.0,
+                duration: const Duration(milliseconds: 250),
+                child: SvgPicture.asset(
+                  AppIcons.down,
+                  width: 24.w,
+                  height: 24.w,
+                  colorFilter: isDarkMode
+                      ? const ColorFilter.mode(
+                          AppColors.black400,
+                          BlendMode.srcIn,
+                        )
+                      : null,
+                ),
               ),
-            ),
+            ],
+            // 줄 오른쪽 끝 예상 시간 (현상수배)
+            if (estimatedMinutes case final minutes?) ...[
+              SizedBox(width: AppSpacing.horizontal8),
+              Expanded(
+                child: Text(
+                  l10n.wantedTakesAboutMinutes(minutes),
+                  textAlign: TextAlign.right,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.tag_12.copyWith(
+                    color: AppColors.black600,
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -228,12 +280,15 @@ class TeamSection extends StatelessWidget {
           // 참가자 카드 (방장 우선)
           ...sorted.map(
             (member) => ParticipantCard(
-              participant: member,
+              participant: _isParticipants
+                  ? member.copyWith(team: team)
+                  : member,
               isHost: member.participantId == hostParticipantId,
               isMe: member.participantId == myParticipantId,
               isDarkMode: isDarkMode,
               gameStatus: gameStatusByParticipantId?[member.participantId],
               gameMode: gameMode,
+              isWantedLobby: _isWantedLobby,
               onTap: onMemberTap != null ? () => onMemberTap!(member) : null,
             ),
           ),

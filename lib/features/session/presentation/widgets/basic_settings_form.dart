@@ -59,7 +59,7 @@ class _BasicSettingsFormState extends State<BasicSettingsForm> {
       locationShare: widget.initialLocationShare,
       policeWait: widget.initialPoliceWait,
       startZombies: widget.initialStartZombies,
-      usesStartZombies: widget.gameMode.assignsTeamsAtStart,
+      usesStartZombies: widget.gameMode.usesStartChaserCount,
       // 고치러 들어온 값은 제안값이 아니라 이미 정한 값이다
       touched: true,
     )..activate(widget.editTarget);

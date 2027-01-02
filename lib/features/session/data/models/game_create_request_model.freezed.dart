@@ -1567,7 +1567,8 @@ mixin _$GameSettingsRequestModel {
  int? get shrinkFinalRadiusInMeters;/// 무전 켬 여부 (#723). `PUT /settings`가 통째로 덮어써 항상 싣는다 —
 /// 빠지면 서버가 꺼짐으로 되돌린다.
  bool get radioEnabled;/// 시작 좀비 수. 좀비 모드 방만 싣는다 — null이면 키를 보내지 않는다
-@JsonKey(includeIfNull: false) int? get startChaserCount;
+@JsonKey(includeIfNull: false) int? get startChaserCount;/// 현상수배 설정. 현상수배 방만 싣는다 — null이면 키를 보내지 않는다
+@JsonKey(includeIfNull: false) WantedSettings? get wanted;
 /// Create a copy of GameSettingsRequestModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1581,20 +1582,20 @@ $GameSettingsRequestModelCopyWith<GameSettingsRequestModel> get copyWith => _$Ga
 @override
 bool operator ==(Object other) {
   final _this = this as GameSettingsRequestModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSettingsRequestModel&&(identical(other.roundDurationMinutes, _this.roundDurationMinutes) || other.roundDurationMinutes == _this.roundDurationMinutes)&&(identical(other.locationRevealIntervalMinutes, _this.locationRevealIntervalMinutes) || other.locationRevealIntervalMinutes == _this.locationRevealIntervalMinutes)&&(identical(other.policeWaitMinutes, _this.policeWaitMinutes) || other.policeWaitMinutes == _this.policeWaitMinutes)&&(identical(other.maxParticipants, _this.maxParticipants) || other.maxParticipants == _this.maxParticipants)&&(identical(other.shrinkFinalRadiusInMeters, _this.shrinkFinalRadiusInMeters) || other.shrinkFinalRadiusInMeters == _this.shrinkFinalRadiusInMeters)&&(identical(other.radioEnabled, _this.radioEnabled) || other.radioEnabled == _this.radioEnabled)&&(identical(other.startChaserCount, _this.startChaserCount) || other.startChaserCount == _this.startChaserCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSettingsRequestModel&&(identical(other.roundDurationMinutes, _this.roundDurationMinutes) || other.roundDurationMinutes == _this.roundDurationMinutes)&&(identical(other.locationRevealIntervalMinutes, _this.locationRevealIntervalMinutes) || other.locationRevealIntervalMinutes == _this.locationRevealIntervalMinutes)&&(identical(other.policeWaitMinutes, _this.policeWaitMinutes) || other.policeWaitMinutes == _this.policeWaitMinutes)&&(identical(other.maxParticipants, _this.maxParticipants) || other.maxParticipants == _this.maxParticipants)&&(identical(other.shrinkFinalRadiusInMeters, _this.shrinkFinalRadiusInMeters) || other.shrinkFinalRadiusInMeters == _this.shrinkFinalRadiusInMeters)&&(identical(other.radioEnabled, _this.radioEnabled) || other.radioEnabled == _this.radioEnabled)&&(identical(other.startChaserCount, _this.startChaserCount) || other.startChaserCount == _this.startChaserCount)&&(identical(other.wanted, _this.wanted) || other.wanted == _this.wanted));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as GameSettingsRequestModel;
-  return Object.hash(runtimeType,_this.roundDurationMinutes,_this.locationRevealIntervalMinutes,_this.policeWaitMinutes,_this.maxParticipants,_this.shrinkFinalRadiusInMeters,_this.radioEnabled,_this.startChaserCount);
+  return Object.hash(runtimeType,_this.roundDurationMinutes,_this.locationRevealIntervalMinutes,_this.policeWaitMinutes,_this.maxParticipants,_this.shrinkFinalRadiusInMeters,_this.radioEnabled,_this.startChaserCount,_this.wanted);
 }
 
 @override
 String toString() {
   final _this = this as GameSettingsRequestModel;
-  return 'GameSettingsRequestModel(roundDurationMinutes: ${_this.roundDurationMinutes}, locationRevealIntervalMinutes: ${_this.locationRevealIntervalMinutes}, policeWaitMinutes: ${_this.policeWaitMinutes}, maxParticipants: ${_this.maxParticipants}, shrinkFinalRadiusInMeters: ${_this.shrinkFinalRadiusInMeters}, radioEnabled: ${_this.radioEnabled}, startChaserCount: ${_this.startChaserCount})';
+  return 'GameSettingsRequestModel(roundDurationMinutes: ${_this.roundDurationMinutes}, locationRevealIntervalMinutes: ${_this.locationRevealIntervalMinutes}, policeWaitMinutes: ${_this.policeWaitMinutes}, maxParticipants: ${_this.maxParticipants}, shrinkFinalRadiusInMeters: ${_this.shrinkFinalRadiusInMeters}, radioEnabled: ${_this.radioEnabled}, startChaserCount: ${_this.startChaserCount}, wanted: ${_this.wanted})';
 }
 
 
@@ -1605,11 +1606,11 @@ abstract mixin class $GameSettingsRequestModelCopyWith<$Res>  {
   factory $GameSettingsRequestModelCopyWith(GameSettingsRequestModel value, $Res Function(GameSettingsRequestModel) _then) = _$GameSettingsRequestModelCopyWithImpl;
 @useResult
 $Res call({
- int roundDurationMinutes, int locationRevealIntervalMinutes,@JsonKey(name: 'chaserWaitMinutes') int policeWaitMinutes, int maxParticipants, int? shrinkFinalRadiusInMeters, bool radioEnabled,@JsonKey(includeIfNull: false) int? startChaserCount
+ int roundDurationMinutes, int locationRevealIntervalMinutes,@JsonKey(name: 'chaserWaitMinutes') int policeWaitMinutes, int maxParticipants, int? shrinkFinalRadiusInMeters, bool radioEnabled,@JsonKey(includeIfNull: false) int? startChaserCount,@JsonKey(includeIfNull: false) WantedSettings? wanted
 });
 
 
-
+$WantedSettingsCopyWith<$Res>? get wanted;
 
 }
 /// @nodoc
@@ -1622,7 +1623,7 @@ class _$GameSettingsRequestModelCopyWithImpl<$Res>
 
 /// Create a copy of GameSettingsRequestModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? roundDurationMinutes = null,Object? locationRevealIntervalMinutes = null,Object? policeWaitMinutes = null,Object? maxParticipants = null,Object? shrinkFinalRadiusInMeters = freezed,Object? radioEnabled = null,Object? startChaserCount = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? roundDurationMinutes = null,Object? locationRevealIntervalMinutes = null,Object? policeWaitMinutes = null,Object? maxParticipants = null,Object? shrinkFinalRadiusInMeters = freezed,Object? radioEnabled = null,Object? startChaserCount = freezed,Object? wanted = freezed,}) {
   return _then(GameSettingsRequestModel(
 roundDurationMinutes: null == roundDurationMinutes ? _self.roundDurationMinutes : roundDurationMinutes // ignore: cast_nullable_to_non_nullable
 as int,locationRevealIntervalMinutes: null == locationRevealIntervalMinutes ? _self.locationRevealIntervalMinutes : locationRevealIntervalMinutes // ignore: cast_nullable_to_non_nullable
@@ -1631,10 +1632,23 @@ as int,maxParticipants: null == maxParticipants ? _self.maxParticipants : maxPar
 as int,shrinkFinalRadiusInMeters: freezed == shrinkFinalRadiusInMeters ? _self.shrinkFinalRadiusInMeters : shrinkFinalRadiusInMeters // ignore: cast_nullable_to_non_nullable
 as int?,radioEnabled: null == radioEnabled ? _self.radioEnabled : radioEnabled // ignore: cast_nullable_to_non_nullable
 as bool,startChaserCount: freezed == startChaserCount ? _self.startChaserCount : startChaserCount // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,wanted: freezed == wanted ? _self.wanted : wanted // ignore: cast_nullable_to_non_nullable
+as WantedSettings?,
   ));
 }
+/// Create a copy of GameSettingsRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WantedSettingsCopyWith<$Res>? get wanted {
+    if (_self.wanted == null) {
+    return null;
+  }
 
+  return $WantedSettingsCopyWith<$Res>(_self.wanted!, (value) {
+    return _then(_self.copyWith(wanted: value));
+  });
+}
 }
 
 
@@ -1716,10 +1730,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int roundDurationMinutes,  int locationRevealIntervalMinutes, @JsonKey(name: 'chaserWaitMinutes')  int policeWaitMinutes,  int maxParticipants,  int? shrinkFinalRadiusInMeters,  bool radioEnabled, @JsonKey(includeIfNull: false)  int? startChaserCount)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int roundDurationMinutes,  int locationRevealIntervalMinutes, @JsonKey(name: 'chaserWaitMinutes')  int policeWaitMinutes,  int maxParticipants,  int? shrinkFinalRadiusInMeters,  bool radioEnabled, @JsonKey(includeIfNull: false)  int? startChaserCount, @JsonKey(includeIfNull: false)  WantedSettings? wanted)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameSettingsRequestModel() when $default != null:
-return $default(_that.roundDurationMinutes,_that.locationRevealIntervalMinutes,_that.policeWaitMinutes,_that.maxParticipants,_that.shrinkFinalRadiusInMeters,_that.radioEnabled,_that.startChaserCount);case _:
+return $default(_that.roundDurationMinutes,_that.locationRevealIntervalMinutes,_that.policeWaitMinutes,_that.maxParticipants,_that.shrinkFinalRadiusInMeters,_that.radioEnabled,_that.startChaserCount,_that.wanted);case _:
   return orElse();
 
 }
@@ -1737,10 +1751,10 @@ return $default(_that.roundDurationMinutes,_that.locationRevealIntervalMinutes,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int roundDurationMinutes,  int locationRevealIntervalMinutes, @JsonKey(name: 'chaserWaitMinutes')  int policeWaitMinutes,  int maxParticipants,  int? shrinkFinalRadiusInMeters,  bool radioEnabled, @JsonKey(includeIfNull: false)  int? startChaserCount)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int roundDurationMinutes,  int locationRevealIntervalMinutes, @JsonKey(name: 'chaserWaitMinutes')  int policeWaitMinutes,  int maxParticipants,  int? shrinkFinalRadiusInMeters,  bool radioEnabled, @JsonKey(includeIfNull: false)  int? startChaserCount, @JsonKey(includeIfNull: false)  WantedSettings? wanted)  $default,) {final _that = this;
 switch (_that) {
 case _GameSettingsRequestModel():
-return $default(_that.roundDurationMinutes,_that.locationRevealIntervalMinutes,_that.policeWaitMinutes,_that.maxParticipants,_that.shrinkFinalRadiusInMeters,_that.radioEnabled,_that.startChaserCount);case _:
+return $default(_that.roundDurationMinutes,_that.locationRevealIntervalMinutes,_that.policeWaitMinutes,_that.maxParticipants,_that.shrinkFinalRadiusInMeters,_that.radioEnabled,_that.startChaserCount,_that.wanted);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1757,10 +1771,10 @@ return $default(_that.roundDurationMinutes,_that.locationRevealIntervalMinutes,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int roundDurationMinutes,  int locationRevealIntervalMinutes, @JsonKey(name: 'chaserWaitMinutes')  int policeWaitMinutes,  int maxParticipants,  int? shrinkFinalRadiusInMeters,  bool radioEnabled, @JsonKey(includeIfNull: false)  int? startChaserCount)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int roundDurationMinutes,  int locationRevealIntervalMinutes, @JsonKey(name: 'chaserWaitMinutes')  int policeWaitMinutes,  int maxParticipants,  int? shrinkFinalRadiusInMeters,  bool radioEnabled, @JsonKey(includeIfNull: false)  int? startChaserCount, @JsonKey(includeIfNull: false)  WantedSettings? wanted)?  $default,) {final _that = this;
 switch (_that) {
 case _GameSettingsRequestModel() when $default != null:
-return $default(_that.roundDurationMinutes,_that.locationRevealIntervalMinutes,_that.policeWaitMinutes,_that.maxParticipants,_that.shrinkFinalRadiusInMeters,_that.radioEnabled,_that.startChaserCount);case _:
+return $default(_that.roundDurationMinutes,_that.locationRevealIntervalMinutes,_that.policeWaitMinutes,_that.maxParticipants,_that.shrinkFinalRadiusInMeters,_that.radioEnabled,_that.startChaserCount,_that.wanted);case _:
   return null;
 
 }
@@ -1772,7 +1786,7 @@ return $default(_that.roundDurationMinutes,_that.locationRevealIntervalMinutes,_
 @JsonSerializable()
 
 class _GameSettingsRequestModel implements GameSettingsRequestModel {
-  const _GameSettingsRequestModel({required this.roundDurationMinutes, required this.locationRevealIntervalMinutes, @JsonKey(name: 'chaserWaitMinutes') required this.policeWaitMinutes, required this.maxParticipants, this.shrinkFinalRadiusInMeters, this.radioEnabled = false, @JsonKey(includeIfNull: false) this.startChaserCount});
+  const _GameSettingsRequestModel({required this.roundDurationMinutes, required this.locationRevealIntervalMinutes, @JsonKey(name: 'chaserWaitMinutes') required this.policeWaitMinutes, required this.maxParticipants, this.shrinkFinalRadiusInMeters, this.radioEnabled = false, @JsonKey(includeIfNull: false) this.startChaserCount, @JsonKey(includeIfNull: false) this.wanted});
   factory _GameSettingsRequestModel.fromJson(Map<String, dynamic> json) => _$GameSettingsRequestModelFromJson(json);
 
 /// 라운드 시간 (10~180분)
@@ -1792,6 +1806,8 @@ class _GameSettingsRequestModel implements GameSettingsRequestModel {
 @override@JsonKey() final  bool radioEnabled;
 /// 시작 좀비 수. 좀비 모드 방만 싣는다 — null이면 키를 보내지 않는다
 @override@JsonKey(includeIfNull: false) final  int? startChaserCount;
+/// 현상수배 설정. 현상수배 방만 싣는다 — null이면 키를 보내지 않는다
+@override@JsonKey(includeIfNull: false) final  WantedSettings? wanted;
 
 /// Create a copy of GameSettingsRequestModel
 /// with the given fields replaced by the non-null parameter values.
@@ -1806,18 +1822,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameSettingsRequestModel&&(identical(other.roundDurationMinutes, roundDurationMinutes) || other.roundDurationMinutes == roundDurationMinutes)&&(identical(other.locationRevealIntervalMinutes, locationRevealIntervalMinutes) || other.locationRevealIntervalMinutes == locationRevealIntervalMinutes)&&(identical(other.policeWaitMinutes, policeWaitMinutes) || other.policeWaitMinutes == policeWaitMinutes)&&(identical(other.maxParticipants, maxParticipants) || other.maxParticipants == maxParticipants)&&(identical(other.shrinkFinalRadiusInMeters, shrinkFinalRadiusInMeters) || other.shrinkFinalRadiusInMeters == shrinkFinalRadiusInMeters)&&(identical(other.radioEnabled, radioEnabled) || other.radioEnabled == radioEnabled)&&(identical(other.startChaserCount, startChaserCount) || other.startChaserCount == startChaserCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameSettingsRequestModel&&(identical(other.roundDurationMinutes, roundDurationMinutes) || other.roundDurationMinutes == roundDurationMinutes)&&(identical(other.locationRevealIntervalMinutes, locationRevealIntervalMinutes) || other.locationRevealIntervalMinutes == locationRevealIntervalMinutes)&&(identical(other.policeWaitMinutes, policeWaitMinutes) || other.policeWaitMinutes == policeWaitMinutes)&&(identical(other.maxParticipants, maxParticipants) || other.maxParticipants == maxParticipants)&&(identical(other.shrinkFinalRadiusInMeters, shrinkFinalRadiusInMeters) || other.shrinkFinalRadiusInMeters == shrinkFinalRadiusInMeters)&&(identical(other.radioEnabled, radioEnabled) || other.radioEnabled == radioEnabled)&&(identical(other.startChaserCount, startChaserCount) || other.startChaserCount == startChaserCount)&&(identical(other.wanted, wanted) || other.wanted == wanted));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,roundDurationMinutes,locationRevealIntervalMinutes,policeWaitMinutes,maxParticipants,shrinkFinalRadiusInMeters,radioEnabled,startChaserCount);
+    return Object.hash(runtimeType,roundDurationMinutes,locationRevealIntervalMinutes,policeWaitMinutes,maxParticipants,shrinkFinalRadiusInMeters,radioEnabled,startChaserCount,wanted);
 }
 
 @override
 String toString() {
-    return 'GameSettingsRequestModel(roundDurationMinutes: $roundDurationMinutes, locationRevealIntervalMinutes: $locationRevealIntervalMinutes, policeWaitMinutes: $policeWaitMinutes, maxParticipants: $maxParticipants, shrinkFinalRadiusInMeters: $shrinkFinalRadiusInMeters, radioEnabled: $radioEnabled, startChaserCount: $startChaserCount)';
+    return 'GameSettingsRequestModel(roundDurationMinutes: $roundDurationMinutes, locationRevealIntervalMinutes: $locationRevealIntervalMinutes, policeWaitMinutes: $policeWaitMinutes, maxParticipants: $maxParticipants, shrinkFinalRadiusInMeters: $shrinkFinalRadiusInMeters, radioEnabled: $radioEnabled, startChaserCount: $startChaserCount, wanted: $wanted)';
 }
 
 
@@ -1828,11 +1844,11 @@ abstract mixin class _$GameSettingsRequestModelCopyWith<$Res> implements $GameSe
   factory _$GameSettingsRequestModelCopyWith(_GameSettingsRequestModel value, $Res Function(_GameSettingsRequestModel) _then) = __$GameSettingsRequestModelCopyWithImpl;
 @override @useResult
 $Res call({
- int roundDurationMinutes, int locationRevealIntervalMinutes,@JsonKey(name: 'chaserWaitMinutes') int policeWaitMinutes, int maxParticipants, int? shrinkFinalRadiusInMeters, bool radioEnabled,@JsonKey(includeIfNull: false) int? startChaserCount
+ int roundDurationMinutes, int locationRevealIntervalMinutes,@JsonKey(name: 'chaserWaitMinutes') int policeWaitMinutes, int maxParticipants, int? shrinkFinalRadiusInMeters, bool radioEnabled,@JsonKey(includeIfNull: false) int? startChaserCount,@JsonKey(includeIfNull: false) WantedSettings? wanted
 });
 
 
-
+@override $WantedSettingsCopyWith<$Res>? get wanted;
 
 }
 /// @nodoc
@@ -1845,7 +1861,7 @@ class __$GameSettingsRequestModelCopyWithImpl<$Res>
 
 /// Create a copy of GameSettingsRequestModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? roundDurationMinutes = null,Object? locationRevealIntervalMinutes = null,Object? policeWaitMinutes = null,Object? maxParticipants = null,Object? shrinkFinalRadiusInMeters = freezed,Object? radioEnabled = null,Object? startChaserCount = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? roundDurationMinutes = null,Object? locationRevealIntervalMinutes = null,Object? policeWaitMinutes = null,Object? maxParticipants = null,Object? shrinkFinalRadiusInMeters = freezed,Object? radioEnabled = null,Object? startChaserCount = freezed,Object? wanted = freezed,}) {
   return _then(_GameSettingsRequestModel(
 roundDurationMinutes: null == roundDurationMinutes ? _self.roundDurationMinutes : roundDurationMinutes // ignore: cast_nullable_to_non_nullable
 as int,locationRevealIntervalMinutes: null == locationRevealIntervalMinutes ? _self.locationRevealIntervalMinutes : locationRevealIntervalMinutes // ignore: cast_nullable_to_non_nullable
@@ -1854,11 +1870,24 @@ as int,maxParticipants: null == maxParticipants ? _self.maxParticipants : maxPar
 as int,shrinkFinalRadiusInMeters: freezed == shrinkFinalRadiusInMeters ? _self.shrinkFinalRadiusInMeters : shrinkFinalRadiusInMeters // ignore: cast_nullable_to_non_nullable
 as int?,radioEnabled: null == radioEnabled ? _self.radioEnabled : radioEnabled // ignore: cast_nullable_to_non_nullable
 as bool,startChaserCount: freezed == startChaserCount ? _self.startChaserCount : startChaserCount // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,wanted: freezed == wanted ? _self.wanted : wanted // ignore: cast_nullable_to_non_nullable
+as WantedSettings?,
   ));
 }
 
+/// Create a copy of GameSettingsRequestModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WantedSettingsCopyWith<$Res>? get wanted {
+    if (_self.wanted == null) {
+    return null;
+  }
 
+  return $WantedSettingsCopyWith<$Res>(_self.wanted!, (value) {
+    return _then(_self.copyWith(wanted: value));
+  });
+}
 }
 
 // dart format on

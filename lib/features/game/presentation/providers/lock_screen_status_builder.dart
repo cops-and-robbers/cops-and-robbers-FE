@@ -11,9 +11,9 @@ import '../../domain/reveal_schedule.dart';
 /// 게임 값과 언어로 잠금 화면 현황을 만든다. 시각·네트워크에 닿지 않는 순수 함수.
 LockScreenStatus buildLockScreenStatus({
   required DateTime start,
-  required int roundMinutes,
-  required int? policeWaitMinutes,
-  required int? intervalMinutes,
+  required Duration roundLength,
+  required Duration? chaserWait,
+  required Duration? interval,
   required DateTime now,
   required int? aliveRobbers,
   required int? totalRobbers,
@@ -25,8 +25,8 @@ LockScreenStatus buildLockScreenStatus({
 }) {
   final nextReveal = nextRevealAt(
     start: start,
-    policeWaitMinutes: policeWaitMinutes,
-    intervalMinutes: intervalMinutes,
+    chaserWait: chaserWait,
+    interval: interval,
     now: now,
   );
   // 이벤트 모드는 체포해도 수감되지 않아 도주 중 수가 줄지 않는다 — 보여 주면 오해를 부른다.
@@ -43,7 +43,7 @@ LockScreenStatus buildLockScreenStatus({
 
   return LockScreenStatus(
     startAt: start,
-    endAt: start.add(Duration(minutes: roundMinutes)),
+    endAt: start.add(roundLength),
     nextRevealAt: nextReveal,
     aliveRobbers: showRobbers ? aliveRobbers : null,
     totalRobbers: showTotal ? totalRobbers : null,
@@ -57,6 +57,10 @@ LockScreenStatus buildLockScreenStatus({
             ),
             tag: l10n.lockScreenRemainingRobbersTag(aliveRobbers, totalRobbers),
             zombie: l10n.lockScreenRemainingRobbersZombie(aliveRobbers),
+            wanted: l10n.lockScreenRemainingRobbersWanted(
+              aliveRobbers,
+              totalRobbers,
+            ),
           )
         : null,
     revealText: nextReveal == null
@@ -70,6 +74,7 @@ LockScreenStatus buildLockScreenStatus({
       classic: l10n.lockScreenRobbersLabel,
       tag: l10n.lockScreenHidersLabel,
       zombie: l10n.lockScreenSurvivorsLabel,
+      wanted: l10n.lockScreenRobbersLabelWanted,
     ),
     locationRevealLabel: l10n.lockScreenLocationReveal,
     gameOverLabel: l10n.lockScreenGameOver,

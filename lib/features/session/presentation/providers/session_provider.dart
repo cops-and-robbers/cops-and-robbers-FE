@@ -19,6 +19,7 @@ import '../../data/repositories/session_repository_impl.dart';
 import '../../domain/entities/create_session_result.dart';
 import '../../domain/repositories/session_repository.dart';
 import '../../domain/usecases/get_my_active_game_usecase.dart';
+import '../../domain/entities/wanted_settings.dart';
 import '../../domain/usecases/join_game_by_invite_usecase.dart';
 
 part 'session_provider.g.dart';
@@ -93,6 +94,9 @@ class SessionCreationNotifier extends _$SessionCreationNotifier {
 
     /// 시작 좀비 수. 좀비 모드에서만 요청에 싣는다.
     int? startChaserCount,
+
+    /// 현상수배 설정. 현상수배 모드에서만 요청에 싣는다.
+    WantedSettings? wanted,
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() async {
@@ -108,6 +112,7 @@ class SessionCreationNotifier extends _$SessionCreationNotifier {
             shrinkFinalRadiusInMeters: shrinkFinalRadiusInMeters,
             radioEnabled: radioEnabled,
             startChaserCount: startChaserCount,
+            wanted: wanted,
           );
     });
   }

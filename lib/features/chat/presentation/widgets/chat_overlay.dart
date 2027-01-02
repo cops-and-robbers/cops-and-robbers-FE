@@ -31,6 +31,7 @@ class ChatOverlay extends ConsumerStatefulWidget {
     required this.onOpen,
     this.isDarkMode = false,
     required this.gameMode,
+    this.teamOnly = false,
     super.key,
   });
 
@@ -43,12 +44,18 @@ class ChatOverlay extends ConsumerStatefulWidget {
   final bool isDarkMode;
   final GameMode gameMode;
 
+  /// 전체 채팅 없이 팀 채팅만 쓴다 (현상수배의 보안관).
+  final bool teamOnly;
+
   @override
   ConsumerState<ChatOverlay> createState() => _ChatOverlayState();
 }
 
 class _ChatOverlayState extends ConsumerState<ChatOverlay> {
   int _currentPage = 1;
+
+  /// 보여 주는 순서. 팀이 먼저다. 0 = 전체, 1 = 팀
+  List<int> get _pages => widget.teamOnly ? const [1] : const [1, 0];
   final _pageController = PageController();
   final _focusNodes = [FocusNode(), FocusNode()];
   FocusNode get _focusNode => _focusNodes[_currentPage];
@@ -91,6 +98,7 @@ class _ChatOverlayState extends ConsumerState<ChatOverlay> {
   }
 
   void _selectPage(int page) {
+    if (!_pages.contains(page)) return;
     _onPageChanged(page);
     if (_pageController.hasClients) {
       _pageController.jumpToPage(page == 1 ? 0 : 1);
@@ -209,29 +217,30 @@ class _ChatOverlayState extends ConsumerState<ChatOverlay> {
                     ),
                     child: Column(
                       children: [
-                        Container(
-                          padding: AppPadding.all16,
-                          color: widget.isDarkMode
-                              ? AppColors.black900
-                              : AppColors.white,
-                          child: SegmentedToggle(
-                            labels: [
-                              for (final page in [1, 0])
-                                _tabLabel(
-                                  page == 1
-                                      ? l10n.chatScopeTeamTitle
-                                      : l10n.chatScopeAllTitle,
-                                  page == 1
-                                      ? chatState.unreadTeamCount
-                                      : chatState.unreadAllCount,
-                                ),
-                            ],
-                            selectedIndex: _currentPage == 1 ? 0 : 1,
-                            onChanged: (index) =>
-                                _selectPage(index == 0 ? 1 : 0),
-                            isDarkMode: widget.isDarkMode,
+                        if (!widget.teamOnly)
+                          Container(
+                            padding: AppPadding.all16,
+                            color: widget.isDarkMode
+                                ? AppColors.black900
+                                : AppColors.white,
+                            child: SegmentedToggle(
+                              labels: [
+                                for (final page in [1, 0])
+                                  _tabLabel(
+                                    page == 1
+                                        ? l10n.chatScopeTeamTitle
+                                        : l10n.chatScopeAllTitle,
+                                    page == 1
+                                        ? chatState.unreadTeamCount
+                                        : chatState.unreadAllCount,
+                                  ),
+                              ],
+                              selectedIndex: _currentPage == 1 ? 0 : 1,
+                              onChanged: (index) =>
+                                  _selectPage(index == 0 ? 1 : 0),
+                              isDarkMode: widget.isDarkMode,
+                            ),
                           ),
-                        ),
                         Expanded(
                           child: GestureDetector(
                             behavior: HitTestBehavior.translucent,
@@ -241,7 +250,7 @@ class _ChatOverlayState extends ConsumerState<ChatOverlay> {
                               onPageChanged: (index) =>
                                   _onPageChanged(index == 0 ? 1 : 0),
                               children: [
-                                for (final page in [1, 0])
+                                for (final page in _pages)
                                   ChatMessageList(
                                     key: PageStorageKey(
                                       'game-chat-${widget.gameId}-$page',
@@ -264,7 +273,7 @@ class _ChatOverlayState extends ConsumerState<ChatOverlay> {
                             ),
                           ),
                         ),
-                        for (final page in [0, 1])
+                        for (final page in _pages.reversed)
                           Offstage(
                             offstage: _currentPage != page,
                             child: CommunityMessageInput(

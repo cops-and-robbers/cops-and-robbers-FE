@@ -74,39 +74,34 @@ class AppLoading {
     ).read(roleThemeProvider);
     final backgroundColor = isDarkMode ? AppColors.black : AppColors.white;
 
-    // 자기 라우트만 정확히 닫기 위해 dialog route를 캡처한다
-    ModalRoute<Object?>? dialogRoute;
-
-    showGeneralDialog<void>(
-      context: context,
+    // 자기 라우트만 정확히 닫으려고 직접 만들어 쥔다. showGeneralDialog는 첫 프레임이 그려져야
+    // 라우트를 알 수 있어, 앱이 내려간 사이 열고 닫으면 돌아와서 닫히지 않는다
+    final route = RawDialogRoute<void>(
       barrierDismissible: false,
       barrierLabel: 'Loading',
       // 불투명 배리어 — 뒤 화면이 비치지 않아 '화면 전환'처럼 보인다
       barrierColor: backgroundColor,
       transitionDuration: DialogAnimation.duration,
-      pageBuilder: (ctx, animation, secondaryAnimation) {
-        dialogRoute = ModalRoute.of(ctx);
-        return PopScope(
-          // 로딩 중 뒤로가기 차단 (Overlay로는 막을 수 없어 dialog route를 쓴다)
-          canPop: false,
-          child: LoadingContentView(
-            message: message,
-            subtitle: subtitle,
-            isDarkMode: isDarkMode,
-          ),
-        );
-      },
+      pageBuilder: (ctx, animation, secondaryAnimation) => PopScope(
+        // 로딩 중 뒤로가기 차단 (Overlay로는 막을 수 없어 dialog route를 쓴다)
+        canPop: false,
+        child: LoadingContentView(
+          message: message,
+          subtitle: subtitle,
+          isDarkMode: isDarkMode,
+        ),
+      ),
       transitionBuilder: (ctx, animation, secondaryAnimation, child) =>
           FadeTransition(opacity: animation, child: child),
     );
+    Navigator.of(context, rootNavigator: true).push(route);
 
     return LoadingHandle._(
       shownAt: DateTime.now(),
       pop: () {
         // 다른 화면 전환(go)으로 이미 빠지는 중이면 위젯은 붙어 있어도 isActive가 false다.
         // 이때 pop하면 그 아래 새 화면이 닫히므로 아무것도 하지 않는다.
-        final route = dialogRoute;
-        if (route == null || !route.isActive) return;
+        if (!route.isActive) return;
         if (route.isCurrent) {
           route.navigator!.pop();
         } else {

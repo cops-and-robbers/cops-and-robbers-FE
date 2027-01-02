@@ -1,8 +1,9 @@
 import 'package:cops_and_robbers/core/constants/character_assets.dart';
 import 'package:cops_and_robbers/core/constants/game_mode.dart';
 import 'package:cops_and_robbers/features/lobby/data/models/lobby_event_dto.dart';
+import 'package:cops_and_robbers/features/session/presentation/widgets/lobby_intro.dart';
 import 'package:cops_and_robbers/features/session/presentation/widgets/participant_card.dart';
-import 'package:cops_and_robbers/features/session/presentation/widgets/zombie_lobby_sections.dart';
+import 'package:cops_and_robbers/features/session/presentation/widgets/team_section.dart';
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -29,6 +30,7 @@ Future<void> _pump(
   List<LobbyParticipantInfo> members = _sixMixedTeamMembers,
   void Function(LobbyParticipantInfo)? onMemberTap,
   Size screen = const Size(393, 852),
+  GameMode gameMode = GameMode.zombie,
 }) async {
   tester.view.physicalSize = screen * 3;
   tester.view.devicePixelRatio = 3;
@@ -42,12 +44,20 @@ Future<void> _pump(
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(
-            child: ZombieLobbySections(
-              members: members,
-              startChaserCount: startChaserCount,
-              hostParticipantId: 1,
-              myParticipantId: 2,
-              onMemberTap: onMemberTap,
+            child: Column(
+              children: [
+                LobbyIntro(
+                  gameMode: gameMode,
+                  startChaserCount: startChaserCount,
+                ),
+                TeamSection.participants(
+                  members: members,
+                  gameMode: gameMode,
+                  hostParticipantId: 1,
+                  myParticipantId: 2,
+                  onMemberTap: onMemberTap,
+                ),
+              ],
             ),
           ),
         ),
@@ -56,6 +66,13 @@ Future<void> _pump(
   );
   await tester.pump();
 }
+
+Finder _svg(String assetName) => find.byWidgetPredicate(
+  (w) =>
+      w is SvgPicture &&
+      w.bytesLoader is SvgAssetLoader &&
+      (w.bytesLoader as SvgAssetLoader).assetName == assetName,
+);
 
 void main() {
   setUpAll(loadAppFonts);
@@ -134,6 +151,36 @@ void main() {
           }
         }
       }
+    },
+  );
+
+  // 수배범은 시작할 때 1명만 뽑히므로 기다리는 동안에는 모두 보안관 모습이다
+  testWidgets(
+    'wanted_lobby_draws_all_six_players_as_sheriffs_when_lobby_teams_are_mixed',
+    (tester) async {
+      await _pump(
+        tester,
+        locale: 'ko',
+        startChaserCount: 1,
+        gameMode: GameMode.wanted,
+      );
+      final cards = tester
+          .widgetList<ParticipantCard>(find.byType(ParticipantCard))
+          .map((c) => (c.participant.team, c.gameMode))
+          .toList();
+      expect(cards, List.filled(6, ('POLICE', GameMode.wanted)));
+      // 경찰과 도둑의 경찰 모자가 아니라 현상수배의 보안관 그림과 별
+      expect(_svg(wantedSheriffCardAssetPath), findsNWidgets(6));
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Image &&
+              w.image is AssetImage &&
+              (w.image as AssetImage).assetName ==
+                  'assets/icons/sheriff_badge.png',
+        ),
+        findsOneWidget,
+      );
     },
   );
 

@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../domain/entities/game_result_entity.dart';
+import 'wanted_result_model.dart';
 
 part 'game_result_response_model.freezed.dart';
 part 'game_result_response_model.g.dart';
@@ -23,8 +24,8 @@ part 'game_result_response_model.g.dart';
 @freezed
 abstract class GameResultResponseModel with _$GameResultResponseModel {
   const factory GameResultResponseModel({
-    /// 승리 팀 ("POLICE" | "ROBBER")
-    required String winnerTeam,
+    /// 승리 팀 ("POLICE" | "ROBBER"). 현상수배는 승리 팀이 없다
+    String? winnerTeam,
 
     /// 게임 진행 시간(초)
     required int durationSeconds,
@@ -39,6 +40,11 @@ abstract class GameResultResponseModel with _$GameResultResponseModel {
     /// 필드가 없는 구버전 서버 응답이면 null이다.
     GameMvpModel? policeMvp,
     GameMvpModel? robberMvp,
+
+    /// 현상수배의 순위. 다른 모드는 null로 온다
+    @JsonKey(name: 'wantedRankings')
+    @Default(<WantedRankModel>[])
+    List<WantedRankModel> ranking,
   }) = _GameResultResponseModel;
 
   factory GameResultResponseModel.fromJson(Map<String, dynamic> json) =>
@@ -63,5 +69,6 @@ extension GameResultResponseModelX on GameResultResponseModel {
     remainingRobberCount: remainingRobberCount,
     policeMvpNickname: policeMvp?.nickname,
     robberMvpNickname: robberMvp?.nickname,
+    wantedResult: ranking.isEmpty ? null : WantedResultModel(ranking: ranking),
   );
 }

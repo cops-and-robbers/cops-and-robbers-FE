@@ -13,6 +13,9 @@ class GameConfig {
   /// Location upload interval (3 seconds)
   static const Duration locationUploadInterval = Duration(seconds: 3);
 
+  /// 현상수배 위치 전송 주기. 움직이지 않아도 마지막 위치를 이 간격으로 다시 보낸다
+  static const Duration wantedLocationInterval = Duration(seconds: 2);
+
   /// GPS 정확도 필터 (10m)
   /// GPS accuracy filter (10 meters)
   static const double locationDistanceFilter = 10.0;

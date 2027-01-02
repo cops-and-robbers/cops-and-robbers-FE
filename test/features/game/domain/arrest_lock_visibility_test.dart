@@ -27,6 +27,19 @@ void main() {
       );
     });
 
+    test('arrest_lock_is_hidden_when_mode_has_multiple_rounds', () {
+      expect(
+        shouldShowArrestLock(
+          isRobber: true,
+          isEventGame: false,
+          isArrested: true,
+          isEscaped: false,
+          isMultiRound: true,
+        ),
+        isFalse, // 현상수배는 잡히면 그 판이 끝나 감옥에 갇히지 않는다
+      );
+    });
+
     test('false_when_escaped', () {
       expect(
         shouldShowArrestLock(

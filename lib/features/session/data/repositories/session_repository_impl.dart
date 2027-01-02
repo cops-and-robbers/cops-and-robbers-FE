@@ -8,6 +8,7 @@ import '../../../game/domain/entities/area_shape.dart';
 import '../../domain/entities/create_session_result.dart';
 import '../../domain/entities/game_join_result.dart';
 import '../../domain/entities/user_game_status_entity.dart';
+import '../../domain/entities/wanted_settings.dart';
 import '../../domain/repositories/session_repository.dart';
 import '../datasources/session_remote_datasource.dart';
 import '../models/game_create_request_model.dart';
@@ -40,27 +41,35 @@ class SessionRepositoryImpl implements SessionRepository {
 
     /// 시작 좀비 수. 좀비 모드에서만 요청에 싣는다.
     int? startChaserCount,
+
+    /// 현상수배 설정. 현상수배 모드에서만 요청에 싣는다.
+    WantedSettings? wanted,
   }) async {
     // unknown은 서버가 모르는 값이다. toJson의 assert는 release에서 빠지므로 여기서 막는다.
     if (gameMode == GameMode.unknown) {
       throw ArgumentError.value(gameMode, 'gameMode', '서버로 보낼 수 없는 모드');
     }
     final areaRequest = area.toRequestModel();
+    // 현상수배 시간은 wanted 블록(초)이 정본이다. 분 필드는 서버 범위 검증을 지나는 값만 채운다.
+    final isWanted = gameMode == GameMode.wanted;
 
     try {
       final request = GameCreateRequestModel(
         gameMode: gameMode,
         area: areaRequest,
         settings: GameSettingsRequestModel(
-          roundDurationMinutes: roundDurationMinutes,
-          locationRevealIntervalMinutes: locationRevealIntervalMinutes,
-          policeWaitMinutes: policeWaitMinutes,
+          roundDurationMinutes: isWanted ? 30 : roundDurationMinutes,
+          locationRevealIntervalMinutes: isWanted
+              ? 5
+              : locationRevealIntervalMinutes,
+          policeWaitMinutes: isWanted ? 5 : policeWaitMinutes,
           maxParticipants: maxParticipants,
           shrinkFinalRadiusInMeters: shrinkFinalRadiusInMeters,
           radioEnabled: radioEnabled,
-          startChaserCount: gameMode.assignsTeamsAtStart
+          startChaserCount: gameMode.usesStartChaserCount
               ? startChaserCount
               : null,
+          wanted: isWanted ? wanted : null,
         ),
       );
 

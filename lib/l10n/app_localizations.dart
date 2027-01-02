@@ -3340,6 +3340,24 @@ abstract class AppLocalizations {
   /// **'생존자'**
   String get gameRoleSurvivorLabel;
 
+  /// 게임 모드 이름 — 현상수배
+  ///
+  /// In ko, this message translates to:
+  /// **'현상수배'**
+  String get gameModeWanted;
+
+  /// 현상수배의 쫓는 쪽(경찰 팀) 표시 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관'**
+  String get gameRoleSheriffLabel;
+
+  /// 현상수배의 쫓기는 쪽(도둑 팀) 표시 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'수배범'**
+  String get gameRoleWantedLabel;
+
   /// 체포 실패 — 경찰 대기 시간 중
   ///
   /// In ko, this message translates to:
@@ -6297,6 +6315,12 @@ abstract class AppLocalizations {
   /// **'게임을 시작하려면 참가자가 2명 이상 필요해요'**
   String get errorCodeInvalidTeamCompositionZombie;
 
+  /// 현상수배 모드용 — 대기실 시작 버튼이 꺼진 이유 (4명 미만)
+  ///
+  /// In ko, this message translates to:
+  /// **'게임을 시작하려면 참가자가 4명 이상 필요해요'**
+  String get errorCodeInvalidTeamCompositionWanted;
+
   /// No description provided for @errorCodeParticipantGameMismatchZombie.
   ///
   /// In ko, this message translates to:
@@ -6339,6 +6363,12 @@ abstract class AppLocalizations {
   /// **'잡히면 좀비가 되어 함께 쫓아요'**
   String get modeCardZombieDescription;
 
+  /// 현상수배 — 모드 선택 카드 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'모두가 수배범 한 명을 쫓아요'**
+  String get modeCardWantedDescription;
+
   /// 모드 선택 카드 — 이기는 조건 소제목
   ///
   /// In ko, this message translates to:
@@ -6362,6 +6392,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'끝까지 한 명이라도 남으면 생존자 승리'**
   String get modeCardZombieWin;
+
+  /// 모드 선택 카드 — 현상수배 이기는 조건
+  ///
+  /// In ko, this message translates to:
+  /// **'현상금을 가장 많이 모으면 1등'**
+  String get modeCardWantedWin;
 
   /// 좀비 모드 — 게임 설정 — 시작 좀비 수 라벨
   ///
@@ -6441,17 +6477,35 @@ abstract class AppLocalizations {
   /// **'좀비 {count}명'**
   String dialogStartGamePoliceCountZombie(int count);
 
+  /// 현상수배 모드용 — 대기실 — 시작 확인창 보안관 캐릭터 아래 인원
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관 {count}명'**
+  String dialogStartGamePoliceCountWanted(int count);
+
   /// 좀비 모드용 — 대기실 — 시작 확인창 생존자 캐릭터 아래 인원
   ///
   /// In ko, this message translates to:
   /// **'생존자 {count}명'**
   String dialogStartGameRobberCountZombie(int count);
 
+  /// 현상수배 모드용 — 대기실 — 시작 확인창 수배범 캐릭터 아래 인원 (늘 1명)
+  ///
+  /// In ko, this message translates to:
+  /// **'수배범 {count}명'**
+  String dialogStartGameRobberCountWanted(int count);
+
   /// 좀비 모드용 — 카톡 등 공유 시 본문 (URL 은 별도로 append)
   ///
   /// In ko, this message translates to:
   /// **'친구가 좀비 모드 방에 초대했어요! 초대 코드 {inviteCode}'**
   String shareInviteMessageZombie(String inviteCode);
+
+  /// 현상수배 모드용 — 카톡 등 공유 시 본문 (URL 은 별도로 append)
+  ///
+  /// In ko, this message translates to:
+  /// **'친구가 현상수배 모드 방에 초대했어요! 초대 코드 {inviteCode}'**
+  String shareInviteMessageWanted(String inviteCode);
 
   /// 좀비 모드용 — 게임 규칙 — 좀비 목표 앞 문구
   ///
@@ -6761,6 +6815,906 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'무전'**
   String get radioPttLabel;
+
+  /// 현상수배 설정 항목 — 판 수
+  ///
+  /// In ko, this message translates to:
+  /// **'판 수'**
+  String get wantedSettingRounds;
+
+  /// 현상수배 설정 값 — 판 수 (4 이상)
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}판'**
+  String wantedSettingRoundsValue(int count);
+
+  /// 현상수배 설정 항목 — 한 판의 수배 시간 (도망 시간 제외)
+  ///
+  /// In ko, this message translates to:
+  /// **'수배 시간'**
+  String get wantedSettingRoundTime;
+
+  /// 현상수배 설정 항목 — 보안관이 출동하기 전 시간
+  ///
+  /// In ko, this message translates to:
+  /// **'도망 시간'**
+  String get wantedSettingHeadStart;
+
+  /// 현상수배 설정 항목 — 수배범 위치 공개 간격
+  ///
+  /// In ko, this message translates to:
+  /// **'위치 공개'**
+  String get wantedSettingRevealInterval;
+
+  /// 현상수배 설정 값 — 1분 미만 시간
+  ///
+  /// In ko, this message translates to:
+  /// **'{seconds}초'**
+  String wantedDurationSeconds(int seconds);
+
+  /// 현상수배 설정 값 — 분과 초
+  ///
+  /// In ko, this message translates to:
+  /// **'{minutes}분 {seconds}초'**
+  String wantedDurationMinutesSeconds(int minutes, int seconds);
+
+  /// 현상수배 설정의 − 버튼 접근성 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'{label} 줄이기'**
+  String wantedSettingDecrease(String label);
+
+  /// 현상수배 설정의 + 버튼 접근성 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'{label} 늘리기'**
+  String wantedSettingIncrease(String label);
+
+  /// 현상수배 판 전환 장면 — 지금 판 번호와 전체 판 수 (임시 장면)
+  ///
+  /// In ko, this message translates to:
+  /// **'{total}판 중 {current}번째 판'**
+  String wantedSceneRound(int current, int total);
+
+  /// 현상수배 판 전환 장면 — 내가 이번 판 수배범일 때 (임시 장면)
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 판은 수배범이에요'**
+  String get wantedSceneYou;
+
+  /// 현상수배 판 전환 장면 — 이번 판 수배범이 다른 사람일 때. name은 닉네임 (임시 장면)
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 판 수배범은\n{name}님이에요'**
+  String wantedSceneOther(String name);
+
+  /// 현상수배 판 전환 장면 — 지난 판에 name이 수배범을 잡았을 때 (임시 장면)
+  ///
+  /// In ko, this message translates to:
+  /// **'{name}님이 잡았어요'**
+  String wantedSceneCaught(String name);
+
+  /// 현상수배 판 전환 장면 — 지난 판 수배범이 끝까지 잡히지 않았을 때 (임시 장면)
+  ///
+  /// In ko, this message translates to:
+  /// **'수배범이 끝까지 버텼어요'**
+  String get wantedSceneSurvived;
+
+  /// 현상수배 판 전환 장면 — 지난 판이 승자 없이 끝나 현상금이 이번 판으로 넘어왔을 때 (임시 장면)
+  ///
+  /// In ko, this message translates to:
+  /// **'현상금이 이번 판으로 넘어왔어요'**
+  String get wantedSceneCarried;
+
+  /// 현상수배 판 전환 장면 — 이번 판 현상금 (임시 장면)
+  ///
+  /// In ko, this message translates to:
+  /// **'현상금 {amount}'**
+  String wantedSceneBounty(int amount);
+
+  /// 현상수배 — 판 시간이 끝난 뒤 10초 유예 안내 (게임 화면 위 배너)
+  ///
+  /// In ko, this message translates to:
+  /// **'10초 안에 QR을 찍으면 검거돼요'**
+  String get wantedGraceBanner;
+
+  /// 현상수배 마지막 결과 화면 — 순위 목록 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'순위'**
+  String get wantedResultRanking;
+
+  /// 현상수배 마지막 결과 화면 — 순위 목록의 점수(모은 현상금) 열 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'현상금'**
+  String get wantedResultBounty;
+
+  /// 현상수배 마지막 결과 화면 — 판별 결과 목록 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'판별 결과'**
+  String get wantedResultRounds;
+
+  /// 현상수배 마지막 결과 화면 — 등수. 동점이면 같은 등수가 두 번 나온다
+  ///
+  /// In ko, this message translates to:
+  /// **'{rank}위'**
+  String wantedResultRank(int rank);
+
+  /// 현상수배 마지막 결과 화면 — 판별 결과 한 줄의 머리글. 바로 아래 줄에 그 판 수배범 닉네임이 온다
+  ///
+  /// In ko, this message translates to:
+  /// **'{round}번째 판 수배범'**
+  String wantedResultRoundWanted(int round);
+
+  /// 현상수배 마지막 결과 화면 — 그 판의 현상금을 아무도 받지 못했을 때
+  ///
+  /// In ko, this message translates to:
+  /// **'현상금을 받은 사람이 없어요'**
+  String get wantedResultNoWinner;
+
+  /// 앱바 — 현상수배: 다음 수배범 위치 공개까지 남은 시간
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 수배범 위치 공개까지 {formatted}'**
+  String gameLocationRevealCountdownWanted(String formatted);
+
+  /// 현상수배: 보안관이 출발할 때까지 남은 시간
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관 시작까지 {formatted}'**
+  String gamePoliceStartCountdownWanted(String formatted);
+
+  /// 현상수배: 보안관 출동 채팅 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관 출동!  수배범은 도망치세요!'**
+  String get gameEventPoliceMoveWanted;
+
+  /// 현상수배: 수배범 위치 공개 배너
+  ///
+  /// In ko, this message translates to:
+  /// **'현재 수배범의 위치가 공개돼요!'**
+  String get gameEventLocationRevealWanted;
+
+  /// 현상수배: 도망 시간에 검거를 시도함
+  ///
+  /// In ko, this message translates to:
+  /// **'도망 시간에는 검거할 수 없어요'**
+  String get errorCannotArrestDuringWaitWanted;
+
+  /// 현상수배: 보안관이 여는 QR 스캐너 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'수배범의 QR을 스캔하세요'**
+  String get qrScannerWantedRobberTitleWanted;
+
+  /// 현상수배: 이번 판에 이미 검거된 수배범
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 검거된 수배범이에요'**
+  String get errorAlreadyArrestedWanted;
+
+  /// 현상수배: 수배범이 여는 내 QR 화면 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관에게 QR을 보여주세요'**
+  String get gameQrDisplayMessageWanted;
+
+  /// 현상수배: 출동 배너 제목(보안관)
+  ///
+  /// In ko, this message translates to:
+  /// **'수배범을 찾아\n먼저 검거해요!'**
+  String get startTitlePoliceWanted;
+
+  /// startTitlePoliceWanted에서 색을 바꿔 강조할 부분 — 제목 안에 그대로 있어야 한다
+  ///
+  /// In ko, this message translates to:
+  /// **'먼저 검거해요!'**
+  String get startTitlePoliceAccentWanted;
+
+  /// 현상수배: 출동 배너 제목(수배범)
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관을 피해\n끝까지 도망쳐요!'**
+  String get startTitleRobberWanted;
+
+  /// startTitleRobberWanted에서 색을 바꿔 강조할 부분 — 제목 안에 그대로 있어야 한다
+  ///
+  /// In ko, this message translates to:
+  /// **'도망쳐요!'**
+  String get startTitleRobberAccentWanted;
+
+  /// 현상수배: 출발 전에는 무전을 못 쓴다
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관이 출동한 뒤에 쓸 수 있어요'**
+  String get errorCodeRadioPoliceWaitingTimeWanted;
+
+  /// 현상수배: 무전은 보안관 전용
+  ///
+  /// In ko, this message translates to:
+  /// **'무전은 보안관만 쓸 수 있어요'**
+  String get errorCodeOnlyPoliceCanUseRadioWanted;
+
+  /// 현상수배: 말하는 사람의 닉네임을 모를 때 부르는 말
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관'**
+  String get radioSpeakerFallbackWanted;
+
+  /// 현상수배: 보안관의 발견 핑이 팀 채팅에 올라가는 말
+  ///
+  /// In ko, this message translates to:
+  /// **'{cell}에서 수배범을 봤어요'**
+  String pingChatFoundRobberWanted(String cell);
+
+  /// 현상수배: 보안관의 의심 핑이 팀 채팅에 올라가는 말
+  ///
+  /// In ko, this message translates to:
+  /// **'{cell}에 수배범이 있는 것 같아요'**
+  String pingChatSuspectRobberWanted(String cell);
+
+  /// 현상수배: 잠금 화면의 남은 수배범 수
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 수배범 {alive}/{total}'**
+  String lockScreenRemainingRobbersWanted(int alive, int total);
+
+  /// 현상수배: 잠금 화면의 수배범 수 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 수배범'**
+  String get lockScreenRobbersLabelWanted;
+
+  /// 현상수배: ONLY_POLICE_CAN_ARREST
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관만 검거할 수 있어요'**
+  String get errorCodeOnlyPoliceCanArrestWanted;
+
+  /// 현상수배: ONLY_ROBBER_CAN_BE_ARRESTED
+  ///
+  /// In ko, this message translates to:
+  /// **'수배범만 검거될 수 있어요'**
+  String get errorCodeOnlyRobberCanBeArrestedWanted;
+
+  /// 현상수배: PARTICIPANT_GAME_MISMATCH
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관과 수배범이 서로 다른 게임에 참여하고 있어요'**
+  String get errorCodeParticipantGameMismatchWanted;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'두 가지 역할'**
+  String get wantedRulesRolesTitle;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'1명'**
+  String get wantedRulesOne;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'나머지 모두'**
+  String get wantedRulesEveryoneElse;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'먼저 도망가요\n끝까지 버티면\n현상금을 받아요'**
+  String get wantedRulesFugitiveSummary;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'기다렸다 출발해요\nQR을 먼저 찍으면\n현상금을 받아요'**
+  String get wantedRulesSheriffSummary;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'한 판은 이렇게 진행돼요'**
+  String get wantedRulesFlowTitle;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'수배범이 먼저 도망가요'**
+  String get wantedRulesStep1Title;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관은 제자리에서 기다려 주세요'**
+  String get wantedRulesStep1Body;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관이 출발해요'**
+  String get wantedRulesStep2Title;
+
+  /// 현상수배 게임 규칙 화면 — *로 감싼 부분은 파란 강조
+  ///
+  /// In ko, this message translates to:
+  /// **'정해진 간격마다\n*수배범 위치가 공개*돼요'**
+  String get wantedRulesStep2Body;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'터치하고 QR을 찍어요'**
+  String get wantedRulesStep3Title;
+
+  /// 현상수배 게임 규칙 화면 — *로 감싼 부분은 파란 강조
+  ///
+  /// In ko, this message translates to:
+  /// **'*가장 먼저 찍은 한 명*이 현상금을 받아요\n끝까지 버티면 수배범이 받아요\n시간이 끝나도 10초 동안은 찍을 수 있어요'**
+  String get wantedRulesStep3Body;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'바로 다음 판이 시작돼요'**
+  String get wantedRulesStep4Title;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'쉬는 시간 없이 이어져요'**
+  String get wantedRulesStep4Body;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'현상금은 모든 판이 똑같고, 이월될 때만 더해져요'**
+  String get wantedRulesScoreSubtitle;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'현상금'**
+  String get wantedRulesBountyLabel;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'판마다 같아요'**
+  String get wantedRulesBountyValue;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'모은 금액이 같으면'**
+  String get wantedRulesTieLabel;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'공동 1등'**
+  String get wantedRulesTieValue;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'구역'**
+  String get wantedRulesZoneLabel;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'뒤 판으로 갈수록 좁아져요'**
+  String get wantedRulesZoneValue;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'한 판을 하는 동안에는 구역이 줄지 않아요'**
+  String get wantedRulesZoneNote;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'수배범은 이렇게 정해요'**
+  String get wantedRulesPickTitle;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 수배범은 판이 끝난 순간의 위치로 정해요'**
+  String get wantedRulesPickSubtitle;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'첫 수배범'**
+  String get wantedRulesFirstLabel;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'무작위'**
+  String get wantedRulesFirstValue;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 수배범'**
+  String get wantedRulesNextLabel;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'가장 외딴 곳에 있던 사람'**
+  String get wantedRulesNextValue;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'뽑지 않는 사람'**
+  String get wantedRulesSkipLabel;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 해 본 사람, 끊긴 사람'**
+  String get wantedRulesSkipValue;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'뽑을 사람이 없으면 해 본 사람 중에서 다시 뽑아요'**
+  String get wantedRulesPickNote;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'위치와 연락'**
+  String get wantedRulesContactTitle;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'위치가 공개될 때는 수배범도 보안관 위치를 봐요'**
+  String get wantedRulesContactSubtitle;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'상대편 위치'**
+  String get wantedRulesOpponent;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'공개될 때만'**
+  String get wantedRulesOnReveal;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'보안관끼리 위치'**
+  String get wantedRulesSheriffLocations;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'항상'**
+  String get wantedRulesAlways;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'채팅'**
+  String get wantedRulesChat;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'안 돼요'**
+  String get wantedRulesNotAllowed;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'꺼짐'**
+  String get wantedRulesOff;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'켜짐'**
+  String get wantedRulesOn;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'나가거나 연결이 끊기면'**
+  String get wantedRulesLeaveTitle;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'게임에서 나가면'**
+  String get wantedRulesLeaveGame;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'연결이 끊기면'**
+  String get wantedRulesDisconnect;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'구역을 벗어나면'**
+  String get wantedRulesOutOfZone;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'위치 공개를 놓치면'**
+  String get wantedRulesMissReveal;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'마지막 판이라면'**
+  String get wantedRulesLastRound;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'순위에서 빠지고, 현상금은\n다음 수배범에게 더해져요'**
+  String get wantedRulesFugitiveLeaveBody;
+
+  /// 현상수배 게임 규칙 화면 — *로 감싼 부분은 파란 강조
+  ///
+  /// In ko, this message translates to:
+  /// **'한 판에 합쳐 30초까지는 괜찮아요\n넘거나 끊긴 채 판이 끝나면 *현상금이 이월*되고\n보안관으로 이어서 해요'**
+  String get wantedRulesFugitiveDisconnectBody;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'다시 연결되자마자 공개돼요'**
+  String get wantedRulesMissRevealBody;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'이월할 현상금은 가장 가까이 있던\n보안관이 받아요'**
+  String get wantedRulesLastRoundBody;
+
+  /// 현상수배 게임 규칙 화면 — *로 감싼 부분은 파란 강조
+  ///
+  /// In ko, this message translates to:
+  /// **'*다시 들어올 수 없고* 순위에서 빠져요'**
+  String get wantedRulesSheriffLeaveBody;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'벌은 없어요\n끊긴 동안에는 수배범으로 뽑히지 않아요'**
+  String get wantedRulesSheriffDisconnectBody;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'모두'**
+  String get wantedRulesEveryone;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'방장이 나가면'**
+  String get wantedRulesHostLeaveTitle;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 사람이 방장이 돼요'**
+  String get wantedRulesHostLeaveBody;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'연결된 사람이 둘뿐이면'**
+  String get wantedRulesTwoLeftTitle;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'그 판까지만 하고 게임이 끝나요'**
+  String get wantedRulesTwoLeftBody;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'방장이 정할 수 있어요'**
+  String get wantedRulesHostTitle;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'굵은 글씨는 처음 값이에요'**
+  String get wantedRulesHostSubtitleDefault;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'굵은 글씨는 이 방의 값이에요'**
+  String get wantedRulesHostSubtitleRoom;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'4~50명'**
+  String get wantedRulesRangePeople;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'4판~참여 인원 수'**
+  String get wantedRulesRangeRounds;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'2~10분, 30초씩'**
+  String get wantedRulesRangeRoundTime;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'30초~수배 시간의 절반'**
+  String get wantedRulesRangeHeadStart;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'30초~수배 시간의 3분의 1'**
+  String get wantedRulesRangeReveal;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'구역 반지름'**
+  String get wantedRulesRadiusLabel;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'100m~1km'**
+  String get wantedRulesRangeRadius;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'원형 구역만'**
+  String get wantedRulesRangeShrink;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'첫 판의 도망 시간은 적어도 1분이에요'**
+  String get wantedRulesNoteFirstHeadStart;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'7명보다 적으면 판 수의 처음 값은 인원수예요'**
+  String get wantedRulesNoteRounds;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'전체 플레이 시간은 60분을 넘길 수 없어요'**
+  String get wantedRulesNoteTotal;
+
+  /// 현상수배 게임 규칙 화면
+  ///
+  /// In ko, this message translates to:
+  /// **'확인했어요'**
+  String get wantedRulesConfirm;
+
+  /// 현상수배 게임 규칙 화면 — *로 감싼 부분은 파란 강조
+  ///
+  /// In ko, this message translates to:
+  /// **'{interval}마다 경고하고, 한 판에 합쳐 {time}이 되면 *검거*돼요\n현상금은 똑같이 이월돼요'**
+  String wantedRulesFugitiveZoneBody(String interval, String time);
+
+  /// 현상수배 세부 설정 화면·요약 카드 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'세부 설정'**
+  String get wantedSettingsTitle;
+
+  /// 추천값 그대로일 때의 칩
+  ///
+  /// In ko, this message translates to:
+  /// **'추천'**
+  String get wantedSettingRecommended;
+
+  /// 추천값에서 바꿨을 때의 칩 — value는 이미 만든 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'추천 {value}'**
+  String wantedSettingRecommendedValue(String value);
+
+  /// 참여 인원 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'4명부터 50명까지'**
+  String get wantedSettingParticipantsHint;
+
+  /// 판 수 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'사람 수까지'**
+  String get wantedSettingRoundsHint;
+
+  /// 수배 시간 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'버티면 수배범 승리'**
+  String get wantedSettingRoundTimeHint;
+
+  /// 도망 시간 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'첫 판은 1분부터'**
+  String get wantedSettingHeadStartHint;
+
+  /// 위치 공개 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'서로 보이는 간격'**
+  String get wantedSettingRevealHint;
+
+  /// 세부 설정 화면 아래 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'숫자를 누르면 고를 수 있어요'**
+  String get wantedSettingPickHint;
+
+  /// 세부 설정 하단 예상 시간 앞말
+  ///
+  /// In ko, this message translates to:
+  /// **'다 끝나면'**
+  String get wantedSettingTotal;
+
+  /// 예상 시간
+  ///
+  /// In ko, this message translates to:
+  /// **'약 {minutes}분'**
+  String wantedAboutMinutes(int minutes);
+
+  /// 예상 시간 (게임 설정·대기방)
+  ///
+  /// In ko, this message translates to:
+  /// **'약 {minutes}분 소요'**
+  String wantedTakesAboutMinutes(int minutes);
+
+  /// 게임 설정 예상 시간 상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{rounds}판이 끝나면 순위가 나와요'**
+  String wantedEstimateTitle(int rounds);
+
+  /// 게임 설정 예상 시간 상자 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'빨리 잡으면 더 일찍 끝나요'**
+  String get wantedEstimateHint;
+
+  /// 현상금 카드 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'모든 판의 현상금이 같아요'**
+  String get wantedBountyDesc;
+
+  /// 현상금 카드 값
+  ///
+  /// In ko, this message translates to:
+  /// **'판마다 같음'**
+  String get wantedBountyValue;
+
+  /// 위치 공개 간격 요약 값
+  ///
+  /// In ko, this message translates to:
+  /// **'{time}마다'**
+  String wantedRevealEvery(String time);
+
+  /// 현상수배의 구역 축소 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'뒤 판으로 갈수록 구역이 좁아져요'**
+  String get wantedShrinkDesc;
+
+  /// 현상수배 대기방 안내 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'첫 수배범은 누구일까요?'**
+  String get wantedLobbyTitle;
+
+  /// 현상수배 대기방 안내 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'한 명은 수배범, 나머지는 보안관!'**
+  String get wantedLobbySubtitle;
+
+  /// 현상수배 대기방 승리 조건 카드 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'어떻게 이기나요?'**
+  String get lobbyHowToWinTitle;
+
+  /// 현상수배 대기방 승리 조건
+  ///
+  /// In ko, this message translates to:
+  /// **'현상금을 가장 많이 모으면 이겨요'**
+  String get wantedLobbyHowToWin;
+
+  /// 현상수배 대기방 규칙 링크
+  ///
+  /// In ko, this message translates to:
+  /// **'게임 규칙 보기'**
+  String get lobbyRulesLink;
+
+  /// 보안관이 출동 전에 움직였을 때 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'제자리에서 기다려 주세요'**
+  String get wantedStayPut;
+
+  /// No description provided for @errorCodeInvalidWantedTimeUnit.
+  ///
+  /// In ko, this message translates to:
+  /// **'시간은 30초 단위로 정해 주세요'**
+  String get errorCodeInvalidWantedTimeUnit;
+
+  /// No description provided for @errorCodeInvalidWantedHeadStartTime.
+  ///
+  /// In ko, this message translates to:
+  /// **'도망 시간은 수배 시간의 절반까지 정할 수 있어요'**
+  String get errorCodeInvalidWantedHeadStartTime;
+
+  /// No description provided for @errorCodeInvalidWantedRevealInterval.
+  ///
+  /// In ko, this message translates to:
+  /// **'위치 공개 주기는 수배 시간의 3분의 1까지 정할 수 있어요'**
+  String get errorCodeInvalidWantedRevealInterval;
+
+  /// No description provided for @errorCodeWantedPlayTimeExceeded.
+  ///
+  /// In ko, this message translates to:
+  /// **'전체 플레이 시간은 60분까지예요. 판 수나 시간을 줄여 주세요'**
+  String get errorCodeWantedPlayTimeExceeded;
+
+  /// No description provided for @errorCodeWantedMaxParticipantsTooSmall.
+  ///
+  /// In ko, this message translates to:
+  /// **'현상수배는 최대 인원이 4명 이상이어야 해요'**
+  String get errorCodeWantedMaxParticipantsTooSmall;
+
+  /// No description provided for @errorCodeNotEnoughWantedParticipants.
+  ///
+  /// In ko, this message translates to:
+  /// **'현상수배는 4명부터 시작할 수 있어요'**
+  String get errorCodeNotEnoughWantedParticipants;
+
+  /// 현상수배 결과 — 마지막 판의 이월 현상금을 받은 보안관
+  ///
+  /// In ko, this message translates to:
+  /// **'가장 가까이 있던 {name}님이 받았어요'**
+  String wantedResultCarriedTo(String name);
 }
 
 class _AppLocalizationsDelegate

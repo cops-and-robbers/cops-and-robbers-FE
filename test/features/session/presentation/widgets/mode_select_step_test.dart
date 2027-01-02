@@ -190,6 +190,39 @@ void main() {
       );
     });
 
+    testWidgets('shows_the_wanted_card_when_swiped_past_zombie', (
+      tester,
+    ) async {
+      GameMode? picked;
+      await _pump(
+        tester,
+        selected: GameMode.zombie,
+        onSelected: (mode) => picked = mode,
+        size: const Size(360, 690),
+      );
+      await tester.pumpAndSettle();
+
+      await _swipe(tester, 1);
+
+      expect(picked, GameMode.wanted);
+      expect(find.text('현상수배').hitTestable(), findsOneWidget);
+      expect(
+        find.text('현상금을 가장 많이 모으면 1등').hitTestable(),
+        findsOneWidget,
+      );
+      // 그림은 #825 전까지 도둑 그림을 빌려 쓰고 연출이 없다
+      expect(
+        _assetsShown(tester),
+        contains('assets/characters/robber/start/default/chase.svg'),
+      );
+      expect(
+        _assetsShown(tester),
+        isNot(contains('assets/characters/police/start/default/chase.svg')),
+      );
+      expect(find.byType(DispatchCountdown), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
     for (final locale in const [
       Locale('ko'),
       Locale('en'),
@@ -201,6 +234,7 @@ void main() {
       ) async {
         await _pump(tester, locale: locale, size: const Size(320, 568));
         await tester.pumpAndSettle();
+        await _swipe(tester, 1);
         await _swipe(tester, 1);
         await _swipe(tester, 1);
 
@@ -217,9 +251,10 @@ void main() {
       testWidgets(
         'fits_the_card_with_the_largest_system_text_in_${locale.languageCode}',
         (tester) async {
-          // 눈이 침침해 폰 글씨를 가장 크게 켠 방장이 세 모드를 차례로 넘긴다
+          // 눈이 침침해 폰 글씨를 가장 크게 켠 방장이 네 모드를 차례로 넘긴다
           await _pump(tester, locale: locale, textScale: 3);
           await tester.pumpAndSettle();
+          await _swipe(tester, 1);
           await _swipe(tester, 1);
           await _swipe(tester, 1);
 

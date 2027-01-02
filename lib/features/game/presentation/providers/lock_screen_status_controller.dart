@@ -50,7 +50,8 @@ class LockScreenStatusController extends _$LockScreenStatusController {
     });
     ref.onResume(() {
       _listening = true;
-      _push();
+      // riverpod은 생명주기 콜백 안에서 ref를 못 읽게 막는다 — 콜백이 끝난 뒤 보낸다
+      scheduleMicrotask(_push);
     });
 
     ref.listen(
@@ -85,8 +86,8 @@ class LockScreenStatusController extends _$LockScreenStatusController {
     // 게임 화면 타이머(_buildAppBar)와 같은 우선순위: STOMP START → 대기실 응답
     final start =
         game.gameStartTime ?? IsoTimestampParser.parse(info?.gameStartTime);
-    final round = info?.roundTimeMinutes;
-    if (info == null || start == null || round == null) return;
+    final roundLength = info?.roundLength;
+    if (info == null || start == null || roundLength == null) return;
 
     // 동기화 뒤 나간 도둑은 명단에서 뺀다(다음 동기화 결과에는 원래 없다).
     final robbers = game.robberParticipantIds?.difference(
@@ -95,9 +96,9 @@ class LockScreenStatusController extends _$LockScreenStatusController {
     final now = clock.now();
     final status = buildLockScreenStatus(
       start: start,
-      roundMinutes: round,
-      policeWaitMinutes: info.policeWaitMinutes,
-      intervalMinutes: info.locationRevealIntervalMinutes,
+      roundLength: roundLength,
+      chaserWait: info.chaserWait,
+      interval: info.revealInterval,
       now: now,
       // 수감 여부는 집합들이 담는다(동기화가 서버 JAILED를 수감 집합에 합친다).
       aliveRobbers: robbers == null
@@ -114,10 +115,10 @@ class LockScreenStatusController extends _$LockScreenStatusController {
       isRobberTeam: GameTeam.isRobber(info.team),
       gameMode: info.gameMode,
       l10n: lookupAppLocalizations(ref.read(appLocaleProvider).locale),
-      nextShrinkAt: info.shrinkEnabled
+      nextShrinkAt: info.shrinkEnabled && info.roundTimeMinutes != null
           ? nextShrinkAt(
               start: start,
-              roundDurationMinutes: round,
+              roundDurationMinutes: info.roundTimeMinutes!,
               policeWaitMinutes: info.policeWaitMinutes ?? 0,
               now: now,
             )

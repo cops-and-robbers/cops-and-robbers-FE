@@ -23,6 +23,9 @@ _GameSettingsResponse _$GameSettingsResponseFromJson(
       ? GameMode.copsAndRobbers
       : GameMode.fromJson(json['gameMode'] as String?),
   startChaserCount: (json['startChaserCount'] as num?)?.toInt() ?? 1,
+  wanted: json['wanted'] == null
+      ? null
+      : WantedSettings.fromJson(json['wanted'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$GameSettingsResponseToJson(
@@ -38,4 +41,5 @@ Map<String, dynamic> _$GameSettingsResponseToJson(
   'radioEnabled': instance.radioEnabled,
   'gameMode': _modeToJson(instance.gameMode),
   'startChaserCount': instance.startChaserCount,
+  'wanted': instance.wanted?.toJson(),
 };

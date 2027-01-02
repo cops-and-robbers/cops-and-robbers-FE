@@ -147,6 +147,33 @@ void main() {
     },
   );
 
+  // 현상수배의 보안관도 시작 때 뽑히지만 감염 경보는 좀비 전용이다
+  testWidgets(
+    'role_banner_shows_sheriff_without_alarm_when_drawn_in_wanted_mode',
+    (tester) async {
+      await pumpBanner(
+        tester,
+        locale: 'ko',
+        gameMode: GameMode.wanted,
+        isPolice: true,
+      );
+      for (var ms = 0; ms < 3900; ms += 300) {
+        await advance(tester, 300);
+        expect(
+          find.text(ko.startAlarmTapeTopZombie),
+          findsNothing,
+          reason: '${ms + 300}ms',
+        );
+      }
+      expect(
+        says(ko.startRoleSentence(ko.gameRoleSheriffLabel)),
+        findsOneWidget,
+      );
+      await advance(tester, 200); // 4100ms — 다른 모드와 같은 길이
+      expect(done, isTrue);
+    },
+  );
+
   // 애니메이션 줄이기를 켠 폰: 들어오기가 0.22초라 경보 한가운데인 2.37초에 번쩍임·경고 띠 없이 한 번에 바뀐다
   testWidgets('role_banner_swaps_to_zombie_at_once_when_reduced_motion_is_on', (
     tester,

@@ -80,8 +80,21 @@ String modeCharacterAssetPath(
   required bool isPolice,
   String state = 'ready',
 }) {
+  // 현상수배의 경찰 쪽은 모두 보안관이다
+  if (mode == GameMode.wanted && isPolice) return wantedSheriffCardAssetPath;
   final team = characterTeamKey(mode, isPolice: isPolice);
   return mode == GameMode.zombie
       ? startRoleCharacterAssetPath(team: team)
       : characterAssetPath(team: team, state: state);
 }
+
+/// 현상수배 캐릭터 SVG — 규칙 화면의 수배범(두건)·보안관(돋보기), 대기방 위쪽 안내
+const wantedFugitiveAssetPath =
+    'assets/characters/robber/start/default/wanted_fugitive.svg';
+const wantedSheriffAssetPath =
+    'assets/characters/police/start/default/wanted_sheriff.svg';
+/// 참가자 카드의 보안관 (돋보기·그림자 없음). 시안 화면에서 뜬 PNG를 담았다 — 원본 SVG를 받으면 덮어쓴다
+const wantedSheriffCardAssetPath =
+    'assets/characters/police/start/default/wanted_sheriff_card.svg';
+const wantedLobbyAssetPath =
+    'assets/characters/police/start/default/wanted_lobby.svg';

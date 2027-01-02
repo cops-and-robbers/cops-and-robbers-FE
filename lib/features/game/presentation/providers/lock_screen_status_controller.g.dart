@@ -70,7 +70,7 @@ final class LockScreenStatusControllerProvider
 }
 
 String _$lockScreenStatusControllerHash() =>
-    r'1bdfadc87672823be4e15f4f0044fcdbdf8485bc';
+    r'69e5bf5647938d0d5140c93023c0b12ebc2ae7ed';
 
 /// 게임 상태를 잠금 화면 현황으로 바꿔 BackgroundService에 보낸다.
 ///

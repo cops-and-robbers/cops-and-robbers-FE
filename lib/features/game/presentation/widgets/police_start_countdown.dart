@@ -20,7 +20,7 @@ class PoliceStartCountdown extends StatefulWidget {
     required this.gameMode,
   });
 
-  /// 경찰이 움직이기 시작하는 시각 (gameStartTime + policeWaitMinutes)
+  /// 경찰이 움직이기 시작하는 시각 (gameStartTime + chaserWait)
   final DateTime policeStartTime;
   final GameMode gameMode;
 
@@ -95,6 +95,9 @@ class _PoliceStartCountdownState extends State<PoliceStartCountdown>
         zombie: AppLocalizations.of(
           context,
         ).gamePoliceStartCountdownZombie(_formatted),
+        wanted: AppLocalizations.of(
+          context,
+        ).gamePoliceStartCountdownWanted(_formatted),
       ),
       style: AppTextStyles.robberLabel.copyWith(
         color: isUrgent ? AppColors.red : AppColors.green,

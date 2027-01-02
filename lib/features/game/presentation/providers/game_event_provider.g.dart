@@ -152,7 +152,7 @@ final class GameEventNotifierProvider
   }
 }
 
-String _$gameEventNotifierHash() => r'480f3bcece27bac0aa7802ccee8d766d5215457e';
+String _$gameEventNotifierHash() => r'2e4b8c3d2b35967db20666238b5cc6839d9834e9';
 
 /// 게임 이벤트 상태 관리 Notifier
 ///

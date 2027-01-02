@@ -23,6 +23,7 @@ import '../../data/models/game_settings_response.dart';
 import '../../domain/mode_change.dart';
 import '../../domain/shrink_area_save_plan.dart';
 import '../../domain/entities/session_settings.dart';
+import '../../domain/entities/wanted_settings.dart';
 import '../../../../core/theme/role_theme_provider.dart';
 import '../providers/game_participant_provider.dart';
 import '../providers/session_provider.dart';
@@ -31,6 +32,7 @@ import '../widgets/mode_row_card.dart';
 import '../widgets/radio_toggle_card.dart';
 import '../widgets/setting_list_card.dart';
 import '../widgets/shrink_toggle_card.dart';
+import '../widgets/wanted_setting_cards.dart';
 import '../../../game/domain/shrink_schedule.dart';
 import '../widgets/zone_list_card.dart';
 
@@ -153,12 +155,19 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
       );
       await runShrinkAreaSave(
         plan,
-        putSettings: (radius) => ref.readFuture(
-          updateGameSettingsProvider(
-            gameId,
-            request: settings.toRequest(shrinkFinalRadiusInMeters: radius),
-          ).future,
-        ),
+        putSettings: (radius) async {
+          // 모드를 먼저 바꾼 뒤 보낼 때는 서버 값이 달라져 있다(wanted 등). 덮어쓰지
+          // 않게 다시 읽는다 — 모드 변경이 캐시를 비우므로 그 전에는 캐시를 쓴다.
+          final latest = await ref.readFuture(
+            fetchGameSettingsProvider(gameId).future,
+          );
+          await ref.readFuture(
+            updateGameSettingsProvider(
+              gameId,
+              request: latest.toRequest(shrinkFinalRadiusInMeters: radius),
+            ).future,
+          );
+        },
         putArea: () => newMode == null
             ? ref.readFuture(updateGameAreaProvider(gameId, area: area).future)
             : ref.readFuture(
@@ -244,6 +253,9 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
           ? playground.radiusInMeters.round()
           : 0,
       finalRadius: finalRadius,
+      offDescription: settings.gameMode == GameMode.wanted
+          ? AppLocalizations.of(context).wantedShrinkDesc
+          : null,
       isDarkMode: isDark,
       onChanged: isHost
           ? (on) => _saveShrink(gameId, settings, on ? finalRadius : null)
@@ -370,6 +382,10 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
                   isDark: isDark,
                 ),
                 SizedBox(height: AppSpacing.vertical8),
+                if (settings.gameMode == GameMode.wanted) ...[
+                  WantedBountyCard(isDarkMode: isDark),
+                  SizedBox(height: AppSpacing.vertical8),
+                ],
                 // 이벤트 게임은 무전이 없어 켜도 소용없는 스위치를 보이지 않는다 (#723)
                 if (!(participantInfo?.isEventGame ?? false)) ...[
                   RadioToggleCard(
@@ -462,16 +478,32 @@ class _GameSettingsPageState extends ConsumerState<GameSettingsPage> {
       roundTimeMinutes: settings.roundDurationMinutes,
       locationShareMinutes: settings.locationRevealIntervalMinutes,
       policeStartDelayMinutes: settings.policeWaitMinutes,
-      startZombieCount: settings.gameMode.assignsTeamsAtStart
+      startZombieCount: settings.gameMode.usesStartChaserCount
           ? settings.startChaserCount
           : null,
     );
 
-    return SettingListCard(
+    // 서버가 아직 wanted를 안 준 방은 수정 화면과 같은 추천값을 보인다
+    final wanted = settings.gameMode == GameMode.wanted
+        ? settings.wanted ??
+              WantedSettings.recommended(participants: settings.maxParticipants)
+                  .fitted(participants: settings.maxParticipants)
+        : null;
+
+    final card = SettingListCard(
+      wanted: wanted,
       settings: sessionSettings,
       onTap: isHost ? () => _navigateToEditSettings(settings) : null,
       isDarkMode: isDark,
       gameMode: settings.gameMode,
+    );
+    if (wanted == null) return card;
+    return Column(
+      children: [
+        card,
+        SizedBox(height: AppSpacing.vertical8),
+        WantedEstimateCard(settings: wanted, isDarkMode: isDark),
+      ],
     );
   }
 }

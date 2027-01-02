@@ -59,4 +59,32 @@ void main() {
     expect(GameMode.hideAndSeek.tutorialMode, TutorialMode.tag);
     expect(GameMode.copsAndRobbers.tutorialMode, TutorialMode.classic);
   });
+
+  test('fromJson_returns_wanted_when_server_sends_WANTED', () {
+    expect(GameMode.fromJson('WANTED'), GameMode.wanted);
+    expect(GameMode.wanted.toJson(), 'WANTED');
+    expect(GameMode.wanted.isSupported, isTrue);
+  });
+
+  test('wanted_uploads_location_for_both_teams_when_playing', () {
+    // 보안관끼리 서로를 보려면 보안관도 올려야 한다
+    expect(GameMode.wanted.uploadsLocationFor(isPolice: true), isTrue);
+    expect(GameMode.wanted.uploadsLocationFor(isPolice: false), isTrue);
+    // 수배범에게는 보안관 위치를 공개 때만 보여 주므로 "늘 양쪽 공개"는 아니다
+    expect(GameMode.wanted.revealsBothTeams, isFalse);
+  });
+
+  test('wanted_allows_chat_only_for_sheriffs_when_role_differs', () {
+    expect(GameMode.wanted.chatAllowedFor(isPolice: true), isTrue); // 보안관
+    expect(GameMode.wanted.chatAllowedFor(isPolice: false), isFalse); // 수배범
+    expect(GameMode.copsAndRobbers.chatAllowedFor(isPolice: false), isTrue);
+    expect(GameMode.zombie.chatAllowedFor(isPolice: true), isFalse);
+  });
+
+  test('wanted_assigns_teams_but_has_no_start_chaser_count_when_creating', () {
+    expect(GameMode.wanted.assignsTeamsAtStart, isTrue);
+    expect(GameMode.wanted.usesStartChaserCount, isFalse);
+    expect(GameMode.zombie.usesStartChaserCount, isTrue);
+    expect(GameMode.copsAndRobbers.assignsTeamsAtStart, isFalse);
+  });
 }

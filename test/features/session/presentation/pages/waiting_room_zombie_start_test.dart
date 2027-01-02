@@ -14,7 +14,6 @@ import 'package:cops_and_robbers/features/session/data/models/user_game_status_m
 import 'package:cops_and_robbers/features/session/presentation/pages/waiting_room_page.dart';
 import 'package:cops_and_robbers/features/session/presentation/providers/game_participant_provider.dart';
 import 'package:cops_and_robbers/features/session/presentation/providers/session_provider.dart';
-import 'package:cops_and_robbers/features/session/presentation/widgets/zombie_lobby_sections.dart';
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -197,7 +196,7 @@ void main() {
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(ZombieLobbySections), findsOneWidget);
+      expect(find.text('참가자'), findsOneWidget);
 
       lobby.onGameStart!(
         const LobbyEventDto(
@@ -211,7 +210,7 @@ void main() {
       await tester.pump();
 
       // 팀 조회를 기다리는 동안: 아직 대기방이고 밝다
-      expect(find.byType(ZombieLobbySections), findsOneWidget);
+      expect(find.text('참가자'), findsOneWidget);
       expect(container.read(roleThemeProvider), isFalse);
       expect(container.read(gameParticipantProvider)!.gameStartTime, isNull);
 
@@ -306,7 +305,7 @@ void main() {
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(ZombieLobbySections), findsOneWidget);
+      expect(find.text('참가자'), findsOneWidget);
       expect(container.read(gameParticipantProvider)!.team, GameTeam.police);
 
       // 내려 둔 사이 시작됐고 서버는 나(22)를 생존자로 뽑았다

@@ -4,6 +4,7 @@ import 'package:cops_and_robbers/features/session/data/datasources/session_remot
 import 'package:cops_and_robbers/features/session/data/models/create_session_response.dart';
 import 'package:cops_and_robbers/features/session/data/models/game_create_request_model.dart';
 import 'package:cops_and_robbers/features/session/data/repositories/session_repository_impl.dart';
+import 'package:cops_and_robbers/features/session/domain/entities/wanted_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// createGame만 받아 요청을 기록하는 가짜 서버 경계. 나머지 호출은 쓰이지 않는다.
@@ -34,8 +35,9 @@ class _FakeDataSource implements SessionRemoteDataSource {
 Future<void> _create(
   SessionRepositoryImpl repo,
   GameMode mode,
-  int? startChaserCount,
-) => repo.createGame(
+  int? startChaserCount, {
+  WantedSettings? wanted,
+}) => repo.createGame(
   gameMode: mode,
   area: const GameAreaEntity(
     playground: AreaShape.circle(
@@ -48,6 +50,7 @@ Future<void> _create(
   policeWaitMinutes: 3,
   maxParticipants: 10,
   startChaserCount: startChaserCount,
+  wanted: wanted,
 );
 
 void main() {
@@ -58,6 +61,61 @@ void main() {
       await _create(SessionRepositoryImpl(fake), GameMode.zombie, 2);
 
       expect(fake.lastRequest!.toJson()['settings']['startChaserCount'], 2);
+    },
+  );
+
+  test(
+    'create_request_carries_wanted_block_and_support_flag_when_wanted',
+    () async {
+      final fake = _FakeDataSource();
+      await _create(
+        SessionRepositoryImpl(fake),
+        GameMode.wanted,
+        null,
+        wanted: WantedSettings.recommended(participants: 10),
+      );
+
+      expect(fake.lastRequest!.toJson(), {
+        'gameMode': 'WANTED',
+        'area': {
+          'areaType': 'CIRCLE',
+          'circle': {
+            'playgroundCenter': {'latitude': 37.5, 'longitude': 127.0},
+            'playgroundRadiusInMeters': 500,
+          },
+        },
+        'settings': {
+          // 현상수배는 초 단위 값만 쓴다 — 분 필드는 서버 검증을 지나는 자리 채움
+          'roundDurationMinutes': 30,
+          'locationRevealIntervalMinutes': 5,
+          'chaserWaitMinutes': 5,
+          'maxParticipants': 10,
+          'shrinkFinalRadiusInMeters': null,
+          'radioEnabled': false,
+          'wanted': {
+            'rounds': 7,
+            'roundSeconds': 180,
+            'headStartSeconds': 30,
+            'revealIntervalSeconds': 60,
+          },
+        },
+      });
+    },
+  );
+
+  test(
+    'create_request_omits_start_zombies_when_host_creates_wanted_room',
+    () async {
+      // 현상수배도 팀은 서버가 뽑지만 시작 인원을 방장이 정하지 않는다
+      final fake = _FakeDataSource();
+      await _create(SessionRepositoryImpl(fake), GameMode.wanted, 2);
+
+      final json = fake.lastRequest!.toJson();
+      expect(json['gameMode'], 'WANTED');
+      expect(
+        (json['settings'] as Map).containsKey('startChaserCount'),
+        isFalse,
+      );
     },
   );
 

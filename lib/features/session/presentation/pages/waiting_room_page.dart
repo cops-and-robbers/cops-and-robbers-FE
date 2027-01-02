@@ -52,13 +52,14 @@ import '../../../game/presentation/providers/game_event_provider.dart'
 import '../../../game/data/models/game_state_model.dart';
 import '../../data/models/game_settings_response.dart';
 import '../../data/models/lobby_info_response.dart';
+import '../../domain/entities/wanted_settings.dart';
 import '../providers/game_participant_provider.dart';
 import '../providers/session_provider.dart';
 import '../providers/waiting_room_participants_provider.dart';
 import '../widgets/game_rules_content.dart';
+import '../widgets/lobby_intro.dart';
 import '../widgets/start_game_team_preview.dart';
 import '../widgets/team_section.dart';
-import '../widgets/zombie_lobby_sections.dart';
 
 /// 대기실 화면
 ///
@@ -911,7 +912,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
   /// 좀비 방이 아니거나 아직 못 읽었으면 1.
   int _watchStartChaserCount(WidgetRef ref) {
     final gameId = int.tryParse(widget.sessionId);
-    if (gameId == null || !_roomMode.assignsTeamsAtStart) return 1;
+    if (gameId == null || !_roomMode.usesStartChaserCount) return 1;
     return ref
             .watch(fetchGameSettingsProvider(gameId))
             .value
@@ -1011,12 +1012,17 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
               ref.read(gameParticipantProvider)?.gameMode ??
               GameMode.copsAndRobbers;
           if (mode.assignsTeamsAtStart) {
-            // 팀은 시작할 때 뽑는다. 로비 팀 값 대신 시작 좀비 수로 나눈다.
+            // 팀은 시작할 때 뽑는다. 로비 팀 값 대신 좀비 방은 시작 좀비 수로, 현상수배 방은
+            // 수배범 1명과 나머지 보안관으로 나눈다.
             final total = participantsState.participants.length;
-            final zombies = _watchStartChaserCount(ref).clamp(0, total);
+            final chasers =
+                (mode == GameMode.wanted
+                        ? total - 1
+                        : _watchStartChaserCount(ref))
+                    .clamp(0, total);
             return StartGameTeamPreview(
-              policeCount: zombies,
-              robberCount: total - zombies,
+              policeCount: chasers,
+              robberCount: total - chasers,
               isDarkMode: isDark,
               gameMode: mode,
             );
@@ -1136,6 +1142,8 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final isEventGame = ref.read(gameParticipantProvider)?.isEventGame ?? false;
     final mode =
         ref.read(gameParticipantProvider)?.gameMode ?? GameMode.copsAndRobbers;
+    // 현상수배는 전용 튜토리얼이 없다. 경찰과 도둑 것을 띄우면 규칙을 잘못 알게 된다
+    if (mode == GameMode.wanted) return;
     final shouldOpen = await _tutorialAutoOpen.shouldOpen(
       mode.tutorialMode,
       isEventGame: isEventGame,
@@ -1145,11 +1153,13 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     context.push(RoutePaths.gameTutorialWithId(widget.sessionId), extra: mode);
   }
 
-  /// 앱바 ⓘ. 일반 게임은 튜토리얼을 다시 보여 주고, 이벤트 게임은 규칙 창을 유지한다.
+  /// 앱바 ⓘ. 일반 게임은 튜토리얼을 다시 보여 주고, 이벤트 게임과 현상수배는 규칙 창을 연다.
   /// 방 정보를 읽기 전에는 이벤트 게임인지 모르므로 규칙 창을 연다.
   void _onInfoPressed() {
     final participant = ref.read(gameParticipantProvider);
-    if (participant == null || participant.isEventGame) {
+    if (participant == null ||
+        participant.isEventGame ||
+        participant.gameMode == GameMode.wanted) {
       _showGameRulesDialog();
       return;
     }
@@ -1162,17 +1172,24 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
 
   /// 게임 규칙 다이얼로그
   void _showGameRulesDialog() {
-    final interval = ref
-        .read(gameParticipantProvider)
-        ?.locationRevealIntervalMinutes;
+    final participant = ref.read(gameParticipantProvider);
+    final interval = participant?.locationRevealIntervalMinutes;
     final isDark = ref.read(roleThemeProvider);
+    final roomId = int.tryParse(widget.sessionId);
+    // build가 구독 중이라 설정을 고친 뒤에도 새 값이다
+    final settings = roomId == null
+        ? null
+        : ref.read(fetchGameSettingsProvider(roomId)).value;
     GameRulesContent.showAsDialog(
       context,
       isDarkMode: isDark,
       locationRevealIntervalMinutes: interval,
-      gameMode:
-          ref.read(gameParticipantProvider)?.gameMode ??
-          GameMode.copsAndRobbers,
+      gameMode: participant?.gameMode ?? GameMode.copsAndRobbers,
+      wanted: settings?.wanted,
+      maxParticipants: settings?.maxParticipants,
+      radioEnabled:
+          settings?.radioEnabled ?? participant?.radioEnabled ?? false,
+      shrinkEnabled: settings?.shrinkFinalRadiusInMeters != null,
     );
   }
 
@@ -1254,6 +1271,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
             classic: l10n.shareInviteMessage(code),
             tag: l10n.shareInviteMessageTag(code),
             zombie: l10n.shareInviteMessageZombie(code),
+            wanted: l10n.shareInviteMessageWanted(code),
           ),
         );
       },
@@ -1270,8 +1288,23 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     final participantInfo = ref.watch(gameParticipantProvider);
     final isHost = participantInfo?.isHost ?? false;
     final isDark = ref.watch(roleThemeProvider);
-    final isZombieRoom = participantInfo?.gameMode.assignsTeamsAtStart ?? false;
+    final drawsTeams = participantInfo?.gameMode.assignsTeamsAtStart ?? false;
     final startChaserCount = _watchStartChaserCount(ref);
+    // ⓘ 규칙 창에 방 설정을 적는다 — 누를 때 바로 있도록 미리 구독한다
+    final roomId = int.tryParse(widget.sessionId);
+    int? wantedMinutes;
+    if (roomId != null && participantInfo?.gameMode == GameMode.wanted) {
+      final room = ref.watch(fetchGameSettingsProvider(roomId)).value;
+      if (room != null) {
+        // 게임 설정 화면과 같은 값 — 서버가 아직 안 준 방은 추천값
+        wantedMinutes =
+            (room.wanted ??
+                    WantedSettings.recommended(
+                      participants: room.maxParticipants,
+                    ).fitted(participants: room.maxParticipants))
+                .estimatedMinutes;
+      }
+    }
 
     final policeMembers = participantsState.byTeam(GameTeam.police);
     final robberMembers = participantsState.byTeam(GameTeam.robber);
@@ -1306,91 +1339,105 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
             Expanded(
               child: participantsState.participants.isEmpty
                   ? ShimmerParticipantSkeleton(isDarkMode: isDark)
-                  : isZombieRoom
-                  ? SingleChildScrollView(
-                      child: ZombieLobbySections(
-                        members: participantsState.participants,
-                        startChaserCount: startChaserCount,
-                        hostParticipantId: participantsState.hostParticipantId,
-                        myParticipantId: participantInfo?.participantId,
-                        // 방장만 다른 참가자 탭 시 강퇴 다이얼로그 표시
-                        onMemberTap: isHost
-                            ? (member) {
-                                if (member.participantId ==
-                                    participantInfo?.participantId) {
-                                  return;
-                                }
-                                _showKickDialog(member);
-                              }
-                            : null,
-                      ),
-                    )
                   : SingleChildScrollView(
                       child: Column(
                         children: [
-                          // 경찰팀
-                          TeamSection(
-                            team: GameTeam.police,
-                            members: policeMembers,
-                            isExpanded: _isPoliceExpanded,
-                            onToggle: () => setState(
-                              () => _isPoliceExpanded = !_isPoliceExpanded,
-                            ),
-                            hostParticipantId:
-                                participantsState.hostParticipantId,
-                            myParticipantId: participantInfo?.participantId,
-                            currentUserTeam: participantInfo?.team,
-                            gameMode:
-                                participantInfo?.gameMode ??
-                                GameMode.copsAndRobbers,
-                            onAddSlotTap: () => _changeTeam(GameTeam.police),
-                            // 방장만 다른 참가자 탭 시 강퇴 다이얼로그 표시
-                            onMemberTap: isHost
-                                ? (member) {
-                                    final myPid =
-                                        participantInfo?.participantId;
-                                    if (member.participantId == myPid) return;
-                                    _showKickDialog(member);
-                                  }
-                                : null,
+                          // 모드 안내 — 아래 목록과 함께 스크롤된다
+                          LobbyIntro(
+                            gameMode: _roomMode,
+                            startChaserCount: startChaserCount,
                             isDarkMode: isDark,
+                            onShowRules: _showGameRulesDialog,
                           ),
-                          // 구분선
-                          Padding(
-                            padding: AppPadding.horizontal20,
-                            child: SolidDivider(
-                              color: isDark
-                                  ? AppColors.black800
-                                  : AppColors.black100,
+                          // 팀을 시작할 때 뽑는 모드는 참가자 한 칸
+                          if (drawsTeams) ...[
+                            Padding(
+                              padding: AppPadding.horizontal20,
+                              child: const SolidDivider(),
                             ),
-                          ),
-                          // 도둑팀
-                          TeamSection(
-                            team: GameTeam.robber,
-                            members: robberMembers,
-                            isExpanded: _isRobberExpanded,
-                            onToggle: () => setState(
-                              () => _isRobberExpanded = !_isRobberExpanded,
+                            TeamSection.participants(
+                              members: participantsState.participants,
+                              gameMode: _roomMode,
+                              estimatedMinutes: wantedMinutes,
+                              hostParticipantId:
+                                  participantsState.hostParticipantId,
+                              myParticipantId: participantInfo?.participantId,
+                              // 방장만 다른 참가자 탭 시 강퇴 다이얼로그 표시
+                              onMemberTap: isHost
+                                  ? (member) {
+                                      if (member.participantId ==
+                                          participantInfo?.participantId) {
+                                        return;
+                                      }
+                                      _showKickDialog(member);
+                                    }
+                                  : null,
                             ),
-                            hostParticipantId:
-                                participantsState.hostParticipantId,
-                            myParticipantId: participantInfo?.participantId,
-                            currentUserTeam: participantInfo?.team,
-                            gameMode:
-                                participantInfo?.gameMode ??
-                                GameMode.copsAndRobbers,
-                            onAddSlotTap: () => _changeTeam(GameTeam.robber),
-                            // 방장만 다른 참가자 탭 시 강퇴 다이얼로그 표시
-                            onMemberTap: isHost
-                                ? (member) {
-                                    final myPid =
-                                        participantInfo?.participantId;
-                                    if (member.participantId == myPid) return;
-                                    _showKickDialog(member);
-                                  }
-                                : null,
-                            isDarkMode: isDark,
-                          ),
+                          ] else ...[
+                            // 경찰팀
+                            TeamSection(
+                              team: GameTeam.police,
+                              members: policeMembers,
+                              isExpanded: _isPoliceExpanded,
+                              onToggle: () => setState(
+                                () => _isPoliceExpanded = !_isPoliceExpanded,
+                              ),
+                              hostParticipantId:
+                                  participantsState.hostParticipantId,
+                              myParticipantId: participantInfo?.participantId,
+                              currentUserTeam: participantInfo?.team,
+                              gameMode:
+                                  participantInfo?.gameMode ??
+                                  GameMode.copsAndRobbers,
+                              onAddSlotTap: () => _changeTeam(GameTeam.police),
+                              // 방장만 다른 참가자 탭 시 강퇴 다이얼로그 표시
+                              onMemberTap: isHost
+                                  ? (member) {
+                                      final myPid =
+                                          participantInfo?.participantId;
+                                      if (member.participantId == myPid) return;
+                                      _showKickDialog(member);
+                                    }
+                                  : null,
+                              isDarkMode: isDark,
+                            ),
+                            // 구분선
+                            Padding(
+                              padding: AppPadding.horizontal20,
+                              child: SolidDivider(
+                                color: isDark
+                                    ? AppColors.black800
+                                    : AppColors.black100,
+                              ),
+                            ),
+                            // 도둑팀
+                            TeamSection(
+                              team: GameTeam.robber,
+                              members: robberMembers,
+                              isExpanded: _isRobberExpanded,
+                              onToggle: () => setState(
+                                () => _isRobberExpanded = !_isRobberExpanded,
+                              ),
+                              hostParticipantId:
+                                  participantsState.hostParticipantId,
+                              myParticipantId: participantInfo?.participantId,
+                              currentUserTeam: participantInfo?.team,
+                              gameMode:
+                                  participantInfo?.gameMode ??
+                                  GameMode.copsAndRobbers,
+                              onAddSlotTap: () => _changeTeam(GameTeam.robber),
+                              // 방장만 다른 참가자 탭 시 강퇴 다이얼로그 표시
+                              onMemberTap: isHost
+                                  ? (member) {
+                                      final myPid =
+                                          participantInfo?.participantId;
+                                      if (member.participantId == myPid) return;
+                                      _showKickDialog(member);
+                                    }
+                                  : null,
+                              isDarkMode: isDark,
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -1476,14 +1523,18 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
     );
   }
 
-  /// 좀비 방에서 시작 버튼이 꺼진 이유. 목록을 아직 못 받았거나 좀비 방이 아니면 null.
-  String? _zombieStartBlockedReason(AppLocalizations l10n) {
+  /// 팀을 시작할 때 뽑는 방(좀비·현상수배)에서 시작 버튼이 꺼진 이유. 목록을 아직 못 받았거나
+  /// 다른 모드면 null.
+  String? _drawnTeamsStartBlockedReason(AppLocalizations l10n) {
     if (!_roomMode.assignsTeamsAtStart) return null;
     final total = ref
         .watch(waitingRoomParticipantsProvider)
         .participants
         .length;
     if (total == 0) return null;
+    if (_roomMode == GameMode.wanted) {
+      return l10n.errorCodeInvalidTeamCompositionWanted;
+    }
     if (total < 2) return l10n.errorCodeInvalidTeamCompositionZombie;
     // 2명 이상인데 못 시작하면 시작 좀비 수가 인원 이상이다
     return l10n.warnStartZombieRange(total - 1);
@@ -1514,7 +1565,7 @@ class _WaitingRoomPageState extends ConsumerState<WaitingRoomPage>
         disabledForegroundColor: isDark ? AppColors.green : AppColors.black400,
         textStyle: isDark ? AppTextStyles.robberLabel : null,
       );
-      final reason = canStart ? null : _zombieStartBlockedReason(l10n);
+      final reason = canStart ? null : _drawnTeamsStartBlockedReason(l10n);
       if (reason == null) return button;
       return Column(
         mainAxisSize: MainAxisSize.min,

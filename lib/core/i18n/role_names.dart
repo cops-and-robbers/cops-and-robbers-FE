@@ -8,6 +8,8 @@ String teamName(
   GameMode mode, {
   required bool isPolice,
 }) {
+  // 수배범은 늘 1명이라 "팀"을 붙이지 않는다
+  if (mode == GameMode.wanted) return roleLabel(l10n, mode, isPolice: isPolice);
   if (mode == GameMode.zombie) {
     return isPolice ? l10n.gameTeamZombie : l10n.gameTeamSurvivor;
   }
@@ -22,6 +24,9 @@ String roleLabel(
   GameMode mode, {
   required bool isPolice,
 }) {
+  if (mode == GameMode.wanted) {
+    return isPolice ? l10n.gameRoleSheriffLabel : l10n.gameRoleWantedLabel;
+  }
   if (mode == GameMode.zombie) {
     return isPolice ? l10n.gameRoleZombieLabel : l10n.gameRoleSurvivorLabel;
   }
@@ -34,17 +39,21 @@ String roleLabel(
 String modeName(AppLocalizations l10n, GameMode mode) => switch (mode) {
   GameMode.hideAndSeek => l10n.gameModeHideAndSeek,
   GameMode.zombie => l10n.gameModeZombie,
+  GameMode.wanted => l10n.gameModeWanted,
   _ => l10n.gameModeCopsAndRobbers,
 };
 
-/// 술래잡기면 `tag`, 좀비면 `zombie`, 그 외(알 수 없는 모드 포함)는 `classic` 문구를 쓴다.
+/// 술래잡기면 `tag`, 좀비면 `zombie`, 현상수배면 `wanted`,
+/// 그 외(알 수 없는 모드와 `wanted`를 안 준 현상수배 포함)는 `classic` 문구를 쓴다.
 String byMode(
   GameMode mode, {
   required String classic,
   required String tag,
   required String zombie,
+  String? wanted,
 }) => switch (mode) {
   GameMode.hideAndSeek => tag,
   GameMode.zombie => zombie,
+  GameMode.wanted => wanted ?? classic,
   _ => classic,
 };

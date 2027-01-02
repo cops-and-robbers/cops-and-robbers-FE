@@ -581,7 +581,8 @@ mixin _$GameStateModel {
 
  List<RobberLocationInfoModel> get robberLocations; List<ParticipantInfoModel> get participants;/// 쫓는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
  int? get chaserVisionRadiusInMeters;/// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
- int? get runnerVisionRadiusInMeters;
+ int? get runnerVisionRadiusInMeters;/// 지금 판. 현상수배에서만 값이 있다
+ WantedRoundModel? get wanted;
 /// Create a copy of GameStateModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -595,20 +596,20 @@ $GameStateModelCopyWith<GameStateModel> get copyWith => _$GameStateModelCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as GameStateModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameStateModel&&const DeepCollectionEquality().equals(other.robberLocations, _this.robberLocations)&&const DeepCollectionEquality().equals(other.participants, _this.participants)&&(identical(other.chaserVisionRadiusInMeters, _this.chaserVisionRadiusInMeters) || other.chaserVisionRadiusInMeters == _this.chaserVisionRadiusInMeters)&&(identical(other.runnerVisionRadiusInMeters, _this.runnerVisionRadiusInMeters) || other.runnerVisionRadiusInMeters == _this.runnerVisionRadiusInMeters));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameStateModel&&const DeepCollectionEquality().equals(other.robberLocations, _this.robberLocations)&&const DeepCollectionEquality().equals(other.participants, _this.participants)&&(identical(other.chaserVisionRadiusInMeters, _this.chaserVisionRadiusInMeters) || other.chaserVisionRadiusInMeters == _this.chaserVisionRadiusInMeters)&&(identical(other.runnerVisionRadiusInMeters, _this.runnerVisionRadiusInMeters) || other.runnerVisionRadiusInMeters == _this.runnerVisionRadiusInMeters)&&(identical(other.wanted, _this.wanted) || other.wanted == _this.wanted));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as GameStateModel;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.robberLocations),const DeepCollectionEquality().hash(_this.participants),_this.chaserVisionRadiusInMeters,_this.runnerVisionRadiusInMeters);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.robberLocations),const DeepCollectionEquality().hash(_this.participants),_this.chaserVisionRadiusInMeters,_this.runnerVisionRadiusInMeters,_this.wanted);
 }
 
 @override
 String toString() {
   final _this = this as GameStateModel;
-  return 'GameStateModel(robberLocations: ${_this.robberLocations}, participants: ${_this.participants}, chaserVisionRadiusInMeters: ${_this.chaserVisionRadiusInMeters}, runnerVisionRadiusInMeters: ${_this.runnerVisionRadiusInMeters})';
+  return 'GameStateModel(robberLocations: ${_this.robberLocations}, participants: ${_this.participants}, chaserVisionRadiusInMeters: ${_this.chaserVisionRadiusInMeters}, runnerVisionRadiusInMeters: ${_this.runnerVisionRadiusInMeters}, wanted: ${_this.wanted})';
 }
 
 
@@ -619,11 +620,11 @@ abstract mixin class $GameStateModelCopyWith<$Res>  {
   factory $GameStateModelCopyWith(GameStateModel value, $Res Function(GameStateModel) _then) = _$GameStateModelCopyWithImpl;
 @useResult
 $Res call({
- List<RobberLocationInfoModel> robberLocations, List<ParticipantInfoModel> participants, int? chaserVisionRadiusInMeters, int? runnerVisionRadiusInMeters
+ List<RobberLocationInfoModel> robberLocations, List<ParticipantInfoModel> participants, int? chaserVisionRadiusInMeters, int? runnerVisionRadiusInMeters, WantedRoundModel? wanted
 });
 
 
-
+$WantedRoundModelCopyWith<$Res>? get wanted;
 
 }
 /// @nodoc
@@ -636,16 +637,29 @@ class _$GameStateModelCopyWithImpl<$Res>
 
 /// Create a copy of GameStateModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? robberLocations = null,Object? participants = null,Object? chaserVisionRadiusInMeters = freezed,Object? runnerVisionRadiusInMeters = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? robberLocations = null,Object? participants = null,Object? chaserVisionRadiusInMeters = freezed,Object? runnerVisionRadiusInMeters = freezed,Object? wanted = freezed,}) {
   return _then(GameStateModel(
 robberLocations: null == robberLocations ? _self.robberLocations : robberLocations // ignore: cast_nullable_to_non_nullable
 as List<RobberLocationInfoModel>,participants: null == participants ? _self.participants : participants // ignore: cast_nullable_to_non_nullable
 as List<ParticipantInfoModel>,chaserVisionRadiusInMeters: freezed == chaserVisionRadiusInMeters ? _self.chaserVisionRadiusInMeters : chaserVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
 as int?,runnerVisionRadiusInMeters: freezed == runnerVisionRadiusInMeters ? _self.runnerVisionRadiusInMeters : runnerVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,wanted: freezed == wanted ? _self.wanted : wanted // ignore: cast_nullable_to_non_nullable
+as WantedRoundModel?,
   ));
 }
+/// Create a copy of GameStateModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WantedRoundModelCopyWith<$Res>? get wanted {
+    if (_self.wanted == null) {
+    return null;
+  }
 
+  return $WantedRoundModelCopyWith<$Res>(_self.wanted!, (value) {
+    return _then(_self.copyWith(wanted: value));
+  });
+}
 }
 
 
@@ -727,10 +741,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<RobberLocationInfoModel> robberLocations,  List<ParticipantInfoModel> participants,  int? chaserVisionRadiusInMeters,  int? runnerVisionRadiusInMeters)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<RobberLocationInfoModel> robberLocations,  List<ParticipantInfoModel> participants,  int? chaserVisionRadiusInMeters,  int? runnerVisionRadiusInMeters,  WantedRoundModel? wanted)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameStateModel() when $default != null:
-return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiusInMeters,_that.runnerVisionRadiusInMeters);case _:
+return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiusInMeters,_that.runnerVisionRadiusInMeters,_that.wanted);case _:
   return orElse();
 
 }
@@ -748,10 +762,10 @@ return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiu
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<RobberLocationInfoModel> robberLocations,  List<ParticipantInfoModel> participants,  int? chaserVisionRadiusInMeters,  int? runnerVisionRadiusInMeters)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<RobberLocationInfoModel> robberLocations,  List<ParticipantInfoModel> participants,  int? chaserVisionRadiusInMeters,  int? runnerVisionRadiusInMeters,  WantedRoundModel? wanted)  $default,) {final _that = this;
 switch (_that) {
 case _GameStateModel():
-return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiusInMeters,_that.runnerVisionRadiusInMeters);case _:
+return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiusInMeters,_that.runnerVisionRadiusInMeters,_that.wanted);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -768,10 +782,10 @@ return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiu
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<RobberLocationInfoModel> robberLocations,  List<ParticipantInfoModel> participants,  int? chaserVisionRadiusInMeters,  int? runnerVisionRadiusInMeters)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<RobberLocationInfoModel> robberLocations,  List<ParticipantInfoModel> participants,  int? chaserVisionRadiusInMeters,  int? runnerVisionRadiusInMeters,  WantedRoundModel? wanted)?  $default,) {final _that = this;
 switch (_that) {
 case _GameStateModel() when $default != null:
-return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiusInMeters,_that.runnerVisionRadiusInMeters);case _:
+return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiusInMeters,_that.runnerVisionRadiusInMeters,_that.wanted);case _:
   return null;
 
 }
@@ -783,7 +797,7 @@ return $default(_that.robberLocations,_that.participants,_that.chaserVisionRadiu
 @JsonSerializable()
 
 class _GameStateModel implements GameStateModel {
-  const _GameStateModel({ List<RobberLocationInfoModel> robberLocations = const [],  List<ParticipantInfoModel> participants = const [], this.chaserVisionRadiusInMeters, this.runnerVisionRadiusInMeters}): _robberLocations = robberLocations,_participants = participants;
+  const _GameStateModel({ List<RobberLocationInfoModel> robberLocations = const [],  List<ParticipantInfoModel> participants = const [], this.chaserVisionRadiusInMeters, this.runnerVisionRadiusInMeters, this.wanted}): _robberLocations = robberLocations,_participants = participants;
   factory _GameStateModel.fromJson(Map<String, dynamic> json) => _$GameStateModelFromJson(json);
 
  final  List<RobberLocationInfoModel> _robberLocations;
@@ -804,6 +818,8 @@ class _GameStateModel implements GameStateModel {
 @override final  int? chaserVisionRadiusInMeters;
 /// 쫓기는 쪽 시야 반경(m). null이면 구역 전체, 좀비 모드에서만 값이 있다
 @override final  int? runnerVisionRadiusInMeters;
+/// 지금 판. 현상수배에서만 값이 있다
+@override final  WantedRoundModel? wanted;
 
 /// Create a copy of GameStateModel
 /// with the given fields replaced by the non-null parameter values.
@@ -818,18 +834,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameStateModel&&const DeepCollectionEquality().equals(other.robberLocations, _robberLocations)&&const DeepCollectionEquality().equals(other.participants, _participants)&&(identical(other.chaserVisionRadiusInMeters, chaserVisionRadiusInMeters) || other.chaserVisionRadiusInMeters == chaserVisionRadiusInMeters)&&(identical(other.runnerVisionRadiusInMeters, runnerVisionRadiusInMeters) || other.runnerVisionRadiusInMeters == runnerVisionRadiusInMeters));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameStateModel&&const DeepCollectionEquality().equals(other.robberLocations, _robberLocations)&&const DeepCollectionEquality().equals(other.participants, _participants)&&(identical(other.chaserVisionRadiusInMeters, chaserVisionRadiusInMeters) || other.chaserVisionRadiusInMeters == chaserVisionRadiusInMeters)&&(identical(other.runnerVisionRadiusInMeters, runnerVisionRadiusInMeters) || other.runnerVisionRadiusInMeters == runnerVisionRadiusInMeters)&&(identical(other.wanted, wanted) || other.wanted == wanted));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_robberLocations),const DeepCollectionEquality().hash(_participants),chaserVisionRadiusInMeters,runnerVisionRadiusInMeters);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_robberLocations),const DeepCollectionEquality().hash(_participants),chaserVisionRadiusInMeters,runnerVisionRadiusInMeters,wanted);
 }
 
 @override
 String toString() {
-    return 'GameStateModel(robberLocations: $robberLocations, participants: $participants, chaserVisionRadiusInMeters: $chaserVisionRadiusInMeters, runnerVisionRadiusInMeters: $runnerVisionRadiusInMeters)';
+    return 'GameStateModel(robberLocations: $robberLocations, participants: $participants, chaserVisionRadiusInMeters: $chaserVisionRadiusInMeters, runnerVisionRadiusInMeters: $runnerVisionRadiusInMeters, wanted: $wanted)';
 }
 
 
@@ -840,11 +856,11 @@ abstract mixin class _$GameStateModelCopyWith<$Res> implements $GameStateModelCo
   factory _$GameStateModelCopyWith(_GameStateModel value, $Res Function(_GameStateModel) _then) = __$GameStateModelCopyWithImpl;
 @override @useResult
 $Res call({
- List<RobberLocationInfoModel> robberLocations, List<ParticipantInfoModel> participants, int? chaserVisionRadiusInMeters, int? runnerVisionRadiusInMeters
+ List<RobberLocationInfoModel> robberLocations, List<ParticipantInfoModel> participants, int? chaserVisionRadiusInMeters, int? runnerVisionRadiusInMeters, WantedRoundModel? wanted
 });
 
 
-
+@override $WantedRoundModelCopyWith<$Res>? get wanted;
 
 }
 /// @nodoc
@@ -857,17 +873,30 @@ class __$GameStateModelCopyWithImpl<$Res>
 
 /// Create a copy of GameStateModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? robberLocations = null,Object? participants = null,Object? chaserVisionRadiusInMeters = freezed,Object? runnerVisionRadiusInMeters = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? robberLocations = null,Object? participants = null,Object? chaserVisionRadiusInMeters = freezed,Object? runnerVisionRadiusInMeters = freezed,Object? wanted = freezed,}) {
   return _then(_GameStateModel(
 robberLocations: null == robberLocations ? _self._robberLocations : robberLocations // ignore: cast_nullable_to_non_nullable
 as List<RobberLocationInfoModel>,participants: null == participants ? _self._participants : participants // ignore: cast_nullable_to_non_nullable
 as List<ParticipantInfoModel>,chaserVisionRadiusInMeters: freezed == chaserVisionRadiusInMeters ? _self.chaserVisionRadiusInMeters : chaserVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
 as int?,runnerVisionRadiusInMeters: freezed == runnerVisionRadiusInMeters ? _self.runnerVisionRadiusInMeters : runnerVisionRadiusInMeters // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,wanted: freezed == wanted ? _self.wanted : wanted // ignore: cast_nullable_to_non_nullable
+as WantedRoundModel?,
   ));
 }
 
+/// Create a copy of GameStateModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WantedRoundModelCopyWith<$Res>? get wanted {
+    if (_self.wanted == null) {
+    return null;
+  }
 
+  return $WantedRoundModelCopyWith<$Res>(_self.wanted!, (value) {
+    return _then(_self.copyWith(wanted: value));
+  });
+}
 }
 
 // dart format on

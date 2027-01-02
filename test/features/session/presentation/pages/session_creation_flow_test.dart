@@ -12,6 +12,7 @@ import 'package:cops_and_robbers/features/session/presentation/pages/setup_playg
 import 'package:cops_and_robbers/features/session/presentation/pages/setup_prison_page.dart';
 import 'package:cops_and_robbers/features/session/presentation/widgets/radio_toggle_card.dart';
 import 'package:cops_and_robbers/features/session/presentation/widgets/shrink_toggle_card.dart';
+import 'package:cops_and_robbers/features/session/presentation/widgets/wanted_settings_editor.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -626,6 +627,209 @@ void main() {
       );
     },
   );
+
+  /// −/+ 버튼은 글자의 접근성 이름으로 찾아 화면 안으로 끌어와 누른다
+  Future<void> tapStepper(WidgetTester tester, String label) async {
+    final button = find.byWidgetPredicate(
+      (w) => w is Text && w.semanticsLabel == label,
+    );
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+  }
+
+  Future<Map<String, dynamic>> submitRoom(
+    WidgetTester tester,
+    FakeCreateGameServer server,
+  ) async {
+    await tester.tap(find.text('방 생성하기'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('만들기')); // 확인 모달
+    await tester.pumpAndSettle();
+    return server.requestBodies.single;
+  }
+
+  /// 모드를 고른 뒤 확인 화면에서 모드 행을 눌러 [to]로 바꾼다
+  Future<void> switchModeOnConfirm(
+    WidgetTester tester, {
+    required String from,
+    required String to,
+  }) async {
+    await tester.ensureVisible(find.text(from));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(from)); // 모드 행
+    await tester.pumpAndSettle();
+    await swipeToMode(tester, to);
+    await tester.tap(find.text('다음'));
+    await tester.pumpAndSettle();
+  }
+
+  /// 확인 화면의 세부 설정 카드를 눌러 연다
+  Future<void> openWantedDetail(WidgetTester tester) async {
+    await tester.ensureVisible(find.text('세부 설정'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('세부 설정'));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> saveWantedDetail(WidgetTester tester) async {
+    await tester.tap(find.text('저장'));
+    await tester.pumpAndSettle();
+  }
+
+  // 현상수배 확인 화면 — 조절은 세부 설정 화면에서, 여기서는 요약만 본다
+  testWidgets('wanted_confirm_shows_bounty_and_total_time', (tester) async {
+    await _openFlowAndPickMode(tester, mode: '현상수배');
+    await tester.tap(find.text('완료'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(WantedSettingsEditor), findsNothing);
+    expect(find.text('판마다 같음'), findsOneWidget);
+    expect(find.text('뒤 판으로 갈수록 구역이 좁아져요'), findsOneWidget);
+    expect(find.text('7판이 끝나면 순위가 나와요'), findsOneWidget);
+    expect(find.text('약 27분 소요'), findsOneWidget);
+  });
+
+  // 판 수를 늘려 보다가 저장하지 않고 뒤로 나간다
+  testWidgets('wanted_detail_changes_are_dropped_when_closed_without_save', (
+    tester,
+  ) async {
+    await _openFlowAndPickMode(tester, mode: '현상수배');
+    await tester.tap(find.text('완료'));
+    await tester.pumpAndSettle();
+    await openWantedDetail(tester);
+    await tapStepper(tester, '판 수 늘리기');
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    expect(find.text('7판'), findsOneWidget);
+    expect(find.text('8판'), findsNothing);
+  });
+
+  // 현상수배 방장은 세부 설정에서 인원을 한 명 줄여 저장하고 방을 만든다
+  testWidgets('wanted_room_sends_editor_values_and_200m_playground', (
+    tester,
+  ) async {
+    final server = FakeCreateGameServer();
+    await _openFlowAndPickMode(tester, mode: '현상수배', server: server);
+    await tester.tap(find.text('완료'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SetupPrisonPage), findsNothing);
+    expect(find.text('게임 시간'), findsNothing);
+
+    await openWantedDetail(tester);
+    await tapStepper(tester, '참여 인원 줄이기');
+    await saveWantedDetail(tester);
+    expect(find.text('9명'), findsOneWidget);
+    final body = await submitRoom(tester, server);
+
+    expect(body['gameMode'], 'WANTED');
+    expect((body['area'] as Map)['circle']['playgroundRadiusInMeters'], 200);
+    final settings = body['settings'] as Map<String, dynamic>;
+    expect(settings['maxParticipants'], 9);
+    expect(settings['wanted'], {
+      'rounds': 7,
+      'roundSeconds': 180,
+      'headStartSeconds': 30,
+      'revealIntervalSeconds': 60,
+    });
+  });
+
+  // 작은 폰에서 글자를 키운 현상수배 방장이 확인 화면과 세부 설정을 오간다
+  testWidgets('wanted_confirm_and_detail_fit_small_screen_with_large_text', (
+    tester,
+  ) async {
+    await _openFlowAndPickMode(tester, mode: '현상수배');
+    await tester.tap(find.text('완료'));
+    await tester.pumpAndSettle();
+
+    tester.view.physicalSize = const Size(1080, 2070); // 360x690
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+    // 오버플로는 테스트 예외로 올라온다
+    expect(tester.takeException(), isNull);
+
+    await openWantedDetail(tester);
+
+    expect(tester.takeException(), isNull);
+    final buttons = find.descendant(
+      of: find.byType(WantedSettingsEditor),
+      matching: find.byType(IconButton),
+    );
+    expect(buttons, findsNWidgets(10));
+    for (var i = 0; i < 10; i++) {
+      await tester.ensureVisible(buttons.at(i));
+      await tester.pumpAndSettle();
+      expect(buttons.at(i).hitTestable(), findsOneWidget);
+    }
+  });
+
+  testWidgets('classic_room_keeps_500m_playground_by_default', (tester) async {
+    final server = FakeCreateGameServer();
+    await _openFlowAndPickMode(tester, server: server);
+    await tester.tap(find.text('완료'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('완료'));
+    await tester.pumpAndSettle();
+
+    final body = await submitRoom(tester, server);
+
+    expect((body['area'] as Map)['circle']['playgroundRadiusInMeters'], 500);
+    expect((body['settings'] as Map).containsKey('wanted'), isFalse);
+  });
+
+  // 현상수배 값을 만지다가 마음을 바꿔 술래잡기로 만든다
+  testWidgets('wanted_values_stay_out_of_request_when_mode_switched_away', (
+    tester,
+  ) async {
+    final server = FakeCreateGameServer();
+    await _openFlowAndPickMode(tester, mode: '현상수배', server: server);
+    await tester.tap(find.text('완료'));
+    await tester.pumpAndSettle();
+    await openWantedDetail(tester);
+    await tapStepper(tester, '수배 시간 늘리기');
+    await saveWantedDetail(tester);
+
+    await switchModeOnConfirm(tester, from: '현상수배', to: '술래잡기');
+    final body = await submitRoom(tester, server);
+
+    final settings = body['settings'] as Map<String, dynamic>;
+    expect(body['gameMode'], 'TAG');
+    expect(settings.containsKey('wanted'), isFalse);
+    expect(settings['roundDurationMinutes'], 30);
+    expect(settings['maxParticipants'], 10);
+  });
+
+  // 게임 시간을 45분으로 고친 뒤 현상수배로 갈아타고, 인원은 3명까지 줄여 둔 상태였다
+  testWidgets('other_mode_values_stay_out_of_wanted_request_when_switched', (
+    tester,
+  ) async {
+    final server = FakeCreateGameServer();
+    await _openFlowAndPickMode(tester, mode: '술래잡기', server: server);
+    await tester.tap(find.text('완료'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('게임 시간'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('4'));
+    await tester.tap(find.text('5'));
+    await tester.tap(find.text('참여 인원'));
+    await tester.pump();
+    await tester.tap(find.text('3'));
+    await tester.pump();
+    await tester.tap(find.text('확인'));
+    await tester.pumpAndSettle();
+
+    await switchModeOnConfirm(tester, from: '술래잡기', to: '현상수배');
+    final body = await submitRoom(tester, server);
+
+    final settings = body['settings'] as Map<String, dynamic>;
+    expect(settings['roundDurationMinutes'], 30);
+    expect(settings['maxParticipants'], 4);
+    expect(settings['wanted']['rounds'], 4);
+  });
 
   // 모드 카드는 두 모드의 규칙 요약을 한 줄씩 보여 준다
   testWidgets('mode_screen_shows_both_modes_with_one_line_rules', (
