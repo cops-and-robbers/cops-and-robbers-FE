@@ -508,6 +508,8 @@ class _PendingConnectivity implements ConnectivityService {
   Future<bool> isConnected() => Completer<bool>().future;
   @override
   Stream<bool> get onConnectivityChanged => const Stream.empty();
+  @override
+  Stream<void> get onNetworkChanged => const Stream.empty();
 }
 
 /// 소켓 없이 "연결됨"만 알리는 STOMP

@@ -1,4 +1,5 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -40,6 +41,17 @@ class ConnectivityService {
       .map(_hasConnectivity)
       .skip(1)
       .distinct();
+
+  /// 연결 종류(Wi-Fi·셀룰러 등)가 마지막으로 연결돼 있던 것과 달라질 때 발화한다.
+  ///
+  /// 종류가 바뀌면 열려 있던 소켓은 죽은 것으로 봐야 한다. 끊김(`none`)은 비교에서
+  /// 빼므로 같은 종류로 돌아오면 조용하다. 첫 값(구독 시점 재생)은 기준으로만 쓴다.
+  Stream<void> get onNetworkChanged => _connectivity.onConnectivityChanged
+      .map((r) => r.where((t) => t != ConnectivityResult.none).toSet())
+      .where((types) => types.isNotEmpty)
+      .distinct(setEquals)
+      .skip(1)
+      .map((_) {});
 
   bool _hasConnectivity(List<ConnectivityResult> result) {
     if (result.isEmpty) return false;

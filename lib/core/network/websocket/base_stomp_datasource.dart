@@ -22,6 +22,9 @@ abstract class BaseStompDatasource {
   StompClient? _stompClient;
   bool _disposed = false;
 
+  /// [connect] 호출 순번 — 새 연결에 밀려난 옛 클라이언트의 콜백을 가려낸다.
+  int _generation = 0;
+
   /// 로그 태그 (서브클래스에서 지정, 예: 'ChatStomp')
   String get logTag;
 
@@ -56,6 +59,19 @@ abstract class BaseStompDatasource {
     _subscriptions.add(sub);
   }
 
+  /// STOMP heartbeat 간격 (양방향). 실제 간격은 서버가 알려 준 값과 비교해 큰 쪽이 된다.
+  ///
+  /// 기본 10초 — Android 백그라운드 idle TCP 회수(~20초)를 피한다. 트래픽 부담 미미.
+  @protected
+  Duration get heartbeat => const Duration(seconds: 10);
+
+  /// 웹소켓이 붙기를 기다리는 시간. 지나면 error가 되어 각 Notifier의 재시도로 넘어간다.
+  ///
+  /// 없으면 인터넷이 안 되는 Wi-Fi에서 OS가 포기할 때까지 connecting에 머문다. 10초 —
+  /// 느린 망의 정상 연결(DNS·TLS 포함 수 초)은 끊지 않고, 재시도 최대 간격과 같다.
+  @protected
+  Duration get connectionTimeout => const Duration(seconds: 10);
+
   /// STOMP 서버에 연결
   void connect(String wsUrl, String accessToken) {
     debugPrint('[$logTag] 🔄 connect() 호출 → $wsUrl');
@@ -65,22 +81,37 @@ abstract class BaseStompDatasource {
 
     _updateState(StompConnectionState.connecting);
 
+    // 옛 소켓은 DISCONNECT 영수증을 기다리느라 새 연결 뒤에야 닫힌다. 그 콜백을 받으면
+    // 새 연결을 끊김으로 적거나(인증 만료면) 새 클라이언트를 닫으므로 버린다.
+    // 뒤에 connect()가 없었다면(disconnect·인증 만료) 종료 콜백은 그대로 받는다.
+    final generation = ++_generation;
+    bool isCurrent() => generation == _generation;
+
     _stompClient = StompClient(
       config: StompConfig(
         url: wsUrl,
         webSocketConnectHeaders: {'Authorization': 'Bearer $accessToken'},
         stompConnectHeaders: {'Authorization': 'Bearer $accessToken'},
-        onConnect: _onConnect,
-        onStompError: _onStompError,
-        onWebSocketError: _onWebSocketError,
-        onWebSocketDone: _onWebSocketDone,
-        onDisconnect: _onDisconnect,
+        onConnect: (frame) {
+          if (isCurrent()) _onConnect(frame);
+        },
+        onStompError: (frame) {
+          if (isCurrent()) _onStompError(frame);
+        },
+        onWebSocketError: (error) {
+          if (isCurrent()) _onWebSocketError(error);
+        },
+        onWebSocketDone: () {
+          if (isCurrent()) _onWebSocketDone();
+        },
+        onDisconnect: (frame) {
+          if (isCurrent()) _onDisconnect(frame);
+        },
         // 자동 재연결 비활성화 - Notifier가 재연결 정책을 관리
         reconnectDelay: Duration.zero,
-        // STOMP heartbeat 활성화 — Android 백그라운드 idle TCP 회수(~20초) 회피
-        // 양방향 10초 인터벌. 트래픽 부담 미미 (분당 약 60바이트)
-        heartbeatIncoming: const Duration(seconds: 10),
-        heartbeatOutgoing: const Duration(seconds: 10),
+        connectionTimeout: connectionTimeout,
+        heartbeatIncoming: heartbeat,
+        heartbeatOutgoing: heartbeat,
       ),
     );
 
