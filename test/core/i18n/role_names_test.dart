@@ -89,4 +89,27 @@ void main() {
     );
     expect(byMode(GameMode.unknown, classic: 'c', tag: 't', zombie: 'z'), 'c');
   });
+
+  test('role_names_say_sheriff_and_wanted_when_room_is_wanted_mode', () {
+    final ko = _l10n('ko');
+    expect(teamName(ko, GameMode.wanted, isPolice: true), '보안관');
+    expect(teamName(ko, GameMode.wanted, isPolice: false), '수배범');
+    expect(roleLabel(ko, GameMode.wanted, isPolice: true), '보안관');
+    expect(roleLabel(ko, GameMode.wanted, isPolice: false), '수배범');
+    expect(modeName(ko, GameMode.wanted), '현상수배');
+    expect(modeName(_l10n('en'), GameMode.wanted), 'Wanted');
+    expect(
+      roleLabel(_l10n('ja'), GameMode.wanted, isPolice: false),
+      '指名手配犯',
+    );
+    expect(roleLabel(_l10n('es'), GameMode.wanted, isPolice: true), 'Alguacil');
+  });
+
+  test('by_mode_returns_wanted_text_or_classic_when_room_is_wanted_mode', () {
+    expect(
+      byMode(GameMode.wanted, classic: 'c', tag: 't', zombie: 'z', wanted: 'w'),
+      'w',
+    );
+    expect(byMode(GameMode.wanted, classic: 'c', tag: 't', zombie: 'z'), 'c');
+  });
 }

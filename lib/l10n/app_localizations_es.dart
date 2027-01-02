@@ -1894,6 +1894,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gameRoleSurvivorLabel => 'Sobreviviente';
 
   @override
+  String get gameModeWanted => 'Se busca';
+
+  @override
+  String get gameRoleSheriffLabel => 'Alguacil';
+
+  @override
+  String get gameRoleWantedLabel => 'Fugitivo';
+
+  @override
   String get errorCannotArrestDuringWait =>
       'No puedes atrapar ladrones mientras los policías esperan';
 
@@ -3646,6 +3655,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se necesitan al menos 2 jugadores para comenzar';
 
   @override
+  String get errorCodeInvalidTeamCompositionWanted =>
+      'Se necesitan al menos 4 jugadores para comenzar';
+
+  @override
   String get errorCodeParticipantGameMismatchZombie =>
       'El zombi y el sobreviviente están en partidas distintas';
 
@@ -3673,6 +3686,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get modeCardZombieDescription => 'Si te atrapan, te unes a los zombis';
 
   @override
+  String get modeCardWantedDescription => 'Todos persiguen a un solo fugitivo';
+
+  @override
   String get modeCardWinLabel => 'Cómo se gana';
 
   @override
@@ -3686,6 +3702,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get modeCardZombieWin =>
       'Los sobrevivientes ganan si queda al menos uno al final';
+
+  @override
+  String get modeCardWantedWin => 'Gana quien junte más recompensa';
 
   @override
   String get fieldStartZombieCount => 'Zombis iniciales';
@@ -3737,13 +3756,28 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String dialogStartGamePoliceCountWanted(int count) {
+    return 'Alguaciles: $count';
+  }
+
+  @override
   String dialogStartGameRobberCountZombie(int count) {
     return 'Sobrevivientes: $count';
   }
 
   @override
+  String dialogStartGameRobberCountWanted(int count) {
+    return 'Fugitivo: $count';
+  }
+
+  @override
   String shareInviteMessageZombie(String inviteCode) {
     return '¡Te invitaron a una sala de Zombis! Código: $inviteCode';
+  }
+
+  @override
+  String shareInviteMessageWanted(String inviteCode) {
+    return '¡Te invitaron a una sala del modo Se busca! Código: $inviteCode';
   }
 
   @override
@@ -3939,4 +3973,506 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get radioPttLabel => 'Radio';
+
+  @override
+  String get wantedSettingRounds => 'Rondas';
+
+  @override
+  String wantedSettingRoundsValue(int count) {
+    return '$count rondas';
+  }
+
+  @override
+  String get wantedSettingRoundTime => 'Tiempo de búsqueda';
+
+  @override
+  String get wantedSettingHeadStart => 'Tiempo de ventaja';
+
+  @override
+  String get wantedSettingRevealInterval => 'Ubicación';
+
+  @override
+  String wantedDurationSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String wantedDurationMinutesSeconds(int minutes, int seconds) {
+    return '$minutes min $seconds s';
+  }
+
+  @override
+  String wantedSettingDecrease(String label) {
+    return 'Disminuir: $label';
+  }
+
+  @override
+  String wantedSettingIncrease(String label) {
+    return 'Aumentar: $label';
+  }
+
+  @override
+  String wantedSceneRound(int current, int total) {
+    return 'Ronda $current de $total';
+  }
+
+  @override
+  String get wantedSceneYou => 'Esta ronda el fugitivo eres tú';
+
+  @override
+  String wantedSceneOther(String name) {
+    return 'El fugitivo de esta ronda es\n$name';
+  }
+
+  @override
+  String wantedSceneCaught(String name) {
+    return '$name atrapó al fugitivo';
+  }
+
+  @override
+  String get wantedSceneSurvived => 'El fugitivo aguantó hasta el final';
+
+  @override
+  String get wantedSceneCarried => 'La recompensa pasa a esta ronda';
+
+  @override
+  String wantedSceneBounty(int amount) {
+    return 'Recompensa: $amount';
+  }
+
+  @override
+  String get wantedGraceBanner => 'Escanea el QR en 10 segundos para atraparlo';
+
+  @override
+  String get wantedResultRanking => 'Clasificación';
+
+  @override
+  String get wantedResultBounty => 'Recompensa';
+
+  @override
+  String get wantedResultRounds => 'Resultados por ronda';
+
+  @override
+  String wantedResultRank(int rank) {
+    return '$rank.º';
+  }
+
+  @override
+  String wantedResultRoundWanted(int round) {
+    return 'Fugitivo de la ronda $round';
+  }
+
+  @override
+  String get wantedResultNoWinner => 'Nadie se llevó la recompensa';
+
+  @override
+  String gameLocationRevealCountdownWanted(String formatted) {
+    return 'Próxima ubicación del fugitivo: $formatted';
+  }
+
+  @override
+  String gamePoliceStartCountdownWanted(String formatted) {
+    return 'Salen los alguaciles: $formatted';
+  }
+
+  @override
+  String get gameEventPoliceMoveWanted =>
+      '¡Salen los alguaciles! ¡Fugitivo, a correr!';
+
+  @override
+  String get gameEventLocationRevealWanted =>
+      '¡Ya se ve dónde está el fugitivo!';
+
+  @override
+  String get errorCannotArrestDuringWaitWanted =>
+      'No puedes atrapar al fugitivo durante su ventaja';
+
+  @override
+  String get qrScannerWantedRobberTitleWanted => 'Escanea el QR del fugitivo';
+
+  @override
+  String get errorAlreadyArrestedWanted => 'Este fugitivo ya fue atrapado';
+
+  @override
+  String get gameQrDisplayMessageWanted => 'Muéstrale el QR al alguacil';
+
+  @override
+  String get startTitlePoliceWanted =>
+      '¡Encuentra al fugitivo\ny atrápalo primero!';
+
+  @override
+  String get startTitlePoliceAccentWanted => 'y atrápalo primero!';
+
+  @override
+  String get startTitleRobberWanted =>
+      '¡Huye de los alguaciles\ny aguanta hasta el final!';
+
+  @override
+  String get startTitleRobberAccentWanted => 'y aguanta hasta el final!';
+
+  @override
+  String get errorCodeRadioPoliceWaitingTimeWanted =>
+      'Podrás usarla cuando salgan los alguaciles';
+
+  @override
+  String get errorCodeOnlyPoliceCanUseRadioWanted =>
+      'Solo los alguaciles pueden usar la radio';
+
+  @override
+  String get radioSpeakerFallbackWanted => 'Un alguacil';
+
+  @override
+  String pingChatFoundRobberWanted(String cell) {
+    return '¡Vi al fugitivo en $cell!';
+  }
+
+  @override
+  String pingChatSuspectRobberWanted(String cell) {
+    return 'Puede que el fugitivo esté en $cell';
+  }
+
+  @override
+  String lockScreenRemainingRobbersWanted(int alive, int total) {
+    return 'Fugitivos $alive/$total';
+  }
+
+  @override
+  String get lockScreenRobbersLabelWanted => 'Fugitivo';
+
+  @override
+  String get errorCodeOnlyPoliceCanArrestWanted =>
+      'Solo los alguaciles pueden atrapar';
+
+  @override
+  String get errorCodeOnlyRobberCanBeArrestedWanted =>
+      'Solo se puede atrapar al fugitivo';
+
+  @override
+  String get errorCodeParticipantGameMismatchWanted =>
+      'El alguacil y el fugitivo están en partidas distintas';
+
+  @override
+  String get wantedRulesRolesTitle => 'Dos roles';
+
+  @override
+  String get wantedRulesOne => '1 persona';
+
+  @override
+  String get wantedRulesEveryoneElse => 'Todos los demás';
+
+  @override
+  String get wantedRulesFugitiveSummary =>
+      'Huye primero\nSi aguanta hasta el final\nse lleva la recompensa';
+
+  @override
+  String get wantedRulesSheriffSummary =>
+      'Espera y sale\nSi escanea el QR primero\nse lleva la recompensa';
+
+  @override
+  String get wantedRulesFlowTitle => 'Así va una ronda';
+
+  @override
+  String get wantedRulesStep1Title => 'El fugitivo huye primero';
+
+  @override
+  String get wantedRulesStep1Body => 'Alguaciles, esperen donde están';
+
+  @override
+  String get wantedRulesStep2Title => 'Salen los alguaciles';
+
+  @override
+  String get wantedRulesStep2Body =>
+      'Cada cierto tiempo\n*se revela la ubicación del fugitivo*';
+
+  @override
+  String get wantedRulesStep3Title => 'Toca y escanea el QR';
+
+  @override
+  String get wantedRulesStep3Body =>
+      '*Quien escanea primero* se lleva la recompensa\nSi el fugitivo aguanta, se la queda\nSe puede escanear hasta 10 segundos después';
+
+  @override
+  String get wantedRulesStep4Title => 'La siguiente ronda empieza enseguida';
+
+  @override
+  String get wantedRulesStep4Body => 'Sin descansos';
+
+  @override
+  String get wantedRulesScoreSubtitle =>
+      'Cada ronda vale lo mismo, salvo que se acumule una recompensa';
+
+  @override
+  String get wantedRulesBountyLabel => 'Recompensa';
+
+  @override
+  String get wantedRulesBountyValue => 'Igual en cada ronda';
+
+  @override
+  String get wantedRulesTieLabel => 'Si hay empate';
+
+  @override
+  String get wantedRulesTieValue => 'Primer puesto compartido';
+
+  @override
+  String get wantedRulesZoneLabel => 'Zona';
+
+  @override
+  String get wantedRulesZoneValue => 'Se reduce en las rondas finales';
+
+  @override
+  String get wantedRulesZoneNote => 'La zona no se reduce durante una ronda';
+
+  @override
+  String get wantedRulesPickTitle => 'Cómo se elige al fugitivo';
+
+  @override
+  String get wantedRulesPickSubtitle =>
+      'El siguiente se elige según la ubicación al acabar la ronda';
+
+  @override
+  String get wantedRulesFirstLabel => 'Primer fugitivo';
+
+  @override
+  String get wantedRulesFirstValue => 'Al azar';
+
+  @override
+  String get wantedRulesNextLabel => 'Siguiente fugitivo';
+
+  @override
+  String get wantedRulesNextValue => 'La persona más aislada';
+
+  @override
+  String get wantedRulesSkipLabel => 'No se elige a';
+
+  @override
+  String get wantedRulesSkipValue => 'Exfugitivos y desconectados';
+
+  @override
+  String get wantedRulesPickNote =>
+      'Si no queda nadie, se vuelve a elegir entre exfugitivos';
+
+  @override
+  String get wantedRulesContactTitle => 'Ubicación y contacto';
+
+  @override
+  String get wantedRulesContactSubtitle =>
+      'En cada revelación, el fugitivo también ve a los alguaciles';
+
+  @override
+  String get wantedRulesOpponent => 'Ubicación rival';
+
+  @override
+  String get wantedRulesOnReveal => 'Solo al revelar';
+
+  @override
+  String get wantedRulesSheriffLocations => 'Entre alguaciles';
+
+  @override
+  String get wantedRulesAlways => 'Siempre';
+
+  @override
+  String get wantedRulesChat => 'Chat';
+
+  @override
+  String get wantedRulesNotAllowed => 'No';
+
+  @override
+  String get wantedRulesOff => 'No';
+
+  @override
+  String get wantedRulesOn => 'Sí';
+
+  @override
+  String get wantedRulesLeaveTitle => 'Si alguien sale o se desconecta';
+
+  @override
+  String get wantedRulesLeaveGame => 'Si sale de la partida';
+
+  @override
+  String get wantedRulesDisconnect => 'Si se desconecta';
+
+  @override
+  String get wantedRulesOutOfZone => 'Si sale de la zona';
+
+  @override
+  String get wantedRulesMissReveal => 'Si se pierde una revelación';
+
+  @override
+  String get wantedRulesLastRound => 'En la última ronda';
+
+  @override
+  String get wantedRulesFugitiveLeaveBody =>
+      'Sale de la clasificación y su recompensa\nse suma al siguiente fugitivo';
+
+  @override
+  String get wantedRulesFugitiveDisconnectBody =>
+      'Hasta 30 segundos por ronda no pasa nada\nSi se pasa o la ronda acaba sin conexión,\n*la recompensa se acumula* y sigue como alguacil';
+
+  @override
+  String get wantedRulesMissRevealBody =>
+      'Se revela en cuanto vuelve a conectarse';
+
+  @override
+  String get wantedRulesLastRoundBody =>
+      'La recompensa que se acumularía\nes para el alguacil más cercano';
+
+  @override
+  String get wantedRulesSheriffLeaveBody =>
+      '*No puede volver* y sale de la clasificación';
+
+  @override
+  String get wantedRulesSheriffDisconnectBody =>
+      'Sin penalización\nNo se le elige como fugitivo mientras tanto';
+
+  @override
+  String get wantedRulesEveryone => 'Todos';
+
+  @override
+  String get wantedRulesHostLeaveTitle => 'Si sale el anfitrión';
+
+  @override
+  String get wantedRulesHostLeaveBody => 'Otra persona pasa a ser anfitrión';
+
+  @override
+  String get wantedRulesTwoLeftTitle => 'Si solo quedan dos conectados';
+
+  @override
+  String get wantedRulesTwoLeftBody => 'La partida acaba tras esa ronda';
+
+  @override
+  String get wantedRulesHostTitle => 'Lo que elige el anfitrión';
+
+  @override
+  String get wantedRulesHostSubtitleDefault =>
+      'En negrita, los valores iniciales';
+
+  @override
+  String get wantedRulesHostSubtitleRoom =>
+      'En negrita, los valores de esta sala';
+
+  @override
+  String get wantedRulesRangePeople => 'De 4 a 50 jugadores';
+
+  @override
+  String get wantedRulesRangeRounds => 'De 4 al número de jugadores';
+
+  @override
+  String get wantedRulesRangeRoundTime => 'De 2 a 10 min, de 30 en 30 s';
+
+  @override
+  String get wantedRulesRangeHeadStart => 'De 30 s a la mitad del tiempo';
+
+  @override
+  String get wantedRulesRangeReveal => 'De 30 s a un tercio del tiempo';
+
+  @override
+  String get wantedRulesRadiusLabel => 'Radio de la zona';
+
+  @override
+  String get wantedRulesRangeRadius => 'De 100 m a 1 km';
+
+  @override
+  String get wantedRulesRangeShrink => 'Solo zonas circulares';
+
+  @override
+  String get wantedRulesNoteFirstHeadStart =>
+      'En la primera ronda la ventaja es de al menos 1 minuto';
+
+  @override
+  String get wantedRulesNoteRounds =>
+      'Con menos de 7 jugadores, las rondas iniciales son el número de jugadores';
+
+  @override
+  String get wantedRulesNoteTotal =>
+      'El tiempo total no puede pasar de 60 minutos';
+
+  @override
+  String get wantedRulesConfirm => 'Entendido';
+
+  @override
+  String wantedRulesFugitiveZoneBody(String interval, String time) {
+    return 'Hay un aviso cada $interval; al sumar $time en una ronda queda *atrapado*\nLa recompensa se acumula igual';
+  }
+
+  @override
+  String get wantedSettingsTitle => 'Detalles';
+
+  @override
+  String get wantedSettingRecommended => 'Recomendado';
+
+  @override
+  String wantedSettingRecommendedValue(String value) {
+    return 'Recomendado: $value';
+  }
+
+  @override
+  String get wantedSettingParticipantsHint => 'De 4 a 50 jugadores';
+
+  @override
+  String get wantedSettingRoundsHint => 'Hasta el número de jugadores';
+
+  @override
+  String get wantedSettingRoundTimeHint => 'Si aguanta, gana el fugitivo';
+
+  @override
+  String get wantedSettingHeadStartHint => 'Mínimo 1 min en la primera ronda';
+
+  @override
+  String get wantedSettingRevealHint => 'Cada cuánto se ven';
+
+  @override
+  String get wantedSettingPickHint => 'Toca el número para elegir';
+
+  @override
+  String get wantedSettingTotal => 'Todo termina en';
+
+  @override
+  String wantedAboutMinutes(int minutes) {
+    return 'Unos $minutes min';
+  }
+
+  @override
+  String wantedTakesAboutMinutes(int minutes) {
+    return 'Dura unos $minutes min';
+  }
+
+  @override
+  String wantedEstimateTitle(int rounds) {
+    return 'El ranking sale tras $rounds rondas';
+  }
+
+  @override
+  String get wantedEstimateHint => 'Si atrapan rápido, termina antes';
+
+  @override
+  String get wantedBountyDesc => 'Todas las rondas tienen la misma recompensa';
+
+  @override
+  String get wantedBountyValue => 'Igual cada ronda';
+
+  @override
+  String wantedRevealEvery(String time) {
+    return 'Cada $time';
+  }
+
+  @override
+  String get wantedShrinkDesc => 'La zona se achica en las últimas rondas';
+
+  @override
+  String get wantedLobbyTitle => '¿Quién será el primer fugitivo?';
+
+  @override
+  String get wantedLobbySubtitle => '¡Un fugitivo y los demás, alguaciles!';
+
+  @override
+  String get lobbyHowToWinTitle => '¿Cómo se gana?';
+
+  @override
+  String get wantedLobbyHowToWin => 'Gana quien junte más recompensa';
+
+  @override
+  String get lobbyRulesLink => 'Ver las reglas';
+
+  @override
+  String get wantedStayPut => 'Espera donde estás';
 }

@@ -65,6 +65,7 @@ String resolveGameEventMessage(
         classic: l10n.gameEventPoliceMove,
         tag: l10n.gameEventPoliceMoveTag,
         zombie: l10n.gameEventPoliceMoveZombie,
+        wanted: l10n.gameEventPoliceMoveWanted,
       );
     case GameEventMessageKey.locationReveal:
       return byMode(
@@ -72,6 +73,7 @@ String resolveGameEventMessage(
         classic: l10n.gameEventLocationReveal,
         tag: l10n.gameEventLocationRevealTag,
         zombie: l10n.gameEventLocationRevealZombie,
+        wanted: l10n.gameEventLocationRevealWanted,
       );
     case GameEventMessageKey.forcedArrestNotice:
       final robberNickname = args![0] as String;

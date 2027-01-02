@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../core/constants/game_mode.dart';
+import '../../domain/entities/wanted_settings.dart';
 
 part 'game_settings_response.freezed.dart';
 part 'game_settings_response.g.dart';
@@ -55,6 +56,9 @@ abstract class GameSettingsResponse with _$GameSettingsResponse {
 
     /// 시작 좀비 수. 키가 없는 응답은 1
     @Default(1) int startChaserCount,
+
+    /// 현상수배 설정. 다른 모드와 구버전 응답은 null
+    WantedSettings? wanted,
   }) = _GameSettingsResponse;
 
   factory GameSettingsResponse.fromJson(Map<String, dynamic> json) =>

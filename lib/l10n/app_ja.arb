@@ -625,6 +625,9 @@
   "gameTeamSurvivor": "生存者チーム",
   "gameRoleZombieLabel": "ゾンビ",
   "gameRoleSurvivorLabel": "生存者",
+  "gameModeWanted": "指名手配",
+  "gameRoleSheriffLabel": "保安官",
+  "gameRoleWantedLabel": "指名手配犯",
   "errorCannotArrestDuringWait": "警察の待機時間中は泥棒を逮捕できません",
   "errorCannotArrestDuringWaitTag": "鬼の待機時間中は隠れる人を捕まえられません",
   "qrScannerWantedRobberTitle": "泥棒の指名手配QRをスキャンしてください",
@@ -1122,6 +1125,7 @@
   "errorCodeChatNotAllowedInMode": "このモードはチャットなしで進みます",
   "errorCodeInvalidPoliceWaitTimeZombie": "ゾンビの待機時間はラウンド時間より短く設定できます",
   "errorCodeInvalidTeamCompositionZombie": "ゲームを開始するには参加者が2人以上必要です",
+  "errorCodeInvalidTeamCompositionWanted": "ゲームを開始するには参加者が4人以上必要です",
   "errorCodeParticipantGameMismatchZombie": "ゾンビと生存者が異なるゲームに参加しています",
   "errorCodeOnlyPoliceCanArrestZombie": "ゾンビだけが生存者を感染させられます",
   "errorCodeOnlyRobberCanBeArrestedZombie": "生存者のQRだけスキャンできます",
@@ -1132,10 +1136,15 @@
   "@modeCardZombieDescription": {
     "description": "좀비 모드 — 모드 선택 카드 설명"
   },
+  "modeCardWantedDescription": "みんなで指名手配犯1人を追いかけます",
+  "@modeCardWantedDescription": {
+    "description": "현상수배 — 모드 선택 카드 설명"
+  },
   "modeCardWinLabel": "勝利条件",
   "modeCardCopsAndRobbersWin": "最後まで一人でも残れば泥棒の勝ち",
   "modeCardHideAndSeekWin": "最後まで一人でも残れば隠れる人の勝ち",
   "modeCardZombieWin": "最後まで一人でも残れば生存者の勝ち",
+  "modeCardWantedWin": "懸賞金を一番多く集めた人が1位",
   "fieldStartZombieCount": "最初のゾンビ数",
   "@fieldStartZombieCount": {
     "description": "좀비 모드 — 게임 설정 — 시작 좀비 수 라벨"
@@ -1183,8 +1192,11 @@
   "lobbyZombieWhoLabel": "誰になる？",
   "lobbyParticipantsTitle": "参加者",
   "dialogStartGamePoliceCountZombie": "ゾンビ{count}人",
+  "dialogStartGamePoliceCountWanted": "保安官{count}人",
   "dialogStartGameRobberCountZombie": "生存者{count}人",
+  "dialogStartGameRobberCountWanted": "指名手配犯{count}人",
   "shareInviteMessageZombie": "ゾンビモードの部屋に招待されました！招待コード: {inviteCode}",
+  "shareInviteMessageWanted": "指名手配モードの部屋に招待されました！招待コード: {inviteCode}",
   "gameRulesCopGoalPrefixZombie": "ゾンビはすべての生存者を見つけて",
   "gameRulesCopGoalSuffixZombie": "感染させれば、",
   "gameRulesRobberGoalPrefixZombie": "\n生存者は",
@@ -1235,5 +1247,316 @@
   "mvpRevealRobberSubtitleZombie": "生存者チームで一番の活躍",
   "startAlarmTapeTopZombie": "感染者が出ました",
   "startAlarmTapeBottomZombie": "すぐに避難して",
-  "radioPttLabel": "無線"
+  "radioPttLabel": "無線",
+  "wantedSettingRounds": "ラウンド数",
+  "wantedSettingRoundsValue": "{count}ラウンド",
+  "@wantedSettingRoundsValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSettingRoundTime": "手配時間",
+  "wantedSettingHeadStart": "逃走時間",
+  "wantedSettingRevealInterval": "位置公開",
+  "wantedDurationSeconds": "{seconds}秒",
+  "@wantedDurationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedDurationMinutesSeconds": "{minutes}分{seconds}秒",
+  "@wantedDurationMinutesSeconds": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSettingDecrease": "{label}を減らす",
+  "@wantedSettingDecrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingIncrease": "{label}を増やす",
+  "@wantedSettingIncrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneRound": "{total}ラウンド中{current}ラウンド目",
+  "@wantedSceneRound": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSceneYou": "今回はあなたが指名手配犯です",
+  "wantedSceneOther": "今回の指名手配犯は\n{name}さんです",
+  "@wantedSceneOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneCaught": "{name}さんが捕まえました",
+  "@wantedSceneCaught": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneSurvived": "指名手配犯が最後まで逃げ切りました",
+  "wantedSceneCarried": "懸賞金は今回に持ち越されました",
+  "wantedSceneBounty": "懸賞金 {amount}",
+  "@wantedSceneBounty": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedGraceBanner": "10秒以内にQRを読み取れば逮捕できます",
+  "wantedResultRanking": "順位",
+  "wantedResultBounty": "懸賞金",
+  "wantedResultRounds": "ラウンド結果",
+  "wantedResultRank": "{rank}位",
+  "@wantedResultRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedResultRoundWanted": "{round}ラウンド目の指名手配犯",
+  "@wantedResultRoundWanted": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedResultNoWinner": "懸賞金を受け取った人はいません",
+  "gameLocationRevealCountdownWanted": "次の指名手配犯の位置公開まで {formatted}",
+  "@gameLocationRevealCountdownWanted": {
+    "placeholders": {
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "gamePoliceStartCountdownWanted": "保安官開始まで {formatted}",
+  "@gamePoliceStartCountdownWanted": {
+    "placeholders": {
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "gameEventPoliceMoveWanted": "保安官出動!  指名手配犯は逃げて!",
+  "gameEventLocationRevealWanted": "現在の指名手配犯の位置が公開されます!",
+  "errorCannotArrestDuringWaitWanted": "逃走時間中は逮捕できません",
+  "qrScannerWantedRobberTitleWanted": "指名手配犯のQRをスキャンしてください",
+  "errorAlreadyArrestedWanted": "すでに逮捕された指名手配犯です",
+  "gameQrDisplayMessageWanted": "保安官にQRコードを見せてください",
+  "startTitlePoliceWanted": "指名手配犯を見つけて\n先に逮捕しよう!",
+  "startTitlePoliceAccentWanted": "先に逮捕しよう!",
+  "startTitleRobberWanted": "保安官をかわして\n最後まで逃げ切ろう!",
+  "startTitleRobberAccentWanted": "最後まで逃げ切ろう!",
+  "errorCodeRadioPoliceWaitingTimeWanted": "保安官が出動した後に使えます",
+  "errorCodeOnlyPoliceCanUseRadioWanted": "無線は保安官だけが使えます",
+  "radioSpeakerFallbackWanted": "保安官",
+  "pingChatFoundRobberWanted": "{cell}で指名手配犯を見かけました",
+  "@pingChatFoundRobberWanted": {
+    "placeholders": {
+      "cell": {
+        "type": "String",
+        "example": "C3"
+      }
+    }
+  },
+  "pingChatSuspectRobberWanted": "{cell}に指名手配犯がいるかもしれません",
+  "@pingChatSuspectRobberWanted": {
+    "placeholders": {
+      "cell": {
+        "type": "String",
+        "example": "C3"
+      }
+    }
+  },
+  "lockScreenRemainingRobbersWanted": "残りの指名手配犯 {alive}/{total}",
+  "@lockScreenRemainingRobbersWanted": {
+    "placeholders": {
+      "alive": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockScreenRobbersLabelWanted": "指名手配犯",
+  "errorCodeOnlyPoliceCanArrestWanted": "逮捕できるのは保安官だけです",
+  "errorCodeOnlyRobberCanBeArrestedWanted": "逮捕されるのは指名手配犯だけです",
+  "errorCodeParticipantGameMismatchWanted": "保安官と指名手配犯が異なるゲームに参加しています",
+  "wantedRulesRolesTitle": "2つの役割",
+  "wantedRulesOne": "1人",
+  "wantedRulesEveryoneElse": "ほかの全員",
+  "wantedRulesFugitiveSummary": "先に逃げます\n最後まで逃げ切れば\n懸賞金がもらえます",
+  "wantedRulesSheriffSummary": "少し待って出発します\nQRを最初にスキャンすれば\n懸賞金がもらえます",
+  "wantedRulesFlowTitle": "1ラウンドの流れ",
+  "wantedRulesStep1Title": "指名手配犯が先に逃げます",
+  "wantedRulesStep1Body": "保安官はその場で待ってください",
+  "wantedRulesStep2Title": "保安官が出発します",
+  "wantedRulesStep2Body": "決まった間隔で\n*指名手配犯の位置が公開*されます",
+  "wantedRulesStep3Title": "タッチしてQRをスキャンします",
+  "wantedRulesStep3Body": "*最初にスキャンした1人*が懸賞金をもらいます\n最後まで逃げ切れば指名手配犯がもらいます\n時間終了後も10秒間はスキャンできます",
+  "wantedRulesStep4Title": "すぐに次のラウンドが始まります",
+  "wantedRulesStep4Body": "休憩なしで続きます",
+  "wantedRulesScoreSubtitle": "懸賞金はどのラウンドも同じで、繰り越されたときだけ増えます",
+  "wantedRulesBountyLabel": "懸賞金",
+  "wantedRulesBountyValue": "毎ラウンド同じ",
+  "wantedRulesTieLabel": "獲得額が同じなら",
+  "wantedRulesTieValue": "同率1位",
+  "wantedRulesZoneLabel": "エリア",
+  "wantedRulesZoneValue": "後半のラウンドほど狭くなります",
+  "wantedRulesZoneNote": "ラウンド中はエリアが縮小しません",
+  "wantedRulesPickTitle": "指名手配犯の決め方",
+  "wantedRulesPickSubtitle": "次の指名手配犯はラウンド終了時の位置で決まります",
+  "wantedRulesFirstLabel": "最初の指名手配犯",
+  "wantedRulesFirstValue": "ランダム",
+  "wantedRulesNextLabel": "次の指名手配犯",
+  "wantedRulesNextValue": "いちばん離れた場所にいた人",
+  "wantedRulesSkipLabel": "選ばれない人",
+  "wantedRulesSkipValue": "経験した人、接続が切れた人",
+  "wantedRulesPickNote": "選べる人がいなければ、経験した人からもう一度選びます",
+  "wantedRulesContactTitle": "位置と連絡",
+  "wantedRulesContactSubtitle": "位置が公開されるとき、指名手配犯にも保安官の位置が見えます",
+  "wantedRulesOpponent": "相手の位置",
+  "wantedRulesOnReveal": "公開時のみ",
+  "wantedRulesSheriffLocations": "保安官同士の位置",
+  "wantedRulesAlways": "常に",
+  "wantedRulesChat": "チャット",
+  "wantedRulesNotAllowed": "不可",
+  "wantedRulesOff": "オフ",
+  "wantedRulesOn": "オン",
+  "wantedRulesLeaveTitle": "退出や接続切れのとき",
+  "wantedRulesLeaveGame": "ゲームから退出すると",
+  "wantedRulesDisconnect": "接続が切れると",
+  "wantedRulesOutOfZone": "エリアの外に出ると",
+  "wantedRulesMissReveal": "位置公開を逃すと",
+  "wantedRulesLastRound": "最終ラウンドなら",
+  "wantedRulesFugitiveLeaveBody": "順位から外れ、懸賞金は\n次の指名手配犯に上乗せされます",
+  "wantedRulesFugitiveDisconnectBody": "1ラウンド合計30秒までは大丈夫です\n超えるか、切れたまま終わると*懸賞金は繰り越され*\n保安官として続けます",
+  "wantedRulesMissRevealBody": "再接続するとすぐに公開されます",
+  "wantedRulesLastRoundBody": "繰り越すはずの懸賞金は\nいちばん近くにいた保安官がもらいます",
+  "wantedRulesSheriffLeaveBody": "*再参加はできず*、順位から外れます",
+  "wantedRulesSheriffDisconnectBody": "ペナルティはありません\n切れている間は指名手配犯に選ばれません",
+  "wantedRulesEveryone": "全員",
+  "wantedRulesHostLeaveTitle": "ホストが退出すると",
+  "wantedRulesHostLeaveBody": "ほかの人がホストになります",
+  "wantedRulesTwoLeftTitle": "接続中が2人だけになると",
+  "wantedRulesTwoLeftBody": "そのラウンドでゲームが終わります",
+  "wantedRulesHostTitle": "ホストが設定できること",
+  "wantedRulesHostSubtitleDefault": "太字は初期値です",
+  "wantedRulesHostSubtitleRoom": "太字はこの部屋の値です",
+  "wantedRulesRangePeople": "4〜50人",
+  "wantedRulesRangeRounds": "4ラウンド〜参加人数",
+  "wantedRulesRangeRoundTime": "2〜10分、30秒単位",
+  "wantedRulesRangeHeadStart": "30秒〜手配時間の半分",
+  "wantedRulesRangeReveal": "30秒〜手配時間の3分の1",
+  "wantedRulesRadiusLabel": "エリア半径",
+  "wantedRulesRangeRadius": "100m〜1km",
+  "wantedRulesRangeShrink": "円形エリアのみ",
+  "wantedRulesNoteFirstHeadStart": "最初のラウンドの逃走時間は1分以上です",
+  "wantedRulesNoteRounds": "7人未満なら、ラウンド数の初期値は参加人数です",
+  "wantedRulesNoteTotal": "合計プレイ時間は60分を超えられません",
+  "wantedRulesConfirm": "確認しました",
+  "wantedRulesFugitiveZoneBody": "{interval}ごとに警告し、1ラウンド合計{time}になると*逮捕*されます\n懸賞金は同じように繰り越されます",
+  "@wantedRulesFugitiveZoneBody": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingsTitle": "詳細設定",
+  "wantedSettingRecommended": "おすすめ",
+  "wantedSettingRecommendedValue": "おすすめ {value}",
+  "@wantedSettingRecommendedValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingParticipantsHint": "4人から50人まで",
+  "wantedSettingRoundsHint": "参加人数まで",
+  "wantedSettingRoundTimeHint": "逃げ切れば指名手配犯の勝ち",
+  "wantedSettingHeadStartHint": "1ラウンド目は1分から",
+  "wantedSettingRevealHint": "お互いの位置が見える間隔",
+  "wantedSettingPickHint": "数字をタップすると選べます",
+  "wantedSettingTotal": "全部で",
+  "wantedAboutMinutes": "約{minutes}分",
+  "@wantedAboutMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedTakesAboutMinutes": "所要約{minutes}分",
+  "@wantedTakesAboutMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedEstimateTitle": "{rounds}ラウンドが終わると順位が出ます",
+  "@wantedEstimateTitle": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedEstimateHint": "早く捕まえるともっと早く終わります",
+  "wantedBountyDesc": "どのラウンドも懸賞金は同じです",
+  "wantedBountyValue": "毎ラウンド同じ",
+  "wantedRevealEvery": "{time}ごと",
+  "@wantedRevealEvery": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedShrinkDesc": "後のラウンドほどエリアが狭くなります",
+  "wantedLobbyTitle": "最初の指名手配犯は誰？",
+  "wantedLobbySubtitle": "1人が指名手配犯、残りは保安官！",
+  "lobbyHowToWinTitle": "どうすれば勝てる？",
+  "wantedLobbyHowToWin": "懸賞金を一番多く集めた人が勝ちです",
+  "lobbyRulesLink": "ゲームルールを見る",
+  "wantedStayPut": "その場でお待ちください"
 }

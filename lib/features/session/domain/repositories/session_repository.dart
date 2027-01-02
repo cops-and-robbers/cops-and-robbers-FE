@@ -3,6 +3,7 @@ import '../../../game/domain/entities/area_shape.dart';
 import '../entities/create_session_result.dart';
 import '../entities/game_join_result.dart';
 import '../entities/user_game_status_entity.dart';
+import '../entities/wanted_settings.dart';
 
 /// Session Repository 인터페이스
 ///
@@ -33,6 +34,9 @@ abstract class SessionRepository {
 
     /// 시작 좀비 수. 좀비 모드에서만 요청에 싣는다.
     int? startChaserCount,
+
+    /// 현상수배 설정. 현상수배 모드에서만 요청에 싣는다.
+    WantedSettings? wanted,
   });
 
   /// 대기실 게임 모드 변경 (방장 전용)

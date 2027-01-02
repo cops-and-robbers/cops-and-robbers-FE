@@ -537,6 +537,9 @@
   "gameTeamSurvivor": "Equipo de sobrevivientes",
   "gameRoleZombieLabel": "Zombi",
   "gameRoleSurvivorLabel": "Sobreviviente",
+  "gameModeWanted": "Se busca",
+  "gameRoleSheriffLabel": "Alguacil",
+  "gameRoleWantedLabel": "Fugitivo",
   "errorCannotArrestDuringWait": "No puedes atrapar ladrones mientras los policías esperan",
   "errorCannotArrestDuringWaitTag": "No puedes atrapar escondidos mientras los buscadores esperan",
   "qrScannerWantedRobberTitle": "Escanea el QR del ladrón",
@@ -1029,6 +1032,7 @@
   "errorCodeChatNotAllowedInMode": "Este modo se juega sin chat",
   "errorCodeInvalidPoliceWaitTimeZombie": "La espera de los zombis debe ser menor que la partida",
   "errorCodeInvalidTeamCompositionZombie": "Se necesitan al menos 2 jugadores para comenzar",
+  "errorCodeInvalidTeamCompositionWanted": "Se necesitan al menos 4 jugadores para comenzar",
   "errorCodeParticipantGameMismatchZombie": "El zombi y el sobreviviente están en partidas distintas",
   "errorCodeOnlyPoliceCanArrestZombie": "Solo los zombis pueden infectar sobrevivientes",
   "errorCodeOnlyRobberCanBeArrestedZombie": "Solo puedes escanear el QR de los sobrevivientes",
@@ -1036,10 +1040,12 @@
   "errorCodeOnlyPoliceCanUseRadioZombie": "Solo los zombis pueden usar la radio",
   "errorCodeRadioPoliceWaitingTimeZombie": "Podrás usarla cuando salgan los zombis",
   "modeCardZombieDescription": "Si te atrapan, te unes a los zombis",
+  "modeCardWantedDescription": "Todos persiguen a un solo fugitivo",
   "modeCardWinLabel": "Cómo se gana",
   "modeCardCopsAndRobbersWin": "Los ladrones ganan si queda al menos uno al final",
   "modeCardHideAndSeekWin": "Los escondidos ganan si queda al menos uno al final",
   "modeCardZombieWin": "Los sobrevivientes ganan si queda al menos uno al final",
+  "modeCardWantedWin": "Gana quien junte más recompensa",
   "fieldStartZombieCount": "Zombis iniciales",
   "warnStartZombieRange": "Puede haber entre 1 y {max} zombis iniciales",
   "fieldLocationShareIntervalZombie": "Mostrar ubicaciones cada",
@@ -1053,8 +1059,11 @@
   "lobbyZombieWhoLabel": "¿Quién será?",
   "lobbyParticipantsTitle": "Jugadores",
   "dialogStartGamePoliceCountZombie": "Zombis: {count}",
+  "dialogStartGamePoliceCountWanted": "Alguaciles: {count}",
   "dialogStartGameRobberCountZombie": "Sobrevivientes: {count}",
+  "dialogStartGameRobberCountWanted": "Fugitivo: {count}",
   "shareInviteMessageZombie": "¡Te invitaron a una sala de Zombis! Código: {inviteCode}",
+  "shareInviteMessageWanted": "¡Te invitaron a una sala del modo Se busca! Código: {inviteCode}",
   "gameRulesCopGoalPrefixZombie": "Los zombis ganan si ",
   "gameRulesCopGoalSuffixZombie": "infectan a todos los sobrevivientes",
   "gameRulesRobberGoalPrefixZombie": "\nLos sobrevivientes ganan si ",
@@ -1105,5 +1114,316 @@
   "mvpRevealRobberSubtitleZombie": "Quien más destacó entre los sobrevivientes",
   "startAlarmTapeTopZombie": "Hay alguien infectado",
   "startAlarmTapeBottomZombie": "Pónganse a salvo",
-  "radioPttLabel": "Radio"
+  "radioPttLabel": "Radio",
+  "wantedSettingRounds": "Rondas",
+  "wantedSettingRoundsValue": "{count} rondas",
+  "@wantedSettingRoundsValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSettingRoundTime": "Tiempo de búsqueda",
+  "wantedSettingHeadStart": "Tiempo de ventaja",
+  "wantedSettingRevealInterval": "Ubicación",
+  "wantedDurationSeconds": "{seconds} s",
+  "@wantedDurationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedDurationMinutesSeconds": "{minutes}\u00a0min {seconds}\u00a0s",
+  "@wantedDurationMinutesSeconds": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSettingDecrease": "Disminuir: {label}",
+  "@wantedSettingDecrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingIncrease": "Aumentar: {label}",
+  "@wantedSettingIncrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneRound": "Ronda {current} de {total}",
+  "@wantedSceneRound": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSceneYou": "Esta ronda el fugitivo eres tú",
+  "wantedSceneOther": "El fugitivo de esta ronda es\n{name}",
+  "@wantedSceneOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneCaught": "{name} atrapó al fugitivo",
+  "@wantedSceneCaught": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneSurvived": "El fugitivo aguantó hasta el final",
+  "wantedSceneCarried": "La recompensa pasa a esta ronda",
+  "wantedSceneBounty": "Recompensa: {amount}",
+  "@wantedSceneBounty": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedGraceBanner": "Escanea el QR en 10 segundos para atraparlo",
+  "wantedResultRanking": "Clasificación",
+  "wantedResultBounty": "Recompensa",
+  "wantedResultRounds": "Resultados por ronda",
+  "wantedResultRank": "{rank}.º",
+  "@wantedResultRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedResultRoundWanted": "Fugitivo de la ronda {round}",
+  "@wantedResultRoundWanted": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedResultNoWinner": "Nadie se llevó la recompensa",
+  "gameLocationRevealCountdownWanted": "Próxima ubicación del fugitivo: {formatted}",
+  "@gameLocationRevealCountdownWanted": {
+    "placeholders": {
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "gamePoliceStartCountdownWanted": "Salen los alguaciles: {formatted}",
+  "@gamePoliceStartCountdownWanted": {
+    "placeholders": {
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "gameEventPoliceMoveWanted": "¡Salen los alguaciles! ¡Fugitivo, a correr!",
+  "gameEventLocationRevealWanted": "¡Ya se ve dónde está el fugitivo!",
+  "errorCannotArrestDuringWaitWanted": "No puedes atrapar al fugitivo durante su ventaja",
+  "qrScannerWantedRobberTitleWanted": "Escanea el QR del fugitivo",
+  "errorAlreadyArrestedWanted": "Este fugitivo ya fue atrapado",
+  "gameQrDisplayMessageWanted": "Muéstrale el QR al alguacil",
+  "startTitlePoliceWanted": "¡Encuentra al fugitivo\ny atrápalo primero!",
+  "startTitlePoliceAccentWanted": "y atrápalo primero!",
+  "startTitleRobberWanted": "¡Huye de los alguaciles\ny aguanta hasta el final!",
+  "startTitleRobberAccentWanted": "y aguanta hasta el final!",
+  "errorCodeRadioPoliceWaitingTimeWanted": "Podrás usarla cuando salgan los alguaciles",
+  "errorCodeOnlyPoliceCanUseRadioWanted": "Solo los alguaciles pueden usar la radio",
+  "radioSpeakerFallbackWanted": "Un alguacil",
+  "pingChatFoundRobberWanted": "¡Vi al fugitivo en {cell}!",
+  "@pingChatFoundRobberWanted": {
+    "placeholders": {
+      "cell": {
+        "type": "String",
+        "example": "C3"
+      }
+    }
+  },
+  "pingChatSuspectRobberWanted": "Puede que el fugitivo esté en {cell}",
+  "@pingChatSuspectRobberWanted": {
+    "placeholders": {
+      "cell": {
+        "type": "String",
+        "example": "C3"
+      }
+    }
+  },
+  "lockScreenRemainingRobbersWanted": "Fugitivos {alive}/{total}",
+  "@lockScreenRemainingRobbersWanted": {
+    "placeholders": {
+      "alive": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockScreenRobbersLabelWanted": "Fugitivo",
+  "errorCodeOnlyPoliceCanArrestWanted": "Solo los alguaciles pueden atrapar",
+  "errorCodeOnlyRobberCanBeArrestedWanted": "Solo se puede atrapar al fugitivo",
+  "errorCodeParticipantGameMismatchWanted": "El alguacil y el fugitivo están en partidas distintas",
+  "wantedRulesRolesTitle": "Dos roles",
+  "wantedRulesOne": "1 persona",
+  "wantedRulesEveryoneElse": "Todos los demás",
+  "wantedRulesFugitiveSummary": "Huye primero\nSi aguanta hasta el final\nse lleva la recompensa",
+  "wantedRulesSheriffSummary": "Espera y sale\nSi escanea el QR primero\nse lleva la recompensa",
+  "wantedRulesFlowTitle": "Así va una ronda",
+  "wantedRulesStep1Title": "El fugitivo huye primero",
+  "wantedRulesStep1Body": "Alguaciles, esperen donde están",
+  "wantedRulesStep2Title": "Salen los alguaciles",
+  "wantedRulesStep2Body": "Cada cierto tiempo\n*se revela la ubicación del fugitivo*",
+  "wantedRulesStep3Title": "Toca y escanea el QR",
+  "wantedRulesStep3Body": "*Quien escanea primero* se lleva la recompensa\nSi el fugitivo aguanta, se la queda\nSe puede escanear hasta 10 segundos después",
+  "wantedRulesStep4Title": "La siguiente ronda empieza enseguida",
+  "wantedRulesStep4Body": "Sin descansos",
+  "wantedRulesScoreSubtitle": "Cada ronda vale lo mismo, salvo que se acumule una recompensa",
+  "wantedRulesBountyLabel": "Recompensa",
+  "wantedRulesBountyValue": "Igual en cada ronda",
+  "wantedRulesTieLabel": "Si hay empate",
+  "wantedRulesTieValue": "Primer puesto compartido",
+  "wantedRulesZoneLabel": "Zona",
+  "wantedRulesZoneValue": "Se reduce en las rondas finales",
+  "wantedRulesZoneNote": "La zona no se reduce durante una ronda",
+  "wantedRulesPickTitle": "Cómo se elige al fugitivo",
+  "wantedRulesPickSubtitle": "El siguiente se elige según la ubicación al acabar la ronda",
+  "wantedRulesFirstLabel": "Primer fugitivo",
+  "wantedRulesFirstValue": "Al azar",
+  "wantedRulesNextLabel": "Siguiente fugitivo",
+  "wantedRulesNextValue": "La persona más aislada",
+  "wantedRulesSkipLabel": "No se elige a",
+  "wantedRulesSkipValue": "Exfugitivos y desconectados",
+  "wantedRulesPickNote": "Si no queda nadie, se vuelve a elegir entre exfugitivos",
+  "wantedRulesContactTitle": "Ubicación y contacto",
+  "wantedRulesContactSubtitle": "En cada revelación, el fugitivo también ve a los alguaciles",
+  "wantedRulesOpponent": "Ubicación rival",
+  "wantedRulesOnReveal": "Solo al revelar",
+  "wantedRulesSheriffLocations": "Entre alguaciles",
+  "wantedRulesAlways": "Siempre",
+  "wantedRulesChat": "Chat",
+  "wantedRulesNotAllowed": "No",
+  "wantedRulesOff": "No",
+  "wantedRulesOn": "Sí",
+  "wantedRulesLeaveTitle": "Si alguien sale o se desconecta",
+  "wantedRulesLeaveGame": "Si sale de la partida",
+  "wantedRulesDisconnect": "Si se desconecta",
+  "wantedRulesOutOfZone": "Si sale de la zona",
+  "wantedRulesMissReveal": "Si se pierde una revelación",
+  "wantedRulesLastRound": "En la última ronda",
+  "wantedRulesFugitiveLeaveBody": "Sale de la clasificación y su recompensa\nse suma al siguiente fugitivo",
+  "wantedRulesFugitiveDisconnectBody": "Hasta 30 segundos por ronda no pasa nada\nSi se pasa o la ronda acaba sin conexión,\n*la recompensa se acumula* y sigue como alguacil",
+  "wantedRulesMissRevealBody": "Se revela en cuanto vuelve a conectarse",
+  "wantedRulesLastRoundBody": "La recompensa que se acumularía\nes para el alguacil más cercano",
+  "wantedRulesSheriffLeaveBody": "*No puede volver* y sale de la clasificación",
+  "wantedRulesSheriffDisconnectBody": "Sin penalización\nNo se le elige como fugitivo mientras tanto",
+  "wantedRulesEveryone": "Todos",
+  "wantedRulesHostLeaveTitle": "Si sale el anfitrión",
+  "wantedRulesHostLeaveBody": "Otra persona pasa a ser anfitrión",
+  "wantedRulesTwoLeftTitle": "Si solo quedan dos conectados",
+  "wantedRulesTwoLeftBody": "La partida acaba tras esa ronda",
+  "wantedRulesHostTitle": "Lo que elige el anfitrión",
+  "wantedRulesHostSubtitleDefault": "En negrita, los valores iniciales",
+  "wantedRulesHostSubtitleRoom": "En negrita, los valores de esta sala",
+  "wantedRulesRangePeople": "De 4 a 50 jugadores",
+  "wantedRulesRangeRounds": "De 4 al número de jugadores",
+  "wantedRulesRangeRoundTime": "De 2 a 10 min, de 30 en 30 s",
+  "wantedRulesRangeHeadStart": "De 30 s a la mitad del tiempo",
+  "wantedRulesRangeReveal": "De 30 s a un tercio del tiempo",
+  "wantedRulesRadiusLabel": "Radio de la zona",
+  "wantedRulesRangeRadius": "De 100 m a 1 km",
+  "wantedRulesRangeShrink": "Solo zonas circulares",
+  "wantedRulesNoteFirstHeadStart": "En la primera ronda la ventaja es de al menos 1 minuto",
+  "wantedRulesNoteRounds": "Con menos de 7 jugadores, las rondas iniciales son el número de jugadores",
+  "wantedRulesNoteTotal": "El tiempo total no puede pasar de 60 minutos",
+  "wantedRulesConfirm": "Entendido",
+  "wantedRulesFugitiveZoneBody": "Hay un aviso cada {interval}; al sumar {time} en una ronda queda *atrapado*\nLa recompensa se acumula igual",
+  "@wantedRulesFugitiveZoneBody": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingsTitle": "Detalles",
+  "wantedSettingRecommended": "Recomendado",
+  "wantedSettingRecommendedValue": "Recomendado: {value}",
+  "@wantedSettingRecommendedValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingParticipantsHint": "De 4 a 50 jugadores",
+  "wantedSettingRoundsHint": "Hasta el número de jugadores",
+  "wantedSettingRoundTimeHint": "Si aguanta, gana el fugitivo",
+  "wantedSettingHeadStartHint": "Mínimo 1 min en la primera ronda",
+  "wantedSettingRevealHint": "Cada cuánto se ven",
+  "wantedSettingPickHint": "Toca el número para elegir",
+  "wantedSettingTotal": "Todo termina en",
+  "wantedAboutMinutes": "Unos {minutes} min",
+  "@wantedAboutMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedTakesAboutMinutes": "Dura unos {minutes} min",
+  "@wantedTakesAboutMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedEstimateTitle": "El ranking sale tras {rounds} rondas",
+  "@wantedEstimateTitle": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedEstimateHint": "Si atrapan rápido, termina antes",
+  "wantedBountyDesc": "Todas las rondas tienen la misma recompensa",
+  "wantedBountyValue": "Igual cada ronda",
+  "wantedRevealEvery": "Cada {time}",
+  "@wantedRevealEvery": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedShrinkDesc": "La zona se achica en las últimas rondas",
+  "wantedLobbyTitle": "¿Quién será el primer fugitivo?",
+  "wantedLobbySubtitle": "¡Un fugitivo y los demás, alguaciles!",
+  "lobbyHowToWinTitle": "¿Cómo se gana?",
+  "wantedLobbyHowToWin": "Gana quien junte más recompensa",
+  "lobbyRulesLink": "Ver las reglas",
+  "wantedStayPut": "Espera donde estás"
 }

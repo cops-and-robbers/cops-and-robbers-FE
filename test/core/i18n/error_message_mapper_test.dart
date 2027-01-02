@@ -307,5 +307,25 @@ void main() {
         l10n.errorCodeOnlyPoliceCanArrestTag,
       );
     });
+
+    test('errors_name_sheriffs_and_fugitive_when_room_is_wanted', () {
+      const expected = {
+        'ONLY_POLICE_CAN_USE_RADIO': '무전은 보안관만 쓸 수 있어요',
+        'RADIO_POLICE_WAITING_TIME': '보안관이 출동한 뒤에 쓸 수 있어요',
+        'INVALID_TEAM_COMPOSITION': '게임을 시작하려면 참가자가 4명 이상 필요해요',
+        'PARTICIPANT_GAME_MISMATCH': '보안관과 수배범이 서로 다른 게임에 참여하고 있어요',
+        'ONLY_POLICE_CAN_ARREST': '보안관만 검거할 수 있어요',
+        'ONLY_ROBBER_CAN_BE_ARRESTED': '수배범만 검거될 수 있어요',
+        'ALREADY_ARRESTED': '이미 검거된 수배범이에요',
+        'POLICE_WAITING_TIME': '도망 시간에는 검거할 수 없어요',
+      };
+      for (final MapEntry(key: code, value: message) in expected.entries) {
+        expect(
+          l10n.errorByCode(code, mode: GameMode.wanted),
+          message,
+          reason: code,
+        );
+      }
+    });
   });
 }

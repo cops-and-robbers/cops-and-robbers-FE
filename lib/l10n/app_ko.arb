@@ -1844,6 +1844,18 @@
   "@gameRoleSurvivorLabel": {
     "description": "좀비 모드의 도둑 역할 라벨"
   },
+  "gameModeWanted": "현상수배",
+  "@gameModeWanted": {
+    "description": "게임 모드 이름 — 현상수배"
+  },
+  "gameRoleSheriffLabel": "보안관",
+  "@gameRoleSheriffLabel": {
+    "description": "현상수배의 쫓는 쪽(경찰 팀) 표시 이름"
+  },
+  "gameRoleWantedLabel": "수배범",
+  "@gameRoleWantedLabel": {
+    "description": "현상수배의 쫓기는 쪽(도둑 팀) 표시 이름"
+  },
   "errorCannotArrestDuringWait": "경찰 대기 시간 중에는 도둑을 체포할 수 없어요",
   "@errorCannotArrestDuringWait": {
     "description": "체포 실패 — 경찰 대기 시간 중"
@@ -3453,6 +3465,10 @@
   "errorCodeChatNotAllowedInMode": "이 모드는 채팅 없이 진행해요",
   "errorCodeInvalidPoliceWaitTimeZombie": "좀비 대기 시간은 라운드 시간보다 짧게 정할 수 있어요",
   "errorCodeInvalidTeamCompositionZombie": "게임을 시작하려면 참가자가 2명 이상 필요해요",
+  "errorCodeInvalidTeamCompositionWanted": "게임을 시작하려면 참가자가 4명 이상 필요해요",
+  "@errorCodeInvalidTeamCompositionWanted": {
+    "description": "현상수배 모드용 — 대기실 시작 버튼이 꺼진 이유 (4명 미만)"
+  },
   "errorCodeParticipantGameMismatchZombie": "좀비와 생존자가 서로 다른 게임에 참여하고 있어요",
   "errorCodeOnlyPoliceCanArrestZombie": "좀비만 생존자를 감염시킬 수 있어요",
   "errorCodeOnlyRobberCanBeArrestedZombie": "생존자의 QR만 스캔할 수 있어요",
@@ -3462,6 +3478,10 @@
   "modeCardZombieDescription": "잡히면 좀비가 되어 함께 쫓아요",
   "@modeCardZombieDescription": {
     "description": "좀비 모드 — 모드 선택 카드 설명"
+  },
+  "modeCardWantedDescription": "모두가 수배범 한 명을 쫓아요",
+  "@modeCardWantedDescription": {
+    "description": "현상수배 — 모드 선택 카드 설명"
   },
   "modeCardWinLabel": "이기는 조건",
   "@modeCardWinLabel": {
@@ -3478,6 +3498,10 @@
   "modeCardZombieWin": "끝까지 한 명이라도 남으면 생존자 승리",
   "@modeCardZombieWin": {
     "description": "모드 선택 카드 — 좀비 이기는 조건"
+  },
+  "modeCardWantedWin": "현상금을 가장 많이 모으면 1등",
+  "@modeCardWantedWin": {
+    "description": "모드 선택 카드 — 현상수배 이기는 조건"
   },
   "fieldStartZombieCount": "시작 좀비 수",
   "@fieldStartZombieCount": {
@@ -3551,6 +3575,15 @@
       }
     }
   },
+  "dialogStartGamePoliceCountWanted": "보안관 {count}명",
+  "@dialogStartGamePoliceCountWanted": {
+    "description": "현상수배 모드용 — 대기실 — 시작 확인창 보안관 캐릭터 아래 인원",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dialogStartGameRobberCountZombie": "생존자 {count}명",
   "@dialogStartGameRobberCountZombie": {
     "description": "좀비 모드용 — 대기실 — 시작 확인창 생존자 캐릭터 아래 인원",
@@ -3560,9 +3593,27 @@
       }
     }
   },
+  "dialogStartGameRobberCountWanted": "수배범 {count}명",
+  "@dialogStartGameRobberCountWanted": {
+    "description": "현상수배 모드용 — 대기실 — 시작 확인창 수배범 캐릭터 아래 인원 (늘 1명)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shareInviteMessageZombie": "친구가 좀비 모드 방에 초대했어요! 초대 코드 {inviteCode}",
   "@shareInviteMessageZombie": {
     "description": "좀비 모드용 — 카톡 등 공유 시 본문 (URL 은 별도로 append)",
+    "placeholders": {
+      "inviteCode": {
+        "type": "String"
+      }
+    }
+  },
+  "shareInviteMessageWanted": "친구가 현상수배 모드 방에 초대했어요! 초대 코드 {inviteCode}",
+  "@shareInviteMessageWanted": {
+    "description": "현상수배 모드용 — 카톡 등 공유 시 본문 (URL 은 별도로 append)",
     "placeholders": {
       "inviteCode": {
         "type": "String"
@@ -3819,5 +3870,701 @@
   "@startAlarmTapeBottomZombie": {
     "description": "좀비 모드 — 좀비로 뽑힌 사람의 역할 공개 — 경보 장면 아래쪽 경고 띠에 반복되는 문구 (초안)"
   },
-  "radioPttLabel": "무전"
+  "radioPttLabel": "무전",
+  "wantedSettingRounds": "판 수",
+  "@wantedSettingRounds": {
+    "description": "현상수배 설정 항목 — 판 수"
+  },
+  "wantedSettingRoundsValue": "{count}판",
+  "@wantedSettingRoundsValue": {
+    "description": "현상수배 설정 값 — 판 수 (4 이상)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSettingRoundTime": "수배 시간",
+  "@wantedSettingRoundTime": {
+    "description": "현상수배 설정 항목 — 한 판의 수배 시간 (도망 시간 제외)"
+  },
+  "wantedSettingHeadStart": "도망 시간",
+  "@wantedSettingHeadStart": {
+    "description": "현상수배 설정 항목 — 보안관이 출동하기 전 시간"
+  },
+  "wantedSettingRevealInterval": "위치 공개",
+  "@wantedSettingRevealInterval": {
+    "description": "현상수배 설정 항목 — 수배범 위치 공개 간격"
+  },
+  "wantedDurationSeconds": "{seconds}초",
+  "@wantedDurationSeconds": {
+    "description": "현상수배 설정 값 — 1분 미만 시간",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedDurationMinutesSeconds": "{minutes}분 {seconds}초",
+  "@wantedDurationMinutesSeconds": {
+    "description": "현상수배 설정 값 — 분과 초",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSettingDecrease": "{label} 줄이기",
+  "@wantedSettingDecrease": {
+    "description": "현상수배 설정의 − 버튼 접근성 이름",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingIncrease": "{label} 늘리기",
+  "@wantedSettingIncrease": {
+    "description": "현상수배 설정의 + 버튼 접근성 이름",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneRound": "{total}판 중 {current}번째 판",
+  "@wantedSceneRound": {
+    "description": "현상수배 판 전환 장면 — 지금 판 번호와 전체 판 수 (임시 장면)",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedSceneYou": "이번 판은 수배범이에요",
+  "@wantedSceneYou": {
+    "description": "현상수배 판 전환 장면 — 내가 이번 판 수배범일 때 (임시 장면)"
+  },
+  "wantedSceneOther": "이번 판 수배범은\n{name}님이에요",
+  "@wantedSceneOther": {
+    "description": "현상수배 판 전환 장면 — 이번 판 수배범이 다른 사람일 때. name은 닉네임 (임시 장면)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneCaught": "{name}님이 잡았어요",
+  "@wantedSceneCaught": {
+    "description": "현상수배 판 전환 장면 — 지난 판에 name이 수배범을 잡았을 때 (임시 장면)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSceneSurvived": "수배범이 끝까지 버텼어요",
+  "@wantedSceneSurvived": {
+    "description": "현상수배 판 전환 장면 — 지난 판 수배범이 끝까지 잡히지 않았을 때 (임시 장면)"
+  },
+  "wantedSceneCarried": "현상금이 이번 판으로 넘어왔어요",
+  "@wantedSceneCarried": {
+    "description": "현상수배 판 전환 장면 — 지난 판이 승자 없이 끝나 현상금이 이번 판으로 넘어왔을 때 (임시 장면)"
+  },
+  "wantedSceneBounty": "현상금 {amount}",
+  "@wantedSceneBounty": {
+    "description": "현상수배 판 전환 장면 — 이번 판 현상금 (임시 장면)",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedGraceBanner": "10초 안에 QR을 찍으면 검거돼요",
+  "@wantedGraceBanner": {
+    "description": "현상수배 — 판 시간이 끝난 뒤 10초 유예 안내 (게임 화면 위 배너)"
+  },
+  "wantedResultRanking": "순위",
+  "@wantedResultRanking": {
+    "description": "현상수배 마지막 결과 화면 — 순위 목록 제목"
+  },
+  "wantedResultBounty": "현상금",
+  "@wantedResultBounty": {
+    "description": "현상수배 마지막 결과 화면 — 순위 목록의 점수(모은 현상금) 열 제목"
+  },
+  "wantedResultRounds": "판별 결과",
+  "@wantedResultRounds": {
+    "description": "현상수배 마지막 결과 화면 — 판별 결과 목록 제목"
+  },
+  "wantedResultRank": "{rank}위",
+  "@wantedResultRank": {
+    "description": "현상수배 마지막 결과 화면 — 등수. 동점이면 같은 등수가 두 번 나온다",
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedResultRoundWanted": "{round}번째 판 수배범",
+  "@wantedResultRoundWanted": {
+    "description": "현상수배 마지막 결과 화면 — 판별 결과 한 줄의 머리글. 바로 아래 줄에 그 판 수배범 닉네임이 온다",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedResultNoWinner": "현상금을 받은 사람이 없어요",
+  "@wantedResultNoWinner": {
+    "description": "현상수배 마지막 결과 화면 — 그 판의 현상금을 아무도 받지 못했을 때"
+  },
+  "gameLocationRevealCountdownWanted": "다음 수배범 위치 공개까지 {formatted}",
+  "@gameLocationRevealCountdownWanted": {
+    "description": "앱바 — 현상수배: 다음 수배범 위치 공개까지 남은 시간",
+    "placeholders": {
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "gamePoliceStartCountdownWanted": "보안관 시작까지 {formatted}",
+  "@gamePoliceStartCountdownWanted": {
+    "description": "현상수배: 보안관이 출발할 때까지 남은 시간",
+    "placeholders": {
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "gameEventPoliceMoveWanted": "보안관 출동!  수배범은 도망치세요!",
+  "@gameEventPoliceMoveWanted": {
+    "description": "현상수배: 보안관 출동 채팅 안내"
+  },
+  "gameEventLocationRevealWanted": "현재 수배범의 위치가 공개돼요!",
+  "@gameEventLocationRevealWanted": {
+    "description": "현상수배: 수배범 위치 공개 배너"
+  },
+  "errorCannotArrestDuringWaitWanted": "도망 시간에는 검거할 수 없어요",
+  "@errorCannotArrestDuringWaitWanted": {
+    "description": "현상수배: 도망 시간에 검거를 시도함"
+  },
+  "qrScannerWantedRobberTitleWanted": "수배범의 QR을 스캔하세요",
+  "@qrScannerWantedRobberTitleWanted": {
+    "description": "현상수배: 보안관이 여는 QR 스캐너 제목"
+  },
+  "errorAlreadyArrestedWanted": "이미 검거된 수배범이에요",
+  "@errorAlreadyArrestedWanted": {
+    "description": "현상수배: 이번 판에 이미 검거된 수배범"
+  },
+  "gameQrDisplayMessageWanted": "보안관에게 QR을 보여주세요",
+  "@gameQrDisplayMessageWanted": {
+    "description": "현상수배: 수배범이 여는 내 QR 화면 안내"
+  },
+  "startTitlePoliceWanted": "수배범을 찾아\n먼저 검거해요!",
+  "@startTitlePoliceWanted": {
+    "description": "현상수배: 출동 배너 제목(보안관)"
+  },
+  "startTitlePoliceAccentWanted": "먼저 검거해요!",
+  "@startTitlePoliceAccentWanted": {
+    "description": "startTitlePoliceWanted에서 색을 바꿔 강조할 부분 — 제목 안에 그대로 있어야 한다"
+  },
+  "startTitleRobberWanted": "보안관을 피해\n끝까지 도망쳐요!",
+  "@startTitleRobberWanted": {
+    "description": "현상수배: 출동 배너 제목(수배범)"
+  },
+  "startTitleRobberAccentWanted": "도망쳐요!",
+  "@startTitleRobberAccentWanted": {
+    "description": "startTitleRobberWanted에서 색을 바꿔 강조할 부분 — 제목 안에 그대로 있어야 한다"
+  },
+  "errorCodeRadioPoliceWaitingTimeWanted": "보안관이 출동한 뒤에 쓸 수 있어요",
+  "@errorCodeRadioPoliceWaitingTimeWanted": {
+    "description": "현상수배: 출발 전에는 무전을 못 쓴다"
+  },
+  "errorCodeOnlyPoliceCanUseRadioWanted": "무전은 보안관만 쓸 수 있어요",
+  "@errorCodeOnlyPoliceCanUseRadioWanted": {
+    "description": "현상수배: 무전은 보안관 전용"
+  },
+  "radioSpeakerFallbackWanted": "보안관",
+  "@radioSpeakerFallbackWanted": {
+    "description": "현상수배: 말하는 사람의 닉네임을 모를 때 부르는 말"
+  },
+  "pingChatFoundRobberWanted": "{cell}에서 수배범을 봤어요",
+  "@pingChatFoundRobberWanted": {
+    "description": "현상수배: 보안관의 발견 핑이 팀 채팅에 올라가는 말",
+    "placeholders": {
+      "cell": {
+        "type": "String",
+        "example": "C3"
+      }
+    }
+  },
+  "pingChatSuspectRobberWanted": "{cell}에 수배범이 있는 것 같아요",
+  "@pingChatSuspectRobberWanted": {
+    "description": "현상수배: 보안관의 의심 핑이 팀 채팅에 올라가는 말",
+    "placeholders": {
+      "cell": {
+        "type": "String",
+        "example": "C3"
+      }
+    }
+  },
+  "lockScreenRemainingRobbersWanted": "남은 수배범 {alive}/{total}",
+  "@lockScreenRemainingRobbersWanted": {
+    "description": "현상수배: 잠금 화면의 남은 수배범 수",
+    "placeholders": {
+      "alive": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockScreenRobbersLabelWanted": "남은 수배범",
+  "@lockScreenRobbersLabelWanted": {
+    "description": "현상수배: 잠금 화면의 수배범 수 라벨"
+  },
+  "errorCodeOnlyPoliceCanArrestWanted": "보안관만 검거할 수 있어요",
+  "@errorCodeOnlyPoliceCanArrestWanted": {
+    "description": "현상수배: ONLY_POLICE_CAN_ARREST"
+  },
+  "errorCodeOnlyRobberCanBeArrestedWanted": "수배범만 검거될 수 있어요",
+  "@errorCodeOnlyRobberCanBeArrestedWanted": {
+    "description": "현상수배: ONLY_ROBBER_CAN_BE_ARRESTED"
+  },
+  "errorCodeParticipantGameMismatchWanted": "보안관과 수배범이 서로 다른 게임에 참여하고 있어요",
+  "@errorCodeParticipantGameMismatchWanted": {
+    "description": "현상수배: PARTICIPANT_GAME_MISMATCH"
+  },
+  "wantedRulesRolesTitle": "두 가지 역할",
+  "@wantedRulesRolesTitle": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesOne": "1명",
+  "@wantedRulesOne": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesEveryoneElse": "나머지 모두",
+  "@wantedRulesEveryoneElse": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesFugitiveSummary": "먼저 도망가요\n끝까지 버티면\n현상금을 받아요",
+  "@wantedRulesFugitiveSummary": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesSheriffSummary": "기다렸다 출발해요\nQR을 먼저 찍으면\n현상금을 받아요",
+  "@wantedRulesSheriffSummary": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesFlowTitle": "한 판은 이렇게 진행돼요",
+  "@wantedRulesFlowTitle": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesStep1Title": "수배범이 먼저 도망가요",
+  "@wantedRulesStep1Title": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesStep1Body": "보안관은 제자리에서 기다려 주세요",
+  "@wantedRulesStep1Body": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesStep2Title": "보안관이 출발해요",
+  "@wantedRulesStep2Title": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesStep2Body": "정해진 간격마다\n*수배범 위치가 공개*돼요",
+  "@wantedRulesStep2Body": {
+    "description": "현상수배 게임 규칙 화면 — *로 감싼 부분은 파란 강조"
+  },
+  "wantedRulesStep3Title": "터치하고 QR을 찍어요",
+  "@wantedRulesStep3Title": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesStep3Body": "*가장 먼저 찍은 한 명*이 현상금을 받아요\n끝까지 버티면 수배범이 받아요\n시간이 끝나도 10초 동안은 찍을 수 있어요",
+  "@wantedRulesStep3Body": {
+    "description": "현상수배 게임 규칙 화면 — *로 감싼 부분은 파란 강조"
+  },
+  "wantedRulesStep4Title": "바로 다음 판이 시작돼요",
+  "@wantedRulesStep4Title": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesStep4Body": "쉬는 시간 없이 이어져요",
+  "@wantedRulesStep4Body": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesScoreSubtitle": "현상금은 모든 판이 똑같고, 이월될 때만 더해져요",
+  "@wantedRulesScoreSubtitle": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesBountyLabel": "현상금",
+  "@wantedRulesBountyLabel": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesBountyValue": "판마다 같아요",
+  "@wantedRulesBountyValue": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesTieLabel": "모은 금액이 같으면",
+  "@wantedRulesTieLabel": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesTieValue": "공동 1등",
+  "@wantedRulesTieValue": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesZoneLabel": "구역",
+  "@wantedRulesZoneLabel": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesZoneValue": "뒤 판으로 갈수록 좁아져요",
+  "@wantedRulesZoneValue": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesZoneNote": "한 판을 하는 동안에는 구역이 줄지 않아요",
+  "@wantedRulesZoneNote": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesPickTitle": "수배범은 이렇게 정해요",
+  "@wantedRulesPickTitle": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesPickSubtitle": "다음 수배범은 판이 끝난 순간의 위치로 정해요",
+  "@wantedRulesPickSubtitle": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesFirstLabel": "첫 수배범",
+  "@wantedRulesFirstLabel": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesFirstValue": "무작위",
+  "@wantedRulesFirstValue": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesNextLabel": "다음 수배범",
+  "@wantedRulesNextLabel": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesNextValue": "가장 외딴 곳에 있던 사람",
+  "@wantedRulesNextValue": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesSkipLabel": "뽑지 않는 사람",
+  "@wantedRulesSkipLabel": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesSkipValue": "이미 해 본 사람, 끊긴 사람",
+  "@wantedRulesSkipValue": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesPickNote": "뽑을 사람이 없으면 해 본 사람 중에서 다시 뽑아요",
+  "@wantedRulesPickNote": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesContactTitle": "위치와 연락",
+  "@wantedRulesContactTitle": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesContactSubtitle": "위치가 공개될 때는 수배범도 보안관 위치를 봐요",
+  "@wantedRulesContactSubtitle": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesOpponent": "상대편 위치",
+  "@wantedRulesOpponent": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesOnReveal": "공개될 때만",
+  "@wantedRulesOnReveal": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesSheriffLocations": "보안관끼리 위치",
+  "@wantedRulesSheriffLocations": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesAlways": "항상",
+  "@wantedRulesAlways": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesChat": "채팅",
+  "@wantedRulesChat": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesNotAllowed": "안 돼요",
+  "@wantedRulesNotAllowed": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesOff": "꺼짐",
+  "@wantedRulesOff": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesOn": "켜짐",
+  "@wantedRulesOn": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesLeaveTitle": "나가거나 연결이 끊기면",
+  "@wantedRulesLeaveTitle": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesLeaveGame": "게임에서 나가면",
+  "@wantedRulesLeaveGame": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesDisconnect": "연결이 끊기면",
+  "@wantedRulesDisconnect": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesOutOfZone": "구역을 벗어나면",
+  "@wantedRulesOutOfZone": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesMissReveal": "위치 공개를 놓치면",
+  "@wantedRulesMissReveal": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesLastRound": "마지막 판이라면",
+  "@wantedRulesLastRound": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesFugitiveLeaveBody": "순위에서 빠지고, 현상금은\n다음 수배범에게 더해져요",
+  "@wantedRulesFugitiveLeaveBody": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesFugitiveDisconnectBody": "한 판에 합쳐 30초까지는 괜찮아요\n넘거나 끊긴 채 판이 끝나면 *현상금이 이월*되고\n보안관으로 이어서 해요",
+  "@wantedRulesFugitiveDisconnectBody": {
+    "description": "현상수배 게임 규칙 화면 — *로 감싼 부분은 파란 강조"
+  },
+  "wantedRulesMissRevealBody": "다시 연결되자마자 공개돼요",
+  "@wantedRulesMissRevealBody": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesLastRoundBody": "이월할 현상금은 가장 가까이 있던\n보안관이 받아요",
+  "@wantedRulesLastRoundBody": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesSheriffLeaveBody": "*다시 들어올 수 없고* 순위에서 빠져요",
+  "@wantedRulesSheriffLeaveBody": {
+    "description": "현상수배 게임 규칙 화면 — *로 감싼 부분은 파란 강조"
+  },
+  "wantedRulesSheriffDisconnectBody": "벌은 없어요\n끊긴 동안에는 수배범으로 뽑히지 않아요",
+  "@wantedRulesSheriffDisconnectBody": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesEveryone": "모두",
+  "@wantedRulesEveryone": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesHostLeaveTitle": "방장이 나가면",
+  "@wantedRulesHostLeaveTitle": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesHostLeaveBody": "다른 사람이 방장이 돼요",
+  "@wantedRulesHostLeaveBody": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesTwoLeftTitle": "연결된 사람이 둘뿐이면",
+  "@wantedRulesTwoLeftTitle": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesTwoLeftBody": "그 판까지만 하고 게임이 끝나요",
+  "@wantedRulesTwoLeftBody": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesHostTitle": "방장이 정할 수 있어요",
+  "@wantedRulesHostTitle": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesHostSubtitleDefault": "굵은 글씨는 처음 값이에요",
+  "@wantedRulesHostSubtitleDefault": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesHostSubtitleRoom": "굵은 글씨는 이 방의 값이에요",
+  "@wantedRulesHostSubtitleRoom": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesRangePeople": "4~50명",
+  "@wantedRulesRangePeople": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesRangeRounds": "4판~참여 인원 수",
+  "@wantedRulesRangeRounds": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesRangeRoundTime": "2~10분, 30초씩",
+  "@wantedRulesRangeRoundTime": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesRangeHeadStart": "30초~수배 시간의 절반",
+  "@wantedRulesRangeHeadStart": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesRangeReveal": "30초~수배 시간의 3분의 1",
+  "@wantedRulesRangeReveal": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesRadiusLabel": "구역 반지름",
+  "@wantedRulesRadiusLabel": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesRangeRadius": "100m~1km",
+  "@wantedRulesRangeRadius": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesRangeShrink": "원형 구역만",
+  "@wantedRulesRangeShrink": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesNoteFirstHeadStart": "첫 판의 도망 시간은 적어도 1분이에요",
+  "@wantedRulesNoteFirstHeadStart": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesNoteRounds": "7명보다 적으면 판 수의 처음 값은 인원수예요",
+  "@wantedRulesNoteRounds": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesNoteTotal": "전체 플레이 시간은 60분을 넘길 수 없어요",
+  "@wantedRulesNoteTotal": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesConfirm": "확인했어요",
+  "@wantedRulesConfirm": {
+    "description": "현상수배 게임 규칙 화면"
+  },
+  "wantedRulesFugitiveZoneBody": "{interval}마다 경고하고, 한 판에 합쳐 {time}이 되면 *검거*돼요\n현상금은 똑같이 이월돼요",
+  "@wantedRulesFugitiveZoneBody": {
+    "description": "현상수배 게임 규칙 화면 — *로 감싼 부분은 파란 강조",
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingsTitle": "세부 설정",
+  "@wantedSettingsTitle": {
+    "description": "현상수배 세부 설정 화면·요약 카드 제목"
+  },
+  "wantedSettingRecommended": "추천",
+  "@wantedSettingRecommended": {
+    "description": "추천값 그대로일 때의 칩"
+  },
+  "wantedSettingRecommendedValue": "추천 {value}",
+  "@wantedSettingRecommendedValue": {
+    "description": "추천값에서 바꿨을 때의 칩 — value는 이미 만든 문구",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedSettingParticipantsHint": "4명부터 50명까지",
+  "@wantedSettingParticipantsHint": {
+    "description": "참여 인원 설명"
+  },
+  "wantedSettingRoundsHint": "사람 수까지",
+  "@wantedSettingRoundsHint": {
+    "description": "판 수 설명"
+  },
+  "wantedSettingRoundTimeHint": "버티면 수배범 승리",
+  "@wantedSettingRoundTimeHint": {
+    "description": "수배 시간 설명"
+  },
+  "wantedSettingHeadStartHint": "첫 판은 1분부터",
+  "@wantedSettingHeadStartHint": {
+    "description": "도망 시간 설명"
+  },
+  "wantedSettingRevealHint": "서로 보이는 간격",
+  "@wantedSettingRevealHint": {
+    "description": "위치 공개 설명"
+  },
+  "wantedSettingPickHint": "숫자를 누르면 고를 수 있어요",
+  "@wantedSettingPickHint": {
+    "description": "세부 설정 화면 아래 안내"
+  },
+  "wantedSettingTotal": "다 끝나면",
+  "@wantedSettingTotal": {
+    "description": "세부 설정 하단 예상 시간 앞말"
+  },
+  "wantedAboutMinutes": "약 {minutes}분",
+  "@wantedAboutMinutes": {
+    "description": "예상 시간",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedTakesAboutMinutes": "약 {minutes}분 소요",
+  "@wantedTakesAboutMinutes": {
+    "description": "예상 시간 (게임 설정·대기방)",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedEstimateTitle": "{rounds}판이 끝나면 순위가 나와요",
+  "@wantedEstimateTitle": {
+    "description": "게임 설정 예상 시간 상자 제목",
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "wantedEstimateHint": "빨리 잡으면 더 일찍 끝나요",
+  "@wantedEstimateHint": {
+    "description": "게임 설정 예상 시간 상자 설명"
+  },
+  "wantedBountyDesc": "모든 판의 현상금이 같아요",
+  "@wantedBountyDesc": {
+    "description": "현상금 카드 설명"
+  },
+  "wantedBountyValue": "판마다 같음",
+  "@wantedBountyValue": {
+    "description": "현상금 카드 값"
+  },
+  "wantedRevealEvery": "{time}마다",
+  "@wantedRevealEvery": {
+    "description": "위치 공개 간격 요약 값",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedShrinkDesc": "뒤 판으로 갈수록 구역이 좁아져요",
+  "@wantedShrinkDesc": {
+    "description": "현상수배의 구역 축소 설명"
+  },
+  "wantedLobbyTitle": "첫 수배범은 누구일까요?",
+  "@wantedLobbyTitle": {
+    "description": "현상수배 대기방 안내 제목"
+  },
+  "wantedLobbySubtitle": "한 명은 수배범, 나머지는 보안관!",
+  "@wantedLobbySubtitle": {
+    "description": "현상수배 대기방 안내 설명"
+  },
+  "lobbyHowToWinTitle": "어떻게 이기나요?",
+  "@lobbyHowToWinTitle": {
+    "description": "현상수배 대기방 승리 조건 카드 제목"
+  },
+  "wantedLobbyHowToWin": "현상금을 가장 많이 모으면 이겨요",
+  "@wantedLobbyHowToWin": {
+    "description": "현상수배 대기방 승리 조건"
+  },
+  "lobbyRulesLink": "게임 규칙 보기",
+  "@lobbyRulesLink": {
+    "description": "현상수배 대기방 규칙 링크"
+  },
+  "wantedStayPut": "제자리에서 기다려 주세요",
+  "@wantedStayPut": {
+    "description": "보안관이 출동 전에 움직였을 때 안내"
+  }
 }

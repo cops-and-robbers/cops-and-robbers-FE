@@ -1881,6 +1881,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameRoleSurvivorLabel => 'Survivor';
 
   @override
+  String get gameModeWanted => 'Wanted';
+
+  @override
+  String get gameRoleSheriffLabel => 'Sheriff';
+
+  @override
+  String get gameRoleWantedLabel => 'Fugitive';
+
+  @override
   String get errorCannotArrestDuringWait =>
       'Cannot arrest Robbers during the Cops waiting time';
 
@@ -3624,6 +3633,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'You need at least 2 players to start the game';
 
   @override
+  String get errorCodeInvalidTeamCompositionWanted =>
+      'You need at least 4 players to start the game';
+
+  @override
   String get errorCodeParticipantGameMismatchZombie =>
       'The Zombie and Survivor are in different games';
 
@@ -3651,6 +3664,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeCardZombieDescription => 'Get caught and you join the Zombies';
 
   @override
+  String get modeCardWantedDescription => 'Everyone hunts down one Fugitive';
+
+  @override
   String get modeCardWinLabel => 'How to win';
 
   @override
@@ -3664,6 +3680,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get modeCardZombieWin =>
       'Survivors win if one lasts until time runs out';
+
+  @override
+  String get modeCardWantedWin => 'Collect the most bounty to take first place';
 
   @override
   String get fieldStartZombieCount => 'Starting zombies';
@@ -3715,13 +3734,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String dialogStartGamePoliceCountWanted(int count) {
+    return 'Sheriffs: $count';
+  }
+
+  @override
   String dialogStartGameRobberCountZombie(int count) {
     return 'Survivors: $count';
   }
 
   @override
+  String dialogStartGameRobberCountWanted(int count) {
+    return 'Fugitive: $count';
+  }
+
+  @override
   String shareInviteMessageZombie(String inviteCode) {
     return 'You\'ve been invited to a Zombie room! Code: $inviteCode';
+  }
+
+  @override
+  String shareInviteMessageWanted(String inviteCode) {
+    return 'You\'ve been invited to a Wanted room! Code: $inviteCode';
   }
 
   @override
@@ -3913,4 +3947,505 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get radioPttLabel => 'Radio';
+
+  @override
+  String get wantedSettingRounds => 'Rounds';
+
+  @override
+  String wantedSettingRoundsValue(int count) {
+    return '$count rounds';
+  }
+
+  @override
+  String get wantedSettingRoundTime => 'Wanted time';
+
+  @override
+  String get wantedSettingHeadStart => 'Head start';
+
+  @override
+  String get wantedSettingRevealInterval => 'Location reveal';
+
+  @override
+  String wantedDurationSeconds(int seconds) {
+    return '$seconds sec';
+  }
+
+  @override
+  String wantedDurationMinutesSeconds(int minutes, int seconds) {
+    return '$minutes min $seconds sec';
+  }
+
+  @override
+  String wantedSettingDecrease(String label) {
+    return 'Decrease $label';
+  }
+
+  @override
+  String wantedSettingIncrease(String label) {
+    return 'Increase $label';
+  }
+
+  @override
+  String wantedSceneRound(int current, int total) {
+    return 'Round $current of $total';
+  }
+
+  @override
+  String get wantedSceneYou => 'You\'re the fugitive this round';
+
+  @override
+  String wantedSceneOther(String name) {
+    return 'This round\'s fugitive is\n$name';
+  }
+
+  @override
+  String wantedSceneCaught(String name) {
+    return '$name caught the fugitive';
+  }
+
+  @override
+  String get wantedSceneSurvived => 'The fugitive survived the round';
+
+  @override
+  String get wantedSceneCarried => 'The bounty carries over to this round';
+
+  @override
+  String wantedSceneBounty(int amount) {
+    return 'Bounty $amount';
+  }
+
+  @override
+  String get wantedGraceBanner =>
+      'Scan the QR within 10 seconds to make the arrest';
+
+  @override
+  String get wantedResultRanking => 'Ranking';
+
+  @override
+  String get wantedResultBounty => 'Bounty';
+
+  @override
+  String get wantedResultRounds => 'Round results';
+
+  @override
+  String wantedResultRank(int rank) {
+    return '#$rank';
+  }
+
+  @override
+  String wantedResultRoundWanted(int round) {
+    return 'Round $round fugitive';
+  }
+
+  @override
+  String get wantedResultNoWinner => 'No one got the bounty';
+
+  @override
+  String gameLocationRevealCountdownWanted(String formatted) {
+    return 'Until next Fugitive location reveal: $formatted';
+  }
+
+  @override
+  String gamePoliceStartCountdownWanted(String formatted) {
+    return 'Until Sheriffs start: $formatted';
+  }
+
+  @override
+  String get gameEventPoliceMoveWanted =>
+      'Sheriffs are on the move!  Fugitive, run!';
+
+  @override
+  String get gameEventLocationRevealWanted =>
+      'The Fugitive\'s location is now revealed!';
+
+  @override
+  String get errorCannotArrestDuringWaitWanted =>
+      'You can\'t arrest during the head start';
+
+  @override
+  String get qrScannerWantedRobberTitleWanted => 'Scan the Fugitive\'s QR code';
+
+  @override
+  String get errorAlreadyArrestedWanted =>
+      'This Fugitive has already been arrested';
+
+  @override
+  String get gameQrDisplayMessageWanted =>
+      'Please show the QR code to the Sheriff';
+
+  @override
+  String get startTitlePoliceWanted => 'Find the Fugitive,\narrest them first!';
+
+  @override
+  String get startTitlePoliceAccentWanted => 'arrest them first!';
+
+  @override
+  String get startTitleRobberWanted =>
+      'Dodge the Sheriffs,\nrun until the end!';
+
+  @override
+  String get startTitleRobberAccentWanted => 'run until the end!';
+
+  @override
+  String get errorCodeRadioPoliceWaitingTimeWanted =>
+      'Available after the Sheriffs move out';
+
+  @override
+  String get errorCodeOnlyPoliceCanUseRadioWanted =>
+      'Only Sheriffs can use the radio';
+
+  @override
+  String get radioSpeakerFallbackWanted => 'A Sheriff';
+
+  @override
+  String pingChatFoundRobberWanted(String cell) {
+    return 'Spotted the Fugitive at $cell';
+  }
+
+  @override
+  String pingChatSuspectRobberWanted(String cell) {
+    return 'The Fugitive may be at $cell';
+  }
+
+  @override
+  String lockScreenRemainingRobbersWanted(int alive, int total) {
+    return 'Fugitives left $alive/$total';
+  }
+
+  @override
+  String get lockScreenRobbersLabelWanted => 'Fugitive';
+
+  @override
+  String get errorCodeOnlyPoliceCanArrestWanted => 'Only Sheriffs can arrest';
+
+  @override
+  String get errorCodeOnlyRobberCanBeArrestedWanted =>
+      'Only the Fugitive can be arrested';
+
+  @override
+  String get errorCodeParticipantGameMismatchWanted =>
+      'The Sheriff and Fugitive are in different games';
+
+  @override
+  String get wantedRulesRolesTitle => 'Two roles';
+
+  @override
+  String get wantedRulesOne => '1 player';
+
+  @override
+  String get wantedRulesEveryoneElse => 'Everyone else';
+
+  @override
+  String get wantedRulesFugitiveSummary =>
+      'Runs first\nLasts to the end\nand keeps the bounty';
+
+  @override
+  String get wantedRulesSheriffSummary =>
+      'Waits, then sets off\nScans the QR first\nand takes the bounty';
+
+  @override
+  String get wantedRulesFlowTitle => 'How a round goes';
+
+  @override
+  String get wantedRulesStep1Title => 'The Fugitive runs first';
+
+  @override
+  String get wantedRulesStep1Body => 'Sheriffs, please wait where you are';
+
+  @override
+  String get wantedRulesStep2Title => 'The Sheriffs set off';
+
+  @override
+  String get wantedRulesStep2Body =>
+      'At set intervals\n*the Fugitive’s location is revealed*';
+
+  @override
+  String get wantedRulesStep3Title => 'Tag, then scan the QR';
+
+  @override
+  String get wantedRulesStep3Body =>
+      '*The first one to scan* takes the bounty\nIf the Fugitive lasts, they keep it\nYou can still scan for 10 seconds after time is up';
+
+  @override
+  String get wantedRulesStep4Title => 'The next round starts right away';
+
+  @override
+  String get wantedRulesStep4Body => 'No breaks in between';
+
+  @override
+  String get wantedRulesScoreSubtitle =>
+      'Every round has the same bounty unless one carries over';
+
+  @override
+  String get wantedRulesBountyLabel => 'Bounty';
+
+  @override
+  String get wantedRulesBountyValue => 'Same every round';
+
+  @override
+  String get wantedRulesTieLabel => 'On a tie';
+
+  @override
+  String get wantedRulesTieValue => 'Shared 1st place';
+
+  @override
+  String get wantedRulesZoneLabel => 'Game area';
+
+  @override
+  String get wantedRulesZoneValue => 'Shrinks in later rounds';
+
+  @override
+  String get wantedRulesZoneNote => 'The area never shrinks during a round';
+
+  @override
+  String get wantedRulesPickTitle => 'How the Fugitive is chosen';
+
+  @override
+  String get wantedRulesPickSubtitle =>
+      'The next Fugitive is picked by where everyone is when the round ends';
+
+  @override
+  String get wantedRulesFirstLabel => 'First Fugitive';
+
+  @override
+  String get wantedRulesFirstValue => 'Random';
+
+  @override
+  String get wantedRulesNextLabel => 'Next Fugitive';
+
+  @override
+  String get wantedRulesNextValue => 'The most isolated player';
+
+  @override
+  String get wantedRulesSkipLabel => 'Not picked';
+
+  @override
+  String get wantedRulesSkipValue => 'Past Fugitives, disconnected players';
+
+  @override
+  String get wantedRulesPickNote =>
+      'If no one is left, a past Fugitive is picked again';
+
+  @override
+  String get wantedRulesContactTitle => 'Locations and contact';
+
+  @override
+  String get wantedRulesContactSubtitle =>
+      'At each reveal, the Fugitive also sees the Sheriffs';
+
+  @override
+  String get wantedRulesOpponent => 'Other side’s location';
+
+  @override
+  String get wantedRulesOnReveal => 'At reveals only';
+
+  @override
+  String get wantedRulesSheriffLocations => 'Sheriffs’ locations';
+
+  @override
+  String get wantedRulesAlways => 'Always';
+
+  @override
+  String get wantedRulesChat => 'Chat';
+
+  @override
+  String get wantedRulesNotAllowed => 'Off';
+
+  @override
+  String get wantedRulesOff => 'Off';
+
+  @override
+  String get wantedRulesOn => 'On';
+
+  @override
+  String get wantedRulesLeaveTitle => 'Leaving or disconnecting';
+
+  @override
+  String get wantedRulesLeaveGame => 'Leaving the game';
+
+  @override
+  String get wantedRulesDisconnect => 'Losing connection';
+
+  @override
+  String get wantedRulesOutOfZone => 'Leaving the area';
+
+  @override
+  String get wantedRulesMissReveal => 'Missing a reveal';
+
+  @override
+  String get wantedRulesLastRound => 'In the last round';
+
+  @override
+  String get wantedRulesFugitiveLeaveBody =>
+      'Removed from the ranking, and the bounty\nis added to the next Fugitive’s';
+
+  @override
+  String get wantedRulesFugitiveDisconnectBody =>
+      'Up to 30 seconds per round is fine\nBeyond that, or still offline at the end,\n*the bounty carries over* and they play on as a Sheriff';
+
+  @override
+  String get wantedRulesMissRevealBody =>
+      'It happens as soon as they reconnect';
+
+  @override
+  String get wantedRulesLastRoundBody =>
+      'The bounty that would carry over\ngoes to the nearest Sheriff';
+
+  @override
+  String get wantedRulesSheriffLeaveBody =>
+      '*No rejoining*, and removed from the ranking';
+
+  @override
+  String get wantedRulesSheriffDisconnectBody =>
+      'No penalty\nNot picked as Fugitive while offline';
+
+  @override
+  String get wantedRulesEveryone => 'Everyone';
+
+  @override
+  String get wantedRulesHostLeaveTitle => 'If the host leaves';
+
+  @override
+  String get wantedRulesHostLeaveBody => 'Someone else becomes host';
+
+  @override
+  String get wantedRulesTwoLeftTitle => 'If only two are connected';
+
+  @override
+  String get wantedRulesTwoLeftBody => 'The game ends after that round';
+
+  @override
+  String get wantedRulesHostTitle => 'What the host can set';
+
+  @override
+  String get wantedRulesHostSubtitleDefault => 'Bold values are the defaults';
+
+  @override
+  String get wantedRulesHostSubtitleRoom =>
+      'Bold values are this room’s settings';
+
+  @override
+  String get wantedRulesRangePeople => '4–50 players';
+
+  @override
+  String get wantedRulesRangeRounds => '4 up to the player count';
+
+  @override
+  String get wantedRulesRangeRoundTime => '2–10 min, in 30 s steps';
+
+  @override
+  String get wantedRulesRangeHeadStart => '30 s to half the wanted time';
+
+  @override
+  String get wantedRulesRangeReveal => '30 s to a third of the wanted time';
+
+  @override
+  String get wantedRulesRadiusLabel => 'Area radius';
+
+  @override
+  String get wantedRulesRangeRadius => '100 m–1 km';
+
+  @override
+  String get wantedRulesRangeShrink => 'Circular areas only';
+
+  @override
+  String get wantedRulesNoteFirstHeadStart =>
+      'The first round’s head start is at least 1 minute';
+
+  @override
+  String get wantedRulesNoteRounds =>
+      'With fewer than 7 players, the default rounds equal the player count';
+
+  @override
+  String get wantedRulesNoteTotal => 'Total play time can’t exceed 60 minutes';
+
+  @override
+  String get wantedRulesConfirm => 'Got it';
+
+  @override
+  String wantedRulesFugitiveZoneBody(String interval, String time) {
+    return 'A warning every $interval; $time in total in one round means *arrest*\nThe bounty carries over the same way';
+  }
+
+  @override
+  String get wantedSettingsTitle => 'Details';
+
+  @override
+  String get wantedSettingRecommended => 'Recommended';
+
+  @override
+  String wantedSettingRecommendedValue(String value) {
+    return 'Recommended: $value';
+  }
+
+  @override
+  String get wantedSettingParticipantsHint => '4 to 50 players';
+
+  @override
+  String get wantedSettingRoundsHint => 'Up to the number of players';
+
+  @override
+  String get wantedSettingRoundTimeHint => 'Survive and the Fugitive wins';
+
+  @override
+  String get wantedSettingHeadStartHint => 'At least 1 min in round 1';
+
+  @override
+  String get wantedSettingRevealHint => 'How often you see each other';
+
+  @override
+  String get wantedSettingPickHint => 'Tap a number to choose a value';
+
+  @override
+  String get wantedSettingTotal => 'All done in';
+
+  @override
+  String wantedAboutMinutes(int minutes) {
+    return 'About $minutes min';
+  }
+
+  @override
+  String wantedTakesAboutMinutes(int minutes) {
+    return 'Takes about $minutes min';
+  }
+
+  @override
+  String wantedEstimateTitle(int rounds) {
+    return 'Rankings come after $rounds rounds';
+  }
+
+  @override
+  String get wantedEstimateHint => 'Catch fast and it ends sooner';
+
+  @override
+  String get wantedBountyDesc => 'Every round has the same bounty';
+
+  @override
+  String get wantedBountyValue => 'Same each round';
+
+  @override
+  String wantedRevealEvery(String time) {
+    return 'Every $time';
+  }
+
+  @override
+  String get wantedShrinkDesc => 'The area gets smaller in later rounds';
+
+  @override
+  String get wantedLobbyTitle => 'Who will be the first Fugitive?';
+
+  @override
+  String get wantedLobbySubtitle => 'One Fugitive, everyone else is a Sheriff!';
+
+  @override
+  String get lobbyHowToWinTitle => 'How do you win?';
+
+  @override
+  String get wantedLobbyHowToWin => 'Collect the most bounty to win';
+
+  @override
+  String get lobbyRulesLink => 'View game rules';
+
+  @override
+  String get wantedStayPut => 'Please wait where you are';
 }

@@ -1760,6 +1760,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gameRoleSurvivorLabel => '生存者';
 
   @override
+  String get gameModeWanted => '指名手配';
+
+  @override
+  String get gameRoleSheriffLabel => '保安官';
+
+  @override
+  String get gameRoleWantedLabel => '指名手配犯';
+
+  @override
   String get errorCannotArrestDuringWait => '警察の待機時間中は泥棒を逮捕できません';
 
   @override
@@ -3360,6 +3369,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get errorCodeInvalidTeamCompositionZombie => 'ゲームを開始するには参加者が2人以上必要です';
 
   @override
+  String get errorCodeInvalidTeamCompositionWanted => 'ゲームを開始するには参加者が4人以上必要です';
+
+  @override
   String get errorCodeParticipantGameMismatchZombie => 'ゾンビと生存者が異なるゲームに参加しています';
 
   @override
@@ -3381,6 +3393,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modeCardZombieDescription => '捕まるとゾンビになって一緒に追いかけます';
 
   @override
+  String get modeCardWantedDescription => 'みんなで指名手配犯1人を追いかけます';
+
+  @override
   String get modeCardWinLabel => '勝利条件';
 
   @override
@@ -3391,6 +3406,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get modeCardZombieWin => '最後まで一人でも残れば生存者の勝ち';
+
+  @override
+  String get modeCardWantedWin => '懸賞金を一番多く集めた人が1位';
 
   @override
   String get fieldStartZombieCount => '最初のゾンビ数';
@@ -3440,13 +3458,28 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String dialogStartGamePoliceCountWanted(int count) {
+    return '保安官$count人';
+  }
+
+  @override
   String dialogStartGameRobberCountZombie(int count) {
     return '生存者$count人';
   }
 
   @override
+  String dialogStartGameRobberCountWanted(int count) {
+    return '指名手配犯$count人';
+  }
+
+  @override
   String shareInviteMessageZombie(String inviteCode) {
     return 'ゾンビモードの部屋に招待されました！招待コード: $inviteCode';
+  }
+
+  @override
+  String shareInviteMessageWanted(String inviteCode) {
+    return '指名手配モードの部屋に招待されました！招待コード: $inviteCode';
   }
 
   @override
@@ -3624,4 +3657,482 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get radioPttLabel => '無線';
+
+  @override
+  String get wantedSettingRounds => 'ラウンド数';
+
+  @override
+  String wantedSettingRoundsValue(int count) {
+    return '$countラウンド';
+  }
+
+  @override
+  String get wantedSettingRoundTime => '手配時間';
+
+  @override
+  String get wantedSettingHeadStart => '逃走時間';
+
+  @override
+  String get wantedSettingRevealInterval => '位置公開';
+
+  @override
+  String wantedDurationSeconds(int seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String wantedDurationMinutesSeconds(int minutes, int seconds) {
+    return '$minutes分$seconds秒';
+  }
+
+  @override
+  String wantedSettingDecrease(String label) {
+    return '$labelを減らす';
+  }
+
+  @override
+  String wantedSettingIncrease(String label) {
+    return '$labelを増やす';
+  }
+
+  @override
+  String wantedSceneRound(int current, int total) {
+    return '$totalラウンド中$currentラウンド目';
+  }
+
+  @override
+  String get wantedSceneYou => '今回はあなたが指名手配犯です';
+
+  @override
+  String wantedSceneOther(String name) {
+    return '今回の指名手配犯は\n$nameさんです';
+  }
+
+  @override
+  String wantedSceneCaught(String name) {
+    return '$nameさんが捕まえました';
+  }
+
+  @override
+  String get wantedSceneSurvived => '指名手配犯が最後まで逃げ切りました';
+
+  @override
+  String get wantedSceneCarried => '懸賞金は今回に持ち越されました';
+
+  @override
+  String wantedSceneBounty(int amount) {
+    return '懸賞金 $amount';
+  }
+
+  @override
+  String get wantedGraceBanner => '10秒以内にQRを読み取れば逮捕できます';
+
+  @override
+  String get wantedResultRanking => '順位';
+
+  @override
+  String get wantedResultBounty => '懸賞金';
+
+  @override
+  String get wantedResultRounds => 'ラウンド結果';
+
+  @override
+  String wantedResultRank(int rank) {
+    return '$rank位';
+  }
+
+  @override
+  String wantedResultRoundWanted(int round) {
+    return '$roundラウンド目の指名手配犯';
+  }
+
+  @override
+  String get wantedResultNoWinner => '懸賞金を受け取った人はいません';
+
+  @override
+  String gameLocationRevealCountdownWanted(String formatted) {
+    return '次の指名手配犯の位置公開まで $formatted';
+  }
+
+  @override
+  String gamePoliceStartCountdownWanted(String formatted) {
+    return '保安官開始まで $formatted';
+  }
+
+  @override
+  String get gameEventPoliceMoveWanted => '保安官出動!  指名手配犯は逃げて!';
+
+  @override
+  String get gameEventLocationRevealWanted => '現在の指名手配犯の位置が公開されます!';
+
+  @override
+  String get errorCannotArrestDuringWaitWanted => '逃走時間中は逮捕できません';
+
+  @override
+  String get qrScannerWantedRobberTitleWanted => '指名手配犯のQRをスキャンしてください';
+
+  @override
+  String get errorAlreadyArrestedWanted => 'すでに逮捕された指名手配犯です';
+
+  @override
+  String get gameQrDisplayMessageWanted => '保安官にQRコードを見せてください';
+
+  @override
+  String get startTitlePoliceWanted => '指名手配犯を見つけて\n先に逮捕しよう!';
+
+  @override
+  String get startTitlePoliceAccentWanted => '先に逮捕しよう!';
+
+  @override
+  String get startTitleRobberWanted => '保安官をかわして\n最後まで逃げ切ろう!';
+
+  @override
+  String get startTitleRobberAccentWanted => '最後まで逃げ切ろう!';
+
+  @override
+  String get errorCodeRadioPoliceWaitingTimeWanted => '保安官が出動した後に使えます';
+
+  @override
+  String get errorCodeOnlyPoliceCanUseRadioWanted => '無線は保安官だけが使えます';
+
+  @override
+  String get radioSpeakerFallbackWanted => '保安官';
+
+  @override
+  String pingChatFoundRobberWanted(String cell) {
+    return '$cellで指名手配犯を見かけました';
+  }
+
+  @override
+  String pingChatSuspectRobberWanted(String cell) {
+    return '$cellに指名手配犯がいるかもしれません';
+  }
+
+  @override
+  String lockScreenRemainingRobbersWanted(int alive, int total) {
+    return '残りの指名手配犯 $alive/$total';
+  }
+
+  @override
+  String get lockScreenRobbersLabelWanted => '指名手配犯';
+
+  @override
+  String get errorCodeOnlyPoliceCanArrestWanted => '逮捕できるのは保安官だけです';
+
+  @override
+  String get errorCodeOnlyRobberCanBeArrestedWanted => '逮捕されるのは指名手配犯だけです';
+
+  @override
+  String get errorCodeParticipantGameMismatchWanted =>
+      '保安官と指名手配犯が異なるゲームに参加しています';
+
+  @override
+  String get wantedRulesRolesTitle => '2つの役割';
+
+  @override
+  String get wantedRulesOne => '1人';
+
+  @override
+  String get wantedRulesEveryoneElse => 'ほかの全員';
+
+  @override
+  String get wantedRulesFugitiveSummary => '先に逃げます\n最後まで逃げ切れば\n懸賞金がもらえます';
+
+  @override
+  String get wantedRulesSheriffSummary =>
+      '少し待って出発します\nQRを最初にスキャンすれば\n懸賞金がもらえます';
+
+  @override
+  String get wantedRulesFlowTitle => '1ラウンドの流れ';
+
+  @override
+  String get wantedRulesStep1Title => '指名手配犯が先に逃げます';
+
+  @override
+  String get wantedRulesStep1Body => '保安官はその場で待ってください';
+
+  @override
+  String get wantedRulesStep2Title => '保安官が出発します';
+
+  @override
+  String get wantedRulesStep2Body => '決まった間隔で\n*指名手配犯の位置が公開*されます';
+
+  @override
+  String get wantedRulesStep3Title => 'タッチしてQRをスキャンします';
+
+  @override
+  String get wantedRulesStep3Body =>
+      '*最初にスキャンした1人*が懸賞金をもらいます\n最後まで逃げ切れば指名手配犯がもらいます\n時間終了後も10秒間はスキャンできます';
+
+  @override
+  String get wantedRulesStep4Title => 'すぐに次のラウンドが始まります';
+
+  @override
+  String get wantedRulesStep4Body => '休憩なしで続きます';
+
+  @override
+  String get wantedRulesScoreSubtitle => '懸賞金はどのラウンドも同じで、繰り越されたときだけ増えます';
+
+  @override
+  String get wantedRulesBountyLabel => '懸賞金';
+
+  @override
+  String get wantedRulesBountyValue => '毎ラウンド同じ';
+
+  @override
+  String get wantedRulesTieLabel => '獲得額が同じなら';
+
+  @override
+  String get wantedRulesTieValue => '同率1位';
+
+  @override
+  String get wantedRulesZoneLabel => 'エリア';
+
+  @override
+  String get wantedRulesZoneValue => '後半のラウンドほど狭くなります';
+
+  @override
+  String get wantedRulesZoneNote => 'ラウンド中はエリアが縮小しません';
+
+  @override
+  String get wantedRulesPickTitle => '指名手配犯の決め方';
+
+  @override
+  String get wantedRulesPickSubtitle => '次の指名手配犯はラウンド終了時の位置で決まります';
+
+  @override
+  String get wantedRulesFirstLabel => '最初の指名手配犯';
+
+  @override
+  String get wantedRulesFirstValue => 'ランダム';
+
+  @override
+  String get wantedRulesNextLabel => '次の指名手配犯';
+
+  @override
+  String get wantedRulesNextValue => 'いちばん離れた場所にいた人';
+
+  @override
+  String get wantedRulesSkipLabel => '選ばれない人';
+
+  @override
+  String get wantedRulesSkipValue => '経験した人、接続が切れた人';
+
+  @override
+  String get wantedRulesPickNote => '選べる人がいなければ、経験した人からもう一度選びます';
+
+  @override
+  String get wantedRulesContactTitle => '位置と連絡';
+
+  @override
+  String get wantedRulesContactSubtitle => '位置が公開されるとき、指名手配犯にも保安官の位置が見えます';
+
+  @override
+  String get wantedRulesOpponent => '相手の位置';
+
+  @override
+  String get wantedRulesOnReveal => '公開時のみ';
+
+  @override
+  String get wantedRulesSheriffLocations => '保安官同士の位置';
+
+  @override
+  String get wantedRulesAlways => '常に';
+
+  @override
+  String get wantedRulesChat => 'チャット';
+
+  @override
+  String get wantedRulesNotAllowed => '不可';
+
+  @override
+  String get wantedRulesOff => 'オフ';
+
+  @override
+  String get wantedRulesOn => 'オン';
+
+  @override
+  String get wantedRulesLeaveTitle => '退出や接続切れのとき';
+
+  @override
+  String get wantedRulesLeaveGame => 'ゲームから退出すると';
+
+  @override
+  String get wantedRulesDisconnect => '接続が切れると';
+
+  @override
+  String get wantedRulesOutOfZone => 'エリアの外に出ると';
+
+  @override
+  String get wantedRulesMissReveal => '位置公開を逃すと';
+
+  @override
+  String get wantedRulesLastRound => '最終ラウンドなら';
+
+  @override
+  String get wantedRulesFugitiveLeaveBody => '順位から外れ、懸賞金は\n次の指名手配犯に上乗せされます';
+
+  @override
+  String get wantedRulesFugitiveDisconnectBody =>
+      '1ラウンド合計30秒までは大丈夫です\n超えるか、切れたまま終わると*懸賞金は繰り越され*\n保安官として続けます';
+
+  @override
+  String get wantedRulesMissRevealBody => '再接続するとすぐに公開されます';
+
+  @override
+  String get wantedRulesLastRoundBody => '繰り越すはずの懸賞金は\nいちばん近くにいた保安官がもらいます';
+
+  @override
+  String get wantedRulesSheriffLeaveBody => '*再参加はできず*、順位から外れます';
+
+  @override
+  String get wantedRulesSheriffDisconnectBody =>
+      'ペナルティはありません\n切れている間は指名手配犯に選ばれません';
+
+  @override
+  String get wantedRulesEveryone => '全員';
+
+  @override
+  String get wantedRulesHostLeaveTitle => 'ホストが退出すると';
+
+  @override
+  String get wantedRulesHostLeaveBody => 'ほかの人がホストになります';
+
+  @override
+  String get wantedRulesTwoLeftTitle => '接続中が2人だけになると';
+
+  @override
+  String get wantedRulesTwoLeftBody => 'そのラウンドでゲームが終わります';
+
+  @override
+  String get wantedRulesHostTitle => 'ホストが設定できること';
+
+  @override
+  String get wantedRulesHostSubtitleDefault => '太字は初期値です';
+
+  @override
+  String get wantedRulesHostSubtitleRoom => '太字はこの部屋の値です';
+
+  @override
+  String get wantedRulesRangePeople => '4〜50人';
+
+  @override
+  String get wantedRulesRangeRounds => '4ラウンド〜参加人数';
+
+  @override
+  String get wantedRulesRangeRoundTime => '2〜10分、30秒単位';
+
+  @override
+  String get wantedRulesRangeHeadStart => '30秒〜手配時間の半分';
+
+  @override
+  String get wantedRulesRangeReveal => '30秒〜手配時間の3分の1';
+
+  @override
+  String get wantedRulesRadiusLabel => 'エリア半径';
+
+  @override
+  String get wantedRulesRangeRadius => '100m〜1km';
+
+  @override
+  String get wantedRulesRangeShrink => '円形エリアのみ';
+
+  @override
+  String get wantedRulesNoteFirstHeadStart => '最初のラウンドの逃走時間は1分以上です';
+
+  @override
+  String get wantedRulesNoteRounds => '7人未満なら、ラウンド数の初期値は参加人数です';
+
+  @override
+  String get wantedRulesNoteTotal => '合計プレイ時間は60分を超えられません';
+
+  @override
+  String get wantedRulesConfirm => '確認しました';
+
+  @override
+  String wantedRulesFugitiveZoneBody(String interval, String time) {
+    return '$intervalごとに警告し、1ラウンド合計$timeになると*逮捕*されます\n懸賞金は同じように繰り越されます';
+  }
+
+  @override
+  String get wantedSettingsTitle => '詳細設定';
+
+  @override
+  String get wantedSettingRecommended => 'おすすめ';
+
+  @override
+  String wantedSettingRecommendedValue(String value) {
+    return 'おすすめ $value';
+  }
+
+  @override
+  String get wantedSettingParticipantsHint => '4人から50人まで';
+
+  @override
+  String get wantedSettingRoundsHint => '参加人数まで';
+
+  @override
+  String get wantedSettingRoundTimeHint => '逃げ切れば指名手配犯の勝ち';
+
+  @override
+  String get wantedSettingHeadStartHint => '1ラウンド目は1分から';
+
+  @override
+  String get wantedSettingRevealHint => 'お互いの位置が見える間隔';
+
+  @override
+  String get wantedSettingPickHint => '数字をタップすると選べます';
+
+  @override
+  String get wantedSettingTotal => '全部で';
+
+  @override
+  String wantedAboutMinutes(int minutes) {
+    return '約$minutes分';
+  }
+
+  @override
+  String wantedTakesAboutMinutes(int minutes) {
+    return '所要約$minutes分';
+  }
+
+  @override
+  String wantedEstimateTitle(int rounds) {
+    return '$roundsラウンドが終わると順位が出ます';
+  }
+
+  @override
+  String get wantedEstimateHint => '早く捕まえるともっと早く終わります';
+
+  @override
+  String get wantedBountyDesc => 'どのラウンドも懸賞金は同じです';
+
+  @override
+  String get wantedBountyValue => '毎ラウンド同じ';
+
+  @override
+  String wantedRevealEvery(String time) {
+    return '$timeごと';
+  }
+
+  @override
+  String get wantedShrinkDesc => '後のラウンドほどエリアが狭くなります';
+
+  @override
+  String get wantedLobbyTitle => '最初の指名手配犯は誰？';
+
+  @override
+  String get wantedLobbySubtitle => '1人が指名手配犯、残りは保安官！';
+
+  @override
+  String get lobbyHowToWinTitle => 'どうすれば勝てる？';
+
+  @override
+  String get wantedLobbyHowToWin => '懸賞金を一番多く集めた人が勝ちです';
+
+  @override
+  String get lobbyRulesLink => 'ゲームルールを見る';
+
+  @override
+  String get wantedStayPut => 'その場でお待ちください';
 }

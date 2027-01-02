@@ -4,6 +4,7 @@ import '../../../../core/constants/game_mode.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../game/data/models/game_area_model.dart';
 import '../../../game/domain/entities/area_shape.dart';
+import '../../domain/entities/wanted_settings.dart';
 import 'game_settings_response.dart';
 
 part 'game_create_request_model.freezed.dart';
@@ -50,6 +51,9 @@ abstract class GameCreateRequestModel with _$GameCreateRequestModel {
 
     /// 게임 규칙 설정
     required GameSettingsRequestModel settings,
+
+    /// 이 앱이 현상수배를 지원한다는 표시 — 서버가 구버전 앱을 거르는 데 쓴다
+    @Default(true) bool supportsWanted,
   }) = _GameCreateRequestModel;
 
   factory GameCreateRequestModel.fromJson(Map<String, dynamic> json) =>
@@ -157,6 +161,9 @@ abstract class GameSettingsRequestModel with _$GameSettingsRequestModel {
 
     /// 시작 좀비 수. 좀비 모드 방만 싣는다 — null이면 키를 보내지 않는다
     @JsonKey(includeIfNull: false) int? startChaserCount,
+
+    /// 현상수배 설정. 현상수배 방만 싣는다 — null이면 키를 보내지 않는다
+    @JsonKey(includeIfNull: false) WantedSettings? wanted,
   }) = _GameSettingsRequestModel;
 
   factory GameSettingsRequestModel.fromJson(Map<String, dynamic> json) =>
@@ -232,7 +239,8 @@ extension GameSettingsResponseRequest on GameSettingsResponse {
     maxParticipants: maxParticipants,
     shrinkFinalRadiusInMeters: shrinkFinalRadiusInMeters,
     radioEnabled: radioEnabled ?? this.radioEnabled,
-    startChaserCount: gameMode.assignsTeamsAtStart ? startChaserCount : null,
+    startChaserCount: gameMode.usesStartChaserCount ? startChaserCount : null,
+    wanted: wanted,
   );
 
   /// 대기방 설정 수정 — 네 항목만 바꾸고 켜 둔 구역 축소·무전은 그대로 싣는다.
@@ -242,6 +250,7 @@ extension GameSettingsResponseRequest on GameSettingsResponse {
     required int locationRevealIntervalMinutes,
     required int policeWaitMinutes,
     int? startChaserCount,
+    WantedSettings? wanted,
   }) => GameSettingsRequestModel(
     roundDurationMinutes: roundDurationMinutes,
     locationRevealIntervalMinutes: locationRevealIntervalMinutes,
@@ -249,8 +258,9 @@ extension GameSettingsResponseRequest on GameSettingsResponse {
     maxParticipants: maxParticipants,
     shrinkFinalRadiusInMeters: shrinkFinalRadiusInMeters,
     radioEnabled: radioEnabled,
-    startChaserCount: gameMode.assignsTeamsAtStart
+    startChaserCount: gameMode.usesStartChaserCount
         ? startChaserCount ?? this.startChaserCount
         : null,
+    wanted: wanted ?? this.wanted,
   );
 }

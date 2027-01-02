@@ -14,6 +14,7 @@ _GameCreateRequestModel _$GameCreateRequestModelFromJson(
   settings: GameSettingsRequestModel.fromJson(
     json['settings'] as Map<String, dynamic>,
   ),
+  supportsWanted: json['supportsWanted'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$GameCreateRequestModelToJson(
@@ -22,6 +23,7 @@ Map<String, dynamic> _$GameCreateRequestModelToJson(
   'gameMode': gameModeToJson(instance.gameMode),
   'area': instance.area.toJson(),
   'settings': instance.settings.toJson(),
+  'supportsWanted': instance.supportsWanted,
 };
 
 _GameAreaRequestModel _$GameAreaRequestModelFromJson(
@@ -121,6 +123,9 @@ _GameSettingsRequestModel _$GameSettingsRequestModelFromJson(
       ?.toInt(),
   radioEnabled: json['radioEnabled'] as bool? ?? false,
   startChaserCount: (json['startChaserCount'] as num?)?.toInt(),
+  wanted: json['wanted'] == null
+      ? null
+      : WantedSettings.fromJson(json['wanted'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$GameSettingsRequestModelToJson(
@@ -133,4 +138,5 @@ Map<String, dynamic> _$GameSettingsRequestModelToJson(
   'shrinkFinalRadiusInMeters': instance.shrinkFinalRadiusInMeters,
   'radioEnabled': instance.radioEnabled,
   'startChaserCount': ?instance.startChaserCount,
+  'wanted': ?instance.wanted?.toJson(),
 };

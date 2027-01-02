@@ -177,6 +177,7 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           classic: errorCodeOnlyPoliceCanUseRadio,
           tag: errorCodeOnlyPoliceCanUseRadioTag,
           zombie: errorCodeOnlyPoliceCanUseRadioZombie,
+          wanted: errorCodeOnlyPoliceCanUseRadioWanted,
         );
       case 'RADIO_POLICE_WAITING_TIME':
         return byMode(
@@ -184,6 +185,7 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           classic: errorCodeRadioPoliceWaitingTime,
           tag: errorCodeRadioPoliceWaitingTimeTag,
           zombie: errorCodeRadioPoliceWaitingTimeZombie,
+          wanted: errorCodeRadioPoliceWaitingTimeWanted,
         );
       case 'RADIO_SERVER_BUSY':
         return errorCodeRadioServerBusy;
@@ -234,6 +236,7 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           classic: errorCodeInvalidTeamComposition,
           tag: errorCodeInvalidTeamCompositionTag,
           zombie: errorCodeInvalidTeamCompositionZombie,
+          wanted: errorCodeInvalidTeamCompositionWanted,
         );
       case 'NOT_ROBBER_TEAM':
         return byMode(
@@ -249,6 +252,7 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           classic: errorCodeParticipantGameMismatch,
           tag: errorCodeParticipantGameMismatchTag,
           zombie: errorCodeParticipantGameMismatchZombie,
+          wanted: errorCodeParticipantGameMismatchWanted,
         );
       case 'ONLY_POLICE_CAN_ARREST':
         return byMode(
@@ -256,6 +260,7 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           classic: errorCodeOnlyPoliceCanArrest,
           tag: errorCodeOnlyPoliceCanArrestTag,
           zombie: errorCodeOnlyPoliceCanArrestZombie,
+          wanted: errorCodeOnlyPoliceCanArrestWanted,
         );
       case 'ONLY_ROBBER_CAN_BE_ARRESTED':
         return byMode(
@@ -263,6 +268,7 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           classic: errorCodeOnlyRobberCanBeArrested,
           tag: errorCodeOnlyRobberCanBeArrestedTag,
           zombie: errorCodeOnlyRobberCanBeArrestedZombie,
+          wanted: errorCodeOnlyRobberCanBeArrestedWanted,
         );
       case 'ONLY_ROBBER_CAN_ESCAPE':
         return errorCodeOnlyRobberCanEscape;
@@ -272,6 +278,7 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           classic: errorCodeAlreadyArrested,
           tag: errorCodeAlreadyArrestedTag,
           zombie: errorCodeAlreadyArrestedTag, // 좀비 모드에서는 이 화면이 없다
+          wanted: errorAlreadyArrestedWanted,
         );
       case 'SHRINK_REQUIRES_CIRCLE_AREA':
         return errorCodeShrinkRequiresCircleArea;
@@ -306,6 +313,7 @@ extension AppLocalizationsErrorMapping on AppLocalizations {
           classic: errorCodePoliceWaitingTime,
           tag: errorCodePoliceWaitingTimeTag,
           zombie: errorCodePoliceWaitingTimeZombie,
+          wanted: errorCannotArrestDuringWaitWanted,
         );
       case 'CANNOT_KICK_YOURSELF':
         return errorCodeCannotKickYourself;
