@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:ui';
 
 import 'package:dio/dio.dart';
+import 'package:fake_async/fake_async.dart';
 import 'package:stomp_dart_client/stomp_dart_client.dart';
 import 'package:cops_and_robbers/core/constants/game_team.dart';
 import 'package:cops_and_robbers/core/theme/role_theme_provider.dart';
@@ -15,6 +16,8 @@ import 'package:cops_and_robbers/features/game/data/models/arrest_request_model.
 import 'package:cops_and_robbers/features/game/data/models/arrest_response_model.dart';
 import 'package:cops_and_robbers/features/game/data/models/game_area_model.dart';
 import 'package:cops_and_robbers/features/game/data/models/game_event_model.dart';
+import 'package:cops_and_robbers/features/game/data/models/wanted_round_model.dart';
+import 'package:cops_and_robbers/core/utils/iso_timestamp_parser.dart';
 import 'package:cops_and_robbers/features/game/data/services/event_arrest_storage.dart';
 import 'package:cops_and_robbers/features/game/presentation/providers/game_event_provider.dart';
 import 'package:cops_and_robbers/features/game/domain/zone_warning_flow.dart';
@@ -87,9 +90,13 @@ class _FakeGameSystemApi implements GameSystemApi {
   GameStateModel? gameState;
   int gameStateCalls = 0;
 
+  /// 설정하면 조회 응답이 Completer 완료까지 늦어진다.
+  Completer<void>? gameStateGate;
+
   @override
   Future<GameStateModel> getGameState(int gameId) async {
     gameStateCalls++;
+    if (gameStateGate != null) await gameStateGate!.future;
     return gameState ?? (throw UnimplementedError());
   }
 }
@@ -137,7 +144,7 @@ class _EventInjectableDatasource extends GameEventStompDatasource {
   }
 
   @override
-  void subscribeEvents(int gameId, {required String team}) {
+  void subscribeEvents(int gameId, {required String? team, int? round}) {
     // no-op (실제 STOMP 구독 차단)
   }
 
@@ -208,13 +215,47 @@ class _EventInjectableDatasource extends GameEventStompDatasource {
   }
 }
 
-/// connectAndSubscribe가 토큰을 요구하므로 항상 유효 토큰을 주는 fake.
-class _FakeTokenProvider implements TokenProvider {
-  @override
-  Future<String?> getAccessToken() async => 'test-token';
+/// 연결·구독 호출 수를 세고 소켓이 알고 있는 상태를 테스트가 정하는 fake.
+class _CountingDatasource extends _EventInjectableDatasource {
+  int connectCount = 0;
+  int subscribeCount = 0;
+  StompConnectionState socketState = StompConnectionState.disconnected;
 
   @override
-  Future<String?> refreshAccessTokenIfNeeded() async => 'test-token';
+  StompConnectionState get currentState => socketState;
+
+  @override
+  void connect(String wsUrl, String accessToken) => connectCount++;
+
+  @override
+  void subscribeEvents(int gameId, {required String? team, int? round}) => subscribeCount++;
+
+  /// 소켓 상태가 바뀌고 그 상태가 스트림으로도 나간다.
+  void emit(StompConnectionState state) {
+    socketState = state;
+    connections.add(state);
+  }
+}
+
+/// connectAndSubscribe가 토큰을 요구하므로 항상 유효 토큰을 주는 fake.
+class _FakeTokenProvider implements TokenProvider {
+  /// 설정하면 토큰 조회가 완료될 때까지 기다린다 — 재연결이 진행 중인 상태를 만든다.
+  Completer<void>? gate;
+
+  @override
+  Future<String?> getAccessToken() async {
+    if (gate != null) await gate!.future;
+    return 'test-token';
+  }
+
+  /// 설정하면 토큰 갱신이 완료될 때까지 기다린다.
+  Completer<void>? refreshGate;
+
+  @override
+  Future<String?> refreshAccessTokenIfNeeded() async {
+    if (refreshGate != null) await refreshGate!.future;
+    return 'test-token';
+  }
 }
 
 /// 이벤트 주입 datasource + 이벤트 모드 참가자(내 participantId)를 세팅한 컨테이너.
@@ -246,6 +287,20 @@ ProviderContainer _eventContainer({
   addTearDown(c.dispose);
   return c;
 }
+
+/// `WANTED_ROUND_START`의 data. 판마다 1분 뒤에 시작한다. 선택 값은 뺀다.
+Map<String, dynamic> _wantedData(int round, {int wantedId = 31}) => {
+  'roundNumber': round,
+  'totalRounds': 7,
+  'wantedParticipantId': wantedId,
+  'startedAt': '2027-01-02T14:0$round:00',
+};
+
+Map<String, dynamic> _revealedAt(int participantId) => {
+  'participantId': participantId,
+  'latitude': 37.551,
+  'longitude': 127.07,
+};
 
 GameParticipantInfo _participant({
   int? policeWaitMinutes,
@@ -1489,6 +1544,751 @@ void main() {
         },
       );
     }
+  });
+
+  group('forceReconnect', () {
+    late _CountingDatasource datasource;
+    late _FakeTokenProvider tokens;
+    late ProviderContainer c;
+
+    setUp(() async {
+      dotenv.loadFromString(envString: 'API_BASE_URL=http://localhost:8080');
+      // 재시도 한도 초과 문구가 저장된 언어를 읽는다
+      SharedPreferences.setMockInitialValues({});
+      datasource = _CountingDatasource();
+      tokens = _FakeTokenProvider();
+      c = ProviderContainer(
+        overrides: [
+          gameEventStompDatasourceProvider.overrideWithValue(datasource),
+          gameSystemApiProvider.overrideWithValue(_FakeGameSystemApi()),
+          tokenProviderProvider.overrideWithValue(tokens),
+        ],
+      );
+      c.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
+      addTearDown(c.dispose);
+      await c
+          .read(gameEventProvider.notifier)
+          .connectAndSubscribe(1, team: 'robber');
+    });
+
+    test(
+      'forceReconnect_opens_new_connection_when_socket_reports_connected',
+      () async {
+        datasource.socketState = StompConnectionState.connected;
+
+        await c.read(gameEventProvider.notifier).forceReconnect();
+
+        expect(datasource.connectCount, 2);
+        // 끊길 소켓에 구독을 다시 걸지 않는다 — 새 연결의 onConnect가 구독한다
+        expect(datasource.subscribeCount, 1);
+      },
+    );
+
+    test(
+      'forceReconnect_opens_new_connection_when_socket_is_still_connecting',
+      () async {
+        datasource.socketState = StompConnectionState.connecting;
+
+        await c.read(gameEventProvider.notifier).forceReconnect();
+
+        expect(datasource.connectCount, 2);
+      },
+    );
+
+    test('forceReconnect_does_nothing_when_disconnected_on_purpose', () async {
+      final notifier = c.read(gameEventProvider.notifier)..disconnect();
+
+      await notifier.forceReconnect();
+
+      expect(datasource.connectCount, 1);
+    });
+
+    test(
+      'forceReconnect_connects_once_when_a_reconnect_is_waiting_for_token',
+      () async {
+        final notifier = c.read(gameEventProvider.notifier);
+        tokens.gate = Completer<void>();
+        final manual = notifier.manualReconnect();
+        final forced = notifier.forceReconnect();
+
+        tokens.gate!.complete();
+        await Future.wait([manual, forced]);
+
+        expect(datasource.connectCount, 2);
+      },
+    );
+  });
+
+  group('automatic reconnect', () {
+    const authExpired = StompErrorInfo(
+      title: 'expired',
+      status: 401,
+      detail: '',
+      instance: 'STOMP',
+    );
+    const serverError = StompErrorInfo(
+      title: 'error',
+      status: 500,
+      detail: '',
+      instance: 'STOMP',
+    );
+
+    /// 게임 소켓에 한 번 붙인 상태에서 가상 시간으로 돌린다.
+    void run(
+      void Function(
+        FakeAsync async,
+        _CountingDatasource socket,
+        _FakeTokenProvider tokens,
+        GameEventNotifier notifier,
+        ProviderContainer c,
+      )
+      body,
+    ) {
+      dotenv.loadFromString(envString: 'API_BASE_URL=http://localhost:8080');
+      SharedPreferences.setMockInitialValues({});
+      fakeAsync((async) {
+        final socket = _CountingDatasource();
+        final tokens = _FakeTokenProvider();
+        final c = ProviderContainer(
+          overrides: [
+            gameEventStompDatasourceProvider.overrideWithValue(socket),
+            gameSystemApiProvider.overrideWithValue(_FakeGameSystemApi()),
+            tokenProviderProvider.overrideWithValue(tokens),
+          ],
+        );
+        c.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
+        final notifier = c.read(gameEventProvider.notifier);
+        notifier.connectAndSubscribe(1, team: 'robber');
+        async.flushMicrotasks();
+
+        body(async, socket, tokens, notifier, c);
+        c.dispose();
+      });
+    }
+
+    /// 접속 한 번이 [outcome] 순서로 실패하고, 가장 긴 백오프(10초)가 지난다.
+    void failAttempt(
+      FakeAsync async,
+      _CountingDatasource socket, {
+      List<StompConnectionState> outcome = const [StompConnectionState.error],
+      StompErrorInfo? stompError,
+    }) {
+      socket.emit(StompConnectionState.connecting);
+      async.flushMicrotasks();
+      socket.emit(outcome.first);
+      if (stompError != null) socket.errors.add(stompError);
+      async.flushMicrotasks();
+      for (final state in outcome.skip(1)) {
+        socket.emit(state);
+        async.flushMicrotasks();
+      }
+      async.elapse(const Duration(seconds: 10));
+    }
+
+    test('forceReconnect_retries_after_backoff_when_the_new_connect_fails', () {
+      run((async, socket, tokens, notifier, c) {
+        socket.socketState = StompConnectionState.connected;
+        notifier.forceReconnect();
+        async.flushMicrotasks();
+        expect(socket.connectCount, 2);
+
+        failAttempt(async, socket);
+
+        expect(socket.connectCount, 3);
+      });
+    });
+
+    test('auto_reconnect_reconnects_once_when_auth_expires', () {
+      run((async, socket, tokens, notifier, c) {
+        tokens.refreshGate = Completer<void>();
+        socket.emit(StompConnectionState.error);
+        socket.errors.add(authExpired);
+        async.flushMicrotasks();
+        // 토큰 갱신이 백오프보다 오래 걸려도 옛 토큰으로 먼저 붙지 않는다
+        async.elapse(const Duration(seconds: 5));
+        expect(socket.connectCount, 1);
+
+        tokens.refreshGate!.complete();
+        async.elapse(const Duration(seconds: 30));
+
+        expect(socket.connectCount, 2);
+      });
+    });
+
+    for (final (name, outcome, stompError) in [
+      ('every_connect_fails', [StompConnectionState.error], null),
+      (
+        'a_drop_reports_error_then_disconnected',
+        [StompConnectionState.error, StompConnectionState.disconnected],
+        null,
+      ),
+      (
+        'the_server_rejects_every_connect',
+        [StompConnectionState.error, StompConnectionState.disconnected],
+        serverError,
+      ),
+    ]) {
+      test('auto_reconnect_gives_up_after_5_retries_when_$name', () {
+        run((async, socket, tokens, notifier, c) {
+          for (var i = 0; i < 8; i++) {
+            failAttempt(
+              async,
+              socket,
+              outcome: outcome,
+              stompError: stompError,
+            );
+          }
+
+          // 처음 접속 1번 + 재시도 5번
+          expect(socket.connectCount, 6);
+        });
+      });
+    }
+
+    test('forceReconnect_restores_auto_retries_when_they_were_used_up', () {
+      run((async, socket, tokens, notifier, c) {
+        for (var i = 0; i < 8; i++) {
+          failAttempt(async, socket);
+        }
+        expect(
+          c.read(gameEventProvider).connectionState,
+          StompConnectionState.error,
+        );
+
+        notifier.forceReconnect();
+        async.flushMicrotasks();
+        expect(socket.connectCount, 7);
+
+        failAttempt(async, socket);
+        expect(socket.connectCount, 8);
+      });
+    });
+  });
+
+  group('현상수배 판 상태', () {
+    // GAME_OVER 처리가 백그라운드 인프라를 끄며 WidgetsBinding을 쓴다.
+    TestWidgetsFlutterBinding.ensureInitialized();
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
+    late _StompBoundaryDatasource socket;
+    late _FakeGameSystemApi api;
+    late ProviderContainer container;
+    late GameEventNotifier notifier;
+
+    GameEventState read() => container.read(gameEventProvider);
+
+    /// 7판짜리 방에 보안관(100번)으로 들어와 STOMP 연결까지 마친다.
+    Future<void> enter() async {
+      socket = _StompBoundaryDatasource();
+      api = _FakeGameSystemApi();
+      container = ProviderContainer(
+        overrides: [
+          gameEventStompDatasourceProvider.overrideWithValue(socket),
+          gameSystemApiProvider.overrideWithValue(api),
+          tokenProviderProvider.overrideWithValue(_FakeTokenProvider()),
+        ],
+      );
+      container.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
+      addTearDown(container.dispose);
+      container
+          .read(gameParticipantProvider.notifier)
+          .setGameInfo(
+            gameId: 1,
+            nickname: '경찰',
+            team: GameTeam.police,
+            participantId: 100,
+            gameMode: GameMode.wanted,
+          );
+      notifier = container.read(gameEventProvider.notifier)
+        ..setLocalParticipantId(100);
+      await notifier.connectAndSubscribe(1, team: 'police');
+      socket.simulateConnected();
+    }
+
+    Future<void> emit(String type, Map<String, dynamic> data) async {
+      socket.deliverSystem({'type': type, 'data': data});
+      await Future<void>.delayed(Duration.zero); // broadcast 전달 대기
+    }
+
+    Future<void> startRound(int round) =>
+        emit('WANTED_ROUND_START', _wantedData(round));
+
+    // 보안관 100번이 수배범을 잡았다
+    Future<void> caught(int wantedId, {int? roundNumber}) => emit('ARREST', {
+      'police': {'participantId': 100, 'nickname': '경찰'},
+      'robber': {'participantId': wantedId, 'nickname': '지우'},
+      'remainingThieves': 0,
+      'roundNumber': ?roundNumber,
+    });
+
+    // 1판에서 수배범이 잡히고 한 명이 나간 뒤 2판이 시작된다
+    test(
+      'round_values_are_cleared_when_bigger_round_number_arrives',
+      () async {
+        await enter();
+        await startRound(1);
+        await emit('PLAYER_LEFT', {'participantId': 44, 'nickname': '나간이'});
+        notifier.syncFromParticipants(
+          arrestedIds: {},
+          remainingThieves: 1,
+          robberIds: {31},
+          policeIds: {100, 32},
+        );
+        await emit('LOCATION_REVEAL', {
+          'locations': [
+            {'participantId': 31, 'latitude': 37.55, 'longitude': 127.07},
+          ],
+        });
+        await emit('POLICE_MOVE_START', {});
+        await caught(31);
+        final before = read();
+        expect(before.arrestedParticipantIds, {31});
+
+        await startRound(2);
+
+        final s = read();
+        expect(s.wantedRound?.roundNumber, 2);
+        expect(
+          s.gameStartTime,
+          IsoTimestampParser.parse('2027-01-02T14:02:00'),
+        );
+        expect(s.arrestedParticipantIds, isEmpty);
+        expect(s.arrestEventCount, 0);
+        expect(s.lastArrestNickname, isNull);
+        expect(s.remainingThieves, isNull);
+        expect(s.robberParticipantIds, isNull);
+        expect(s.policeParticipantIds, isNull);
+        expect(s.robberLocations, isEmpty);
+        expect(s.revealedTeams, isEmpty);
+        expect(s.lastLocationRevealTime, isNull);
+        expect(s.isPoliceMoving, isFalse);
+        expect(s.bannerMessage, isNull);
+        expect(s.leftParticipantIds, {44});
+        expect(s.localArrestRevision, before.localArrestRevision + 1);
+      },
+    );
+
+    // 재연결 뒤 같은 판·지난 판 정보가 다시 와도 지금 판의 검거 기록은 남는다
+    test(
+      'arrest_list_is_kept_when_same_or_older_round_arrives_again',
+      () async {
+        await enter();
+        await startRound(2);
+        await caught(31);
+
+        await emit('WANTED_ROUND_START', _wantedData(2, wantedId: 99));
+        await startRound(1);
+        notifier.applyWantedRound(WantedRoundModel.fromJson(_wantedData(1)));
+
+        expect(read().arrestedParticipantIds, {31});
+        expect(read().wantedRound, WantedRoundModel.fromJson(_wantedData(2)));
+      },
+    );
+
+    // 앱을 다시 켜 3판 중간에 들어왔다. 처음 채우는 것은 전환이 아니다
+    test('first_round_keeps_existing_state_when_no_round_was_known', () async {
+      await enter();
+      await caught(31);
+
+      await emit('WANTED_ROUND_START', {
+        ..._wantedData(3),
+        'gameStartedAt': '2027-01-02T14:00:00',
+        'previous': {
+          'roundNumber': 2,
+          'winnerParticipantId': 12,
+          'reason': 'CAUGHT',
+        },
+      });
+
+      final s = read();
+      expect(s.arrestedParticipantIds, {31});
+      expect(s.arrestEventCount, 1);
+      expect(s.wantedRound?.gameStartedAt, '2027-01-02T14:00:00');
+      expect(
+        s.wantedRound?.previous,
+        const WantedPreviousRound(
+          roundNumber: 2,
+          winnerParticipantId: 12,
+          reason: 'CAUGHT',
+        ),
+      );
+      expect(s.gameStartTime, IsoTimestampParser.parse('2027-01-02T14:03:00'));
+    });
+
+    // 2판이 시작된 뒤 1판의 검거 알림이 늦게 왔다
+    test(
+      'late_event_is_ignored_when_it_carries_an_older_round_number',
+      () async {
+        await enter();
+        await startRound(2);
+
+        await caught(31, roundNumber: 1);
+        expect(read().arrestedParticipantIds, isEmpty);
+        expect(read().arrestEventCount, 0);
+
+        await caught(32, roundNumber: 2);
+        expect(read().arrestedParticipantIds, {32});
+      },
+    );
+
+    // 판 정보가 깨져 오면 버리고, 다음 정상 알림은 그대로 받는다
+    test(
+      'round_event_is_skipped_when_required_fields_are_missing',
+      () async {
+        await enter();
+        await emit('WANTED_ROUND_START', {'roundNumber': 1});
+        expect(read().wantedRound, isNull);
+
+        await startRound(1);
+        expect(read().wantedRound?.roundNumber, 1);
+      },
+    );
+
+    // 게임이 끝난 뒤 늦게 도착한 다음 판 알림이 결과를 지우면 안 된다
+    test('round_change_is_ignored_when_game_is_over', () async {
+      await enter();
+      await startRound(1);
+      await emit('GAME_OVER', {'winnerTeam': 'POLICE', 'reason': 'TIME_OVER'});
+
+      await startRound(2);
+
+      expect(read().isGameOver, isTrue);
+      expect(read().wantedRound?.roundNumber, 1);
+    });
+
+    // 1판 검거 요청이 2판으로 넘어간 뒤 실패했다
+    test(
+      'late_arrest_failure_leaves_new_round_untouched_when_round_changed',
+      () async {
+        await enter();
+        await startRound(1);
+        final gate = api.arrestGate = Completer<void>();
+        final request = notifier.arrestRobber(1, 31);
+        await startRound(2);
+
+        api.arrestError = Exception('boom');
+        gate.complete();
+        await request;
+
+        expect(read().arrestedParticipantIds, isEmpty);
+        expect(read().errorMessage, isNull);
+        expect(read().isApiLoading, isFalse);
+      },
+    );
+
+    // 1판 검거 요청의 실패 응답이 2판 검거 요청 중에 도착했다
+    test(
+      'late_arrest_failure_keeps_new_round_request_when_round_changed',
+      () async {
+        await enter();
+        await startRound(1);
+        final firstGate = api.arrestGate = Completer<void>();
+        final first = notifier.arrestRobber(1, 31);
+        await startRound(2);
+        final secondGate = api.arrestGate = Completer<void>();
+        final second = notifier.arrestRobber(1, 32);
+
+        api.arrestError = Exception('boom');
+        firstGate.complete();
+        await first;
+
+        expect(read().isApiLoading, isTrue);
+        expect(read().arrestedParticipantIds, {32});
+        expect(read().errorMessage, isNull);
+
+        api.arrestError = null;
+        secondGate.complete();
+        await second;
+      },
+    );
+
+    // 1판 검거 요청의 성공 응답이 2판 검거 요청 중에 도착했다
+    test(
+      'late_arrest_success_keeps_new_round_request_when_round_changed',
+      () async {
+        await enter();
+        await startRound(1);
+        final firstGate = api.arrestGate = Completer<void>();
+        final first = notifier.arrestRobber(1, 31);
+        await startRound(2);
+        final secondGate = api.arrestGate = Completer<void>();
+        final second = notifier.arrestRobber(1, 32);
+
+        firstGate.complete();
+        await first;
+        final third = notifier.arrestRobber(1, 33); // 2판 요청이 살아 있으니 무시
+
+        expect(read().isApiLoading, isTrue);
+        expect(read().arrestedParticipantIds, {32});
+        expect(api.arrestCount, 2);
+
+        secondGate.complete();
+        await Future.wait([second, third]);
+      },
+    );
+
+    // 첫 판 정보가 검거 요청 중에 처음 채워졌다. 전환이 아니니 로딩은 풀려야 한다
+    test(
+      'arrest_loading_ends_when_first_round_is_filled_during_the_request',
+      () async {
+        await enter();
+        final gate = api.arrestGate = Completer<void>();
+        final request = notifier.arrestRobber(1, 31);
+        await startRound(1);
+
+        gate.complete();
+        await request;
+
+        expect(read().wantedRound?.roundNumber, 1);
+        expect(read().isApiLoading, isFalse);
+      },
+    );
+
+    // 1판의 탈옥 요청 응답이 2판에 도착했다
+    test(
+      'late_escape_response_leaves_new_round_untouched_when_round_changed',
+      () async {
+        await enter();
+        await startRound(1);
+        await caught(100);
+        final gate = api.escapeGate = Completer<void>();
+        final request = notifier.escape(1, 100);
+        await startRound(2);
+
+        gate.complete();
+
+        expect(await request, EscapeRequestResult.stale);
+        expect(read().escapedParticipantIds, isEmpty);
+        expect(read().isEscapeInFlight, isFalse);
+      },
+    );
+
+    test('first_arrest_of_next_round_is_counted_when_round_changed', () async {
+      await enter();
+      await startRound(1);
+      await caught(31);
+      await startRound(2);
+
+      await caught(32);
+
+      expect(read().arrestEventCount, 1);
+      expect(read().arrestedParticipantIds, {32});
+    });
+
+    // 판이 바뀌면 지난 판 수배범(31)은 보안관이 되어 명단에서 옮겨 간다
+    test('police_list_is_replaced_when_wanted_sync', () async {
+      await enter();
+      notifier.syncFromParticipants(
+        arrestedIds: {},
+        remainingThieves: 1,
+        policeIds: {100, 32},
+      );
+
+      notifier.syncFromParticipants(
+        arrestedIds: {},
+        remainingThieves: 1,
+        policeIds: {100, 31},
+        replacePolice: true,
+      );
+
+      expect(read().policeParticipantIds, {100, 31});
+    });
+  });
+
+  group('현상수배 재연결 위치 복구', () {
+    late _EventInjectableDatasource socket;
+    late _FakeGameSystemApi api;
+    late ProviderContainer container;
+
+    GameEventState read() => container.read(gameEventProvider);
+
+    GameStateModel response({int? round}) => GameStateModel.fromJson({
+      'robberLocations': [
+        {
+          'participantId': 31,
+          'nickname': '지우',
+          'latitude': 37.55,
+          'longitude': 127.07,
+        },
+      ],
+      if (round != null) 'wanted': _wantedData(round),
+    });
+
+    /// 게임 시작 10분 뒤의 보안관. 조회 응답은 [gate]가 열릴 때까지 늦는다.
+    Future<Completer<void>> fetchInFlight({
+      required GameStateModel state,
+      int? knownRound,
+      bool revealedBefore = false,
+    }) async {
+      socket = _EventInjectableDatasource();
+      final gate = Completer<void>();
+      api = _FakeGameSystemApi()
+        ..gameState = state
+        ..gameStateGate = gate;
+      container = ProviderContainer(
+        overrides: [
+          gameEventStompDatasourceProvider.overrideWithValue(socket),
+          gameSystemApiProvider.overrideWithValue(api),
+          tokenProviderProvider.overrideWithValue(_FakeTokenProvider()),
+        ],
+      );
+      container.listen(gameEventProvider, (_, _) {}, fireImmediately: true);
+      addTearDown(container.dispose);
+      container.read(gameParticipantProvider.notifier)
+        ..setGameInfo(
+          gameId: 1,
+          nickname: '경찰',
+          participantId: 100,
+          gameMode: GameMode.wanted,
+        )
+        ..initFromLobby(
+          participantId: 100,
+          policeWaitMinutes: 1,
+          locationRevealIntervalMinutes: 5,
+        )
+        ..setGameStartTime(
+          DateTime.now()
+              .subtract(const Duration(minutes: 10))
+              .toUtc()
+              .toIso8601String(),
+        );
+      final notifier = container.read(gameEventProvider.notifier);
+      if (knownRound != null) {
+        notifier.applyWantedRound(
+          WantedRoundModel.fromJson(_wantedData(knownRound)),
+        );
+      }
+      await notifier.connectAndSubscribe(1, team: 'police');
+      if (revealedBefore) {
+        socket.emitReveal(locations: [_revealedAt(22)]);
+        await Future<void>.delayed(Duration.zero);
+      }
+      socket.emitConnected();
+      await Future<void>.delayed(Duration.zero);
+      expect(api.gameStateCalls, 1);
+      return gate;
+    }
+
+    Future<void> arrive(Completer<void> gate) async {
+      gate.complete();
+      await Future<void>.delayed(Duration.zero);
+    }
+
+    void switchTo(int round) => container
+        .read(gameEventProvider.notifier)
+        .applyWantedRound(WantedRoundModel.fromJson(_wantedData(round)));
+
+    test(
+      'previous_round_locations_are_dropped_when_fetch_returns_after_switch',
+      () async {
+        final gate = await fetchInFlight(state: response(), knownRound: 1);
+        switchTo(2);
+
+        await arrive(gate);
+
+        expect(read().wantedRound?.roundNumber, 2);
+        expect(read().robberLocations, isEmpty);
+      },
+    );
+
+    // 앱을 다시 켜면 위치 복구와 판 정보 조회가 동시에 돈다
+    test(
+      'recovered_locations_are_kept_when_first_round_is_filled_during_fetch',
+      () async {
+        final gate = await fetchInFlight(state: response());
+        switchTo(3);
+
+        await arrive(gate);
+
+        expect(read().wantedRound?.roundNumber, 3);
+        expect(read().robberLocations.keys, [31]);
+      },
+    );
+
+    // 끊긴 사이 판이 넘어갔고 2·3판 시작 알림은 놓쳤다
+    test(
+      'round_advances_with_its_locations_when_state_response_has_newer_round',
+      () async {
+        final gate = await fetchInFlight(
+          state: response(round: 3),
+          knownRound: 1,
+        );
+
+        await arrive(gate);
+
+        expect(read().wantedRound?.roundNumber, 3);
+        expect(read().robberLocations.keys, [31]);
+      },
+    );
+
+    // 재연결하면 화면의 상태 동기화와 위치 복구가 함께 돌고, 화면이 먼저 3판을 적용할 수 있다.
+    // 끊기기 전에 1판의 위치 공개를 한 번 받았다
+    test(
+      'recovered_locations_are_kept_when_page_enters_the_response_round_first',
+      () async {
+        final gate = await fetchInFlight(
+          state: response(round: 3),
+          knownRound: 1,
+          revealedBefore: true,
+        );
+        switchTo(3);
+
+        await arrive(gate);
+
+        expect(read().wantedRound?.roundNumber, 3);
+        expect(read().robberLocations.keys, [31]);
+      },
+    );
+
+    // 1판 검거 뒤 끊겨 2판 시작 알림을 놓쳤고, 조회 중에 위치 공개가 왔다
+    test(
+      'newer_round_is_applied_when_a_reveal_arrives_during_the_fetch',
+      () async {
+        final gate = await fetchInFlight(
+          state: response(round: 2),
+          knownRound: 1,
+        );
+        socket.emitArrest(policeId: 32, robberId: 31);
+        socket.emitReveal(locations: [_revealedAt(22)]);
+        await Future<void>.delayed(Duration.zero);
+        expect(read().arrestedParticipantIds, {31});
+
+        await arrive(gate);
+
+        expect(read().wantedRound?.roundNumber, 2);
+        expect(read().arrestedParticipantIds, isEmpty);
+        expect(read().robberLocations.keys, [31]);
+      },
+    );
+
+    test(
+      'revealed_location_stays_when_same_round_response_arrives_after_it',
+      () async {
+        final gate = await fetchInFlight(
+          state: response(round: 1),
+          knownRound: 1,
+        );
+        socket.emitReveal(locations: [_revealedAt(22)]);
+        await Future<void>.delayed(Duration.zero);
+
+        await arrive(gate);
+
+        expect(read().robberLocations.keys, [22]);
+      },
+    );
+
+    test(
+      'locations_are_dropped_when_state_response_has_older_round',
+      () async {
+        final gate = await fetchInFlight(state: response(round: 2));
+        switchTo(3);
+
+        await arrive(gate);
+
+        expect(read().wantedRound?.roundNumber, 3);
+        expect(read().robberLocations, isEmpty);
+      },
+    );
   });
 }
 

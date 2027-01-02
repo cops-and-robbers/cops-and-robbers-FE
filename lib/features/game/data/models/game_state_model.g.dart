@@ -65,6 +65,9 @@ _GameStateModel _$GameStateModelFromJson(Map<String, dynamic> json) =>
           ?.toInt(),
       runnerVisionRadiusInMeters: (json['runnerVisionRadiusInMeters'] as num?)
           ?.toInt(),
+      wanted: json['wanted'] == null
+          ? null
+          : WantedRoundModel.fromJson(json['wanted'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$GameStateModelToJson(
@@ -74,4 +77,5 @@ Map<String, dynamic> _$GameStateModelToJson(
   'participants': instance.participants.map((e) => e.toJson()).toList(),
   'chaserVisionRadiusInMeters': instance.chaserVisionRadiusInMeters,
   'runnerVisionRadiusInMeters': instance.runnerVisionRadiusInMeters,
+  'wanted': instance.wanted?.toJson(),
 };

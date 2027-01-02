@@ -56,7 +56,7 @@ final class PingNotifierProvider
   }
 }
 
-String _$pingNotifierHash() => r'55195ee452739ad346eaa5c82101280b5494c570';
+String _$pingNotifierHash() => r'b0e0dbbecdf6600ab0965a52452f1eedd39dad81';
 
 /// 핑 상태 관리자 (@riverpod, autoDispose)
 ///

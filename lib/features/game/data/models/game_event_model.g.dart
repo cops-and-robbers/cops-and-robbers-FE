@@ -35,5 +35,6 @@ const _$GameEventTypeEnumMap = {
   GameEventType.locationReveal: 'LOCATION_REVEAL',
   GameEventType.robberLocationReveal: 'ROBBER_LOCATION_REVEAL',
   GameEventType.playerLeft: 'PLAYER_LEFT',
+  GameEventType.wantedRoundStart: 'WANTED_ROUND_START',
   GameEventType.unknown: 'UNKNOWN',
 };

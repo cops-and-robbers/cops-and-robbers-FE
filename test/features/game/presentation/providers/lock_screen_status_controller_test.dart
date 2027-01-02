@@ -41,7 +41,7 @@ class _EventInjectableDatasource extends GameEventStompDatasource {
   }
 
   @override
-  void subscribeEvents(int gameId, {required String team}) {
+  void subscribeEvents(int gameId, {required String? team, int? round}) {
     // no-op (실제 STOMP 구독 차단)
   }
 

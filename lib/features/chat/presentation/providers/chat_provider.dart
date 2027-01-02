@@ -147,6 +147,9 @@ class ChatNotifier extends _$ChatNotifier {
   int? _gameId;
   String? _team;
 
+  /// 현상수배의 지금 판. 판이 없는 모드는 null.
+  int? _round;
+
   /// UI 가시성 상태 (ChatOverlay가 통보)
   bool _isSheetExpanded = false;
   int _currentVisiblePage = 0; // 0 = ALL, 1 = TEAM
@@ -208,7 +211,13 @@ class ChatNotifier extends _$ChatNotifier {
     final tokenProvider = ref.read(tokenProviderProvider);
     final accessToken = await tokenProvider.getAccessToken();
     // await 도중 dispose되었으면 중단 (dead provider의 state 접근 방지)
-    if (_isDisposed) return;
+    // 그 사이 수배범이 됐거나 연결을 끊었으면(_team 없음) 붙지 않는다
+    if (_isDisposed || _team == null) return;
+    // 그 사이 판이 바뀌어 다른 호출이 먼저 연결했다
+    if (datasource.currentState == StompConnectionState.connecting ||
+        datasource.currentState == StompConnectionState.connected) {
+      return;
+    }
     if (accessToken == null) {
       debugPrint('[ChatNotifier] ❌ 토큰 획득 실패');
       final l10n = lookupAppLocalizations(ref.read(appLocaleProvider).locale);
@@ -224,7 +233,7 @@ class ChatNotifier extends _$ChatNotifier {
     _setupStreams();
 
     // 구독 예약 (connected 시 자동 구독)
-    datasource.subscribeChat(gameId, team);
+    datasource.subscribeChat(gameId, _team, round: _round);
 
     // STOMP 연결
     final wsUrl = ApiEndpoints.gameConnectionUrl;
@@ -232,6 +241,31 @@ class ChatNotifier extends _$ChatNotifier {
     debugPrint('[ChatNotifier] 📍 gameId: $gameId, team: $team');
     debugPrint('[ChatNotifier] 🔑 token length: ${accessToken.length}');
     datasource.connect(wsUrl, accessToken);
+  }
+
+  /// 현상수배 판 전환. 받은 메시지는 남기고 듣는 채널만 새 판으로 옮긴다.
+  ///
+  /// [team]이 null이면(수배범) 구독만 끊는다 — 소켓은 그대로 두되 끊겨도 다시 붙지 않는다.
+  /// 팀이 있는데 연결돼 있지 않으면 새로 연결한다.
+  Future<void> switchRound({
+    required int gameId,
+    required String? team,
+    required int round,
+  }) async {
+    _gameId = gameId;
+    _team = team;
+    _round = round;
+    ref
+        .read(chatStompDatasourceProvider)
+        .subscribeChat(gameId, team, round: round);
+    if (team == null) {
+      _reconnectTimer?.cancel();
+      _reconnectTimer = null;
+      // 남겨 두면 다음에 보안관이 됐을 때 지난 판의 말이 새 메시지처럼 뜬다
+      state = state.copyWith(lastPreviewMessage: null);
+      return;
+    }
+    await connectAndSubscribe(gameId: gameId, team: team);
   }
 
   /// 채팅 연결 해제
@@ -251,6 +285,7 @@ class ChatNotifier extends _$ChatNotifier {
     _isHandlingError = false;
     _gameId = null;
     _team = null;
+    _round = null;
 
     final datasource = ref.read(chatStompDatasourceProvider);
     datasource.disconnect();
@@ -656,7 +691,7 @@ class ChatNotifier extends _$ChatNotifier {
       return;
     }
 
-    datasource.subscribeChat(_gameId!, _team!);
+    datasource.subscribeChat(_gameId!, _team, round: _round);
     final wsUrl = ApiEndpoints.gameConnectionUrl;
     datasource.connect(wsUrl, accessToken);
   }
@@ -736,7 +771,7 @@ class ChatNotifier extends _$ChatNotifier {
       // 재연결 (스트림 재설정 불필요 - broadcast StreamController 유지)
       // 재연결 시작 후 이 연결이 실패하면 일반 재연결 정책이 이어받을 수 있도록 플래그 해제
       debugPrint('[ChatNotifier] ✅ 토큰 갱신 성공 - 재연결 시도');
-      datasource.subscribeChat(_gameId!, _team!);
+      datasource.subscribeChat(_gameId!, _team, round: _round);
       final wsUrl = ApiEndpoints.gameConnectionUrl;
       datasource.connect(wsUrl, newToken);
       _isHandlingError = false;

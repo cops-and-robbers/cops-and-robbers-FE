@@ -545,7 +545,7 @@ class _FakeGame extends GameEventStompDatasource with _FakeStomp {
   @override
   Stream<GameEventModel> get onEvent => _events.stream;
   @override
-  void subscribeEvents(int gameId, {required String team}) {}
+  void subscribeEvents(int gameId, {required String? team, int? round}) {}
 
   /// 도둑 위치 공개
   void reveal() => _events.add(
@@ -581,7 +581,7 @@ class _FakeChat extends ChatStompDatasource with _FakeStomp {
   @override
   Stream<ChatMessageDto> get onMessage => _messages.stream;
   @override
-  void subscribeChat(int gameId, String team) {}
+  void subscribeChat(int gameId, String? team, {int? round}) {}
 
   /// captions의 대화를 흘려보낸다. from은 "police:0"처럼 팀과 순번
   void play({required bool team}) {

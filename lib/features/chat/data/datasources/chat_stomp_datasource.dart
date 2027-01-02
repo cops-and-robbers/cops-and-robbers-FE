@@ -26,6 +26,7 @@ class ChatStompDatasource extends BaseStompDatasource {
 
   int? _pendingGameId;
   String? _pendingTeam;
+  int? _pendingRound;
 
   StompUnsubscribe? _allSub;
   StompUnsubscribe? _teamSub;
@@ -33,12 +34,31 @@ class ChatStompDatasource extends BaseStompDatasource {
   /// 전체 + 팀 채팅 구독 예약
   ///
   /// connected 상태면 즉시, 아니면 연결 성공 시 자동 구독.
-  void subscribeChat(int gameId, String team) {
+  /// [round]가 있으면(현상수배) 팀 채팅은 그 판의 주소로 듣는다.
+  /// [team]이 null이면(수배범) 듣던 채널을 끊고, 다시 연결돼도 구독하지 않는다.
+  void subscribeChat(int gameId, String? team, {int? round}) {
+    final isSame =
+        gameId == _pendingGameId &&
+        team == _pendingTeam &&
+        round == _pendingRound;
     _pendingGameId = gameId;
     _pendingTeam = team;
-    if (currentState == StompConnectionState.connected) {
-      _doSubscribe();
+    _pendingRound = round;
+    if (team == null) {
+      _unsubscribeChat();
+      return;
     }
+    if (currentState != StompConnectionState.connected) return;
+    // 같은 주소를 다시 걸면 그 사이에 온 메시지를 놓친다
+    if (isSame && _teamSub != null) return;
+    _doSubscribe();
+  }
+
+  void _unsubscribeChat() {
+    _allSub?.call(unsubscribeHeaders: {});
+    _teamSub?.call(unsubscribeHeaders: {});
+    _allSub = null;
+    _teamSub = null;
   }
 
   @override
@@ -50,9 +70,9 @@ class ChatStompDatasource extends BaseStompDatasource {
     if (_pendingGameId == null || _pendingTeam == null) return;
     final gameId = _pendingGameId!;
     final team = _pendingTeam!;
+    final round = _pendingRound;
 
-    _allSub?.call(unsubscribeHeaders: {});
-    _teamSub?.call(unsubscribeHeaders: {});
+    _unsubscribeChat();
 
     final allDest = '/subscribe/game/$gameId/chat/all';
     _allSub = stompClient!.subscribe(
@@ -62,7 +82,9 @@ class ChatStompDatasource extends BaseStompDatasource {
     addSubscription(_allSub);
     debugPrint('[$logTag] ✅ 전체 채팅 구독: $allDest');
 
-    final teamDest = '/subscribe/game/$gameId/chat/${teamChannelSegment(team)}';
+    final roundPath = round == null ? '' : '/round/$round';
+    final teamDest =
+        '/subscribe/game/$gameId$roundPath/chat/${teamChannelSegment(team)}';
     _teamSub = stompClient!.subscribe(
       destination: teamDest,
       callback: _handleMessage,

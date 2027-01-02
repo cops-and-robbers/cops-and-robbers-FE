@@ -22,6 +22,8 @@ enum GameEventType {
   robberLocationReveal,
   @JsonValue('PLAYER_LEFT')
   playerLeft,
+  @JsonValue('WANTED_ROUND_START')
+  wantedRoundStart,
   @JsonValue('UNKNOWN')
   unknown,
 }

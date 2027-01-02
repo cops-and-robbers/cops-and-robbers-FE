@@ -36,6 +36,15 @@ class PingNotifier extends _$PingNotifier {
     return const [];
   }
 
+  /// 떠 있는 핑을 모두 지운다 — 판이 바뀌면 지난 판의 핑이다.
+  void clear() {
+    for (final t in _timers.values) {
+      t.cancel();
+    }
+    _timers.clear();
+    state = const [];
+  }
+
   /// 핑 전송 요청. rate-limit 통과 + 전송 성공 시 true.
   ///
   /// 거부: 쿨다운 중이거나 윈도우 초과(→쿨다운). 연결 끊김으로 전송 실패하면

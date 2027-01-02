@@ -1,14 +1,10 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
 
 import 'package:clock/clock.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:cops_and_robbers/core/services/server_clock.dart';
 import 'package:cops_and_robbers/features/game/domain/start_flow.dart';
 import 'package:cops_and_robbers/core/utils/iso_timestamp_parser.dart';
-import 'package:cops_and_robbers/features/radio/data/datasources/radio_api_datasource.dart';
-import 'package:cops_and_robbers/features/radio/data/datasources/radio_room_port.dart';
-import 'package:cops_and_robbers/features/radio/data/models/radio_token_model.dart';
 import 'package:cops_and_robbers/features/radio/presentation/providers/radio_session_provider.dart';
 import 'package:cops_and_robbers/features/radio/presentation/widgets/radio_ptt_button.dart';
 import 'package:cops_and_robbers/core/constants/app_colors.dart';
@@ -39,412 +35,108 @@ import 'package:cops_and_robbers/core/widgets/map/app_map.dart';
 import 'package:cops_and_robbers/features/game/data/models/game_event_model.dart';
 import 'package:cops_and_robbers/core/services/lifecycle/app_lifecycle_service.dart';
 import 'package:cops_and_robbers/core/widgets/dialogs/reconnect_modal.dart';
-import 'package:cops_and_robbers/features/chat/data/datasources/chat_stomp_datasource.dart';
 import 'package:cops_and_robbers/features/chat/data/models/chat_message_dto.dart';
 import 'package:cops_and_robbers/features/chat/presentation/widgets/chat_overlay.dart';
 import 'package:cops_and_robbers/features/chat/presentation/widgets/chat_preview_card.dart';
 import 'package:cops_and_robbers/features/chat/presentation/providers/chat_provider.dart';
-import 'package:cops_and_robbers/features/game/data/datasources/game_event_stomp_datasource.dart';
-import 'package:cops_and_robbers/features/game/data/datasources/game_system_api_datasource.dart';
 import 'package:cops_and_robbers/features/game/data/models/game_area_model.dart';
 import 'package:cops_and_robbers/features/game/presentation/pages/game_page.dart';
 import 'package:cops_and_robbers/features/game/presentation/providers/game_event_provider.dart';
-import 'package:cops_and_robbers/features/game/presentation/providers/player_game_record_provider.dart';
-import 'package:cops_and_robbers/core/services/background/background_service_provider.dart';
-import 'package:cops_and_robbers/core/services/background/method_channel_background_service.dart';
-import 'package:cops_and_robbers/features/session/data/datasources/session_remote_datasource.dart';
 import 'package:cops_and_robbers/features/session/data/models/in_game_participants_response.dart';
 import 'package:cops_and_robbers/core/services/storage/game_rules_hint_prefs.dart';
 import 'package:cops_and_robbers/features/session/data/models/game_settings_response.dart';
 import 'package:cops_and_robbers/features/session/data/models/user_game_status_model.dart';
 import 'package:cops_and_robbers/features/session/presentation/providers/game_participant_provider.dart';
-import 'package:cops_and_robbers/features/session/presentation/providers/session_provider.dart';
 import 'package:cops_and_robbers/l10n/app_localizations.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 // 지도 플러그인의 네이티브 경계만 교체한다 (앱 로직은 실제 객체 사용).
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../helpers/fake_mapbox.dart';
-
-class _Location extends GeolocatorPlatform {
-  final positions = StreamController<Position>.broadcast();
-  bool inside = true;
-  bool failCurrentPosition = false;
-  @override
-  Future<bool> isLocationServiceEnabled() async => true;
-  @override
-  Future<LocationPermission> checkPermission() async =>
-      LocationPermission.always;
-  @override
-  Future<Position> getCurrentPosition({
-    LocationSettings? locationSettings,
-  }) async {
-    if (failCurrentPosition) throw const LocationServiceDisabledException();
-    return position(inside);
-  }
-
-  @override
-  Future<Position?> getLastKnownPosition({
-    bool forceLocationManager = false,
-  }) async => null;
-  @override
-  Stream<Position> getPositionStream({LocationSettings? locationSettings}) =>
-      positions.stream;
-
-  Position position(bool inside) => Position(
-    latitude: inside ? 37.5665 : 37.5668,
-    longitude: 126.9780,
-    timestamp: clock.now(),
-    accuracy: 3,
-    altitude: 0,
-    altitudeAccuracy: 0,
-    heading: 0,
-    headingAccuracy: 0,
-    speed: 0,
-    speedAccuracy: 0,
-  );
-}
-
-class _Socket extends GameEventStompDatasource {
-  final events = StreamController<GameEventModel>.broadcast();
-  @override
-  Stream<GameEventModel> get onEvent => events.stream;
-  final connections = StreamController<StompConnectionState>.broadcast();
-  StompConnectionState connection = StompConnectionState.disconnected;
-  @override
-  StompConnectionState get currentState => connection;
-  @override
-  Stream<StompConnectionState> get onConnectionState => connections.stream;
-  void emit(StompConnectionState value) {
-    connection = value;
-    connections.add(value);
-  }
-
-  /// false면 재연결 시도가 와도 연결하지 않는다 — 끊긴 상태를 유지하는 시나리오용.
-  bool acceptConnect = true;
-
-  @override
-  void connect(String wsUrl, String accessToken) {
-    if (acceptConnect) emit(StompConnectionState.connected);
-  }
-
-  @override
-  void subscribeEvents(int gameId, {required String team}) {}
-}
-
-class _Chat extends ChatStompDatasource {
-  final messages = StreamController<ChatMessageDto>.broadcast();
-  @override
-  Stream<ChatMessageDto> get onMessage => messages.stream;
-  @override
-  void connect(String wsUrl, String accessToken) {}
-
-  /// 채팅 구독을 예약한 횟수 — 좀비 방은 채팅에 아예 붙지 않는다
-  int subscribes = 0;
-  @override
-  void subscribeChat(int gameId, String team) {
-    subscribes++;
-    super.subscribeChat(gameId, team);
-  }
-}
-
-class _GameApi implements GameSystemApi {
-  int escapes = 0;
-  Completer<void>? escapeGate;
-
-  /// 남은 횟수만큼 탈옥 요청을 실패시킨다. 요청 수(escapes)는 그대로 센다.
-  int failures = 0;
-
-  @override
-  Future<void> escape(int gameId) async {
-    escapes++;
-    final gate = escapeGate;
-    if (gate != null) await gate.future;
-    if (failures-- > 0) throw Exception('temporary HTTP failure');
-  }
-
-  Completer<GameAreaModel>? areaGate;
-  GameAreaModel area = const GameAreaModel(
-    areaType: GameAreaType.circle,
-    circle: CircleAreaModel(
-      playgroundCenter: LatLngModel(latitude: 37.5665, longitude: 126.9780),
-      playgroundRadiusInMeters: 500,
-      jailCenter: LatLngModel(latitude: 37.5665, longitude: 126.9780),
-      jailRadiusInMeters: 20,
-    ),
-  );
-  @override
-  Future<GameAreaModel> getArea(int gameId) =>
-      areaGate?.future ?? Future.value(area);
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
-class _SessionApi implements SessionRemoteDataSource {
-  int requests = 0;
-  int failures = 0;
-  late GameSettingsResponse settings;
-  InGameParticipantsResponse participants = const InGameParticipantsResponse(
-    police: [
-      InGameParticipant(participantId: 101, nickname: '경찰1', status: 'ALIVE'),
-      InGameParticipant(participantId: 102, nickname: '경찰2', status: 'ALIVE'),
-    ],
-    robbers: [
-      InGameParticipant(participantId: 5, nickname: '도둑', status: 'JAILED'),
-    ],
-  );
-
-  @override
-  Future<GameSettingsResponse> fetchGameSettings(int gameId) async => settings;
-
-  @override
-  Future<InGameParticipantsResponse> fetchGameParticipants(int gameId) async {
-    requests++;
-    if (failures-- > 0) throw Exception('temporary HTTP failure');
-    return participants;
-  }
-
-  /// 앱이 돌아올 때 확인하는 내 게임 상태. 끝난 판이면 GAME_OVER 유실 대비 결과 화면이 뜬다.
-  UserGameStatusModel activeGame = const UserGameStatusModel(
-    isParticipating: true,
-    participationInfo: UserGameParticipationModel(
-      gameId: 1,
-      participantId: 5,
-      gameStatus: 'IN_PROGRESS',
-      team: 'ROBBER',
-    ),
-  );
-
-  @override
-  Future<UserGameStatusModel> getMyActiveGame() async => activeGame;
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
-/// 무전 토큰 거절 응답 — 본문이 없으면(code == null) 코드 없는 실패다
-DioException _radioRejected(int status, [String? code]) => DioException(
-  requestOptions: RequestOptions(path: '/api/games/1/radio/token'),
-  response: Response(
-    requestOptions: RequestOptions(path: '/api/games/1/radio/token'),
-    statusCode: status,
-    data: code == null
-        ? null
-        : {'errorCode': code, 'title': '', 'status': status, 'detail': ''},
-  ),
-  type: DioExceptionType.badResponse,
-);
-
-/// 게임 서버의 무전 토큰 API 경계 (#722)
-class _RadioApi implements RadioApi {
-  /// null이면 토큰을 준다. 기본값은 이 가짜를 넣기 전 테스트 바인딩의 HTTP가 주던
-  /// 본문 없는 400 — 다른 경찰 테스트의 무전은 그대로 "연결 중"에 머문다.
-  DioException? rejectWith = _radioRejected(400);
-
-  /// 무전 입장을 시도한 횟수
-  int tokenRequests = 0;
-
-  @override
-  Future<RadioTokenModel> issueToken(int gameId) async {
-    tokenRequests++;
-    if (rejectWith != null) throw rejectWith!;
-    String part(Object json) =>
-        base64Url.encode(utf8.encode(jsonEncode(json))).replaceAll('=', '');
-    return RadioTokenModel(
-      url: 'wss://radio.test',
-      room: 'game-1-police',
-      identity: '5',
-      token: '${part({'alg': 'HS256'})}.${part({'iat': 0, 'exp': 120})}.sig',
-      expiresAt: '2026-11-10T21:30:00+09:00',
-    );
-  }
-}
-
-/// 음성 서버(LiveKit) 경계 — 들어가기만 하고 아무도 말하지 않는 방
-class _RadioRoom implements RadioRoomPort {
-  @override
-  Stream<RadioRoomEvent> get events => const Stream.empty();
-  @override
-  Future<void> connect(String url, String token) async {}
-  @override
-  Future<void> publishMutedMic() async {}
-  @override
-  Future<void> setMicMuted(bool muted) async {}
-  @override
-  Future<void> disconnect() async {}
-}
-
-Future<void> openFloatingMenu(WidgetTester tester) async {
-  await tester.tap(find.byType(GameFabMenu));
-  await tester.pump();
-  await tester.pump(const Duration(milliseconds: 300));
-}
-
-Future<void> tapFloatingMenuItem(WidgetTester tester, String label) async {
-  await openFloatingMenu(tester);
-  await tester.tap(find.text(label));
-  await tester.pump();
-  await tester.pump(const Duration(milliseconds: 300));
-}
+import '../../../../helpers/game_page_harness.dart';
 
 void main() {
-  late _Location location;
-  late _Socket socket;
-  late _Chat chat;
-  late _GameApi game;
-  late _SessionApi session;
-  late _RadioApi radio;
+  late GamePageHarness harness;
+  late FakeLocation location;
+  late FakeGameSocket socket;
+  late FakeNetwork network;
+  late FakeChatSocket chat;
+  late FakeGameApi game;
+  late FakeSessionApi session;
+  late FakeRadioApi radio;
   late ProviderContainer container;
   late List<MethodCall> backgroundCalls;
 
   setUp(() {
-    SharedPreferences.setMockInitialValues({});
-    // 백그라운드 인프라 채널(Android FGS / iOS Live Activity) 경계 — 호출만 기록한다.
-    backgroundCalls = [];
-    const backgroundChannel = MethodChannel(
-      MethodChannelBackgroundService.channelName,
-    );
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(backgroundChannel, (call) async {
-          backgroundCalls.add(call);
-          return null;
-        });
-    addTearDown(
-      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(backgroundChannel, null),
-    );
-    FlutterSecureStorage.setMockInitialValues({'access_token': 'test'});
-    dotenv.loadFromString(envString: 'API_BASE_URL=http://localhost:8080');
-    location = _Location();
-    socket = _Socket();
-    chat = _Chat();
-    game = _GameApi();
-    session = _SessionApi();
-    radio = _RadioApi();
-    final oldLocation = GeolocatorPlatform.instance;
-    GeolocatorPlatform.instance = location;
-    // 지도 조작 없이 넘겨받은 값만 보는 테스트라 네이티브 지도는 만들지 않는다
-    useFakeMapbox().creationGate = Completer<void>();
-    addTearDown(() {
-      GeolocatorPlatform.instance = oldLocation;
-      location.positions.close();
-      socket.connections.close();
-      socket.events.close();
-      chat.messages.close();
-      socket.dispose();
-    });
-    final recordDir = Directory.systemTemp.createTempSync('game_page_test');
-    addTearDown(() => recordDir.deleteSync(recursive: true));
-    container = ProviderContainer(
-      overrides: [
-        gameEventStompDatasourceProvider.overrideWithValue(socket),
-        chatStompDatasourceProvider.overrideWithValue(chat),
-        gameSystemApiProvider.overrideWithValue(game),
-        sessionRemoteDataSourceProvider.overrideWithValue(session),
-        radioApiProvider.overrideWithValue(radio),
-        radioRoomFactoryProvider.overrideWithValue(_RadioRoom.new),
-        // 실제 채널 구현으로 잠금 화면 현황 전송까지 연결한다(호스트 플랫폼 기본값은 no-op).
-        backgroundServiceProvider.overrideWithValue(
-          MethodChannelBackgroundService(),
-        ),
-        // 내 기록 파일은 실제 임시 디렉터리에 쓴다 (path_provider 채널은 테스트에 없다).
-        gameRecordDirProvider.overrideWith((ref) async => recordDir),
-      ],
-    );
-    container.read(gameParticipantProvider.notifier)
-      ..setGameInfo(gameId: 1, participantId: 5, nickname: '도둑', team: 'ROBBER')
-      // 방장이 무전을 켠 방 — 경찰 화면에 무전 버튼이 있는 테스트들의 전제다 (#723)
-      ..initFromLobby(
-        participantId: 5,
-        roundTimeMinutes: 30,
-        radioEnabled: true,
-      )
-      // 서버 시각 문자열은 시간대를 명시한다 — 시간대가 없으면 IsoTimestampParser가
-      // KST로 해석하므로, 단말 시간대가 KST가 아닌 CI(UTC)에서 9시간 어긋난다.
-      ..setGameStartTime(
-        DateTime.now()
-            .subtract(const Duration(minutes: 1))
-            .toUtc()
-            .toIso8601String(),
-      );
-    addTearDown(container.dispose);
+    harness = GamePageHarness();
+    location = harness.location;
+    socket = harness.socket;
+    network = harness.network;
+    chat = harness.chat;
+    game = harness.game;
+    session = harness.session;
+    radio = harness.radio;
+    container = harness.container;
+    backgroundCalls = harness.backgroundCalls;
   });
 
-  Future<void> mount(
-    WidgetTester tester, {
-    Size size = const Size(393, 1200),
-    String team = 'ROBBER',
-    Locale locale = const Locale('ko'),
-    double textScale = 1,
-  }) async {
-    addTearDown(() async {
-      if (tester.binding.lifecycleState == AppLifecycleState.paused) {
-        for (final state in [
-          AppLifecycleState.hidden,
-          AppLifecycleState.inactive,
-          AppLifecycleState.resumed,
-        ]) {
-          tester.binding.handleAppLifecycleStateChanged(state);
-        }
-      }
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump();
-    });
-    tester.view.physicalSize = size;
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: ScreenUtilInit(
-          designSize: const Size(393, 852),
-          builder: (_, _) => MaterialApp(
-            locale: locale,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: TextScaler.linear(textScale)),
-              child: child!,
-            ),
-            home: GamePage(sessionId: '1', team: team, participantId: 5),
-          ),
-        ),
-      ),
-    );
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-  }
+  testWidgets(
+    'wanted_settings_are_fetched_when_waiting_room_already_filled_minutes',
+    (tester) async {
+      // 대기방에서 바뀐 현상수배 설정은 로비 이벤트로 참가 정보에 실리지 않는다
+      session.settings = GameSettingsResponse.fromJson({
+        'roundDurationMinutes': 30,
+        'locationRevealIntervalMinutes': 5,
+        'policeWaitMinutes': 5,
+        'maxParticipants': 10,
+        'gameMode': 'WANTED',
+        'wanted': {
+          'rounds': 5,
+          'roundSeconds': 240,
+          'headStartSeconds': 60,
+          'revealIntervalSeconds': 60,
+        },
+      });
+      container
+          .read(gameParticipantProvider.notifier)
+          .setGameMode(GameMode.wanted);
 
-  /// 펌프에 맞춰 흐르는 시계. tester.binding.clock은 2015년에서 시작해 하네스의
-  /// 서버 시작 시각(실제 지금 기준)과 11년 어긋난다 — 그대로 쓰면 게임이 미래에
-  /// 시작한 셈이 되어 시작 장면이 뜬다. 지금으로 옮겨 두 시각을 맞춘다.
-  Clock gameClock(WidgetTester tester) {
-    final offset = DateTime.now().difference(tester.binding.clock.now());
-    return Clock(() => tester.binding.clock.now().add(offset));
-  }
+      await harness.mount(tester);
 
-  /// 위치 하나를 보내고 위치 콜백까지 처리한다.
-  Future<void> sendPosition(WidgetTester tester, {required bool inside}) async {
-    location.inside = inside;
-    location.positions.add(location.position(inside));
+      expect(
+        container.read(gameParticipantProvider)!.wanted,
+        session.settings.wanted,
+      );
+    },
+  );
+
+  testWidgets('game_socket_reconnects_when_network_type_changes', (
+    tester,
+  ) async {
+    await harness.mount(tester);
+    final before = socket.connectCount;
+
+    network.changes.add([ConnectivityResult.mobile]);
     await tester.pump();
-  }
+    await tester.pump();
+
+    expect(socket.connectCount, before + 1);
+
+    // 화면을 떠나면 구독도 끊긴다
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+    expect(network.changes.hasListener, isFalse);
+  });
 
   for (final dragAfterFailure in [false, true]) {
     testWidgets('failed_location_clears_focus_drag_$dragAfterFailure', (
       tester,
     ) async {
-      await mount(tester);
+      await harness.mount(tester);
       location.failCurrentPosition = true;
       await tester.tap(find.byType(MyLocationButton));
       await tester.pump();
@@ -467,7 +159,7 @@ void main() {
     ) async {
       location.failCurrentPosition = true;
       game.areaGate = Completer<GameAreaModel>();
-      await mount(tester);
+      await harness.mount(tester);
       expect(find.byType(AppMap), findsNothing);
       location.failCurrentPosition = false;
       await tester.tap(find.byType(MyLocationButton));
@@ -491,7 +183,7 @@ void main() {
   testWidgets('manual_camera_move_keeps_focus_until_the_next_user_drag', (
     tester,
   ) async {
-    await mount(tester);
+    await harness.mount(tester);
     await tester.tap(find.byType(MyLocationButton));
     await tester.pump();
     final map = tester.widget<AppMap>(find.byType(AppMap));
@@ -533,7 +225,7 @@ void main() {
             ),
           );
         }
-        await mount(tester);
+        await harness.mount(tester);
         final mapState = tester.state<GoogleMapViewState>(
           find.byType(GoogleMapView),
         );
@@ -631,7 +323,7 @@ void main() {
   testWidgets('start_notice_shows_first_in_scene_guide_card_when_game_starts', (
     tester,
   ) async {
-    await withClock(gameClock(tester), () async {
+    await withClock(harness.gameClock(tester), () async {
       setFreshGame(team: 'POLICE', policeWaitMinutes: 5);
       session.participants = const InGameParticipantsResponse(
         police: [
@@ -643,7 +335,7 @@ void main() {
         ],
         robbers: [],
       );
-      await mount(tester, team: 'POLICE');
+      await harness.mount(tester, team: 'POLICE');
       // 역할 배너 중 — 위쪽에 공지 배너가 먼저 떠서는 안 된다
       expect(find.byType(RoleBanner), findsOneWidget);
       expect(find.byType(MarqueeAlertBanner), findsNothing);
@@ -668,12 +360,12 @@ void main() {
     tester,
   ) async {
     addTearDown(ServerClock.instance.reset);
-    await withClock(gameClock(tester), () async {
+    await withClock(harness.gameClock(tester), () async {
       setFreshGame(team: 'POLICE', policeWaitMinutes: 5);
       ServerClock.instance.observeEvent(
         clock.now().add(const Duration(seconds: 3)),
       );
-      await mount(tester, team: 'POLICE');
+      await harness.mount(tester, team: 'POLICE');
       await advance(tester, const Duration(seconds: 6));
 
       final server = IsoTimestampParser.parse(session.settings.gameStartTime)!;
@@ -693,13 +385,13 @@ void main() {
   testWidgets(
     'role_banner_waits_for_the_shared_moment_when_game_just_started',
     (tester) async {
-      await withClock(gameClock(tester), () async {
+      await withClock(harness.gameClock(tester), () async {
         setFreshGame(
           team: 'ROBBER',
           policeWaitMinutes: 5,
           startedAgo: Duration.zero,
         );
-        await mount(tester);
+        await harness.mount(tester);
         expect(find.byType(RoleBanner), findsNothing);
 
         await advance(tester, const Duration(milliseconds: 1200));
@@ -713,13 +405,13 @@ void main() {
   testWidgets('role_banner_stays_visible_when_info_is_tapped_while_waiting', (
     tester,
   ) async {
-    await withClock(gameClock(tester), () async {
+    await withClock(harness.gameClock(tester), () async {
       setFreshGame(
         team: 'ROBBER',
         policeWaitMinutes: 5,
         startedAgo: Duration.zero,
       );
-      await mount(tester);
+      await harness.mount(tester);
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
 
       await tester.tap(find.byTooltip(l10n.titleGameRules));
@@ -736,7 +428,7 @@ void main() {
   testWidgets('normal_game_shows_start_ready_and_go_notices_when_game_starts', (
     tester,
   ) async {
-    await withClock(gameClock(tester), () async {
+    await withClock(harness.gameClock(tester), () async {
       setFreshGame(team: 'POLICE', policeWaitMinutes: 5);
       session.participants = const InGameParticipantsResponse(
         police: [
@@ -748,7 +440,7 @@ void main() {
         ],
         robbers: [],
       );
-      await mount(tester, team: 'POLICE');
+      await harness.mount(tester, team: 'POLICE');
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
       // 대기 장면이 떠 있어 공지는 게임 안내 카드에 보인다
       Finder notice(String text) => find.descendant(
@@ -768,7 +460,7 @@ void main() {
   testWidgets(
     'police_sees_screen_close_in_then_five_over_wait_screen_when_dispatch_nears',
     (tester) async {
-      await withClock(gameClock(tester), () async {
+      await withClock(harness.gameClock(tester), () async {
         setFreshGame(
           team: 'POLICE',
           policeWaitMinutes: 1,
@@ -784,7 +476,7 @@ void main() {
           ],
           robbers: [],
         );
-        await mount(tester, team: 'POLICE');
+        await harness.mount(tester, team: 'POLICE');
         await advance(tester, const Duration(seconds: 5));
         await tester.pump(const Duration(seconds: 48));
         expect(find.byType(DispatchCountdown), findsNothing); // 아직 7초 남음
@@ -813,7 +505,7 @@ void main() {
   testWidgets(
     'police_wait_closes_under_countdown_and_map_remains_when_dispatch_ends',
     (tester) async {
-      await withClock(gameClock(tester), () async {
+      await withClock(harness.gameClock(tester), () async {
         setFreshGame(team: 'POLICE', policeWaitMinutes: 1);
         session.participants = const InGameParticipantsResponse(
           police: [
@@ -825,7 +517,7 @@ void main() {
           ],
           robbers: [],
         );
-        await mount(tester, team: 'POLICE');
+        await harness.mount(tester, team: 'POLICE');
         await advance(tester, const Duration(seconds: 5));
         await tester.pump(const Duration(seconds: 50));
         for (var i = 0; i < 100 && find.text('출동!').evaluate().isEmpty; i++) {
@@ -847,7 +539,7 @@ void main() {
     'police_wait_screen_then_dispatch_countdown_replace_popup_when_normal_game_starts',
     (tester) async {
       // 출동 2초 여유 판정이 펌프로 흐르는 시계를 보도록 한다
-      await withClock(gameClock(tester), () async {
+      await withClock(harness.gameClock(tester), () async {
         setFreshGame(team: 'POLICE', policeWaitMinutes: 1);
         session.participants = const InGameParticipantsResponse(
           police: [
@@ -859,7 +551,7 @@ void main() {
           ],
           robbers: [],
         );
-        await mount(tester, team: 'POLICE');
+        await harness.mount(tester, team: 'POLICE');
         expect(find.byType(RoleBanner), findsOneWidget);
         await advance(tester, const Duration(seconds: 5));
         expect(find.byType(RoleBanner), findsNothing);
@@ -889,7 +581,7 @@ void main() {
     'police_cannot_leave_while_role_banner_shows_before_wait_screen',
     (tester) async {
       setFreshGame(team: 'POLICE', policeWaitMinutes: 1);
-      await mount(tester, team: 'POLICE', size: const Size(393, 852));
+      await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
       expect(find.byType(RoleBanner), findsOneWidget);
       // 대기 화면이 뜨기 전 역할 배너(3.37초)도 출동 전이다 — 나가기 버튼도, 뒤로가기 확인창도 없다
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
@@ -907,7 +599,7 @@ void main() {
   testWidgets(
     'event_game_police_sees_role_banner_wait_scene_and_dispatch_countdown',
     (tester) async {
-      await withClock(gameClock(tester), () async {
+      await withClock(harness.gameClock(tester), () async {
         setFreshGame(team: 'POLICE', policeWaitMinutes: 1, isEventGame: true);
         session.participants = const InGameParticipantsResponse(
           police: [
@@ -919,7 +611,7 @@ void main() {
           ],
           robbers: [],
         );
-        await mount(tester, team: 'POLICE');
+        await harness.mount(tester, team: 'POLICE');
         expect(find.byType(RoleBanner), findsOneWidget);
         await advance(tester, const Duration(seconds: 5));
         expect(find.byType(RoleBanner), findsNothing);
@@ -943,7 +635,7 @@ void main() {
     tester,
   ) async {
     setFreshGame(team: 'ROBBER', policeWaitMinutes: 5);
-    await mount(tester, size: const Size(393, 852));
+    await harness.mount(tester, size: const Size(393, 852));
     await advance(tester, const Duration(seconds: 5));
     expect(find.byType(ChaseScene), findsOneWidget);
     expect(find.byType(PoliceStartCountdown), findsNothing);
@@ -963,7 +655,7 @@ void main() {
     tester,
   ) async {
     setFreshGame(team: 'POLICE', policeWaitMinutes: 5);
-    await mount(tester, team: 'POLICE', size: const Size(393, 852));
+    await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
     await advance(tester, const Duration(seconds: 5));
     expect(find.byType(ChaseScene), findsOneWidget);
 
@@ -988,7 +680,7 @@ void main() {
     tester,
   ) async {
     setFreshGame(team: 'POLICE', policeWaitMinutes: 5);
-    await mount(tester, team: 'POLICE', size: const Size(393, 852));
+    await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
     await advance(tester, const Duration(seconds: 5));
     final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
 
@@ -1012,10 +704,10 @@ void main() {
     (tester) async {
       // iOS는 백그라운드 앱을 멈춘다 — 그동안 시계만 흐르고 Dart 타이머는 돌지 않는다
       var suspended = Duration.zero;
-      final running = gameClock(tester);
+      final running = harness.gameClock(tester);
       await withClock(Clock(() => running.now().add(suspended)), () async {
         setFreshGame(team: 'POLICE', policeWaitMinutes: 1);
-        await mount(tester, team: 'POLICE', size: const Size(393, 852));
+        await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
         await advance(tester, const Duration(seconds: 5));
         expect(find.byType(ChaseScene), findsOneWidget);
 
@@ -1059,7 +751,7 @@ void main() {
     (tester) async {
       // 대기 없는 방 — 역할 배너가 끝나면 안내할 때가 된다
       setFreshGame(team: 'ROBBER', policeWaitMinutes: 0);
-      await mount(tester, size: const Size(393, 852));
+      await harness.mount(tester, size: const Size(393, 852));
       final hint = AppLocalizations.of(tester.element(find.byType(GamePage)))
           .startRulesHint;
       expect(
@@ -1076,7 +768,7 @@ void main() {
     (tester) async {
       await GameRulesHintPrefs.markSeen(); // 지난 게임에서 이미 봤다
       setFreshGame(team: 'ROBBER', policeWaitMinutes: 0);
-      await mount(tester, size: const Size(393, 852));
+      await harness.mount(tester, size: const Size(393, 852));
       final hint = AppLocalizations.of(tester.element(find.byType(GamePage)))
           .startRulesHint;
       expect(
@@ -1091,7 +783,7 @@ void main() {
     'rules_hint_waits_for_start_notices_when_robber_explainer_closes_first',
     (tester) async {
       setFreshGame(team: 'ROBBER', policeWaitMinutes: 5);
-      await mount(tester, size: const Size(393, 852));
+      await harness.mount(tester, size: const Size(393, 852));
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
       // 설명 화면은 저절로 닫히지 않는다 — 도둑이 5초쯤 눌러 닫는다. 20초엔 신고 안내가 공지 배너에 뜬다
       await advance(tester, const Duration(seconds: 5));
@@ -1116,7 +808,7 @@ void main() {
     'rules_hint_stays_unseen_when_game_screen_closes_before_it_appears',
     (tester) async {
       setFreshGame(team: 'ROBBER', policeWaitMinutes: 5);
-      await mount(tester, size: const Size(393, 852));
+      await harness.mount(tester, size: const Size(393, 852));
       // 도둑이 설명 화면을 닫고 안내가 시작 공지 배너를 기다리는 동안 게임 화면이 닫힌다
       await advance(tester, const Duration(seconds: 5));
       await tester.tapAt(const Offset(30, 260));
@@ -1133,7 +825,7 @@ void main() {
     tester,
   ) async {
     setFreshGame(team: 'ROBBER', policeWaitMinutes: 5);
-    await mount(tester, size: const Size(393, 852));
+    await harness.mount(tester, size: const Size(393, 852));
     final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
     // 도둑이 설명 화면을 닫고 안내가 시작 공지 배너(38.8초까지)를 기다리는 중
     await advance(tester, const Duration(seconds: 5));
@@ -1155,11 +847,11 @@ void main() {
   testWidgets(
     'rules_replay_closes_and_map_remains_when_countdown_runs_while_it_is_open',
     (tester) async {
-      await withClock(gameClock(tester), () async {
+      await withClock(harness.gameClock(tester), () async {
         // ⓘ 위치 안내는 지난 게임에서 이미 봤다 — 안내가 ⓘ를 가리면 누를 수 없다
         await GameRulesHintPrefs.markSeen();
         setFreshGame(team: 'ROBBER', policeWaitMinutes: 1);
-        await mount(tester, size: const Size(393, 852));
+        await harness.mount(tester, size: const Size(393, 852));
         await advance(tester, const Duration(seconds: 5));
         await tester.tapAt(const Offset(30, 260)); // 도둑이 설명 화면을 닫는다
         await tester.pump(const Duration(seconds: 40)); // 지도
@@ -1191,9 +883,9 @@ void main() {
   testWidgets('robber_explainer_ends_in_map_when_countdown_finishes', (
     tester,
   ) async {
-    await withClock(gameClock(tester), () async {
+    await withClock(harness.gameClock(tester), () async {
       setFreshGame(team: 'ROBBER', policeWaitMinutes: 1);
-      await mount(tester, size: const Size(393, 852));
+      await harness.mount(tester, size: const Size(393, 852));
       await advance(tester, const Duration(seconds: 5));
       expect(find.byType(ChaseScene), findsOneWidget); // 설명 화면을 열어 둔다
       await tester.pump(const Duration(seconds: 50));
@@ -1207,7 +899,7 @@ void main() {
   // 이벤트 게임에서도 ⓘ는 시작 때 본 장면을 다시 띄운다 (#713)
   testWidgets('info_button_opens_rules_scene_when_event_game', (tester) async {
     setFreshGame(team: 'POLICE', policeWaitMinutes: 0, isEventGame: true);
-    await mount(tester, team: 'POLICE', size: const Size(393, 852));
+    await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
     await advance(tester, const Duration(seconds: 5)); // 역할 배너가 지나간 뒤
     final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
     await tester.tap(find.byTooltip(l10n.titleGameRules));
@@ -1227,7 +919,7 @@ void main() {
 
   testWidgets('info_button_opens_rules_scene_when_normal_game', (tester) async {
     // 기본 하네스: 1분 전에 시작한 도둑, 대기 없음 → 시작 장면 없이 지도
-    await mount(tester, size: const Size(393, 852));
+    await harness.mount(tester, size: const Size(393, 852));
     final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
     await tester.tap(find.byTooltip(l10n.titleGameRules));
     await tester.pump();
@@ -1250,7 +942,7 @@ void main() {
   testWidgets(
     'police_sees_radio_button_when_host_turned_radio_on_at_creation',
     (tester) async {
-      await mount(tester, team: 'POLICE');
+      await harness.mount(tester, team: 'POLICE');
 
       expect(find.byType(RadioPttButton), findsOneWidget);
       expect(chatButtonFinder, findsNothing);
@@ -1264,7 +956,7 @@ void main() {
       container
           .read(gameParticipantProvider.notifier)
           .initFromLobby(participantId: 5, radioEnabled: false);
-      await mount(tester, team: 'POLICE');
+      await harness.mount(tester, team: 'POLICE');
 
       expect(find.byType(RadioPttButton), findsNothing);
       expect(chatButtonFinder, findsOneWidget);
@@ -1275,7 +967,7 @@ void main() {
   testWidgets('robber_sees_chat_button_when_host_turned_radio_on', (
     tester,
   ) async {
-    await mount(tester);
+    await harness.mount(tester);
 
     expect(find.byType(RadioPttButton), findsNothing);
     expect(chatButtonFinder, findsOneWidget);
@@ -1286,7 +978,7 @@ void main() {
     tester,
   ) async {
     setFreshGame(team: 'POLICE', policeWaitMinutes: 0, radioEnabled: true);
-    await mount(tester, team: 'POLICE');
+    await harness.mount(tester, team: 'POLICE');
     await advance(tester, const Duration(seconds: 5)); // 역할 배너가 지나간 뒤
 
     expect(find.byType(RadioPttButton), findsOneWidget);
@@ -1299,7 +991,7 @@ void main() {
     tester,
   ) async {
     setFreshGame(team: 'POLICE', policeWaitMinutes: 0);
-    await mount(tester, team: 'POLICE');
+    await harness.mount(tester, team: 'POLICE');
     await advance(tester, const Duration(seconds: 5)); // 역할 배너가 지나간 뒤
 
     expect(find.byType(RadioPttButton), findsNothing);
@@ -1321,7 +1013,7 @@ void main() {
         tester.view.viewPadding = const FakeViewPadding(bottom: 34);
         addTearDown(tester.view.resetPadding);
         addTearDown(tester.view.resetViewPadding);
-        await mount(
+        await harness.mount(
           tester,
           size: Size(variant.width, 852),
           team: variant.team,
@@ -1460,7 +1152,7 @@ void main() {
     container.read(gameParticipantProvider.notifier)
       ..setGameStartTime(start.toUtc().toIso8601String())
       ..updateSettings(policeWaitMinutes: 1, locationRevealIntervalMinutes: 3);
-    await mount(tester, size: const Size(393, 852));
+    await harness.mount(tester, size: const Size(393, 852));
     final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
 
     await tapFloatingMenuItem(tester, l10n.gameMenuParticipants);
@@ -1489,7 +1181,7 @@ void main() {
       ..setGameStartTime(start.toUtc().toIso8601String())
       ..updateSettings(policeWaitMinutes: 1, locationRevealIntervalMinutes: 3);
     await withClock(Clock(() => now), () async {
-      await mount(tester, size: const Size(393, 852));
+      await harness.mount(tester, size: const Size(393, 852));
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
       void expectCountdowns(String game, String reveal) {
         expect(find.text(game), findsOneWidget);
@@ -1589,7 +1281,7 @@ void main() {
   testWidgets('chat_channels_preserve_drafts_and_send_to_the_selected_scope', (
     tester,
   ) async {
-    await mount(tester);
+    await harness.mount(tester);
     final chatButton = find.byWidgetPredicate(
       (w) => w is SvgIconButton && w.assetPath == AppIcons.comment,
     );
@@ -1652,7 +1344,7 @@ void main() {
   testWidgets('chat_channels_restore_independent_scroll_positions', (
     tester,
   ) async {
-    await mount(tester);
+    await harness.mount(tester);
     await tester.tap(
       find.byWidgetPredicate(
         (w) => w is SvgIconButton && w.assetPath == AppIcons.comment,
@@ -1720,7 +1412,7 @@ void main() {
     testWidgets('chat_stays_readable_and_sends_in_selected_scope_$variant', (
       tester,
     ) async {
-      await mount(
+      await harness.mount(
         tester,
         size: Size(variant.width, 852),
         team: variant.team,
@@ -1793,7 +1485,7 @@ void main() {
     testWidgets(
       'jailed_map_stays_visible_and_buttons_open_close_info_and_chat_$size',
       (tester) async {
-        await mount(tester, size: size);
+        await harness.mount(tester, size: size);
         expect(find.byType(ArrestLockOverlay), findsNothing);
         final map = tester.widget<AppMap>(find.byType(AppMap));
         expect(map.style, MapStyles.dark);
@@ -1880,7 +1572,7 @@ void main() {
   testWidgets('jailed_button_replaces_robber_qr_button_until_escape', (
     tester,
   ) async {
-    await mount(tester, size: const Size(393, 852));
+    await harness.mount(tester, size: const Size(393, 852));
     final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
     final jailButton = find.byWidgetPredicate(
       (w) => w is SvgIconButton && w.assetPath.endsWith('/jailed.svg'),
@@ -1954,7 +1646,7 @@ void main() {
         InGameParticipant(participantId: 7, nickname: '도둑', status: 'JAILED'),
       ],
     );
-    await mount(tester, team: 'POLICE');
+    await harness.mount(tester, team: 'POLICE');
     await openFloatingMenu(tester);
     expect(find.text('체포'), findsOneWidget);
     expect(find.text('수감'), findsNothing);
@@ -1963,7 +1655,7 @@ void main() {
   testWidgets(
     'jailed_button_stays_after_reconnect_when_robber_was_arrested_outside_playground',
     (tester) async {
-      await withClock(gameClock(tester), () async {
+      await withClock(harness.gameClock(tester), () async {
         session.participants = const InGameParticipantsResponse(
           police: [],
           robbers: [
@@ -1974,7 +1666,7 @@ void main() {
             ),
           ],
         );
-        await mount(tester);
+        await harness.mount(tester);
         // 플레이그라운드(반경 500m) 밖 600m에서 체포된다.
         location.positions.add(
           Position(
@@ -2020,7 +1712,7 @@ void main() {
           ),
         );
         await tester.pump();
-        await sendPosition(tester, inside: true);
+        await harness.sendPosition(tester, inside: true);
 
         // 수감 중 재연결 — 체포 전의 구역 이탈 상태가 경고로 되살아나면
         // 플로팅 메뉴의 수감 항목까지 사라진다.
@@ -2049,10 +1741,10 @@ void main() {
   testWidgets(
     'escape_confirmation_left_open_is_harmless_when_auto_escape_wins',
     (tester) async {
-      await withClock(gameClock(tester), () async {
-        await mount(tester);
+      await withClock(harness.gameClock(tester), () async {
+        await harness.mount(tester);
         final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
-        await sendPosition(tester, inside: true);
+        await harness.sendPosition(tester, inside: true);
         // 수동 탈옥 확인창을 열어 둔다.
         await tapFloatingMenuItem(tester, l10n.statusJailed);
         await tester.tap(find.text(l10n.gameArrestOverlayEscapeCompleteButton));
@@ -2060,9 +1752,9 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         // 그 사이 감옥 밖으로 나가 자동 탈옥이 먼저 끝난다.
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         await tester.pump(const Duration(seconds: 3));
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         await tester.pump(const Duration(milliseconds: 300));
         expect(game.escapes, 1);
         expect(find.byType(ArrestLockOverlay), findsNothing);
@@ -2080,7 +1772,7 @@ void main() {
   testWidgets(
     'jailed_map_keeps_robber_style_and_is_covered_by_jail_bars_below_app_bar',
     (tester) async {
-      await mount(tester, size: const Size(393, 852));
+      await harness.mount(tester, size: const Size(393, 852));
       // 지도 스타일은 교체하지 않는다 — 창살 오버레이가 수감 상태를 표현한다.
       expect(tester.widget<AppMap>(find.byType(AppMap)).style, MapStyles.dark);
       expect(find.byType(JailBarsOverlay), findsOneWidget);
@@ -2098,7 +1790,7 @@ void main() {
   );
 
   testWidgets('jail_bars_disappear_when_robber_escapes', (tester) async {
-    await mount(tester, size: const Size(393, 852));
+    await harness.mount(tester, size: const Size(393, 852));
     expect(find.byType(JailBarsOverlay), findsOneWidget);
     await container.read(gameEventProvider.notifier).escape(1, 5);
     await tester.pump();
@@ -2108,7 +1800,7 @@ void main() {
   testWidgets(
     'jail_highlight_pulses_and_restores_circle_and_polygon_geometry',
     (tester) async {
-      await mount(tester);
+      await harness.mount(tester);
       final mapState = tester.state<GoogleMapViewState>(
         find.byType(GoogleMapView),
       );
@@ -2159,16 +1851,16 @@ void main() {
   testWidgets(
     'jailed_robber_escapes_automatically_when_leaving_jail_after_entry',
     (tester) async {
-      await withClock(gameClock(tester), () async {
-        await mount(tester);
-        await sendPosition(tester, inside: true);
+      await withClock(harness.gameClock(tester), () async {
+        await harness.mount(tester);
+        await harness.sendPosition(tester, inside: true);
         await tester.pump(const Duration(seconds: 1));
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         await tester.pump(const Duration(seconds: 3));
         // 타이머 없이 다음 위치에서 판단한다 — 새 위치가 오기 전에는 요청하지 않는다.
         expect(game.escapes, 0);
 
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         await tester.pump(const Duration(milliseconds: 300));
         expect(game.escapes, 1);
         expect(container.read(gameEventProvider).escapedParticipantIds, {5});
@@ -2176,7 +1868,7 @@ void main() {
 
         // 풀린 뒤에는 밖 위치가 계속 와도 다시 요청하지 않는다.
         await tester.pump(const Duration(seconds: 6));
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         expect(game.escapes, 1);
         expect(tester.takeException(), isNull);
       });
@@ -2186,9 +1878,9 @@ void main() {
   testWidgets(
     'auto_escape_keeps_entry_when_socket_reconnects_before_leaving_jail',
     (tester) async {
-      await withClock(gameClock(tester), () async {
-        await mount(tester);
-        await sendPosition(tester, inside: true);
+      await withClock(harness.gameClock(tester), () async {
+        await harness.mount(tester);
+        await harness.sendPosition(tester, inside: true);
         socket.emit(StompConnectionState.disconnected);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
@@ -2196,9 +1888,9 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         await tester.pump(const Duration(seconds: 3));
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         await tester.pump(const Duration(milliseconds: 300));
         expect(game.escapes, 1);
       });
@@ -2208,17 +1900,17 @@ void main() {
   testWidgets('auto_escape_requests_when_socket_stays_disconnected', (
     tester,
   ) async {
-    await withClock(gameClock(tester), () async {
-      await mount(tester);
-      await sendPosition(tester, inside: true);
+    await withClock(harness.gameClock(tester), () async {
+      await harness.mount(tester);
+      await harness.sendPosition(tester, inside: true);
       socket.acceptConnect = false;
       socket.emit(StompConnectionState.disconnected);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      await sendPosition(tester, inside: false);
+      await harness.sendPosition(tester, inside: false);
       await tester.pump(const Duration(seconds: 3));
-      await sendPosition(tester, inside: false);
+      await harness.sendPosition(tester, inside: false);
       await tester.pump(const Duration(milliseconds: 300));
       expect(socket.connection, StompConnectionState.disconnected);
       expect(game.escapes, 1);
@@ -2229,26 +1921,26 @@ void main() {
   testWidgets('auto_escape_retries_after_5s_when_escape_request_fails', (
     tester,
   ) async {
-    await withClock(gameClock(tester), () async {
+    await withClock(harness.gameClock(tester), () async {
       game.failures = 1;
-      await mount(tester);
-      await sendPosition(tester, inside: true);
-      await sendPosition(tester, inside: false);
+      await harness.mount(tester);
+      await harness.sendPosition(tester, inside: true);
+      await harness.sendPosition(tester, inside: false);
       await tester.pump(const Duration(seconds: 3));
       final syncsBefore = session.requests;
 
-      await sendPosition(tester, inside: false); // 요청 1 — 실패
+      await harness.sendPosition(tester, inside: false); // 요청 1 — 실패
       await tester.pump(const Duration(milliseconds: 300));
       expect(game.escapes, 1);
       expect(container.read(gameEventProvider).arrestedParticipantIds, {5});
       expect(session.requests, syncsBefore + 1); // 실패 뒤 상태 동기화
 
       await tester.pump(const Duration(seconds: 2));
-      await sendPosition(tester, inside: false); // 요청 후 약 2초 — 보내지 않음
+      await harness.sendPosition(tester, inside: false); // 요청 후 약 2초 — 보내지 않음
       expect(game.escapes, 1);
 
       await tester.pump(const Duration(seconds: 3));
-      await sendPosition(tester, inside: false); // 요청 후 5초 이상 — 다시 요청
+      await harness.sendPosition(tester, inside: false); // 요청 후 5초 이상 — 다시 요청
       await tester.pump(const Duration(milliseconds: 300));
       expect(game.escapes, 2);
       expect(container.read(gameEventProvider).escapedParticipantIds, {5});
@@ -2258,14 +1950,14 @@ void main() {
   testWidgets(
     'auto_escape_retries_when_socket_disconnects_during_escape_request',
     (tester) async {
-      await withClock(gameClock(tester), () async {
+      await withClock(harness.gameClock(tester), () async {
         final pendingEscape = Completer<void>();
         game.escapeGate = pendingEscape;
-        await mount(tester);
-        await sendPosition(tester, inside: true);
-        await sendPosition(tester, inside: false);
+        await harness.mount(tester);
+        await harness.sendPosition(tester, inside: true);
+        await harness.sendPosition(tester, inside: false);
         await tester.pump(const Duration(seconds: 3));
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         expect(game.escapes, 1);
         expect(container.read(gameEventProvider).isEscapeInFlight, isTrue);
         expect(find.byType(JailBarsOverlay), findsOneWidget);
@@ -2286,10 +1978,10 @@ void main() {
         // 다시 들어가지 않아도 입장 기록으로 재시도한다. 소켓은 계속 끊겨 있다.
         game.escapeGate = null;
         await tester.pump(const Duration(seconds: 4));
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         expect(game.escapes, 1);
         await tester.pump(const Duration(seconds: 1));
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         await tester.pump(const Duration(milliseconds: 300));
         expect(socket.connection, StompConnectionState.disconnected);
         expect(game.escapes, 2);
@@ -2303,12 +1995,12 @@ void main() {
   testWidgets('auto_escape_requires_new_entry_when_robber_is_rearrested', (
     tester,
   ) async {
-    await withClock(gameClock(tester), () async {
-      await mount(tester);
-      await sendPosition(tester, inside: true);
-      await sendPosition(tester, inside: false);
+    await withClock(harness.gameClock(tester), () async {
+      await harness.mount(tester);
+      await harness.sendPosition(tester, inside: true);
+      await harness.sendPosition(tester, inside: false);
       await tester.pump(const Duration(seconds: 3));
-      await sendPosition(tester, inside: false);
+      await harness.sendPosition(tester, inside: false);
       await tester.pump(const Duration(milliseconds: 300));
       expect(game.escapes, 1);
 
@@ -2330,18 +2022,18 @@ void main() {
       expect(container.read(gameEventProvider).arrestedParticipantIds, {5});
 
       // 이전 수감의 "들어감"은 이어지지 않는다 — 밖에 계속 있어도 요청하지 않는다.
-      await sendPosition(tester, inside: false);
+      await harness.sendPosition(tester, inside: false);
       await tester.pump(const Duration(seconds: 6));
-      await sendPosition(tester, inside: false);
+      await harness.sendPosition(tester, inside: false);
       await tester.pump(const Duration(milliseconds: 300));
       expect(game.escapes, 1);
       expect(find.byType(JailBarsOverlay), findsOneWidget);
 
       // 새 수감에서도 다시 들어갔다 나오면 두 번째 자동 탈옥이 가능해야 한다.
-      await sendPosition(tester, inside: true);
-      await sendPosition(tester, inside: false);
+      await harness.sendPosition(tester, inside: true);
+      await harness.sendPosition(tester, inside: false);
       await tester.pump(const Duration(seconds: 3));
-      await sendPosition(tester, inside: false);
+      await harness.sendPosition(tester, inside: false);
       await tester.pump(const Duration(milliseconds: 300));
       expect(game.escapes, 2);
       expect(container.read(gameEventProvider).escapedParticipantIds, {5});
@@ -2355,9 +2047,9 @@ void main() {
   testWidgets('auto_escape_requests_without_a_frame_when_app_is_paused', (
     tester,
   ) async {
-    await withClock(gameClock(tester), () async {
-      await mount(tester);
-      await sendPosition(tester, inside: true);
+    await withClock(harness.gameClock(tester), () async {
+      await harness.mount(tester);
+      await harness.sendPosition(tester, inside: true);
       for (final state in [
         AppLifecycleState.inactive,
         AppLifecycleState.hidden,
@@ -2394,7 +2086,7 @@ void main() {
     testWidgets(
       'auto_escape_never_requests_when_player_is_not_a_jailed_robber_$variant',
       (tester) async {
-        await withClock(gameClock(tester), () async {
+        await withClock(harness.gameClock(tester), () async {
           container.read(gameParticipantProvider.notifier)
             ..setGameInfo(
               gameId: 1,
@@ -2420,12 +2112,12 @@ void main() {
                 .toUtc()
                 .toIso8601String(),
           );
-          await mount(tester, team: variant.team);
-          await sendPosition(tester, inside: true);
+          await harness.mount(tester, team: variant.team);
+          await harness.sendPosition(tester, inside: true);
           await tester.pump(const Duration(seconds: 1));
-          await sendPosition(tester, inside: false);
+          await harness.sendPosition(tester, inside: false);
           await tester.pump(const Duration(seconds: 3));
-          await sendPosition(tester, inside: false);
+          await harness.sendPosition(tester, inside: false);
           await tester.pump(const Duration(milliseconds: 300));
           expect(game.escapes, 0);
         });
@@ -2436,7 +2128,7 @@ void main() {
   testWidgets(
     'auto_escape_never_requests_when_caught_hider_leaves_area_without_jail',
     (tester) async {
-      await withClock(gameClock(tester), () async {
+      await withClock(harness.gameClock(tester), () async {
         // 술래잡기 방: 잡힘(JAILED) 상태지만 감옥 구역이 없다
         container.read(gameParticipantProvider.notifier)
           ..setGameInfo(
@@ -2463,12 +2155,12 @@ void main() {
             playgroundRadiusInMeters: 500,
           ),
         );
-        await mount(tester);
-        await sendPosition(tester, inside: true);
+        await harness.mount(tester);
+        await harness.sendPosition(tester, inside: true);
         await tester.pump(const Duration(seconds: 1));
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         await tester.pump(const Duration(seconds: 3));
-        await sendPosition(tester, inside: false);
+        await harness.sendPosition(tester, inside: false);
         await tester.pump(const Duration(milliseconds: 300));
         expect(game.escapes, 0);
       });
@@ -2478,7 +2170,7 @@ void main() {
   testWidgets(
     'jailed_state_is_restored_when_paused_reconnect_retries_without_a_frame',
     (tester) async {
-      await mount(tester);
+      await harness.mount(tester);
       expect(session.requests, 1);
       socket.emit(StompConnectionState.disconnected);
       await tester.pump();
@@ -2520,7 +2212,7 @@ void main() {
 
   testWidgets('sync_retries_are_bounded_and_resume_recovers', (tester) async {
     session.failures = 3;
-    await mount(tester);
+    await harness.mount(tester);
     expect(session.requests, 1);
     await tester.pump(const Duration(seconds: 2));
     expect(session.requests, 2);
@@ -2545,7 +2237,7 @@ void main() {
   testWidgets('connection_revision_does_not_dismiss_reconnect_modal', (
     tester,
   ) async {
-    await mount(tester);
+    await harness.mount(tester);
     socket.emit(StompConnectionState.error);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
@@ -2561,7 +2253,7 @@ void main() {
     tester,
   ) async {
     session.failures = 10;
-    await mount(tester);
+    await harness.mount(tester);
     expect(session.requests, 1);
     final notifier = container.read(gameEventProvider.notifier);
     notifier.disconnect();
@@ -2583,8 +2275,8 @@ void main() {
     (tester) async {
       // 실제 게임 화면 + 실제 컨트롤러: 소켓 연결 시 동기화가 받은 명단(도둑 5번, JAILED)으로
       // 잠금 화면 현황이 채워지고, 컨트롤러는 참가자 API를 따로 부르지 않는다.
-      await withClock(gameClock(tester), () async {
-        await mount(tester);
+      await withClock(harness.gameClock(tester), () async {
+        await harness.mount(tester);
         await tester.pump(const Duration(milliseconds: 300));
 
         final updates = [
@@ -2608,7 +2300,7 @@ void main() {
     'map_shows_satellite_then_returns_to_team_style_when_player_taps_satellite_twice',
     (tester) async {
       final mapbox = useFakeMapbox();
-      await mount(tester);
+      await harness.mount(tester);
       String style() => mapbox.single.styleUri;
       final teamStyle = style();
       expect(teamStyle, isNot(MapStyles.satellite));
@@ -2633,7 +2325,7 @@ void main() {
     testWidgets(
       'grid_lines_appear_then_disappear_when_player_taps_grid_item_twice',
       (tester) async {
-        await mount(tester);
+        await harness.mount(tester);
         expect(map(tester).polylines, isEmpty); // 게임마다 꺼진 상태로 시작
 
         await tapFloatingMenuItem(tester, '좌표');
@@ -2647,7 +2339,7 @@ void main() {
     testWidgets(
       'grid_labels_hide_when_player_zooms_out_to_see_whole_playground',
       (tester) async {
-        await mount(tester);
+        await harness.mount(tester);
         await tapFloatingMenuItem(tester, '좌표');
         // 라벨 비트맵은 실제 이미지 인코딩이라 가짜 시계 밖에서 기다린다
         await tester.runAsync(() async {
@@ -2675,8 +2367,8 @@ void main() {
   testWidgets(
     'police_sees_no_radio_congestion_notice_over_result_when_game_ended_while_radio_was_retrying',
     (tester) async {
-      await withClock(gameClock(tester), () async {
-        await mount(tester, team: 'POLICE', size: const Size(393, 852));
+      await withClock(harness.gameClock(tester), () async {
+        await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
         final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
         await advance(
           tester,
@@ -2697,7 +2389,7 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
 
-        radio.rejectWith = _radioRejected(503, 'RADIO_SERVER_BUSY');
+        radio.rejectWith = radioRejected(503, 'RADIO_SERVER_BUSY');
         // 다음 재시도(10초 안)가 혼잡으로 거절된다 — 3초짜리 안내가 한 번이라도 떴는지 본다
         var shown = false;
         for (var i = 0; i < 120; i++) {
@@ -2716,9 +2408,9 @@ void main() {
   testWidgets(
     'police_sees_congestion_notice_once_then_connected_notice_when_radio_server_was_busy',
     (tester) async {
-      await withClock(gameClock(tester), () async {
-        radio.rejectWith = _radioRejected(503, 'RADIO_SERVER_BUSY');
-        await mount(tester, team: 'POLICE', size: const Size(393, 852));
+      await withClock(harness.gameClock(tester), () async {
+        radio.rejectWith = radioRejected(503, 'RADIO_SERVER_BUSY');
+        await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
         final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
 
         // 막힌 순간 한 번
@@ -2796,7 +2488,7 @@ void main() {
         mode: GameMode.zombie,
         rosterTeam: 'ROBBER',
       );
-      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await harness.mount(tester, team: 'ROBBER', size: const Size(393, 852));
       await tester.pump();
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
       expect(container.read(gameParticipantProvider)!.team, GameTeam.robber);
@@ -2810,7 +2502,7 @@ void main() {
     'game_page_keeps_robber_dark_and_my_qr_when_classic_room_enters_from_waiting_room',
     (tester) async {
       seedParticipant(team: 'ROBBER', mode: GameMode.copsAndRobbers);
-      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await harness.mount(tester, team: 'ROBBER', size: const Size(393, 852));
       await tester.pump();
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
       expect(container.read(roleThemeProvider), isTrue);
@@ -2823,7 +2515,7 @@ void main() {
     'game_page_gives_seeker_the_catch_menu_when_hide_and_seek_room_starts',
     (tester) async {
       seedParticipant(team: 'POLICE', mode: GameMode.hideAndSeek);
-      await mount(tester, team: 'POLICE', size: const Size(393, 852));
+      await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
       await tester.pump();
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
       expect(container.read(roleThemeProvider), isFalse);
@@ -2841,7 +2533,7 @@ void main() {
     'game_page_offers_infect_menu_when_reconnect_roster_lists_me_under_chasers',
     (tester) async {
       seedParticipant(team: 'ROBBER', mode: GameMode.zombie);
-      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await harness.mount(tester, team: 'ROBBER', size: const Size(393, 852));
       await tester.pump();
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
       session.participants = InGameParticipantsResponse(
@@ -2877,7 +2569,7 @@ void main() {
         startedAgo: const Duration(minutes: 1),
         policeWaitMinutes: 3,
       );
-      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await harness.mount(tester, team: 'ROBBER', size: const Size(393, 852));
       await tester.pump();
       expect(find.byType(ChaseScene), findsNothing); // 생존자는 지도를 보고 있다
 
@@ -2912,7 +2604,7 @@ void main() {
         startedAgo: roleBannerLead,
         rosterTeam: 'POLICE',
       );
-      await mount(tester, team: 'POLICE', size: const Size(393, 852));
+      await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
       await tester.pump();
 
       expect(container.read(gameParticipantProvider)!.team, GameTeam.police);
@@ -2929,7 +2621,7 @@ void main() {
     'infected_player_keeps_zombie_dark_map_when_participant_info_is_cleared_on_leave',
     (tester) async {
       seedParticipant(team: 'ROBBER', mode: GameMode.zombie);
-      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await harness.mount(tester, team: 'ROBBER', size: const Size(393, 852));
       await tester.pump();
       socket.events.add(
         const GameEventModel(
@@ -2973,7 +2665,7 @@ void main() {
         mode: GameMode.zombie,
         radioEnabled: true,
       );
-      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await harness.mount(tester, team: 'ROBBER', size: const Size(393, 852));
       await tester.pump();
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
 
@@ -2992,7 +2684,7 @@ void main() {
     tester,
   ) async {
     seedParticipant(team: 'POLICE', mode: GameMode.zombie, radioEnabled: true);
-    await mount(tester, team: 'POLICE', size: const Size(393, 852));
+    await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
     await tester.pump();
     final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
 
@@ -3010,7 +2702,7 @@ void main() {
   ) async {
     radio.rejectWith = null;
     seedParticipant(team: 'ROBBER', mode: GameMode.zombie, radioEnabled: true);
-    await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+    await harness.mount(tester, team: 'ROBBER', size: const Size(393, 852));
     await tester.pump();
     expect(find.byType(RadioPttButton), findsNothing);
     expect(radio.tokenRequests, 0);
@@ -3051,7 +2743,7 @@ void main() {
       police: [member(5, 'ALIVE')],
       robbers: [member(22, 'ALIVE'), member(33, 'ALIVE'), member(44, 'ALIVE')],
     );
-    await mount(tester, team: 'POLICE', size: const Size(393, 852));
+    await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
     await tester.pump();
 
     expect(find.byType(RadioPttButton), findsNothing);
@@ -3069,7 +2761,7 @@ void main() {
       mode: GameMode.copsAndRobbers,
       radioEnabled: true,
     );
-    await mount(tester, team: 'POLICE', size: const Size(393, 852));
+    await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
     await tester.pump();
     expect(find.byType(RadioPttButton), findsOneWidget);
 
@@ -3097,7 +2789,7 @@ void main() {
       police: [member(5, 'ALIVE')],
       robbers: [member(22, 'ALIVE'), member(33, 'ALIVE'), member(44, 'ALIVE')],
     );
-    await mount(tester, team: 'POLICE', size: const Size(393, 852));
+    await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
     await tester.pump();
     expect(find.byType(RadioPttButton), findsNothing);
     final requestsWhileAlone = radio.tokenRequests;
@@ -3136,7 +2828,7 @@ void main() {
         mode: GameMode.copsAndRobbers,
         radioEnabled: true,
       );
-      await mount(tester, team: 'POLICE', size: const Size(393, 852));
+      await harness.mount(tester, team: 'POLICE', size: const Size(393, 852));
       await tester.pump();
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
 
@@ -3161,7 +2853,7 @@ void main() {
         mode: GameMode.copsAndRobbers,
         radioEnabled: true,
       );
-      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await harness.mount(tester, team: 'ROBBER', size: const Size(393, 852));
       await tester.pump();
 
       expect(chat.subscribes, 1);
@@ -3177,7 +2869,7 @@ void main() {
     'my_qr_dialog_closes_when_survivor_is_infected_while_showing_it',
     (tester) async {
       seedParticipant(team: 'ROBBER', mode: GameMode.zombie);
-      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await harness.mount(tester, team: 'ROBBER', size: const Size(393, 852));
       await tester.pump();
       final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
       await tapFloatingMenuItem(tester, l10n.gameMenuMyQr);
@@ -3207,6 +2899,49 @@ void main() {
     },
   );
 
+  // 내 QR을 연 채 설정에서 위치를 끄고 돌아왔다. 안내를 보는 사이 감염돼도 안내는 남아야 한다
+  testWidgets(
+    'location_permission_notice_stays_when_survivor_is_infected_with_my_qr_open',
+    (tester) async {
+      seedParticipant(team: 'ROBBER', mode: GameMode.zombie);
+      await harness.mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await tester.pump();
+      final l10n = AppLocalizations.of(tester.element(find.byType(GamePage)));
+      await tapFloatingMenuItem(tester, l10n.gameMenuMyQr);
+      // 권한 안내 중에는 화면이 채팅을 보지 않아 provider가 먼저 정리된다. 이 테스트와 무관해 붙잡아 둔다
+      container.listen(chatProvider, (_, _) {});
+      harness.location.permission = LocationPermission.denied;
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      final notice = find.text(l10n.buttonGoToSettings);
+      expect(notice, findsOneWidget);
+
+      socket.events.add(
+        const GameEventModel(
+          type: GameEventType.arrest,
+          data: {
+            'police': {'participantId': 11, 'nickname': '좀비'},
+            'robber': {'participantId': 5, 'nickname': '지우'},
+            'remainingThieves': 7,
+          },
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(container.read(gameParticipantProvider)!.team, 'POLICE');
+      expect(notice, findsOneWidget);
+      // 체포 알림 배너 타이머를 끝내 종료 시 남는 타이머를 없앤다
+      await tester.pump(const Duration(seconds: 9));
+    },
+  );
+
   // 좀비 방 생존자(시야 100m). 위치 공개로 구역 가운데의 좀비 11번 위치를 받았다.
   // 330m 떨어져 있으면 안 보이고, 30m까지 다가가면 보인다 — 소켓이 끊겨 위치를 못 올리는 중에도.
   // 같은 자리 GPS 틱이 또 와도 마커를 다시 깜빡이지 않는다.
@@ -3217,7 +2952,7 @@ void main() {
       // 아이콘이 영영 준비되지 않는다 — 이 테스트에서 새로 읽게 한다
       rootBundle.evict(AppIcons.shoeprint);
       seedParticipant(team: 'ROBBER', mode: GameMode.zombie);
-      await mount(tester, team: 'ROBBER', size: const Size(393, 852));
+      await harness.mount(tester, team: 'ROBBER', size: const Size(393, 852));
       await tester.pump();
       AppMap map() => tester.widget<AppMap>(find.byType(AppMap));
       Marker? zombieMarker() => map().markers
