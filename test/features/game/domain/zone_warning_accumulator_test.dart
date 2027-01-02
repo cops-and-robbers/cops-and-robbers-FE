@@ -5,22 +5,22 @@ void main() {
   final t0 = DateTime(2026, 11, 8, 12, 10);
   DateTime sec(num s) => t0.add(Duration(milliseconds: (s * 1000).round()));
 
-  test('robber_outside_for_60_seconds_gets_first_warning', () {
+  test('robber_outside_for_20_seconds_gets_first_warning', () {
     final acc = ZoneWarningAccumulator()
       ..update(countsAsOutside: true, at: sec(0))
-      ..update(countsAsOutside: true, at: sec(60));
+      ..update(countsAsOutside: true, at: sec(20));
     expect(acc.warnings, 1);
-    expect(acc.untilNextWarning, const Duration(seconds: 60));
+    expect(acc.untilNextWarning, const Duration(seconds: 20));
   });
 
   test('stepping_in_and_out_keeps_adding_outside_time', () {
-    // 밖 40초 → 안 10초 → 밖 20초 = 누적 60초
+    // 밖 12초 → 안 10초 → 밖 8초 = 누적 20초
     final acc = ZoneWarningAccumulator()
       ..update(countsAsOutside: true, at: sec(0))
-      ..update(countsAsOutside: false, at: sec(40))
-      ..update(countsAsOutside: true, at: sec(50))
-      ..update(countsAsOutside: true, at: sec(70));
-    expect(acc.outsideSeconds, 60);
+      ..update(countsAsOutside: false, at: sec(12))
+      ..update(countsAsOutside: true, at: sec(22))
+      ..update(countsAsOutside: true, at: sec(30));
+    expect(acc.outsideSeconds, 20);
     expect(acc.warnings, 1);
   });
 
@@ -32,20 +32,33 @@ void main() {
     expect(acc.outsideSeconds, 30);
   });
 
-  test('three_minutes_outside_requires_force_arrest', () {
+  test('one_minute_outside_requires_force_arrest', () {
     final acc = ZoneWarningAccumulator()
       ..update(countsAsOutside: true, at: sec(0))
-      ..update(countsAsOutside: true, at: sec(179));
+      ..update(countsAsOutside: true, at: sec(59));
     expect(acc.shouldForceArrest, isFalse);
-    acc.update(countsAsOutside: true, at: sec(180));
+    acc.update(countsAsOutside: true, at: sec(60));
     expect(acc.shouldForceArrest, isTrue);
     expect(acc.warnings, 3);
+  });
+
+  test('warnings_reaches_max_when_outside_for_60_seconds_total', () {
+    // 경계를 25초 넘었다 돌아온 뒤 다시 35초 — 한 번에 1분을 안 채워도 합쳐서 잡힌다
+    final acc = ZoneWarningAccumulator()
+      ..update(countsAsOutside: true, at: sec(0))
+      ..update(countsAsOutside: false, at: sec(25));
+    expect(acc.warnings, 1);
+    acc
+      ..update(countsAsOutside: true, at: sec(100))
+      ..update(countsAsOutside: true, at: sec(135));
+    expect(acc.outsideSeconds, 60);
+    expect(acc.shouldForceArrest, isTrue);
   });
 
   test('reset_after_force_arrest_counts_from_zero', () {
     final acc = ZoneWarningAccumulator()
       ..update(countsAsOutside: true, at: sec(0))
-      ..update(countsAsOutside: true, at: sec(180))
+      ..update(countsAsOutside: true, at: sec(60))
       ..reset()
       ..update(countsAsOutside: true, at: sec(200))
       ..update(countsAsOutside: true, at: sec(210));
@@ -64,18 +77,18 @@ void main() {
   });
 
   test('restored_seconds_continue_after_app_restart', () {
-    final acc = ZoneWarningAccumulator(outsideSeconds: 75);
+    final acc = ZoneWarningAccumulator(outsideSeconds: 25);
     expect(acc.warnings, 1);
-    expect(acc.untilNextWarning, const Duration(seconds: 45));
+    expect(acc.untilNextWarning, const Duration(seconds: 15));
   });
 
   test('warnings_stay_when_phone_clock_is_corrected_backwards_outside', () {
-    // 밖에서 2분 버틴 뒤 폰이 네트워크 시각으로 30초 뒤로 보정된다
+    // 밖에서 40초 버틴 뒤 폰이 네트워크 시각으로 30초 뒤로 보정된다
     final acc = ZoneWarningAccumulator()
       ..update(countsAsOutside: true, at: sec(0))
-      ..update(countsAsOutside: true, at: sec(120))
-      ..update(countsAsOutside: true, at: sec(90));
-    expect(acc.outsideSeconds, 120);
+      ..update(countsAsOutside: true, at: sec(40))
+      ..update(countsAsOutside: true, at: sec(10));
+    expect(acc.outsideSeconds, 40);
     expect(acc.warnings, 2);
   });
 }

@@ -163,6 +163,7 @@ class _ParticipantOverlayState extends ConsumerState<ParticipantOverlay> {
           tag: AppLocalizations.of(context).errorCannotArrestDuringWaitTag,
           zombie: AppLocalizations.of(context)
               .errorCannotArrestDuringWaitZombie,
+          wanted: AppLocalizations.of(context).errorCannotArrestDuringWaitWanted,
         ),
       );
       return;

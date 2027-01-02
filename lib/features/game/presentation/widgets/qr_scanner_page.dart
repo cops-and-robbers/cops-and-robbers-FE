@@ -39,7 +39,8 @@ class _QrScannerPageState<T> extends State<QrScannerPage<T>> {
   }
 
   void _onDetect(BarcodeCapture capture) {
-    if (_hasScanned) return;
+    // 닫히는 중에도 카메라는 돈다. 이때 pop하면 아래 화면이 닫힌다
+    if (_hasScanned || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
 
     for (final barcode in capture.barcodes) {
       final rawValue = barcode.rawValue;

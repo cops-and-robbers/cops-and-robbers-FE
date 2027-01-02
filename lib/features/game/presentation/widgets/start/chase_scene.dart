@@ -136,7 +136,7 @@ class _ChaseSceneState extends State<ChaseScene> {
   int get _remainingSeconds {
     final release = policeReleaseAt(
       gameStartTime: widget.gameStartTime,
-      policeWaitMinutes: widget.policeWaitMinutes,
+      wait: Duration(minutes: widget.policeWaitMinutes),
     )!;
     final ms = release.difference(_now).inMilliseconds;
     // 올림 — 00:00이 되는 순간이 출동 시각과 맞는다

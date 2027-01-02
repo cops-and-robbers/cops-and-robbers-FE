@@ -22,9 +22,9 @@ void main() {
     GameMode gameMode = GameMode.copsAndRobbers,
   }) => buildLockScreenStatus(
     start: start,
-    roundMinutes: 30,
-    policeWaitMinutes: 5,
-    intervalMinutes: interval,
+    roundLength: const Duration(minutes: 30),
+    chaserWait: const Duration(minutes: 5),
+    interval: interval == null ? null : Duration(minutes: interval),
     now: DateTime(2026, 9, 30, 10, 12),
     aliveRobbers: alive,
     totalRobbers: total,
@@ -126,13 +126,19 @@ void main() {
     );
   });
 
+  test('status_counts_the_fugitive_when_room_is_wanted', () {
+    final status = build(alive: 1, total: 1, gameMode: GameMode.wanted);
+    expect(status.robbersText, '남은 수배범 1/1');
+    expect(status.remainingRobbersLabel, '남은 수배범');
+  });
+
   group('구역 축소 (#668)', () {
     test('shrink_on_game_shows_next_shrink_time_on_lock_screen', () {
       final status = buildLockScreenStatus(
         start: start,
-        roundMinutes: 30,
-        policeWaitMinutes: 5,
-        intervalMinutes: 3,
+        roundLength: const Duration(minutes: 30),
+        chaserWait: const Duration(minutes: 5),
+        interval: const Duration(minutes: 3),
         now: DateTime(2026, 9, 30, 10, 12),
         aliveRobbers: 3,
         totalRobbers: 5,
@@ -177,9 +183,9 @@ void main() {
     String labels(String language, GameMode mode) {
       final status = buildLockScreenStatus(
         start: start,
-        roundMinutes: 30,
-        policeWaitMinutes: 5,
-        intervalMinutes: 3,
+        roundLength: const Duration(minutes: 30),
+        chaserWait: const Duration(minutes: 5),
+        interval: const Duration(minutes: 3),
         now: DateTime(2026, 9, 30, 10, 12),
         aliveRobbers: 10,
         totalRobbers: 12,

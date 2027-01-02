@@ -68,7 +68,7 @@ class _RoleBannerState extends State<RoleBanner>
   final _bannerKey = GlobalKey();
 
   bool get _drawnZombie =>
-      widget.gameMode.assignsTeamsAtStart && widget.isPolice;
+      widget.gameMode.usesStartChaserCount && widget.isPolice;
 
   GameMode get gameMode => widget.gameMode;
 
@@ -480,6 +480,9 @@ class _RoleBannerText extends StatelessWidget {
       zombie: isPolice
           ? l10n.startTitlePoliceZombie
           : l10n.startTitleRobberZombie,
+      wanted: isPolice
+          ? l10n.startTitlePoliceWanted
+          : l10n.startTitleRobberWanted,
     ).split('\n');
     final titleAccent = isPolice
         ? byMode(
@@ -487,12 +490,14 @@ class _RoleBannerText extends StatelessWidget {
             classic: l10n.startTitlePoliceAccent,
             tag: l10n.startTitlePoliceAccentTag,
             zombie: l10n.startTitlePoliceAccentZombie,
+            wanted: l10n.startTitlePoliceAccentWanted,
           )
         : byMode(
             gameMode,
             classic: l10n.startTitleRobberAccent,
             tag: l10n.startTitleRobberAccentTag,
             zombie: l10n.startTitleRobberAccentZombie,
+            wanted: l10n.startTitleRobberAccentWanted,
           );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

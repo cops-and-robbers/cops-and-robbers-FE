@@ -21,8 +21,8 @@ class GameTimerText extends StatefulWidget {
     super.key,
     required this.startTime,
     required this.totalDuration,
-    this.policeWaitMinutes,
-    this.locationRevealIntervalMinutes,
+    this.chaserWait,
+    this.revealInterval,
     this.nextShrinkAt,
     this.zoneWarningAt,
     this.isDarkMode = false,
@@ -38,8 +38,8 @@ class GameTimerText extends StatefulWidget {
     this.isDarkMode = false,
   }) : startTime = receivedAt,
        totalDuration = remainingTime,
-       policeWaitMinutes = null,
-       locationRevealIntervalMinutes = null,
+       chaserWait = null,
+       revealInterval = null,
        nextShrinkAt = null,
        zoneWarningAt = null,
        gameMode = GameMode.copsAndRobbers;
@@ -50,11 +50,11 @@ class GameTimerText extends StatefulWidget {
   /// 게임 총 제한 시간
   final Duration? totalDuration;
 
-  /// 게임 시작 후 경찰 대기 시간 (분).
-  final int? policeWaitMinutes;
+  /// 게임 시작 후 경찰 대기 시간.
+  final Duration? chaserWait;
 
-  /// 경찰 이동 시작 후 위치 공개 간격 (분).
-  final int? locationRevealIntervalMinutes;
+  /// 경찰 이동 시작 후 위치 공개 간격.
+  final Duration? revealInterval;
 
   /// 구역 축소를 켠 게임의 다음 축소 시각 (#668). null을 돌려주면(최종 구역) 줄을 숨긴다.
   final DateTime? Function(DateTime now)? nextShrinkAt;
@@ -126,14 +126,14 @@ class _GameTimerTextState extends State<GameTimerText>
         ? totalDuration - elapsed
         : null;
 
-    final interval = widget.locationRevealIntervalMinutes;
+    final interval = widget.revealInterval;
     // 잠금 화면과 같은 함수로 계산해 두 화면의 공개 시각이 어긋나지 않게 한다.
     final nextReveal = startTime == null
         ? null
         : nextRevealAt(
             start: startTime,
-            policeWaitMinutes: widget.policeWaitMinutes,
-            intervalMinutes: interval,
+            chaserWait: widget.chaserWait,
+            interval: interval,
             now: _now,
           );
     final revealRemaining = nextReveal?.difference(_now);
@@ -160,7 +160,7 @@ class _GameTimerTextState extends State<GameTimerText>
         else ...[
           LocationRevealCountdown(
             remainingTime: revealRemaining,
-            intervalMinutes: interval,
+            interval: interval,
             shrinkRemaining: widget.nextShrinkAt?.call(_now)?.difference(_now),
             isDarkMode: widget.isDarkMode,
             gameMode: widget.gameMode,

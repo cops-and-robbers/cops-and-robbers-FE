@@ -96,6 +96,7 @@ class QrDisplayDialog extends StatelessWidget {
                 classic: l10n.gameQrDisplayMessage,
                 tag: l10n.gameQrDisplayMessageTag,
                 zombie: l10n.gameQrDisplayMessageZombie,
+                wanted: l10n.gameQrDisplayMessageWanted,
               ),
               style: AppTextStyles.paragraph_14.copyWith(
                 color: AppColors.black300,

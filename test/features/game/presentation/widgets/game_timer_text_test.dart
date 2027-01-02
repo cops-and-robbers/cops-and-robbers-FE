@@ -71,8 +71,8 @@ void main() {
           gameMode: GameMode.copsAndRobbers,
           startTime: start,
           totalDuration: const Duration(minutes: 10),
-          policeWaitMinutes: 1,
-          locationRevealIntervalMinutes: 3,
+          chaserWait: const Duration(minutes: 1),
+          revealInterval: const Duration(minutes: 3),
         ),
       ),
     );
@@ -136,8 +136,8 @@ void main() {
           gameMode: GameMode.copsAndRobbers,
           startTime: startTime,
           totalDuration: startTime == null ? null : const Duration(minutes: 10),
-          policeWaitMinutes: wait,
-          locationRevealIntervalMinutes: 3,
+          chaserWait: wait == null ? null : Duration(minutes: wait),
+          revealInterval: const Duration(minutes: 3),
         ),
       ),
     );
@@ -171,8 +171,8 @@ void main() {
               gameMode: GameMode.copsAndRobbers,
               startTime: DateTime(2026, 11, 8, 12),
               totalDuration: const Duration(minutes: 30),
-              policeWaitMinutes: 5,
-              locationRevealIntervalMinutes: 5,
+              chaserWait: const Duration(minutes: 5),
+              revealInterval: const Duration(minutes: 5),
               nextShrinkAt: (_) => nextShrinkAt,
             ),
           ),
@@ -211,16 +211,16 @@ void main() {
               gameMode: GameMode.copsAndRobbers,
               startTime: DateTime(2026, 11, 8, 12),
               totalDuration: const Duration(minutes: 30),
-              policeWaitMinutes: 5,
-              locationRevealIntervalMinutes: 5,
+              chaserWait: const Duration(minutes: 5),
+              revealInterval: const Duration(minutes: 5),
               nextShrinkAt: (_) => DateTime(2026, 11, 8, 12, 15),
               zoneWarningAt: (_) =>
-                  (count: 1, untilNext: const Duration(seconds: 42)),
+                  (count: 1, untilNext: const Duration(seconds: 12)),
             ),
           ),
         ),
       );
-      expect(find.text('경고 1/3 · 다음 경고까지 00:42'), findsOneWidget);
+      expect(find.text('경고 1/3 · 다음 경고까지 00:12'), findsOneWidget);
       expect(find.textContaining('위치 공개까지'), findsNothing);
       expect(find.textContaining('구역 축소'), findsNothing);
       await tester.pumpWidget(const SizedBox.shrink());

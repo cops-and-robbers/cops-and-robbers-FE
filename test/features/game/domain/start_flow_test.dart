@@ -13,7 +13,7 @@ void main() {
   }) => startIntroSteps(
     isPolice: isPolice,
     gameStartTime: gameStartTime ?? start,
-    policeWaitMinutes: wait,
+    wait: wait == null ? null : Duration(minutes: wait),
     now: start.add(after),
   );
 
@@ -74,7 +74,7 @@ void main() {
         startIntroSteps(
           isPolice: true,
           gameStartTime: null,
-          policeWaitMinutes: 5,
+          wait: const Duration(minutes: 5),
           now: start,
         ),
         isEmpty,
@@ -99,8 +99,21 @@ void main() {
   group('policeReleaseAt', () {
     test('release_is_start_plus_wait_when_room_waits_three_minutes', () {
       expect(
-        policeReleaseAt(gameStartTime: start, policeWaitMinutes: 3),
+        policeReleaseAt(
+          gameStartTime: start,
+          wait: const Duration(minutes: 3),
+        ),
         DateTime(2026, 10, 16, 14, 3),
+      );
+    });
+
+    test('release_keeps_seconds_when_wanted_head_start_is_90_seconds', () {
+      expect(
+        policeReleaseAt(
+          gameStartTime: start,
+          wait: const Duration(seconds: 90),
+        ),
+        DateTime(2026, 10, 16, 14, 1, 30),
       );
     });
   });
