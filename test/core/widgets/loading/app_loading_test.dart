@@ -229,6 +229,39 @@ void main() {
       expect(find.text('session expired'), findsOneWidget);
     });
 
+    // 앱이 내려가 있을 때 게임이 끝나 로딩이 열리고, 돌아오기 전에 응답까지 왔다.
+    // 그동안은 화면을 한 번도 그리지 않는다
+    testWidgets('is_gone_when_opened_and_closed_while_app_is_in_background', (
+      tester,
+    ) async {
+      final ctx = await _pump(tester);
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+
+      final handle = AppLoading.show(ctx, LoadingCategory.startGame);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 700)),
+      );
+      await handle.close();
+      for (final state in [
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(find.byType(LoadingContentView), findsNothing);
+      expect(find.byType(Scaffold), findsOneWidget);
+    });
+
     testWidgets('shows_custom_message_when_using_show_message', (tester) async {
       final ctx = await _pump(tester);
 
