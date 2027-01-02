@@ -19,6 +19,7 @@ class ShrinkToggleCard extends StatelessWidget {
     required this.finalRadius,
     this.onChanged,
     this.isDarkMode = false,
+    this.offDescription,
   });
 
   final bool enabled;
@@ -29,6 +30,9 @@ class ShrinkToggleCard extends StatelessWidget {
   final int? finalRadius;
   final ValueChanged<bool>? onChanged;
   final bool isDarkMode;
+
+  /// 꺼졌을 때 설명을 바꾼다 (현상수배는 판이 지날수록 좁아진다)
+  final String? offDescription;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +48,7 @@ class ShrinkToggleCard extends StatelessWidget {
         formatRadiusValue(startRadius.toDouble()),
         formatRadiusValue(finalRadius!.toDouble()),
       ),
-      _ => l10n.shrinkDescOff,
+      _ => offDescription ?? l10n.shrinkDescOff,
     };
 
     return SettingSwitchCard(

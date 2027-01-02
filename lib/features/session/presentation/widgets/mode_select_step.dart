@@ -38,6 +38,7 @@ class _ModeSelectStepState extends State<ModeSelectStep> {
     GameMode.copsAndRobbers,
     GameMode.hideAndSeek,
     GameMode.zombie,
+    GameMode.wanted,
   ];
 
   late int _page = _modes.indexOf(widget.selected).clamp(0, _modes.length - 1);

@@ -34,6 +34,9 @@ class SetupPlaygroundPage extends ConsumerStatefulWidget {
     super.key,
     this.editInitialShape,
     this.initialCenter,
+    this.defaultRadius = 500,
+    this.minRadius = 100,
+    this.maxRadius = 1000,
     this.isInGameEdit = false,
     this.onDone,
     this.onExit,
@@ -62,6 +65,13 @@ class SetupPlaygroundPage extends ConsumerStatefulWidget {
   /// 기존 도형이나 초안이 없을 때 사용할 초기 지도 위치 (null이면 현재 위치).
   final LatLng? initialCenter;
 
+  /// 기존 도형이나 초안이 없을 때의 원형 반경(m)
+  final double defaultRadius;
+
+  /// 원형 반경 조절 범위(m)
+  final double minRadius;
+  final double maxRadius;
+
   @override
   ConsumerState<SetupPlaygroundPage> createState() =>
       _SetupPlaygroundPageState();
@@ -76,7 +86,7 @@ class _SetupPlaygroundPageState extends ConsumerState<SetupPlaygroundPage> {
   LatLng? _currentCenter;
 
   /// 현재 설정 중인 구역 반경 (미터)
-  double _currentRadius = 500.0; // 기본값: 500m
+  late double _currentRadius = widget.defaultRadius;
 
   /// 현재 선택된 구역 설정 방식 (거리=원형 / 핀=폴리곤)
   GameAreaType _areaType = GameAreaType.circle;
@@ -161,7 +171,8 @@ class _SetupPlaygroundPageState extends ConsumerState<SetupPlaygroundPage> {
         _areaType = draft?.areaType ?? GameAreaType.circle;
         _pinPoints = List.of(draft?.playgroundPinPoints ?? const []);
         _currentCenter = draft?.playgroundCenter;
-        _currentRadius = draft?.playgroundRadiusInMeters ?? 500.0;
+        _currentRadius =
+            draft?.playgroundRadiusInMeters ?? widget.defaultRadius;
         _isLoading = false;
       });
     }
@@ -356,8 +367,8 @@ class _SetupPlaygroundPageState extends ConsumerState<SetupPlaygroundPage> {
                         ? ZoneSettingWidget(
                             initialCenter: _initialMapCenter,
                             initialRadius: _currentRadius,
-                            minRadius: 100,
-                            maxRadius: 1000,
+                            minRadius: widget.minRadius,
+                            maxRadius: widget.maxRadius,
                             // 플레이그라운드 색상 (파란색 계열)
                             centerColor: AppColors.blue,
                             borderColor: AppColors.blue800,
