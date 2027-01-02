@@ -733,7 +733,7 @@ class _GameOverCardState extends ConsumerState<_GameOverCard> {
             // 로고를 미리 마운트해 디코딩을 끝내 두고 그리기만 켜고 끈다.
             Offstage(
               offstage: _capturing,
-              child: _ActionButtons(
+              child: GameResultActionButtons(
                 isDarkMode: widget.isDarkMode,
                 onGoHome: widget.onGoHome,
                 onRematch: widget.onRematch,
@@ -1069,8 +1069,10 @@ class _StatRow extends StatelessWidget {
   }
 }
 
-class _ActionButtons extends StatelessWidget {
-  const _ActionButtons({
+/// 홈으로 · 한 번 더 — 현상수배 순위 화면도 같은 버튼을 쓴다.
+class GameResultActionButtons extends StatelessWidget {
+  const GameResultActionButtons({
+    super.key,
     required this.isDarkMode,
     required this.onGoHome,
     required this.onRematch,

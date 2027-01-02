@@ -15,12 +15,13 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GameResultEntity {
 
-/// 승리 팀 ("POLICE" | "ROBBER")
- String get winnerTeam;/// 게임 진행 시간(초)
+/// 승리 팀 ("POLICE" | "ROBBER"). 현상수배는 null
+ String? get winnerTeam;/// 게임 진행 시간(초)
  int get durationSeconds;/// 총 체포 횟수
  int get totalArrestCount;/// 남은 도둑 수
  int get remainingRobberCount;/// 경찰·도둑 팀 MVP 닉네임 — 없으면 null (MVP 공개 화면은 null 팀을 건너뛴다)
- String? get policeMvpNickname; String? get robberMvpNickname;
+ String? get policeMvpNickname; String? get robberMvpNickname;/// 현상수배의 순위와 판별 결과. 순위가 없으면 null
+ WantedResultModel? get wantedResult;
 /// Create a copy of GameResultEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -32,20 +33,20 @@ $GameResultEntityCopyWith<GameResultEntity> get copyWith => _$GameResultEntityCo
 @override
 bool operator ==(Object other) {
   final _this = this as GameResultEntity;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameResultEntity&&(identical(other.winnerTeam, _this.winnerTeam) || other.winnerTeam == _this.winnerTeam)&&(identical(other.durationSeconds, _this.durationSeconds) || other.durationSeconds == _this.durationSeconds)&&(identical(other.totalArrestCount, _this.totalArrestCount) || other.totalArrestCount == _this.totalArrestCount)&&(identical(other.remainingRobberCount, _this.remainingRobberCount) || other.remainingRobberCount == _this.remainingRobberCount)&&(identical(other.policeMvpNickname, _this.policeMvpNickname) || other.policeMvpNickname == _this.policeMvpNickname)&&(identical(other.robberMvpNickname, _this.robberMvpNickname) || other.robberMvpNickname == _this.robberMvpNickname));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameResultEntity&&(identical(other.winnerTeam, _this.winnerTeam) || other.winnerTeam == _this.winnerTeam)&&(identical(other.durationSeconds, _this.durationSeconds) || other.durationSeconds == _this.durationSeconds)&&(identical(other.totalArrestCount, _this.totalArrestCount) || other.totalArrestCount == _this.totalArrestCount)&&(identical(other.remainingRobberCount, _this.remainingRobberCount) || other.remainingRobberCount == _this.remainingRobberCount)&&(identical(other.policeMvpNickname, _this.policeMvpNickname) || other.policeMvpNickname == _this.policeMvpNickname)&&(identical(other.robberMvpNickname, _this.robberMvpNickname) || other.robberMvpNickname == _this.robberMvpNickname)&&(identical(other.wantedResult, _this.wantedResult) || other.wantedResult == _this.wantedResult));
 }
 
 
 @override
 int get hashCode {
   final _this = this as GameResultEntity;
-  return Object.hash(runtimeType,_this.winnerTeam,_this.durationSeconds,_this.totalArrestCount,_this.remainingRobberCount,_this.policeMvpNickname,_this.robberMvpNickname);
+  return Object.hash(runtimeType,_this.winnerTeam,_this.durationSeconds,_this.totalArrestCount,_this.remainingRobberCount,_this.policeMvpNickname,_this.robberMvpNickname,_this.wantedResult);
 }
 
 @override
 String toString() {
   final _this = this as GameResultEntity;
-  return 'GameResultEntity(winnerTeam: ${_this.winnerTeam}, durationSeconds: ${_this.durationSeconds}, totalArrestCount: ${_this.totalArrestCount}, remainingRobberCount: ${_this.remainingRobberCount}, policeMvpNickname: ${_this.policeMvpNickname}, robberMvpNickname: ${_this.robberMvpNickname})';
+  return 'GameResultEntity(winnerTeam: ${_this.winnerTeam}, durationSeconds: ${_this.durationSeconds}, totalArrestCount: ${_this.totalArrestCount}, remainingRobberCount: ${_this.remainingRobberCount}, policeMvpNickname: ${_this.policeMvpNickname}, robberMvpNickname: ${_this.robberMvpNickname}, wantedResult: ${_this.wantedResult})';
 }
 
 
@@ -56,11 +57,11 @@ abstract mixin class $GameResultEntityCopyWith<$Res>  {
   factory $GameResultEntityCopyWith(GameResultEntity value, $Res Function(GameResultEntity) _then) = _$GameResultEntityCopyWithImpl;
 @useResult
 $Res call({
- String winnerTeam, int durationSeconds, int totalArrestCount, int remainingRobberCount, String? policeMvpNickname, String? robberMvpNickname
+ String? winnerTeam, int durationSeconds, int totalArrestCount, int remainingRobberCount, String? policeMvpNickname, String? robberMvpNickname, WantedResultModel? wantedResult
 });
 
 
-
+$WantedResultModelCopyWith<$Res>? get wantedResult;
 
 }
 /// @nodoc
@@ -73,18 +74,31 @@ class _$GameResultEntityCopyWithImpl<$Res>
 
 /// Create a copy of GameResultEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? winnerTeam = null,Object? durationSeconds = null,Object? totalArrestCount = null,Object? remainingRobberCount = null,Object? policeMvpNickname = freezed,Object? robberMvpNickname = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? winnerTeam = freezed,Object? durationSeconds = null,Object? totalArrestCount = null,Object? remainingRobberCount = null,Object? policeMvpNickname = freezed,Object? robberMvpNickname = freezed,Object? wantedResult = freezed,}) {
   return _then(GameResultEntity(
-winnerTeam: null == winnerTeam ? _self.winnerTeam : winnerTeam // ignore: cast_nullable_to_non_nullable
-as String,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
+winnerTeam: freezed == winnerTeam ? _self.winnerTeam : winnerTeam // ignore: cast_nullable_to_non_nullable
+as String?,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
 as int,totalArrestCount: null == totalArrestCount ? _self.totalArrestCount : totalArrestCount // ignore: cast_nullable_to_non_nullable
 as int,remainingRobberCount: null == remainingRobberCount ? _self.remainingRobberCount : remainingRobberCount // ignore: cast_nullable_to_non_nullable
 as int,policeMvpNickname: freezed == policeMvpNickname ? _self.policeMvpNickname : policeMvpNickname // ignore: cast_nullable_to_non_nullable
 as String?,robberMvpNickname: freezed == robberMvpNickname ? _self.robberMvpNickname : robberMvpNickname // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,wantedResult: freezed == wantedResult ? _self.wantedResult : wantedResult // ignore: cast_nullable_to_non_nullable
+as WantedResultModel?,
   ));
 }
+/// Create a copy of GameResultEntity
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WantedResultModelCopyWith<$Res>? get wantedResult {
+    if (_self.wantedResult == null) {
+    return null;
+  }
 
+  return $WantedResultModelCopyWith<$Res>(_self.wantedResult!, (value) {
+    return _then(_self.copyWith(wantedResult: value));
+  });
+}
 }
 
 
@@ -166,10 +180,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  String? policeMvpNickname,  String? robberMvpNickname)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  String? policeMvpNickname,  String? robberMvpNickname,  WantedResultModel? wantedResult)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameResultEntity() when $default != null:
-return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvpNickname,_that.robberMvpNickname);case _:
+return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvpNickname,_that.robberMvpNickname,_that.wantedResult);case _:
   return orElse();
 
 }
@@ -187,10 +201,10 @@ return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  String? policeMvpNickname,  String? robberMvpNickname)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  String? policeMvpNickname,  String? robberMvpNickname,  WantedResultModel? wantedResult)  $default,) {final _that = this;
 switch (_that) {
 case _GameResultEntity():
-return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvpNickname,_that.robberMvpNickname);case _:
+return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvpNickname,_that.robberMvpNickname,_that.wantedResult);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +221,10 @@ return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  String? policeMvpNickname,  String? robberMvpNickname)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  String? policeMvpNickname,  String? robberMvpNickname,  WantedResultModel? wantedResult)?  $default,) {final _that = this;
 switch (_that) {
 case _GameResultEntity() when $default != null:
-return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvpNickname,_that.robberMvpNickname);case _:
+return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvpNickname,_that.robberMvpNickname,_that.wantedResult);case _:
   return null;
 
 }
@@ -222,11 +236,11 @@ return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_t
 
 
 class _GameResultEntity implements GameResultEntity {
-  const _GameResultEntity({required this.winnerTeam, required this.durationSeconds, required this.totalArrestCount, required this.remainingRobberCount, this.policeMvpNickname, this.robberMvpNickname});
+  const _GameResultEntity({this.winnerTeam, required this.durationSeconds, required this.totalArrestCount, required this.remainingRobberCount, this.policeMvpNickname, this.robberMvpNickname, this.wantedResult});
   
 
-/// 승리 팀 ("POLICE" | "ROBBER")
-@override final  String winnerTeam;
+/// 승리 팀 ("POLICE" | "ROBBER"). 현상수배는 null
+@override final  String? winnerTeam;
 /// 게임 진행 시간(초)
 @override final  int durationSeconds;
 /// 총 체포 횟수
@@ -236,6 +250,8 @@ class _GameResultEntity implements GameResultEntity {
 /// 경찰·도둑 팀 MVP 닉네임 — 없으면 null (MVP 공개 화면은 null 팀을 건너뛴다)
 @override final  String? policeMvpNickname;
 @override final  String? robberMvpNickname;
+/// 현상수배의 순위와 판별 결과. 순위가 없으면 null
+@override final  WantedResultModel? wantedResult;
 
 /// Create a copy of GameResultEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -247,18 +263,18 @@ _$GameResultEntityCopyWith<_GameResultEntity> get copyWith => __$GameResultEntit
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameResultEntity&&(identical(other.winnerTeam, winnerTeam) || other.winnerTeam == winnerTeam)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.totalArrestCount, totalArrestCount) || other.totalArrestCount == totalArrestCount)&&(identical(other.remainingRobberCount, remainingRobberCount) || other.remainingRobberCount == remainingRobberCount)&&(identical(other.policeMvpNickname, policeMvpNickname) || other.policeMvpNickname == policeMvpNickname)&&(identical(other.robberMvpNickname, robberMvpNickname) || other.robberMvpNickname == robberMvpNickname));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameResultEntity&&(identical(other.winnerTeam, winnerTeam) || other.winnerTeam == winnerTeam)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.totalArrestCount, totalArrestCount) || other.totalArrestCount == totalArrestCount)&&(identical(other.remainingRobberCount, remainingRobberCount) || other.remainingRobberCount == remainingRobberCount)&&(identical(other.policeMvpNickname, policeMvpNickname) || other.policeMvpNickname == policeMvpNickname)&&(identical(other.robberMvpNickname, robberMvpNickname) || other.robberMvpNickname == robberMvpNickname)&&(identical(other.wantedResult, wantedResult) || other.wantedResult == wantedResult));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,winnerTeam,durationSeconds,totalArrestCount,remainingRobberCount,policeMvpNickname,robberMvpNickname);
+    return Object.hash(runtimeType,winnerTeam,durationSeconds,totalArrestCount,remainingRobberCount,policeMvpNickname,robberMvpNickname,wantedResult);
 }
 
 @override
 String toString() {
-    return 'GameResultEntity(winnerTeam: $winnerTeam, durationSeconds: $durationSeconds, totalArrestCount: $totalArrestCount, remainingRobberCount: $remainingRobberCount, policeMvpNickname: $policeMvpNickname, robberMvpNickname: $robberMvpNickname)';
+    return 'GameResultEntity(winnerTeam: $winnerTeam, durationSeconds: $durationSeconds, totalArrestCount: $totalArrestCount, remainingRobberCount: $remainingRobberCount, policeMvpNickname: $policeMvpNickname, robberMvpNickname: $robberMvpNickname, wantedResult: $wantedResult)';
 }
 
 
@@ -269,11 +285,11 @@ abstract mixin class _$GameResultEntityCopyWith<$Res> implements $GameResultEnti
   factory _$GameResultEntityCopyWith(_GameResultEntity value, $Res Function(_GameResultEntity) _then) = __$GameResultEntityCopyWithImpl;
 @override @useResult
 $Res call({
- String winnerTeam, int durationSeconds, int totalArrestCount, int remainingRobberCount, String? policeMvpNickname, String? robberMvpNickname
+ String? winnerTeam, int durationSeconds, int totalArrestCount, int remainingRobberCount, String? policeMvpNickname, String? robberMvpNickname, WantedResultModel? wantedResult
 });
 
 
-
+@override $WantedResultModelCopyWith<$Res>? get wantedResult;
 
 }
 /// @nodoc
@@ -286,19 +302,32 @@ class __$GameResultEntityCopyWithImpl<$Res>
 
 /// Create a copy of GameResultEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? winnerTeam = null,Object? durationSeconds = null,Object? totalArrestCount = null,Object? remainingRobberCount = null,Object? policeMvpNickname = freezed,Object? robberMvpNickname = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? winnerTeam = freezed,Object? durationSeconds = null,Object? totalArrestCount = null,Object? remainingRobberCount = null,Object? policeMvpNickname = freezed,Object? robberMvpNickname = freezed,Object? wantedResult = freezed,}) {
   return _then(_GameResultEntity(
-winnerTeam: null == winnerTeam ? _self.winnerTeam : winnerTeam // ignore: cast_nullable_to_non_nullable
-as String,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
+winnerTeam: freezed == winnerTeam ? _self.winnerTeam : winnerTeam // ignore: cast_nullable_to_non_nullable
+as String?,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
 as int,totalArrestCount: null == totalArrestCount ? _self.totalArrestCount : totalArrestCount // ignore: cast_nullable_to_non_nullable
 as int,remainingRobberCount: null == remainingRobberCount ? _self.remainingRobberCount : remainingRobberCount // ignore: cast_nullable_to_non_nullable
 as int,policeMvpNickname: freezed == policeMvpNickname ? _self.policeMvpNickname : policeMvpNickname // ignore: cast_nullable_to_non_nullable
 as String?,robberMvpNickname: freezed == robberMvpNickname ? _self.robberMvpNickname : robberMvpNickname // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,wantedResult: freezed == wantedResult ? _self.wantedResult : wantedResult // ignore: cast_nullable_to_non_nullable
+as WantedResultModel?,
   ));
 }
 
+/// Create a copy of GameResultEntity
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WantedResultModelCopyWith<$Res>? get wantedResult {
+    if (_self.wantedResult == null) {
+    return null;
+  }
 
+  return $WantedResultModelCopyWith<$Res>(_self.wantedResult!, (value) {
+    return _then(_self.copyWith(wantedResult: value));
+  });
+}
 }
 
 // dart format on

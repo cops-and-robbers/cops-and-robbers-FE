@@ -16,13 +16,14 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GameResultResponseModel {
 
-/// 승리 팀 ("POLICE" | "ROBBER")
- String get winnerTeam;/// 게임 진행 시간(초)
+/// 승리 팀 ("POLICE" | "ROBBER"). 현상수배는 승리 팀이 없다
+ String? get winnerTeam;/// 게임 진행 시간(초)
  int get durationSeconds;/// 총 체포 횟수
  int get totalArrestCount;/// 남은 도둑 수
  int get remainingRobberCount;/// 팀 MVP (BE #212). 팀당 1명이고, 후보가 없거나(전원 중도 퇴장)
 /// 필드가 없는 구버전 서버 응답이면 null이다.
- GameMvpModel? get policeMvp; GameMvpModel? get robberMvp;
+ GameMvpModel? get policeMvp; GameMvpModel? get robberMvp;/// 현상수배의 순위와 판별 결과. 다른 모드는 비어 있다
+ List<WantedRankModel> get ranking;@JsonKey(fromJson: wantedRoundsFromJson) List<WantedRoundResultModel> get rounds;
 /// Create a copy of GameResultResponseModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -36,20 +37,20 @@ $GameResultResponseModelCopyWith<GameResultResponseModel> get copyWith => _$Game
 @override
 bool operator ==(Object other) {
   final _this = this as GameResultResponseModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameResultResponseModel&&(identical(other.winnerTeam, _this.winnerTeam) || other.winnerTeam == _this.winnerTeam)&&(identical(other.durationSeconds, _this.durationSeconds) || other.durationSeconds == _this.durationSeconds)&&(identical(other.totalArrestCount, _this.totalArrestCount) || other.totalArrestCount == _this.totalArrestCount)&&(identical(other.remainingRobberCount, _this.remainingRobberCount) || other.remainingRobberCount == _this.remainingRobberCount)&&(identical(other.policeMvp, _this.policeMvp) || other.policeMvp == _this.policeMvp)&&(identical(other.robberMvp, _this.robberMvp) || other.robberMvp == _this.robberMvp));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameResultResponseModel&&(identical(other.winnerTeam, _this.winnerTeam) || other.winnerTeam == _this.winnerTeam)&&(identical(other.durationSeconds, _this.durationSeconds) || other.durationSeconds == _this.durationSeconds)&&(identical(other.totalArrestCount, _this.totalArrestCount) || other.totalArrestCount == _this.totalArrestCount)&&(identical(other.remainingRobberCount, _this.remainingRobberCount) || other.remainingRobberCount == _this.remainingRobberCount)&&(identical(other.policeMvp, _this.policeMvp) || other.policeMvp == _this.policeMvp)&&(identical(other.robberMvp, _this.robberMvp) || other.robberMvp == _this.robberMvp)&&const DeepCollectionEquality().equals(other.ranking, _this.ranking)&&const DeepCollectionEquality().equals(other.rounds, _this.rounds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as GameResultResponseModel;
-  return Object.hash(runtimeType,_this.winnerTeam,_this.durationSeconds,_this.totalArrestCount,_this.remainingRobberCount,_this.policeMvp,_this.robberMvp);
+  return Object.hash(runtimeType,_this.winnerTeam,_this.durationSeconds,_this.totalArrestCount,_this.remainingRobberCount,_this.policeMvp,_this.robberMvp,const DeepCollectionEquality().hash(_this.ranking),const DeepCollectionEquality().hash(_this.rounds));
 }
 
 @override
 String toString() {
   final _this = this as GameResultResponseModel;
-  return 'GameResultResponseModel(winnerTeam: ${_this.winnerTeam}, durationSeconds: ${_this.durationSeconds}, totalArrestCount: ${_this.totalArrestCount}, remainingRobberCount: ${_this.remainingRobberCount}, policeMvp: ${_this.policeMvp}, robberMvp: ${_this.robberMvp})';
+  return 'GameResultResponseModel(winnerTeam: ${_this.winnerTeam}, durationSeconds: ${_this.durationSeconds}, totalArrestCount: ${_this.totalArrestCount}, remainingRobberCount: ${_this.remainingRobberCount}, policeMvp: ${_this.policeMvp}, robberMvp: ${_this.robberMvp}, ranking: ${_this.ranking}, rounds: ${_this.rounds})';
 }
 
 
@@ -60,7 +61,7 @@ abstract mixin class $GameResultResponseModelCopyWith<$Res>  {
   factory $GameResultResponseModelCopyWith(GameResultResponseModel value, $Res Function(GameResultResponseModel) _then) = _$GameResultResponseModelCopyWithImpl;
 @useResult
 $Res call({
- String winnerTeam, int durationSeconds, int totalArrestCount, int remainingRobberCount, GameMvpModel? policeMvp, GameMvpModel? robberMvp
+ String? winnerTeam, int durationSeconds, int totalArrestCount, int remainingRobberCount, GameMvpModel? policeMvp, GameMvpModel? robberMvp, List<WantedRankModel> ranking,@JsonKey(fromJson: wantedRoundsFromJson) List<WantedRoundResultModel> rounds
 });
 
 
@@ -77,15 +78,17 @@ class _$GameResultResponseModelCopyWithImpl<$Res>
 
 /// Create a copy of GameResultResponseModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? winnerTeam = null,Object? durationSeconds = null,Object? totalArrestCount = null,Object? remainingRobberCount = null,Object? policeMvp = freezed,Object? robberMvp = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? winnerTeam = freezed,Object? durationSeconds = null,Object? totalArrestCount = null,Object? remainingRobberCount = null,Object? policeMvp = freezed,Object? robberMvp = freezed,Object? ranking = null,Object? rounds = null,}) {
   return _then(GameResultResponseModel(
-winnerTeam: null == winnerTeam ? _self.winnerTeam : winnerTeam // ignore: cast_nullable_to_non_nullable
-as String,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
+winnerTeam: freezed == winnerTeam ? _self.winnerTeam : winnerTeam // ignore: cast_nullable_to_non_nullable
+as String?,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
 as int,totalArrestCount: null == totalArrestCount ? _self.totalArrestCount : totalArrestCount // ignore: cast_nullable_to_non_nullable
 as int,remainingRobberCount: null == remainingRobberCount ? _self.remainingRobberCount : remainingRobberCount // ignore: cast_nullable_to_non_nullable
 as int,policeMvp: freezed == policeMvp ? _self.policeMvp : policeMvp // ignore: cast_nullable_to_non_nullable
 as GameMvpModel?,robberMvp: freezed == robberMvp ? _self.robberMvp : robberMvp // ignore: cast_nullable_to_non_nullable
-as GameMvpModel?,
+as GameMvpModel?,ranking: null == ranking ? _self.ranking : ranking // ignore: cast_nullable_to_non_nullable
+as List<WantedRankModel>,rounds: null == rounds ? _self.rounds : rounds // ignore: cast_nullable_to_non_nullable
+as List<WantedRoundResultModel>,
   ));
 }
 /// Create a copy of GameResultResponseModel
@@ -194,10 +197,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  GameMvpModel? policeMvp,  GameMvpModel? robberMvp)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  GameMvpModel? policeMvp,  GameMvpModel? robberMvp,  List<WantedRankModel> ranking, @JsonKey(fromJson: wantedRoundsFromJson)  List<WantedRoundResultModel> rounds)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameResultResponseModel() when $default != null:
-return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvp,_that.robberMvp);case _:
+return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvp,_that.robberMvp,_that.ranking,_that.rounds);case _:
   return orElse();
 
 }
@@ -215,10 +218,10 @@ return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  GameMvpModel? policeMvp,  GameMvpModel? robberMvp)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  GameMvpModel? policeMvp,  GameMvpModel? robberMvp,  List<WantedRankModel> ranking, @JsonKey(fromJson: wantedRoundsFromJson)  List<WantedRoundResultModel> rounds)  $default,) {final _that = this;
 switch (_that) {
 case _GameResultResponseModel():
-return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvp,_that.robberMvp);case _:
+return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvp,_that.robberMvp,_that.ranking,_that.rounds);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -235,10 +238,10 @@ return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  GameMvpModel? policeMvp,  GameMvpModel? robberMvp)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? winnerTeam,  int durationSeconds,  int totalArrestCount,  int remainingRobberCount,  GameMvpModel? policeMvp,  GameMvpModel? robberMvp,  List<WantedRankModel> ranking, @JsonKey(fromJson: wantedRoundsFromJson)  List<WantedRoundResultModel> rounds)?  $default,) {final _that = this;
 switch (_that) {
 case _GameResultResponseModel() when $default != null:
-return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvp,_that.robberMvp);case _:
+return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_that.remainingRobberCount,_that.policeMvp,_that.robberMvp,_that.ranking,_that.rounds);case _:
   return null;
 
 }
@@ -250,11 +253,11 @@ return $default(_that.winnerTeam,_that.durationSeconds,_that.totalArrestCount,_t
 @JsonSerializable()
 
 class _GameResultResponseModel implements GameResultResponseModel {
-  const _GameResultResponseModel({required this.winnerTeam, required this.durationSeconds, required this.totalArrestCount, required this.remainingRobberCount, this.policeMvp, this.robberMvp});
+  const _GameResultResponseModel({this.winnerTeam, required this.durationSeconds, required this.totalArrestCount, required this.remainingRobberCount, this.policeMvp, this.robberMvp,  List<WantedRankModel> ranking = const <WantedRankModel>[], @JsonKey(fromJson: wantedRoundsFromJson)  List<WantedRoundResultModel> rounds = const <WantedRoundResultModel>[]}): _ranking = ranking,_rounds = rounds;
   factory _GameResultResponseModel.fromJson(Map<String, dynamic> json) => _$GameResultResponseModelFromJson(json);
 
-/// 승리 팀 ("POLICE" | "ROBBER")
-@override final  String winnerTeam;
+/// 승리 팀 ("POLICE" | "ROBBER"). 현상수배는 승리 팀이 없다
+@override final  String? winnerTeam;
 /// 게임 진행 시간(초)
 @override final  int durationSeconds;
 /// 총 체포 횟수
@@ -265,6 +268,22 @@ class _GameResultResponseModel implements GameResultResponseModel {
 /// 필드가 없는 구버전 서버 응답이면 null이다.
 @override final  GameMvpModel? policeMvp;
 @override final  GameMvpModel? robberMvp;
+/// 현상수배의 순위와 판별 결과. 다른 모드는 비어 있다
+ final  List<WantedRankModel> _ranking;
+/// 현상수배의 순위와 판별 결과. 다른 모드는 비어 있다
+@override@JsonKey() List<WantedRankModel> get ranking {
+  if (_ranking is EqualUnmodifiableListView) return _ranking;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_ranking);
+}
+
+ final  List<WantedRoundResultModel> _rounds;
+@override@JsonKey(fromJson: wantedRoundsFromJson) List<WantedRoundResultModel> get rounds {
+  if (_rounds is EqualUnmodifiableListView) return _rounds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_rounds);
+}
+
 
 /// Create a copy of GameResultResponseModel
 /// with the given fields replaced by the non-null parameter values.
@@ -279,18 +298,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameResultResponseModel&&(identical(other.winnerTeam, winnerTeam) || other.winnerTeam == winnerTeam)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.totalArrestCount, totalArrestCount) || other.totalArrestCount == totalArrestCount)&&(identical(other.remainingRobberCount, remainingRobberCount) || other.remainingRobberCount == remainingRobberCount)&&(identical(other.policeMvp, policeMvp) || other.policeMvp == policeMvp)&&(identical(other.robberMvp, robberMvp) || other.robberMvp == robberMvp));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameResultResponseModel&&(identical(other.winnerTeam, winnerTeam) || other.winnerTeam == winnerTeam)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.totalArrestCount, totalArrestCount) || other.totalArrestCount == totalArrestCount)&&(identical(other.remainingRobberCount, remainingRobberCount) || other.remainingRobberCount == remainingRobberCount)&&(identical(other.policeMvp, policeMvp) || other.policeMvp == policeMvp)&&(identical(other.robberMvp, robberMvp) || other.robberMvp == robberMvp)&&const DeepCollectionEquality().equals(other.ranking, _ranking)&&const DeepCollectionEquality().equals(other.rounds, _rounds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,winnerTeam,durationSeconds,totalArrestCount,remainingRobberCount,policeMvp,robberMvp);
+    return Object.hash(runtimeType,winnerTeam,durationSeconds,totalArrestCount,remainingRobberCount,policeMvp,robberMvp,const DeepCollectionEquality().hash(_ranking),const DeepCollectionEquality().hash(_rounds));
 }
 
 @override
 String toString() {
-    return 'GameResultResponseModel(winnerTeam: $winnerTeam, durationSeconds: $durationSeconds, totalArrestCount: $totalArrestCount, remainingRobberCount: $remainingRobberCount, policeMvp: $policeMvp, robberMvp: $robberMvp)';
+    return 'GameResultResponseModel(winnerTeam: $winnerTeam, durationSeconds: $durationSeconds, totalArrestCount: $totalArrestCount, remainingRobberCount: $remainingRobberCount, policeMvp: $policeMvp, robberMvp: $robberMvp, ranking: $ranking, rounds: $rounds)';
 }
 
 
@@ -301,7 +320,7 @@ abstract mixin class _$GameResultResponseModelCopyWith<$Res> implements $GameRes
   factory _$GameResultResponseModelCopyWith(_GameResultResponseModel value, $Res Function(_GameResultResponseModel) _then) = __$GameResultResponseModelCopyWithImpl;
 @override @useResult
 $Res call({
- String winnerTeam, int durationSeconds, int totalArrestCount, int remainingRobberCount, GameMvpModel? policeMvp, GameMvpModel? robberMvp
+ String? winnerTeam, int durationSeconds, int totalArrestCount, int remainingRobberCount, GameMvpModel? policeMvp, GameMvpModel? robberMvp, List<WantedRankModel> ranking,@JsonKey(fromJson: wantedRoundsFromJson) List<WantedRoundResultModel> rounds
 });
 
 
@@ -318,15 +337,17 @@ class __$GameResultResponseModelCopyWithImpl<$Res>
 
 /// Create a copy of GameResultResponseModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? winnerTeam = null,Object? durationSeconds = null,Object? totalArrestCount = null,Object? remainingRobberCount = null,Object? policeMvp = freezed,Object? robberMvp = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? winnerTeam = freezed,Object? durationSeconds = null,Object? totalArrestCount = null,Object? remainingRobberCount = null,Object? policeMvp = freezed,Object? robberMvp = freezed,Object? ranking = null,Object? rounds = null,}) {
   return _then(_GameResultResponseModel(
-winnerTeam: null == winnerTeam ? _self.winnerTeam : winnerTeam // ignore: cast_nullable_to_non_nullable
-as String,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
+winnerTeam: freezed == winnerTeam ? _self.winnerTeam : winnerTeam // ignore: cast_nullable_to_non_nullable
+as String?,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
 as int,totalArrestCount: null == totalArrestCount ? _self.totalArrestCount : totalArrestCount // ignore: cast_nullable_to_non_nullable
 as int,remainingRobberCount: null == remainingRobberCount ? _self.remainingRobberCount : remainingRobberCount // ignore: cast_nullable_to_non_nullable
 as int,policeMvp: freezed == policeMvp ? _self.policeMvp : policeMvp // ignore: cast_nullable_to_non_nullable
 as GameMvpModel?,robberMvp: freezed == robberMvp ? _self.robberMvp : robberMvp // ignore: cast_nullable_to_non_nullable
-as GameMvpModel?,
+as GameMvpModel?,ranking: null == ranking ? _self._ranking : ranking // ignore: cast_nullable_to_non_nullable
+as List<WantedRankModel>,rounds: null == rounds ? _self._rounds : rounds // ignore: cast_nullable_to_non_nullable
+as List<WantedRoundResultModel>,
   ));
 }
 

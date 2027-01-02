@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../data/models/wanted_result_model.dart';
+
 part 'game_result_entity.freezed.dart';
 
 /// 게임 결과 Entity
@@ -10,8 +12,8 @@ part 'game_result_entity.freezed.dart';
 @freezed
 abstract class GameResultEntity with _$GameResultEntity {
   const factory GameResultEntity({
-    /// 승리 팀 ("POLICE" | "ROBBER")
-    required String winnerTeam,
+    /// 승리 팀 ("POLICE" | "ROBBER"). 현상수배는 null
+    String? winnerTeam,
 
     /// 게임 진행 시간(초)
     required int durationSeconds,
@@ -25,5 +27,8 @@ abstract class GameResultEntity with _$GameResultEntity {
     /// 경찰·도둑 팀 MVP 닉네임 — 없으면 null (MVP 공개 화면은 null 팀을 건너뛴다)
     String? policeMvpNickname,
     String? robberMvpNickname,
+
+    /// 현상수배의 순위와 판별 결과. 순위가 없으면 null
+    WantedResultModel? wantedResult,
   }) = _GameResultEntity;
 }

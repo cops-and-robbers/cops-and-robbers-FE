@@ -130,11 +130,14 @@ class _GameOverIntroModalState extends State<GameOverIntroModal>
     } else {
       result.then(
         (entity) {
-          _reveals = mvpRevealOrder(
-            winnerTeam: entity.winnerTeam,
-            policeMvpNickname: entity.policeMvpNickname,
-            robberMvpNickname: entity.robberMvpNickname,
-          );
+          final winnerTeam = entity.winnerTeam;
+          if (winnerTeam != null) {
+            _reveals = mvpRevealOrder(
+              winnerTeam: winnerTeam,
+              policeMvpNickname: entity.policeMvpNickname,
+              robberMvpNickname: entity.robberMvpNickname,
+            );
+          }
           _settle();
         },
         // 실패는 MVP 없음과 같다 — 에러 표시는 결과 다이얼로그가 맡는다.
