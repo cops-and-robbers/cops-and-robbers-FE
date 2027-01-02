@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../../../../core/widgets/map/app_map.dart' show LatLng;
 
 import '../../../../core/constants/app_colors.dart';
@@ -12,6 +13,7 @@ import '../../../../core/constants/text_styles.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/i18n/error_message_mapper.dart';
 import '../../../../core/services/vibration_service.dart';
+import '../../../../core/widgets/inputs/app_stepper.dart';
 import '../../../../core/widgets/inputs/app_text_field.dart';
 import '../../../../core/widgets/loading/app_loading.dart';
 import '../../../../core/widgets/snackbars/app_snackbar.dart';
@@ -88,7 +90,6 @@ class _CommunityCreatePageState extends ConsumerState<CommunityCreatePage> {
 
   static double get _contentHeight => 150.h;
   static double get _mapHeight => 120.h;
-  static double get _stepperSize => 36.w;
 
   /// 수정 모드인지 — 앱바 문구·로딩 문구·완료가 부를 API가 갈린다.
   bool get _isEdit => widget.post != null;
@@ -474,103 +475,24 @@ class _CommunityCreatePageState extends ConsumerState<CommunityCreatePage> {
   }
 
   Widget _buildHeadcountRow(AppLocalizations l10n) {
-    return Row(
-      children: [
-        _buildStepperButton(
-          glyph: '-',
-          semanticsLabel: l10n.communityHeadcountDecrease,
-          onTap: _headcount > CommunityHeadcountSheet.min
-              ? () => _changeHeadcount(-1)
-              : null,
-        ),
-        SizedBox(width: AppSpacing.horizontal12),
-        // 숫자를 탭하면 휠 시트로 한 번에 고른다 — 10명을 40명으로 바꾸려고
-        // +를 서른 번 누르게 두지 않는다.
-        // 숫자 폭이 바뀌어도 −/+ 가 밀리지 않도록 최대값(50) 글자폭만큼 자리를
-        // 미리 잡아 둔다. 접미사가 로케일마다 다르므로(명 / 人 / 없음) px 고정 대신
-        // 같은 스타일의 최대 라벨을 투명하게 깔아 폭을 재게 한다.
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: _openHeadcountSheet,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Visibility(
-                visible: false,
-                maintainSize: true,
-                maintainAnimation: true,
-                maintainState: true,
-                child: Text(
-                  l10n.communityHeadcountValue(CommunityHeadcountSheet.max),
-                  style: _headcountTextStyle,
-                ),
-              ),
-              Text(
-                l10n.communityHeadcountValue(_headcount),
-                style: _headcountTextStyle,
-              ),
-            ],
-          ),
-        ),
-        SizedBox(width: AppSpacing.horizontal12),
-        _buildStepperButton(
-          glyph: '+',
-          semanticsLabel: l10n.communityHeadcountIncrease,
-          onTap: _headcount < CommunityHeadcountSheet.max
-              ? () => _changeHeadcount(1)
-              : null,
-        ),
-      ],
-    );
-  }
-
-  /// 인원 숫자 스타일. 폭 자리잡이 텍스트와 반드시 같아야 해서 한 곳에 둔다.
-  /// tabularFigures — 기본 숫자 글립은 폭이 제각각이라 자리수가 그대로여도
-  /// 숫자가 좌우로 흔들린다.
-  TextStyle get _headcountTextStyle => AppTextStyles.label16Medium.copyWith(
-    color: AppColors.black,
-    fontFeatures: const [FontFeature.tabularFigures()],
-  );
-
-  /// [onTap]이 null이면 한계에 닿은 상태 — 글리프를 흐린 색으로 바꾼다.
-  Widget _buildStepperButton({
-    required String glyph,
-    required String semanticsLabel,
-    required VoidCallback? onTap,
-  }) {
-    final enabled = onTap != null;
-
-    return Semantics(
-      button: true,
-      enabled: enabled,
-      label: semanticsLabel,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          width: _stepperSize,
-          height: _stepperSize,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: AppRadius.large,
-            boxShadow: AppShadows.ver2,
-          ),
-          child: Text(
-            glyph,
-            style: AppTextStyles.label16Medium.copyWith(
-              color: enabled ? AppColors.black : AppColors.black300,
-            ),
-          ),
-        ),
-      ),
+    return AppStepper(
+      value: l10n.communityHeadcountValue(_headcount),
+      widestValue: l10n.communityHeadcountValue(CommunityHeadcountSheet.max),
+      decreaseLabel: l10n.communityHeadcountDecrease,
+      increaseLabel: l10n.communityHeadcountIncrease,
+      onDecrease: _headcount > CommunityHeadcountSheet.min
+          ? () => _changeHeadcount(-1)
+          : null,
+      onIncrease: _headcount < CommunityHeadcountSheet.max
+          ? () => _changeHeadcount(1)
+          : null,
+      // 숫자를 탭하면 휠 시트로 한 번에 고른다 — 10명을 40명으로 바꾸려고
+      // +를 서른 번 누르게 두지 않는다.
+      onTapValue: _openHeadcountSheet,
     );
   }
 
   void _changeHeadcount(int delta) {
-    VibrationService.instance().buttonTap();
     setState(
       () => _headcount = (_headcount + delta).clamp(
         CommunityHeadcountSheet.min,
@@ -580,7 +502,6 @@ class _CommunityCreatePageState extends ConsumerState<CommunityCreatePage> {
   }
 
   Future<void> _openHeadcountSheet() async {
-    VibrationService.instance().buttonTap();
     final picked = await CommunityHeadcountSheet.show(
       context,
       selected: _headcount,

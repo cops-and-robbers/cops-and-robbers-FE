@@ -21,6 +21,7 @@ class CommunitySheetScaffold extends StatelessWidget {
     required this.children,
     this.height,
     this.showDivider = false,
+    this.isDarkMode = false,
   });
 
   final String title;
@@ -38,16 +39,20 @@ class CommunitySheetScaffold extends StatelessWidget {
   /// 타이틀 아래 실선 구분선 여부. 시트 좌우 끝까지 이어진다.
   final bool showDivider;
 
+  /// 어두운 역할 테마(보안관 대기방)에서 여는 시트.
+  final bool isDarkMode;
+
   /// 시트를 띄운다. 셋업 값은 `CommunitySortSheet`와 동일하게 맞춘다.
   static Future<T?> show<T>(
     BuildContext context, {
     required WidgetBuilder builder,
+    bool isDarkMode = false,
   }) {
     return showModalBottomSheet<T>(
       context: context,
       // 바텀 네비까지 덮는다 — 시트를 띄운 동안 탭 이동은 막는 게 맞다.
       useRootNavigator: true,
-      backgroundColor: AppColors.white,
+      backgroundColor: isDarkMode ? AppColors.black900 : AppColors.white,
       // Material 기본값(black54)은 이 앱의 연하늘 배경 위에서 과하게 어둡다.
       barrierColor: AppColors.black.withValues(alpha: 0.4),
       // 상단만 둥글게 — 아래는 화면 끝에 붙는다.
@@ -112,7 +117,9 @@ class CommunitySheetScaffold extends StatelessWidget {
         const SizedBox(width: double.infinity),
         Text(
           title,
-          style: AppTextStyles.label_16.copyWith(color: AppColors.black),
+          style: AppTextStyles.label_16.copyWith(
+            color: isDarkMode ? AppColors.white : AppColors.black,
+          ),
         ),
         Positioned(
           right: 0,
@@ -126,7 +133,9 @@ class CommunitySheetScaffold extends StatelessWidget {
               onTap: _handleDone,
               child: Text(
                 l10n.buttonDone,
-                style: AppTextStyles.label_16.copyWith(color: AppColors.logo),
+                style: AppTextStyles.label_16.copyWith(
+                  color: isDarkMode ? AppColors.green : AppColors.logo,
+                ),
               ),
             ),
           ),
